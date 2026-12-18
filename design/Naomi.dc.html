@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>נעמי – ערב מחווה לנעמי פולני – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" aria-current="page" style="color: #b8401f; font-weight: 700">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="Stage.dc.html">הפקות במה</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">נעמי</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 640px">
+<div style="font-size: 16px; font-weight: 700; color: #b8401f">הפקת במה · מופע מחווה</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 150px; line-height: 0.9; font-weight: 400; letter-spacing: -1px">נעמי</h1>
+<div style="margin-top: 14px; font-family: 'Secular One', sans-serif; font-size: 36px; line-height: 1.15">ערב מחווה ל<span style="color: #d2502d">נעמי פולני</span></div>
+<div style="margin-top: 8px; font-size: 20px; font-weight: 500; color: #4a4a4a">השירים המלווים את נעמי פולני</div>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<div style="font-size: 15px; font-weight: 700; color: #4a4a4a">התפקיד שלי</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; margin-top: 4px">עיבודים וניהול מוזיקלי</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#program" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">▶ לצפייה בשירים מהמופע</a>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE46HoJ9s2WL6FmWRsFhuOWzt" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">הפלייליסט ביוטיוב</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #cb2726">
+<div style="max-width: 1280px; margin: 0 auto">
+<img src="/_blob/ca2bbccfc4896df0b2d2defe5265f711" alt="כרזת המופע נעמי: איור דיוקן של נעמי פולני בצמה וחולצה צהובה על רקע אדום־כתום, ולצידה הכיתוב: נעמי – השירים המלווים את נעמי פולני" style="display: block; width: 100%; aspect-ratio: 828 / 315; object-fit: contain; background: #cb2726">
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; padding-top: 28px">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="5">
+<div style="border-top: 2px solid #111111; padding-top: 12px">
+<dt style="font-size: 15px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.15; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section id="program" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">מהמופע</h2>
+<div style="font-size: 16px; color: #b5b2aa">{{count}} סרטונים · בחרו קטע מהרשימה</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start">
+
+<ol aria-label="רשימת השירים" style="flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="4">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 64px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 22px; width: 32px; flex: none; color: {{p.num}}">{{p.n}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 19px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="display: block; font-size: 14px; color: {{p.sub}}; margin-top: 2px">{{p.note}}</span>
+</span>
+<span style="font-size: 14px; flex: none; color: {{p.sub}}">{{p.time}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 2 1 560px; min-width: 0; position: sticky; top: 24px">
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 96px; height: 96px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[הסרטון מיוטיוב ייטען כאן]</div>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px">
+<div style="min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">קטע {{cur.n}} מתוך {{count}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 48px; line-height: 1.05; margin-top: 4px">{{cur.title}}</div>
+<div style="font-size: 17px; line-height: 1.5; color: #cfcbc2; margin-top: 8px">{{cur.note}}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="הקטע הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="הקטע הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+</div>
+</div>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE46HoJ9s2WL6FmWRsFhuOWzt" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לפלייליסט המלא ביוטיוב ←</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על המופע</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">ערב מחווה לנעמי פולני, דרך השירים שליוו אותה. אסף אשתר מספר את הסיפור, ובין הקטעים עולים על הבמה השירים, רובם במחרוזות. את המופע הפיק שוקי שצוב, ואת העיבודים כתב וניהל מוזיקלית קובי פז.</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">העיבודים</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">[כמה מילים של קובי על העבודה: איך ניגשת לעיבודים לשירים, מי הנגנים והזמרים על הבמה, איפה ומתי התקיים המופע]</p>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">מפיקים מופע משלכם?</h2>
+<p style="margin: 10px 0 0; font-size: 18px">עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לפרטים וליצירת קשר</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 56px">
+<a href="Stage.dc.html" style="font-weight: 700; font-size: 17px">→ לכל הפקות הבמה</a>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: הפקות במה</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+renderVals() {
+const yt = (id) => 'https://www.youtube.com/watch?v=' + id;
+const pl = (id, i) => yt(id) + '&list=PLfwcUB3zQE46HoJ9s2WL6FmWRsFhuOWzt&index=' + i;
+const all = [
+  { title: 'פגשתיך בשדה תלתן', note: 'מילים ולחן נעמי שמר · במקור להקת פיקוד צפון', time: '3:15', url: yt('-EJcubLr7ws') },
+  { title: 'דחילק מוטק\'ה · הפרוטה והירח', note: 'מחרוזת', time: '3:29', url: pl('orOdKz2pCCA', 1) },
+  { title: 'יש בחיפה חתיכה · הגנרל המקסיקני', note: 'מחרוזת', time: '1:49', url: pl('OFBJ4mtXnkk', 2) },
+  { title: 'שיר השכונה · ככה סתם', note: 'מחרוזת', time: '3:17', url: pl('tDoKczqR_GM', 3) }
+];
+const n = all.length;
+const sel = (this.state && typeof this.state.sel === 'number') ? this.state.sel : 0;
+const go = (i) => () => this.setState({ sel: (i + n) % n });
+return {
+  count: n,
+  credits: [
+    { role: 'מספר', name: 'אסף אשתר', color: '#111111' },
+    { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', color: '#b8401f' },
+    { role: 'מפיק המופע', name: 'שוקי שצוב', color: '#111111' },
+    { role: 'צילום', name: 'אילן לווי', color: '#111111' },
+    { role: 'שנה', name: '2017', color: '#111111' }
+  ],
+  items: all.map((v, i) => ({
+    n: i + 1, title: v.title, note: v.note, time: v.time, pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    num: i === sel ? '#b8401f' : '#d2502d', sub: i === sel ? '#4a4a4a' : '#b5b2aa'
+  })),
+  cur: Object.assign({ n: sel + 1 }, all[sel]),
+  prev: go(sel - 1),
+  next: go(sel + 1)
+};
+}
+}
+</script>
+</body>
+</html>

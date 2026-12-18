@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אחד משלנו – מוזיקה לתיאטרון – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+@keyframes ems-run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.ems-track{animation:ems-run 120s linear infinite}
+.ems-track:hover{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.ems-track{animation:none}}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" aria-current="page" style="color: #b8401f; font-weight: 700">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="Compositions.dc.html">יצירה</a><span aria-hidden="true">/</span><a href="SiteMap.dc.html">מוזיקה לתיאטרון</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">אחד משלנו</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 640px">
+<div style="font-size: 16px; font-weight: 700; color: #b8401f">מוזיקה לתיאטרון · בית צבי</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 170px; line-height: 0.86; font-weight: 400; letter-spacing: -2px">אחד משלנו</h1>
+<div style="margin-top: 16px; font-family: 'Secular One', sans-serif; font-size: 38px; line-height: 1.1">מחזה מאת <span style="color: #d2502d">בני ברבש</span></div>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<div style="font-size: 15px; font-weight: 700; color: #4a4a4a">התפקיד שלי</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; margin-top: 4px">מוזיקה מקורית</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#about" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">על ההצגה</a>
+<a href="https://www.beit-zvi.com/?CategoryID=10&amp;ArticleID=475" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">ההצגה באתר בית צבי</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="תמונות מההצגה" style="background: #111111; padding: 20px 0 14px; overflow: hidden">
+<div class="ems-track" style="display: flex; width: max-content">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="6">
+<figure style="margin: 0 0 0 16px; flex: 0 0 auto; position: relative">
+<sc-if value="{{p.hasSrc}}">
+<img src="{{p.src}}" alt="{{p.alt}}" style="height: 360px; width: 541px; object-fit: cover; display: block">
+</sc-if>
+<sc-if value="{{p.noSrc}}">
+<div style="height: 360px; width: 541px; background: #262626; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #9a968e">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6b6860" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="m21 16-5-5-9 8"></path></svg>
+<span style="font-size: 15px">[תמונה {{p.n}} מתוך 18 – מהגלריה של בית צבי]</span>
+</div>
+</sc-if>
+</figure>
+</sc-for>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 12px 32px 0; font-size: 14px; color: #b5b2aa">מתוך גלריית ההצגה באתר בית צבי · העבירו את העכבר על הבאנר כדי לעצור</div>
+</section>
+
+<section id="about" style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-wrap: wrap; gap: 48px 72px">
+<div style="flex: 1 1 560px">
+<h2 style="margin: 0 0 20px; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על ההצגה</h2>
+<p style="margin: 0 0 18px; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.35; color: #111111">דרמה מרתקת על אחוות לוחמים, נאמנות ומוסריות.</p>
+<p style="margin: 0 0 18px; font-size: 20px; line-height: 1.7; color: #2b2b2b">סיפור חברותם של שלושה חברים טובים, אמיר, יותם ורפא, שמתנדבים ליחידה מובחרת. רפא, נאלץ לפרוש מהטירונות עקב פציעה שנגרמה מרשלנותו של מפקדם הקשוח, והוא עובר לשרת כחוקר במשטרה הצבאית.</p>
+<p style="margin: 0 0 18px; font-size: 20px; line-height: 1.7; color: #2b2b2b">שלוש שנים לאחר מכן רפא נשלח לבסיס צבאי עליו מפקד יותם כדי לחקור תקרית בה נהרג נער פלסטיני שהיה חשוד ברצח חברם אמיר. רפא מוצא עצמו קרוע בין נאמנותו ואהבתו לחבריו לבין מחויבתו לחשיפת האמת, שכולם פרט לו מעדיפים לכסות. פרט לו ולחיילת צעירה בשם תמר.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.7; color: #2b2b2b">המחזה עובד לסרט המפורסם בבימויו של אורי ברבש, שייצג את ישראל בפרס הסרט הזר בתחרות האוסקר בשנת 1989.</p>
+</div>
+<div style="flex: 1 1 380px">
+<h3 style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #4a4a4a">יוצרי ההצגה</h3>
+<dl style="margin: 0; border-top: 4px solid #111111">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #cfcabf; align-items: baseline">
+<dt style="font-size: 16px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 0; font-family: 'Secular One', sans-serif; font-size: {{c.size}}; color: {{c.color}}; text-align: left">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 0">
+<figure style="margin: 0; border-top: 4px solid #111111; border-bottom: 4px solid #111111; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline">
+<blockquote style="flex: 3 1 600px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 40px; line-height: 1.2"><span style="color: #d2502d">״</span>דרמה מעולה שמסתיימת בקרשנדו שמטלטל את הצופה. לרוץ לראות.<span style="color: #d2502d">״</span></blockquote>
+<figcaption style="flex: 1 1 220px; font-size: 17px; color: #4a4a4a">עליס בליטנטל, <a href="http://cafe.themarker.com/review/2019777/" target="_blank" rel="noopener">ביקורת בקפה דה מרקר</a></figcaption>
+</figure>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 4px solid #111111; padding-bottom: 14px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">בהשתתפות</h2>
+<div style="font-size: 16px; color: #4a4a4a">שמונה דמויות · השחקנים מתחלפים בין ההצגות</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px">
+<sc-for list="{{cast}}" as="c" hint-placeholder-count="8">
+<div style="padding: 16px 0; border-bottom: 1px solid #cfcabf">
+<dt style="font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.1; color: #b8401f">{{c.role}}</dt>
+<dd style="margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #2b2b2b">{{c.names}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על המוזיקה</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">[כמה מילים של קובי על כתיבת המוזיקה להצגה: הקטעים המרכזיים, הכלים, העבודה עם הבמאי עמית גזית – ואם יש הקלטות או סרטונים, יתווסף כאן נגן כמו בעמוד ״מקווה״]</p>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">מעלים הצגה?</h2>
+<p style="margin: 10px 0 0; font-size: 18px">מוזיקה מקורית לתיאטרון: שירים, פסקול ומעברים.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לפרטים וליצירת קשר</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 56px">
+<a href="SiteMap.dc.html" style="font-weight: 700; font-size: 17px">→ לכל העבודות במוזיקה לתיאטרון ולסרטים</a>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+renderVals() {
+// 18 התמונות מהגלריה של בית צבי
+const ids = ['e251ef1c14811893fdbfae86bd8e6fdc','75f486ded53c9c3fc00bcb4ab0bbd4a2','75808cd0be365489c473a40e6395c3d5','2c7cda56422e63491c957cc50a03fe8c','83d51ab0ca568e055548a5925eb9d33a','e59d5c38700d9d5369fcd3bfb2a8e13e','6cdc18be2206af6e546c737e6b058729','ca6e312418d4e8d95811409012824c68','5dbf4f20d840c044484f17e9f8353d13','294b42cce34c951078e38a146a0d4d8f','feea78598fb0618355197f271764b84a','6b9f3cae3a6b012aa130c4367b8d25c5','2e17563ec71380d9c1e7ef83af0af182','6e2be918e1d5e26c0ae72db2cfc4b14f','f596c1c3c006ab01bac15f2c1836692a','7e433c63a24e686003716e41e4417ca7','b0b9f2ff0d5c43f1e12c8150001f20f7','24d40a5f2a3e1999da9c0fd7423d4e3f'];
+const shots = ids.map((id, i) => ({ n: i + 1, src: '/_blob/' + id, alt: 'סצנה מתוך ההצגה ״אחד משלנו״ בבית צבי' }));
+const photos = shots.concat(shots).map(p => Object.assign({}, p, { hasSrc: !!p.src, noSrc: !p.src }));
+const credit = (role, name, me) => ({ role, name, color: me ? '#b8401f' : '#111111', size: me ? '26px' : '22px' });
+return {
+  photos: photos,
+  credits: [
+    credit('מאת', 'בני ברבש'),
+    credit('בימוי', 'עמית גזית'),
+    credit('מוזיקה מקורית', 'קובי פז', true),
+    credit('תפאורה', 'אבי שכוי'),
+    credit('תלבושות', 'ענבר שפירא'),
+    credit('תאורה', 'דולב ציגל')
+  ],
+  cast: [
+    { role: 'רפא', names: 'דניאל סטיופין / אפי מרדכי' },
+    { role: 'יותם', names: 'אסף בן לולו' },
+    { role: 'קרני', names: 'אבי גבריאלוב / ניצן ינקלוביץ' },
+    { role: 'ארז', names: 'פאולו אדוארדו מואורה / זוהר גלבוע' },
+    { role: 'נחשון', names: 'מתנאל בראשי' },
+    { role: 'דדה', names: 'רן גוזי / יונתן משעלי' },
+    { role: 'תמר', names: 'בתאל משיאן / לימור צרפתי' },
+    { role: 'ליזה', names: 'נופר הורביץ / ברקת מופקדי' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>
