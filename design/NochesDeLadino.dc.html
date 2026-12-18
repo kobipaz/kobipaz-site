@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>לילות לאדינו – Noches de Ladino – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+@keyframes ldn-run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.ldn-track{animation:ldn-run 180s linear infinite}
+.ldn-track:hover{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.ldn-track{animation:none}}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" aria-current="page" style="color: #b8401f; font-weight: 700">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="Stage.dc.html">הפקות במה</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">לילות לאדינו</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 640px">
+<div style="font-size: 16px; font-weight: 700; color: #b8401f">הפקת במה</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 150px; line-height: 0.9; font-weight: 400; letter-spacing: -1px">לילות <span style="color: #d2502d">לאדינו</span></h1>
+<div lang="es" dir="ltr" style="margin-top: 14px; font-size: 22px; font-weight: 500; color: #4a4a4a; text-align: right">Noches de Ladino</div>
+<div style="margin-top: 10px; font-family: 'Secular One', sans-serif; font-size: 36px; line-height: 1.15">רומנסות וסיפורים מבית ההורים</div>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<div style="font-size: 15px; font-weight: 700; color: #4a4a4a">התפקיד שלי</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; margin-top: 4px">עיבודים וניהול מוזיקלי</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#program" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">▶ לצפייה בשירים מהמופע</a>
+<a href="https://www.facebook.com/groups/2220834924808623/" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">קבוצת הפייסבוק של המופע</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #000000">
+<div style="max-width: 1280px; margin: 0 auto">
+<img src="/_blob/bfa063d2b6d69d28edc4d973499d8311" alt="כרזת המופע לילות לאדינו: ירח מלא מעל סמטה של בתים ישנים, כביסה תלויה על הגגות ונגן גיטרה ליד דלת" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000000">
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; padding-top: 28px">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="5">
+<div style="border-top: 2px solid #111111; padding-top: 12px">
+<dt style="font-size: 15px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.15; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section aria-labelledby="ldn-stage" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px">
+<h2 id="ldn-stage" style="margin: 0 0 28px; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על הבמה</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px">
+<sc-for list="{{stage}}" as="m" hint-placeholder-count="7">
+<div style="border-top: 4px solid {{m.line}}; padding-top: 14px">
+<div style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; color: {{m.color}}">{{m.name}}</div>
+<div style="font-size: 17px; color: #4a4a4a; margin-top: 4px">{{m.role}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="תמונות מהמופע" style="padding: 0 0 72px; overflow: hidden">
+<div class="ldn-track" style="display: flex; width: max-content">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="8">
+<img src="{{p.src}}" alt="{{p.alt}}" style="height: 300px; width: {{p.w}}; object-fit: cover; display: block; margin-left: 12px; flex: 0 0 auto">
+</sc-for>
+</div>
+</section>
+
+<section id="program" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">מהמופע</h2>
+<div style="font-size: 16px; color: #b5b2aa">{{count}} סרטונים · בחרו שיר מהרשימה</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start">
+
+<ol aria-label="רשימת השירים" style="flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="10">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 64px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 22px; width: 32px; flex: none; color: {{p.num}}">{{p.n}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 19px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="display: block; font-size: 14px; color: {{p.sub}}; margin-top: 2px">{{p.note}}</span>
+</span>
+<span style="font-size: 14px; flex: none; color: {{p.sub}}">{{p.time}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 2 1 560px; min-width: 0; position: sticky; top: 24px">
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 96px; height: 96px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[הסרטון מיוטיוב ייטען כאן]</div>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px">
+<div style="min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">שיר {{cur.n}} מתוך {{count}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 48px; line-height: 1.05; margin-top: 4px">{{cur.title}}</div>
+<div style="font-size: 17px; line-height: 1.5; color: #cfcbc2; margin-top: 8px">{{cur.note}}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="השיר הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="השיר הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+</div>
+</div>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE45CQoQX-XZbO2t8Bpd0AzO8" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לפלייליסט המלא ביוטיוב ←</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על המופע</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">ערב של רומנסות, שירי עם וסיפורים בלאדינו, השפה שהביאו איתם יוצאי ספרד. השירים עוברים מבית ההורים אל הבמה, ובין שיר לשיר נשמעים הסיפורים שמאחוריהם. את המופע יצר והפיק שוקי שצוב, את הערב ערך וסיפר יורם רותם, בייעוץ אומנותי של מתילדה כהן סראנו, ואת העיבודים כתב וניהל מוזיקלית קובי פז. על הבמה שרים בטי קליין ושבי קציר, ולצידם הרכב של חמישה נגנים.</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 80px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">העיבודים</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">[כמה מילים של קובי על העבודה: איך ניגשת לעיבודים לשירי לאדינו, ומה מיוחד בצבעים של ההרכב – נבל, אקורדיון, בוזוקי וכלי נשיפה]</p>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">מפיקים מופע משלכם?</h2>
+<p style="margin: 10px 0 0; font-size: 18px">עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לפרטים וליצירת קשר</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 56px">
+<a href="Stage.dc.html" style="font-weight: 700; font-size: 17px">→ לכל הפקות הבמה</a>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: הפקות במה</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4650}}'>
+class Component extends DCLogic {
+renderVals() {
+const yt = (id) => 'https://www.youtube.com/watch?v=' + id + '&list=PLfwcUB3zQE45CQoQX-XZbO2t8Bpd0AzO8';
+const all = [
+  { title: 'מחרוזת אוסה סה', note: 'מחרוזת', time: '2:41', url: yt('jziiunCjRSs') },
+  { title: 'אוברטורה', note: 'פתיחה כלית', time: '1:08', url: yt('KMbgJaGtv0M') },
+  { title: 'אדיו', note: 'Adio', time: '3:26', url: yt('9U8gcN726y8') },
+  { title: 'אברהם אבינו', note: 'Cuando el rey Nimrod', time: '2:56', url: yt('p0QlKeJK-go') },
+  { title: 'צור משלו אכלנו', note: 'Los bilbilicos', time: '3:17', url: yt('0UyiuxlkYs8') },
+  { title: 'La Vida Do Por El Raki', note: 'עם Zorba the Greek', time: '5:29', url: yt('JUYBgsEK9lM') },
+  { title: 'Morenica', note: 'שחרחורת', time: '4:20', url: yt('juQekUqx_RA') },
+  { title: 'Aide To Malono', note: 'Noches de Ladino', time: '3:19', url: yt('9BHyX5Bncl4') },
+  { title: 'Alevanta Jaco', note: 'Noches de Ladino', time: '3:35', url: yt('nW8Tro4SwDI') },
+  { title: 'מחרוזת שירי ילדים בלאדינו', note: 'מחרוזת', time: '3:28', url: yt('uODdryg5XeE') }
+];
+const n = all.length;
+const B = '/_blob/';
+const W = '450px', T = '200px';
+const shots = [
+  { src: B + 'f27e5f100810898e1aa554338444db88', w: W, alt: 'האולם המלא מול הבמה, והירח של הכרזה על המסך' },
+  { src: B + '6ae22b7c273f1051166770ec68a4d499', w: W, alt: 'זמר בחליפה שר ליד הקלידים' },
+  { src: B + '3d9551ee603a7bff3637a12bf642248e', w: W, alt: 'זמרת עם אקורדיון אדום ונגן קלרינט, ומאחוריהם התופים' },
+  { src: B + '0721b0903d6cd1c2b1a8e8e3538272f8', w: W, alt: 'נגן גיטרה אקוסטית יושב על כיסא בר' },
+  { src: B + '14df720dc09a2ef62272257e892939b8', w: W, alt: 'כל ההרכב על הבמה באור כחול ואדום' },
+  { src: B + '8bb19d75be3628dbeff2270927d04722', w: W, alt: 'זמרת וזמר שרים יחד מול המיקרופונים' },
+  { src: B + 'b120efdfc1dbd7d59cd2c016e0d487d6', w: W, alt: 'נגן גיטרה בס בכובע מצחייה' },
+  { src: B + '670caf42a4c9b00a1ff9f76444b7682d', w: W, alt: 'הבמה כולה, וירח מלא על המסך שמאחור' },
+  { src: B + 'aea8b39760a984c3f7f6b6d7248fcd62', w: T, alt: 'זמרת בחולצה אדומה שרה ליד הנבל' },
+  { src: B + '9763968814f16fb3c9afa8d6c0f83013', w: W, alt: 'המגיש מספר סיפור לקהל' },
+  { src: B + '5e39f1c6d171c12cc1c8009d0eb1a4a0', w: W, alt: 'הנגנים על הבמה: סקסופון, קלידים וכלי הקשה' },
+  { src: B + '0cff428482eec8362b408d26521bd19d', w: W, alt: 'זמרת עם אקורדיון וזמר בשירה משותפת' },
+  { src: B + 'bcf54105bdac0ef0bc0eace0801ca503', w: W, alt: 'נגן בתאורה כחולה, ליד עמוד התווים' },
+  { src: B + 'f02dc87879f49f133ac353017a8142ed', w: W, alt: 'ההרכב בשורה על הבמה, עם נבל וכלי מיתר' },
+  { src: B + '8f9d20c93c5200800a19345d7b6b63a9', w: T, alt: 'נגנית נבל על הבמה' },
+  { src: B + 'da912cec1d992d049bf1f4b9ffc017f3', w: W, alt: 'הבמה תחת אלומות אור, ומסך צבעוני מאחור' },
+  { src: B + 'd1adb1afb6e20e35849fc91f7429bce8', w: T, alt: 'נגן סקסופון סופרן' },
+  { src: B + '3af6782024beb32eaab9478e5937184a', w: W, alt: 'נגן גיטרה בס מקרוב, בתאורה סגולה' },
+  { src: B + 'd43899d6e452ab1a1cf51931418b8b49', w: W, alt: 'הקהל באולם, מבט מהיציע אל הבמה' },
+  { src: B + '14daacb870217a875b638bd8f46e3ad8', w: T, alt: 'המתופף מאחורי מערכת התופים' }
+];
+const sel = (this.state && typeof this.state.sel === 'number') ? this.state.sel : 0;
+const go = (i) => () => this.setState({ sel: (i + n) % n });
+return {
+  photos: shots.concat(shots),
+  count: n,
+  credits: [
+    { role: 'יוצר ומפיק המופע', name: 'שוקי שצוב', color: '#111111' },
+    { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', color: '#b8401f' },
+    { role: 'עורך ומספר', name: 'יורם רותם', color: '#111111' },
+    { role: 'ייעוץ אומנותי', name: 'מתילדה כהן סראנו', color: '#111111' },
+    { role: 'מפיק בפועל', name: 'ניר ברונשטיין', color: '#111111' },
+    { role: 'מולטימדיה', name: 'דודי סרוסי', color: '#111111' },
+    { role: 'עיצוב הכרזה', name: 'עליזה אשכנזי חיון', color: '#111111' },
+    { role: 'מפיקים', name: 'הפקות יפות בע״מ', color: '#111111' },
+    { role: 'מציגים', name: 'פדי גרופ – מוזיקה והפקות', color: '#111111' },
+    { role: 'שנה', name: '2016', color: '#111111' }
+  ],
+  stage: [
+    { name: 'בטי קליין', role: 'שירה, נבל, אקורדיון וגיטרה', line: '#d2502d', color: '#111111' },
+    { name: 'שבי קציר', role: 'שירה וגיטרה', line: '#d2502d', color: '#111111' },
+    { name: 'קובי פז', role: 'פסנתר, עיבודים וניהול מוזיקלי', line: '#d2502d', color: '#b8401f' },
+    { name: 'גיא נחמיאס', role: 'כלי נשיפה', line: '#111111', color: '#111111' },
+    { name: 'יוגב כהן', role: 'גיטרות ובוזוקי', line: '#111111', color: '#111111' },
+    { name: 'אייל שרף', role: 'גיטרה בס', line: '#111111', color: '#111111' },
+    { name: 'יואב פינקלמן', role: 'תופים וכלי הקשה', line: '#111111', color: '#111111' }
+  ],
+  items: all.map((v, i) => ({
+    n: i + 1, title: v.title, note: v.note, time: v.time, pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    num: i === sel ? '#b8401f' : '#d2502d', sub: i === sel ? '#4a4a4a' : '#b5b2aa'
+  })),
+  cur: Object.assign({ n: sel + 1 }, all[sel]),
+  prev: go(sel - 1),
+  next: go(sel + 1)
+};
+}
+}
+</script>
+</body>
+</html>
