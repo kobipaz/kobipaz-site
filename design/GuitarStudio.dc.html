@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Guitar Studios – אולפני גיטר</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#111111}
+a{color:#f0a58c;text-decoration:none}a:hover{color:#ffc7b3}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #111111; color: #f2efe8; min-height: 100vh">
+
+<div style="background: #d2502d; color: #ffffff; font-size: 14px; padding: 8px 32px; text-align: center"><a href="Editorial.dc.html" style="color: #ffffff; font-weight: 700">← חזרה לאתר של קובי פז</a></div>
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="/_blob/2dd9f97b4ec8a7a9fc1da05c74a106ee" alt="Guitar Studios" style="height: 64px; width: auto; display: block">
+<span style="font-size: 16px; font-weight: 700; color: #b5b2aa">אולפני גיטר</span>
+</div>
+<nav aria-label="תפריט האולפן" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="#" style="color: #f2efe8">שירותים</a><a href="#productions" style="color: #f2efe8">הפקות אולפן</a><a href="#" style="color: #f2efe8">האולפן והציוד</a><a href="StudioGallery.dc.html" style="color: #f2efe8">גלריה</a><a href="BoutiqueClip.dc.html" style="color: #f2efe8">קליפ בוטיק</a>
+</nav>
+<a href="#" style="background: #d2502d; color: #ffffff; padding: 10px 20px; font-weight: 700">לתיאום הקלטה</a>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 1 1 520px">
+<h1 style="margin: 0; font-weight: 400"><img src="/_blob/2dd9f97b4ec8a7a9fc1da05c74a106ee" alt="Guitar Studios" style="display: block; height: 300px; width: auto"><span style="display: block; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1.1; color: #d2502d; margin-top: 10px">אולפני גיטר</span></h1>
+<p style="margin: 24px 0 0; font-size: 24px; line-height: 1.45; max-width: 600px">הפקה, הקלטה, מיקס ומאסטרינג<br>הפקות וידאו קליפ ועיצוב גרפי<br><span style="font-size: 18px; color: #b5b2aa">[אזור]</span></p>
+</div>
+<img src="/_blob/ce1c3493eb2f102d816818d2bcfa596e" alt="חדר הבקרה של אולפני גיטר – עמדת מיקס, מוניטורים, גיטרות וקלידים" style="flex: 1 1 440px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block">
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 80px">
+<h2 style="margin: 0 0 12px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">שירותי האולפן</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 48px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="7">
+<a href="#" style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid #3a3a3a; color: #f2efe8">
+<span><span style="display: block; font-size: 21px; font-weight: 700">{{s.name}}</span><span style="display: block; font-size: 15px; color: #b5b2aa; margin-top: 4px">{{s.desc}}</span></span>
+<span style="font-size: 15px; font-weight: 700; color: #f0a58c; white-space: nowrap">לפרטים ←</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="productions" style="border-top: 1px solid #3a3a3a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">הפקות אולפן</h2>
+<div style="font-size: 16px; color: #b5b2aa">הוקלט, מוקסס וצולם באולפני גיטר</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 48px; margin-top: 32px">
+<sc-for list="{{productions}}" as="p" hint-placeholder-count="2">
+<article style="display: flex; flex-direction: column; gap: 14px">
+<a href="{{p.url}}" target="_blank" rel="noopener" aria-label="{{p.watch}}" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 84px; height: 84px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; top: 14px; right: 16px; background: #d2502d; color: #ffffff; font-size: 13px; font-weight: 700; padding: 4px 10px">{{p.year}}</div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[הקליפ מיוטיוב ייטען כאן]</div>
+</div>
+</a>
+<h3 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 40px; font-weight: 400; line-height: 1.05">״{{p.title}}״</h3>
+<div style="font-size: 19px; font-weight: 700">ביצוע: {{p.by}}</div>
+<div style="font-size: 16px; color: #cfcbc2">מילים: {{p.words}} · לחן: {{p.music}}</div>
+<dl style="margin: 8px 0 0; border-top: 1px solid #3a3a3a">
+<sc-for list="{{p.credits}}" as="c">
+<div style="display: flex; gap: 16px; padding: 9px 0; border-bottom: 1px solid #2a2a2a; font-size: 15px">
+<dt style="flex: 0 0 210px; color: #b5b2aa">{{c.role}}</dt>
+<dd style="margin: 0; color: #f2efe8">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="border-top: 1px solid #3a3a3a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="font-size: 18px; color: #cfcbc2">מחפשים שיר או קליפ אישי לאירוע משפחתי?</div>
+<a href="BoutiqueClip.dc.html" style="font-size: 17px; font-weight: 700">לקליפ בוטיק ←</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 380px">
+<h2 style="margin: 0 0 16px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">האולפן והציוד</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #cfcbc2">[כמה מילים על האולפן]</p>
+<div style="margin-top: 20px; font-size: 16px; line-height: 2; color: #cfcbc2">[ציוד עיקרי – כרטיס קול, מיקרופונים, מוניטורים, כלים]</div>
+</div>
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/9bf3f79aff6fea4a7c8e47ea4185a93b" alt="נגן סקסופון בחדר ההקלטות" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/01b3930bec89005ef490f746e78ab753" alt="חדר הבקרה – עמדת מיקס ומסכים" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/ac814b5ce7630802895aeb5e07492ac5" alt="זמרת מול המיקרופון" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/998d42b31726108e6a8f0f36dba2d9d4" alt="סשן תופים באולפן" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/7a251be224bff2c9c0857f753fd6eaa0" alt="נגן אקורדיון באולפן" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<a href="StudioGallery.dc.html" style="display: block; aspect-ratio: 1 / 1; background: #262626; overflow: hidden"><img src="/_blob/1b61800c3931ca6cd03ca551ba2576ea" alt="ידיים על בקר המיקס" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+</div>
+<a href="StudioGallery.dc.html" style="align-self: flex-start; font-size: 17px; font-weight: 700">לגלריה המלאה ←</a>
+</div>
+</section>
+
+<section style="border-top: 1px solid #3a3a3a">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; font-weight: 400; line-height: 1">רוצים להקליט?</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" style="background: #d2502d; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לטופס יצירת קשר</a>
+<a href="#" style="border: 2px solid #f2efe8; color: #f2efe8; padding: 14px 28px; font-weight: 700; font-size: 17px">וואטסאפ</a>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; color: #b5b2aa">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב אולפני גיטר</a><a href="#">פייסבוק אולפני גיטר</a><a href="#">אינסטגרם</a></div>
+<div>הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+  productions: [
+    { title: 'הימים שעוד נכונו לנו', by: 'מיקה, גלעד וקובי', words: 'עידית פאנק', music: 'חנן יובל', year: 'אולפני גיטר 2025', watch: 'לצפייה בקליפ הימים שעוד נכונו לנו ביוטיוב', url: 'https://www.youtube.com/watch?v=OJu33aNtWFg', credits: [
+      { role: 'עיבוד', name: 'גלעד שפירא' },
+      { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
+      { role: 'שירה', name: 'מיקה עינב' },
+      { role: 'פסנתר', name: 'גלעד שפירא' },
+      { role: 'גיטרה אקוסטית, גיטרה בס', name: 'קובי פז' },
+      { role: 'הקלטה, עריכה, מיקס ומאסטרינג', name: 'קובי פז' },
+      { role: 'צילום ועריכת הקליפ', name: 'קובי פז' }
+    ] },
+    { title: 'שיר ההד', by: 'מיקה, גלעד וקובי', words: 'יעקב שבתאי', music: 'יוחנן זראי', year: 'אולפני גיטר 2025', watch: 'לצפייה בקליפ שיר ההד ביוטיוב', url: 'https://www.youtube.com/watch?v=wuOKyayJLj4', credits: [
+      { role: 'עיבוד', name: 'גלעד שפירא' },
+      { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
+      { role: 'שירה', name: 'מיקה עינב' },
+      { role: 'פסנתר ואקורדיון', name: 'גלעד שפירא' },
+      { role: 'גיטרה בס וכלי הקשה', name: 'קובי פז' },
+      { role: 'הקלטה, עריכה, מיקס ומאסטרינג', name: 'קובי פז' },
+      { role: 'צילום ועריכת הקליפ', name: 'קובי פז' }
+    ] }
+  ],
+  services: [
+    { name: 'שעת הקלטה', desc: 'הקלטה באולפן' },
+    { name: 'שעת הקלטה עם נגינה', desc: 'הקלטה שבה קובי גם מנגן' },
+    { name: 'הפקה מוזיקלית לסינגל + קליפ אולפן', desc: 'השיר מוקלט ומופק, והקליפ מצולם באולפן' },
+    { name: 'פלייבק', desc: 'ליווי מוזיקלי מוקלט – נגינה בלבד' },
+    { name: 'שעת עריכת סאונד', desc: 'עריכת אודיו' },
+    { name: 'שעת עריכת וידאו', desc: 'עריכת סרטונים וקליפים' },
+    { name: 'מיקס ומאסטרינג', desc: 'גם להקלטות שנעשו במקום אחר' },
+    { name: 'עיצוב גרפי', desc: '[מה כולל]' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>

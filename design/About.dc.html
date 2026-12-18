@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קובי פז – אודות</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="#" style="color: #b8401f; font-weight: 700">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 2 1 560px">
+<h1 style="margin: 0 0 20px; font-family: 'Secular One', sans-serif; font-size: 120px; line-height: 0.95; font-weight: 400">אודות</h1>
+<p style="margin: 0 0 24px; font-size: 26px; line-height: 1.45; font-weight: 500; border-top: 4px solid #111111; padding-top: 20px">מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך.<br>מנהל מוזיקלי ויוצר רב תחומי.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.75; color: #333333">[הסיפור שלי – שתיים־שלוש פסקאות במילים שלך: איך התחלת, הגיטרה הקלאסית, הדרך מהבמה לאולפן, ההוראה, ומה מניע אותך היום.]</p>
+</div>
+<div style="flex: 1 1 340px; aspect-ratio: 4 / 5; background: #ddd8cc; display: flex; align-items: center; justify-content: center; color: #6b675e; font-size: 15px">[פורטרט]</div>
+</section>
+
+<section style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px">
+<div style="font-size: 15px; font-weight: 700; color: #f0a58c; margin-bottom: 14px">בין האמנים איתם עבדתי</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.7">{{artists}}</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 24px">
+<h2 style="margin: 0 0 8px; font-family: 'Secular One', sans-serif; font-size: 72px; font-weight: 400">רזומה</h2>
+</section>
+
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="4">
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 0 0 240px; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 16px; font-weight: 700; color: #b8401f">{{b.num}}</span><h3 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 34px; font-weight: 400">{{b.title}}</h3></div>
+<div style="flex: 1 1 560px">
+<sc-for list="{{b.rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 2px solid #111111">
+<span style="flex: 0 0 120px; font-weight: 700; font-size: 16px; color: #b8401f">{{r.when}}</span>
+<span style="flex: 1 1 360px"><span style="display: block; font-size: 19px; font-weight: 700">{{r.what}}</span><span style="display: block; font-size: 16px; color: #4a4a4a; margin-top: 2px">{{r.detail}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; border-top: 4px solid #111111">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1">נעבוד יחד?</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" style="background: #111111; color: #f2efe8; padding: 16px 30px; font-weight: 700; font-size: 17px">לטופס יצירת קשר</a>
+<a href="#" style="border: 2px solid #111111; color: #111111; padding: 14px 28px; font-weight: 700; font-size: 17px">להורדת קורות חיים (PDF)</a>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+  artists: 'שלמה גרוניך · אילנית · שולי נתן · רן אלירן · גידי קורן · ישראל גוריון · דני גרנות · עדנה גורן · נתן יונתן · עוזי פוקס · יאיר קלינגר · נעמי פולני · נירה רבינוביץ׳ · ליא קניג · נורית הירש · תלמה אליגון רוז · עירית דותן · משי קליינשטיין · חני דינור · מיכה ביטון · אבשלום קור · קובי אריאלי · נחום היימן · להקת האחים והאחיות (סוזי מילר, מוני ארנון) · חיים רומנו · שלומי שבת · לאה שבת · דפנה ארמוני · אפי נצר · שרה׳לה שרון · גילה חסיד · אוסנת פז · נירית מיליס · מאיה ברנדסקי · עדי אברהמי',
+  blocks: [
+    { num: '01', title: 'השכלה', rows: [
+      { when: '2022–2023', what: 'אוניברסיטת בר אילן', detail: 'השלמה לתזה במחלקה למוזיקה, מסלול קומפוזיציה' },
+      { when: '2017–2019', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר שני בקומפוזיציה, ניצוח והלחנה למדיה (קולנוע, טלוויזיה ותיאטרון)' },
+      { when: '2012–2019', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר ראשון בחוג לחינוך מוזיקלי' },
+      { when: '2011–2015', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר ראשון במחלקה ליצירה רב־תחומית' },
+      { when: '2008–2011', what: 'בית הספר "רימון"', detail: 'ג׳אז ומוזיקה בת זמננו, מסלול עיבוד והלחנה' }
+    ] },
+    { num: '02', title: 'תפקידים', rows: [
+      { when: '2026', what: 'מנהל מגמת המוזיקה, תיכון טומשין, ראשון לציון', detail: 'מלמד את מקצועות הליבה ואת היחידה "מוזיקה וטכנולוגיה"; תכנן והקים את אולפן ההקלטות' },
+      { when: '2024–2026', what: 'מנהל מגמת המוזיקה, כפר הנוער "עתיד רזיאל", הרצליה', detail: 'תאוריה, מוזיקה וטכנולוגיה והדרכת הרכבים; תכנן והקים את אולפן ההקלטות' },
+      { when: '2019–2022', what: 'ראש מחלקת תאוריה, סאונד והפקה מוזיקלית', detail: 'מגמת המוזיקה האזורית של תל אביב, קונסרבטוריון "מיקיי", צהלה – הקים יחד עם פרופ׳ בועז בן משה' },
+      { when: '2017–2020', what: 'הקונסרבטוריון העירוני בת ים', detail: 'הוראת תאוריה ופיתוח שמיעה; ניצוח על תזמורת הנוער הייצוגית' },
+      { when: '2017', what: 'מגמת המוזיקה, תיכון "בגין", ראש העין', detail: 'ניהול 4 הרכבים והקמת מקהלת המגמה' }
+    ] },
+    { num: '03', title: 'מורים', rows: [
+      { when: 'קומפוזיציה', what: 'פרופ׳ צבי אבני, פרופ׳ עודד זהבי, יוסף ברדנשווילי, ד״ר דורון קאופמן', detail: 'פרופ׳ מיכאל וולפה, פרופ׳ מנחם ויזנברג, פרופ׳ חיים פרמונט, פרופ׳ ינעם ליף' },
+      { when: 'ניצוח', what: 'אהרון חרל״פ, ד״ר אלכס וסרמן, ירון גוטפריד', detail: '' },
+      { when: 'תזמור ועיבוד', what: 'רפי קדישזון, אילן מוכיח', detail: '' },
+      { when: 'סאונד והפקה', what: 'דוד לוריא', detail: 'בית הספר "רימון"' },
+      { when: 'כלים וקול', what: 'גיטרה קלאסית – אורי הרפז · בוזוקי וגיטרה חשמלית – חיים רומנו · פסנתר – אלן שטרנפלד, הדסה בן חיים', detail: 'פיתוח קול – הדסה בן חיים, רונית שפירא · גיטרה בס – יורי אורון, אריה וולניץ · תופים – רוני הולן' }
+    ] },
+    { num: '04', title: 'פרויקטים', rows: [
+      { when: '2027', what: 'מיל״ה – מופע מחווה למתי כספי', detail: 'קלידים, כלי הקשה, בס, גיטרה ושירה' },
+      { when: '2026', what: 'מיל״ה – מופע מחווה לארץ טרופית יפה', detail: 'גיטרה ושירה' }
+    ] },
+    { num: '05', title: 'תוכנות', rows: [
+      { when: 'אודיו', what: 'Cubase · Pro Tools · Fender Studio · LUNA', detail: 'הקלטה, עריכה ויצירת מוזיקה' },
+      { when: 'תיווי', what: 'Dorico', detail: '' },
+      { when: 'וידאו ועיצוב', what: 'DaVinci Resolve · Affinity', detail: 'עריכת וידאו, עיצוב ועיבוד תמונה' }
+    ] }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>

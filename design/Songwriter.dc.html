@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קובי פז – זמר־יוצר</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6ece3}
+a{color:#a8381a;text-decoration:none}a:hover{color:#7a2810}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f6ece3; color: #111111; min-height: 100vh">
+
+<div style="background: #111111; color: #f2efe8; font-size: 14px; padding: 8px 32px; text-align: center"><a href="Editorial.dc.html" style="color: #f2efe8; font-weight: 700">← חזרה לאתר הראשי</a></div>
+
+<section style="background: #d2502d; color: #ffffff">
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<nav aria-label="תפריט הזמר־יוצר" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="#" style="color: #ffffff">שירים</a><a href="Clips.dc.html" style="color: #ffffff">קליפים</a><a href="SongwriterCompositions.dc.html" style="color: #ffffff">שירים שהלחנתי לאחרים</a><a href="LiveShows.dc.html" style="color: #ffffff">הופעות</a><a href="#" style="color: #ffffff">ביוגרפיה</a>
+</nav>
+<a href="#" style="background: #111111; color: #ffffff; padding: 10px 20px; font-weight: 700">להזמנת הופעה</a>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 1 1 520px">
+<div style="font-size: 18px; font-weight: 700">זמר־יוצר</div>
+<h1 style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 160px; line-height: 0.92; font-weight: 400">קובי פז</h1>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
+<a href="#" style="background: #ffffff; color: #111111; padding: 14px 26px; font-weight: 700; font-size: 16px">▶ להאזנה</a>
+<a href="#" style="border: 2px solid #ffffff; color: #ffffff; padding: 12px 24px; font-weight: 700; font-size: 16px">ספוטיפיי</a>
+<a href="#" style="border: 2px solid #ffffff; color: #ffffff; padding: 12px 24px; font-weight: 700; font-size: 16px">יוטיוב</a>
+</div>
+</div>
+<img src="/_blob/c479fbdae38e7209c7e9e6dea780edce" alt="קובי פז עם גיטרה" style="flex: 0 1 440px; min-width: 0; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px">
+<h2 style="margin: 0 0 28px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">השירים שלי</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 56px">
+<sc-for list="{{albums}}" as="al" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 0 0 180px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{al.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{al.cover}}" alt="{{al.coverAlt}}" style="width: 180px; height: 180px; object-fit: cover; display: block"></sc-if>
+<sc-if value="{{al.noCover}}" hint-placeholder-val="{{ true }}"><div style="width: 180px; height: 180px; background: #e6d6c8; display: flex; align-items: center; justify-content: center; color: #7a6a5c; font-size: 14px">[עטיפה]</div></sc-if>
+<div style="font-size: 14px; font-weight: 700; color: #a8381a">אלבום</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.1">{{al.title}}</div>
+<div style="font-size: 15px; color: #4a4a4a">{{al.sub}}</div>
+<sc-if value="{{al.hasPage}}" hint-placeholder-val="{{ false }}"><a href="{{al.page}}" style="font-size: 15px; font-weight: 700; margin-top: 4px">לגרסה האינטראקטיבית של האלבום ←</a></sc-if>
+<sc-if value="{{al.hasList}}"><a href="{{al.list}}" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 700; margin-top: 4px">הפלייליסט ביוטיוב ←</a></sc-if>
+</div>
+<div style="flex: 1 1 240px">
+<sc-for list="{{al.tracks}}" as="t" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #d9c8ba">
+<a href="{{t.url}}" target="{{t.target}}" rel="noopener" aria-label="{{t.label}}" style="width: 44px; height: 44px; flex-shrink: 0; background: #111111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></a>
+<span style="font-size: 15px; font-weight: 700; color: #a8381a; width: 24px">{{t.n}}</span>
+<span style="flex: 1; font-size: 18px; font-weight: 700">{{t.title}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 0 0 28px"><h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">קליפים</h2><a href="Clips.dc.html" style="color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לכל הקליפים ←</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; color: #8d8a84; font-size: 14px">[קליפ מיוטיוב]</div>
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; color: #8d8a84; font-size: 14px">[קליפ מיוטיוב]</div>
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; color: #8d8a84; font-size: 14px">[קליפ מיוטיוב]</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0 0 16px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">הופעות קרובות</h2>
+<sc-for list="{{shows}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 2px solid #111111">
+<span style="font-family: 'Secular One', sans-serif; font-size: 24px; width: 110px">[תאריך]</span>
+<span style="flex: 1; font-size: 18px">[מקום, עיר]</span>
+<a href="#" style="font-weight: 700; font-size: 15px">כרטיסים ←</a>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 380px">
+<h2 style="margin: 0 0 16px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">עליי</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3b3b3b">[ביוגרפיה קצרה כיוצר – כמה משפטים]</p>
+<a href="#" style="display: inline-block; margin-top: 20px; background: #d2502d; color: #ffffff; padding: 14px 26px; font-weight: 700; font-size: 16px">להזמנת הופעה</a>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">ספוטיפיי</a><a href="#">יוטיוב</a><a href="#">פייסבוק</a><a href="#">אינסטגרם</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: השירים שלי</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+  albums: [
+    { title: 'בקצה הבדידות', sub: '2016 · קובי פז שר רפי וייכרט', hasCover: true, noCover: false, cover: '/_blob/8efee8ed5d18b9f8fb1db0fe397cb0cd', coverAlt: 'עטיפת האלבום בקצה הבדידות', hasPage: true, page: 'AlbumBikzeHabdidut.dc.html', hasList: false, list: '#', tracks: ['אהבה על סף תהום', 'בקצה הבדידות', 'כמו יד של מאמין', 'מאוחר מדי', 'בשכונת הילדות', 'פגישה אחרי שנים', 'ערב רע', 'שוב אנחנו כאן', 'ציפור בין חושך לאור', 'שחייה'].map((name, i) => ({ n: String(i + 1).padStart(2, '0'), title: name, label: 'להאזנה ל' + name + ' בדף האלבום', url: 'AlbumBikzeHabdidut.dc.html', target: '_self' })) },
+    { title: 'ביני לבין עצמי', sub: 'שירים שלי', hasCover: false, noCover: true, hasPage: false, page: '#', hasList: false, list: '#', tracks: [
+      ['כמה שנים', 'u33g7WPVICQ'],
+      ['כל מה שרציתי', '6UfyMniFAYE'],
+      ['עד קצה העולם', 'OshG9cb51ek'],
+      ['אספי את כל אהבתי', '5vjkpuqWxSo'],
+      ['ביני לבין עצמי', '46iBqSbdndQ'],
+      ['חכי לי סלוניקי', 'OmPEbGDeg_k']
+    ].map((t, i) => ({ n: String(i + 1).padStart(2, '0'), title: t[0], label: 'להאזנה ל' + t[0] + ' ביוטיוב', url: 'https://www.youtube.com/watch?v=' + t[1] + '&list=PLfwcUB3zQE46JW-R_Onj8d7zy5h-TZkMi', target: '_blank' })) },
+    { title: 'שירי משוררים', sub: 'לחנים לשירי משוררים', hasCover: false, noCover: true, hasPage: false, page: '#', hasList: false, list: '#', tracks: [
+      ['פרח הלילה', 'POhQsBAqMNc'],
+      ['אהבה ברשת', 'az_m70LLspQ'],
+      ['זיכרון מהמלחמה', '2Nry_aMUpHw'],
+      ['הפלגה', 'wjjlU68g8_c'],
+      ['אדוארד אדוארד', 'IZ2bIRkCGD4'],
+      ['הפעמון של העולם', 'R8IcRw7unN4'],
+      ['ואחרי כל זה', '']
+    ].map((t, i) => ({ n: String(i + 1).padStart(2, '0'), title: t[0], label: t[1] ? 'להאזנה ל' + t[0] + ' ביוטיוב' : t[0] + ' – הקישור יתווסף בהמשך', url: t[1] ? 'https://www.youtube.com/watch?v=' + t[1] + '&list=PLfwcUB3zQE46JW-R_Onj8d7zy5h-TZkMi' : '#', target: t[1] ? '_blank' : '_self' })) }
+  ],
+  shows: [{ id: 1 }, { id: 2 }, { id: 3 }]
+};
+}
+}
+</script>
+</body>
+</html>
