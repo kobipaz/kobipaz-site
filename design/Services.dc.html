@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קובי פז – שירותים</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="#" style="color: #b8401f; font-weight: 700">שירותים</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 48px; border-bottom: 4px solid #111111">
+<h1 style="margin: 0 0 16px; font-family: 'Secular One', sans-serif; font-size: 120px; line-height: 0.95; font-weight: 400">שירותים</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 760px">כל מה שאפשר להזמין ממני – לפי תחום. בכל שירות: לפרטים וליצירת קשר.</p>
+</section>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 8px">
+<div style="display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px"><span style="font-size: 16px; font-weight: 700; color: #b8401f">{{g.num}}</span><h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 48px; font-weight: 400">{{g.title}}</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 48px">
+<sc-for list="{{g.items}}" as="s" hint-placeholder-count="3">
+<a href="#" style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid #111111; color: #111111">
+<span><span style="display: block; font-size: 22px; font-weight: 700">{{s.name}}</span><span style="display: block; font-size: 16px; color: #4a4a4a; margin-top: 4px">{{s.desc}}</span></span>
+<span style="font-size: 15px; font-weight: 700; color: #b8401f; white-space: nowrap">לפרטים ←</span>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 8px">
+<div style="display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px"><span style="font-size: 16px; font-weight: 700; color: #b8401f">04</span><h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 48px; font-weight: 400">לימוד תוכנה</h2></div>
+<p style="margin: 0 0 20px; font-size: 18px; color: #4a4a4a">שיעורים פרטיים באולפן או אונליין, בתוכנות האלה:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{software}}" as="sw" hint-placeholder-count="6">
+<div style="border: 2px solid #111111; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 150px">
+<span dir="ltr" style="font-family: 'Secular One', sans-serif; font-size: 24px; text-align: right">{{sw.name}}</span>
+<span style="font-size: 14px; color: #4a4a4a">{{sw.kind}}</span>
+</div>
+</sc-for>
+</div>
+<a href="#" style="display: inline-block; margin-top: 20px; font-size: 16px; font-weight: 700">לתיאום שיעור ←</a>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 24px">
+<div style="display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px"><span style="font-size: 16px; font-weight: 700; color: #b8401f">05</span><h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 48px; font-weight: 400">שיעורים וקורסים</h2></div>
+<p style="margin: 0 0 24px; font-size: 18px; color: #4a4a4a">שיעור פרטי באולפן או אונליין – הפקה מוזיקלית, תיווי, עריכה ומיקס. וקורסים בהתאמה אישית:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{courses}}" as="c" hint-placeholder-count="7">
+<div style="border: 2px solid #111111; padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #f7f5f0">
+<div style="font-family: 'Secular One', sans-serif; font-size: 24px; line-height: 1.15">{{c.name}}</div>
+<div style="font-size: 15px; color: #4a4a4a">באולפן או אונליין · [למי מתאים]</div>
+<a href="#" style="margin-top: auto; font-size: 15px; font-weight: 700">לפרטים וליצירת קשר ←</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 80px">
+<a href="GuitarStudio.dc.html" style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: center; background: #111111; color: #f2efe8; padding: 48px">
+<span>
+<span style="display: block; font-size: 15px; font-weight: 700; color: #f0a58c">06 · עבודות אולפן</span>
+<span style="display: block; font-family: 'Secular One', sans-serif; font-size: 48px; line-height: 1.05; margin: 8px 0"><span dir="ltr">Guitar Studios</span> · אולפני גיטר</span>
+<span style="display: block; font-size: 18px; color: #cfcbc2">הקלטה · הקלטה עם נגינה · סינגל + קליפ אולפן · פלייבק · עריכת סאונד · עריכת וידאו · מיקס ומאסטרינג · עיצוב גרפי · שיר במתנה · קליפ במתנה</span>
+</span>
+<span style="background: #d2502d; color: #ffffff; padding: 16px 28px; font-weight: 700; font-size: 17px">לאתר האולפן ←</span>
+</a>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+  groups: [
+    { num: '01', title: 'הפקה באולפן', items: [
+      { name: 'הפקה מוזיקלית לאלבום', desc: 'עיבוד, הקלטה, ניהול מוזיקלי ומיקס' },
+      { name: 'מיקס ומאסטרינג', desc: 'כטכנאי מיקס ומאסטרינג – גם להקלטות שנעשו במקום אחר' },
+      { name: 'בניית אולפנים', desc: 'אולפנים ביתיים, חדרי הקלטה ופודקאסט – תכנון, רכישת ציוד וחיווט' }
+    ] },
+    { num: '02', title: 'הפקות במה', items: [
+      { name: 'עיבודים וניהול מוזיקלי למופע', desc: 'למי שמפיק מופע משלו – מהעיבודים, דרך החזרות ועד הבמה' },
+      { name: 'עיבודים', desc: 'להרכב, לתזמורת (אינסטרומנטלי) ולמקהלה (קולי)' },
+      { name: 'ניצוח', desc: 'חבורות זמר ומקהלות, תזמורות והרכבים קאמריים' },
+      { name: 'הדרכת הרכבים', desc: 'הרכבי נוער והרכבי בוגרים' }
+    ] },
+    { num: '03', title: 'הלחנה', items: [
+      { name: 'מוזיקה לסרט', desc: 'הלחנת מוזיקה מקורית ועיצוב פסקול' },
+      { name: 'מוזיקה להצגה', desc: 'הלחנה לתאטרון' }
+    ] }
+  ],
+  software: [
+    { name: 'Cubase', kind: 'הקלטה, עריכה והפקה' },
+    { name: 'Pro Tools', kind: 'הקלטה, עריכה והפקה' },
+    { name: 'Fender Studio', kind: 'הקלטה, עריכה והפקה' },
+    { name: 'LUNA', kind: 'הקלטה, עריכה והפקה' },
+    { name: 'Dorico', kind: 'תיווי' },
+    { name: 'MuseScore', kind: 'תיווי' }
+  ],
+  courses: [
+    { name: 'תיווי ב-Dorico' }, { name: 'Cubase' }, { name: 'מיקס' }, { name: 'עריכה דיגיטלית' },
+    { name: 'הפקת שיר באולפן' }, { name: 'הפקה והקלטת גיטרות לגיטריסטים' }, { name: 'פודקאסט' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>

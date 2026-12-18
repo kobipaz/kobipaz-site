@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הופעות – קובי פז, זמר־יוצר</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6ece3}
+a{color:#a8381a;text-decoration:none}a:hover{color:#7a2810}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f6ece3; color: #111111; min-height: 100vh">
+
+<div style="background: #111111; color: #f2efe8; font-size: 14px; padding: 8px 32px; text-align: center"><a href="Editorial.dc.html" style="color: #f2efe8; font-weight: 700">← חזרה לאתר הראשי</a></div>
+
+<section style="background: #d2502d; color: #ffffff">
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<nav aria-label="תפריט הזמר־יוצר" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+<a href="Songwriter.dc.html" style="color: #ffffff; font-family: 'Secular One', sans-serif; font-size: 22px; font-weight: 400">קובי פז</a>
+<a href="Songwriter.dc.html" style="color: #ffffff">שירים</a><a href="Clips.dc.html" style="color: #ffffff">קליפים</a><a href="SongwriterCompositions.dc.html" style="color: #ffffff">שירים שהלחנתי לאחרים</a><a href="LiveShows.dc.html" aria-current="page" style="color: #111111; font-weight: 700; border-bottom: 2px solid #111111">הופעות</a><a href="#" style="color: #ffffff">ביוגרפיה</a>
+</nav>
+<a href="#booking" style="background: #111111; color: #ffffff; padding: 10px 20px; font-weight: 700">להזמנת הופעה</a>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end">
+<div style="flex: 1 1 600px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; display: flex; gap: 8px; flex-wrap: wrap"><a href="Songwriter.dc.html" style="color: #ffffff">זמר־יוצר</a><span aria-hidden="true">/</span><span style="font-weight: 700">הופעות</span></nav>
+<h1 style="margin: 8px 0 0; font-family: 'Secular One', sans-serif; font-size: 150px; line-height: 0.9; font-weight: 400">הופעות</h1>
+</div>
+<p style="flex: 1 1 360px; margin: 0; padding-bottom: 10px; font-size: 20px; line-height: 1.6">ערבי השקה, ערבי משוררים ובמות קטנות ואינטימיות: {{total}} שירים מקוריים בביצוע חי – מקארדו ביפו ב־2010 ועד השקת „בקצה הבדידות" בנמל תל אביב ב־2016.</p>
+</div>
+</section>
+
+<section aria-label="נתונים" style="background: #111111; color: #f2efe8">
+<dl style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px">
+<div><dt style="font-size: 14px; color: #b5b2aa">ביצועים חיים</dt><dd style="margin: 2px 0 0; font-family: 'Secular One', sans-serif; font-size: 40px; color: #e0663f">{{total}}</dd></div>
+<div><dt style="font-size: 14px; color: #b5b2aa">ערבים ובמות</dt><dd style="margin: 2px 0 0; font-family: 'Secular One', sans-serif; font-size: 40px; color: #e0663f">{{evCount}}</dd></div>
+<div><dt style="font-size: 14px; color: #b5b2aa">שנים</dt><dd style="margin: 2px 0 0; font-family: 'Secular One', sans-serif; font-size: 40px; color: #e0663f">2010–2016</dd></div>
+<div><dt style="font-size: 14px; color: #b5b2aa">משוררים ומשוררות</dt><dd style="margin: 2px 0 0; font-family: 'Secular One', sans-serif; font-size: 40px; color: #e0663f">{{poetCount}}</dd></div>
+</dl>
+</section>
+
+<section id="evenings" style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 64px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 40px; margin-bottom: 32px">
+<div>
+<div style="font-size: 15px; font-weight: 700; color: #b8401f">ערב אחרי ערב</div>
+<h2 style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 64px; line-height: 1; font-weight: 400">ערבים על הבמה</h2>
+</div>
+<p style="flex: 0 1 420px; margin: 0; font-size: 18px; line-height: 1.6; color: #3b3b3b">כל כרטיס הוא ערב אחד. לוחצים עליו – והנגן מציג רק את השירים מאותו ערב.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px">
+<sc-for list="{{evenings}}" as="e" hint-placeholder-count="6">
+<button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="display: flex; align-items: stretch; padding: 0; border: 2px solid #111111; background: {{e.bg}}; color: {{e.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 176px">
+<span style="flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-left: 2px dashed {{e.line}}; padding: 12px 6px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1">{{e.year}}</span>
+<span style="font-size: 13px; font-weight: 700; color: {{e.accent}}">{{e.countLabel}}</span>
+</span>
+<span style="flex: 1; min-width: 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: {{e.accent}}">{{e.date}}</span>
+<span style="font-family: 'Secular One', sans-serif; font-size: 24px; line-height: 1.15">{{e.title}}</span>
+<span style="font-size: 16px; line-height: 1.4; color: {{e.sub}}">{{e.place}}</span>
+<span style="font-size: 14px; line-height: 1.45; color: {{e.sub}}; margin-top: auto">{{e.songs}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 20px"><button onClick="{{showAll}}" aria-pressed="{{allOn}}" style="border: 2px solid #111111; background: {{allBg}}; color: {{allFg}}; font-family: inherit; font-size: 16px; font-weight: 700; padding: 12px 22px; cursor: pointer; min-height: 48px">כל ההופעות ({{total}})</button></div>
+</section>
+
+<section id="player" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 80px">
+<div style="font-size: 15px; font-weight: 700; color: #e0663f; margin-bottom: 20px">{{filterLabel}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 2 1 600px; min-width: 0">
+<a href="{{cur.url}}" target="_blank" rel="noopener" aria-label="לצפייה בהופעה ביוטיוב" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 104px; height: 104px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; top: 14px; right: 16px; background: #d2502d; color: #ffffff; font-size: 13px; font-weight: 700; padding: 4px 10px">LIVE</div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[ההופעה מיוטיוב תיטען כאן]</div>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 22px">
+<div style="min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">{{cur.year}} · שיר {{cur.n}} מתוך {{count}}</div>
+<h2 style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 60px; line-height: 1.02; font-weight: 400">{{cur.title}}</h2>
+<div style="font-size: 18px; line-height: 1.5; color: #f2efe8; margin-top: 8px; font-weight: 700">{{cur.evTitle}} · {{cur.place}}</div>
+<div style="font-size: 17px; line-height: 1.55; color: #cfcbc2; margin-top: 6px; max-width: 640px">{{cur.note}}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="השיר הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="השיר הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+</div>
+</div>
+
+<dl style="margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 28px">
+<sc-for list="{{cur.credits}}" as="c" hint-placeholder-count="6">
+<div style="border-top: 2px solid #f2efe8; padding-top: 10px">
+<dt style="font-size: 14px; color: #b5b2aa">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 21px; line-height: 1.25; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</div>
+
+<ol aria-label="רשימת השירים" style="flex: 1 1 340px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 64px">
+<span style="flex: none; width: 34px; font-family: 'Secular One', sans-serif; font-size: 20px; color: {{p.num}}">{{p.n}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 18px; font-weight: 700; line-height: 1.25">{{p.title}}</span>
+<span style="display: block; font-size: 14px; color: {{p.sub}}; margin-top: 3px">{{p.place}} · {{p.year}} · {{p.time}}</span>
+</span>
+</button>
+</li>
+</sc-for>
+<li style="padding-top: 22px"><a href="#" style="color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לערוץ היוטיוב של קובי ←</a></li>
+</ol>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 40px; display: flex; flex-wrap: wrap; gap: 48px 64px">
+<div style="flex: 1 1 520px">
+<div style="font-size: 15px; font-weight: 700; color: #b8401f">המילים</div>
+<h2 style="margin: 4px 0 24px; font-family: 'Secular One', sans-serif; font-size: 52px; line-height: 1; font-weight: 400">משוררים על הבמה</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #111111">
+<sc-for list="{{poets}}" as="w" hint-placeholder-count="6">
+<li style="display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #c9bfb3">
+<span style="font-family: 'Secular One', sans-serif; font-size: 24px; flex: 0 0 220px">{{w.name}}</span>
+<span style="flex: 1 1 240px; font-size: 16px; line-height: 1.5; color: #3b3b3b">{{w.songs}}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 380px">
+<div style="font-size: 15px; font-weight: 700; color: #b8401f">הנגינה והשירה</div>
+<h2 style="margin: 4px 0 24px; font-family: 'Secular One', sans-serif; font-size: 52px; line-height: 1; font-weight: 400">על הבמה עם קובי</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{musicians}}" as="m" hint-placeholder-count="10">
+<li style="border: 2px solid #111111; padding: 8px 14px; font-size: 16px; line-height: 1.3"><span style="font-weight: 700">{{m.name}}</span> <span style="color: #555555">– {{m.role}}</span></li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="booking" style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0 0 16px; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400">הופעות קרובות</h2>
+<sc-for list="{{shows}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 2px solid #111111">
+<span style="font-family: 'Secular One', sans-serif; font-size: 24px; width: 110px">[תאריך]</span>
+<span style="flex: 1; font-size: 18px">[מקום, עיר]</span>
+<a href="#" style="font-weight: 700; font-size: 15px">כרטיסים ←</a>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 380px; background: #d2502d; color: #ffffff; padding: 36px 32px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 44px; line-height: 1.05; font-weight: 400">ערב משלכם?</h2>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6">ערב השקה לספר, ערב משוררים או הופעה אינטימית בסלון – קובי מגיע עם הגיטרה, השירים והנגנים.</p>
+<a href="#" style="display: inline-block; margin-top: 22px; background: #111111; color: #ffffff; padding: 14px 26px; font-weight: 700; font-size: 16px">להזמנת הופעה</a>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">ספוטיפיי</a><a href="#">יוטיוב</a><a href="#">פייסבוק</a><a href="#">אינסטגרם</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: השירים שלי</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+const yt = (id) => 'https://www.youtube.com/watch?v=' + id;
+const K = '#e0663f';
+const W = '#f2efe8';
+const kp = (role) => ({ role: role, name: 'קובי פז', color: K });
+const c = (role, name) => ({ role: role, name: name, color: W });
+
+const EV = {
+  launch: { title: 'השקת האלבום „בקצה הבדידות"', place: 'בית היוצר של אקו״ם, נמל תל אביב', date: '15.6.2016', year: '2016' },
+  tivon: { title: 'השקת ספרו של המשורר משה יצחקי', place: 'קרון הספרים, קריית טבעון', date: 'ערב השקה', year: '2012' },
+  tzavta: { title: 'ערב מחווה למשורר אלכסנדר שפיגלבלט', place: 'צוותא, תל אביב', date: 'ערב מחווה', year: '2011' },
+  kardo: { title: 'ערב אקוסטי ואינטימי', place: 'קארדו, יפו', date: 'ערב ספרותי', year: '2010' },
+  levontin: { title: 'השקת ספרה של המשוררת יעל טומשוב', place: 'לבונטין 7, תל אביב', date: 'ערב השקה', year: '2011' },
+  seri: { title: 'קובי פז ויאיר סרי – קול ופסנתר', place: '[מקום – לאשר]', date: 'שלושה שירים של רפי וייכרט', year: '2013' }
+};
+const evOrder = ['launch', 'tivon', 'tzavta', 'kardo', 'levontin', 'seri'];
+
+const launchBand = [c('פסנתר וקלידים', 'ניר יצקן'), c('גיטרה', 'יוגב כהן'), c('סקסופון', 'ניצן עין הבר'), c('קונטרבס ובס', 'גלעד אפרת'), c('תופים', 'שרון פטרובר')];
+const launchCrew = [c('צילום וידאו', 'אילן לווי'), c('צילום סטילס', 'רמי זרנגר'), c('מפיק המופע', 'שוקי שצוב, הפקות יפות')];
+const tivonBand = [kp('עיבוד, הפקה מוזיקלית, גיטרה ושירה'), c('גיטרה אקוסטית ושירה', 'אביעד יוגב'), c('בס ושירה', 'ליהי אשל'), c('קאחון ושירה', 'מעיין זמרי'), c('סאונד והגברה', 'ג׳רמי גבאי'), c('צילום ועריכה', 'יונתן קסלר')];
+const tzavtaBand = [kp('גיטרה ושירה'), c('פסנתר', 'דפנה בר שדה'), c('חליל', 'גלית צדוק'), c('צילום ועריכה', 'גיא פירסט (צילומיישן)')];
+const kardoBand = [kp('שירה וגיטרה'), c('גיטרה', 'אביעד יוגב'), c('שירה', 'הדר דגן'), c('צילום וידאו וסטילס', 'דורון ימיני')];
+const levontinBand = [kp('גיטרה ושירה'), c('קלידים', 'דפנה בר שדה'), c('תופים', 'מעיין זמרי'), c('צילום ועריכה', 'גדי ימפל, יונתן חיון')];
+const seriBand = [c('מילים', 'רפי וייכרט'), kp('לחן וביצוע'), c('פסנתר', 'יאיר סרי'), c('צילום', 'דורון ימיני')];
+
+const all = [
+  { title: 'שוב אנחנו כאן', ev: 'launch', time: '2:59', url: yt('a3B9gJoIodE'),
+    note: 'עם נירית מיליס כזמרת אורחת. השיר השמיני באלבום – והיחיד בו הלחן נכתב לפני המילים; רפי וייכרט כתב אותן מתוך השיחות והפגישות של השניים.',
+    credits: [c('מילים', 'רפי וייכרט'), kp('לחן ושירה'), c('זמרת אורחת', 'נירית מיליס'), c('עיבוד', 'רמי הראל')].concat(launchBand, [c('סאונד', 'א. אלברט')], launchCrew) },
+  { title: 'ציפור בין חושך לאור', ev: 'launch', time: '4:18', url: yt('iFOBeAp-HE0'),
+    note: 'השיר הראשון שנולד משיתוף הפעולה של רפי וייכרט וקובי פז – והשיר שחתם את ערב ההשקה.',
+    credits: [c('מילים', 'רפי וייכרט'), kp('לחן ושירה')].concat(launchBand, launchCrew) },
+  { title: 'פרח הלילה', ev: 'tivon', time: '3:53', url: yt('deEaxafiugQ'),
+    note: 'השיר הראשון מתוך שיתוף הפעולה עם המשורר משה יצחקי.',
+    credits: [c('מילים', 'משה יצחקי'), kp('לחן')].concat(tivonBand) },
+  { title: 'אנה טיכו מציירת', ev: 'tivon', time: '3:59', url: yt('8OBQ9Epn1pg'),
+    note: 'השיר השני מתוך שיתוף הפעולה עם המשורר משה יצחקי.',
+    credits: [c('מילים', 'משה יצחקי'), kp('לחן')].concat(tivonBand) },
+  { title: 'איש ממתין אני', ev: 'tzavta', time: '4:02', url: yt('BcCG3sMwc6U'),
+    note: 'שיר של אלכסנדר שפיגלבלט שקובי הלחין, בערב המחווה למשורר.',
+    credits: [c('מילים', 'אלכסנדר שפיגלבלט'), kp('לחן')].concat(tzavtaBand) },
+  { title: 'אהבתי שוב תצמח', ev: 'tzavta', time: '3:18', url: yt('HXJOdvDTr3A'),
+    note: 'שיר נוסף של אלכסנדר שפיגלבלט מאותו ערב מחווה.',
+    credits: [c('מילים', 'אלכסנדר שפיגלבלט'), kp('לחן')].concat(tzavtaBand) },
+  { title: 'ואחרי כל זה', ev: 'kardo', time: '3:20', url: yt('K44JEWPOdhw'),
+    note: 'שיר שכתבו יחד יואב חייק וקובי פז, מתוך הופעה אקוסטית ואינטימית.',
+    credits: [c('כתיבה', 'יואב חייק וקובי פז')].concat(kardoBand) },
+  { title: 'ימים אפורים', ev: 'kardo', time: '3:18', url: yt('f7SUUeAYB_0'),
+    note: 'שיר שקובי כתב והלחין.',
+    credits: [kp('מילים ולחן')].concat(kardoBand) },
+  { title: 'לפעמים האהבה נגמרת', ev: 'levontin', time: '4:25', url: yt('ktNkRmD8YgY'),
+    note: 'מתוך ערב ההשקה לספרה של המשוררת יעל טומשוב.',
+    credits: [c('מילים', 'יעל טומשוב [לאשר]'), kp('לחן')].concat(levontinBand) },
+  { title: 'עם סגולה', ev: 'kardo', time: '3:52', url: yt('q8W80CX87jw'),
+    note: 'מתוך הערב הספרותי בקארדו.',
+    credits: [c('מילים', '[לאשר]'), kp('לחן')].concat(kardoBand) },
+  { title: 'מנהטן', ev: 'kardo', time: '4:45', url: yt('CUvzHu8GG88'),
+    note: 'מילים של נתן יונתן ולחן של קובי פז.',
+    credits: [c('מילים', 'נתן יונתן'), kp('לחן')].concat(kardoBand) },
+  { title: 'רפסודה', ev: 'levontin', time: '3:48', url: yt('2E7PyEjrKp8'),
+    note: 'השיר הראשון שנולד משיתוף הפעולה עם המשוררת יעל טומשוב הולנדר.',
+    credits: [c('מילים', 'יעל טומשוב הולנדר'), kp('לחן')].concat(levontinBand) },
+  { title: 'פינה יש לה', ev: 'tivon', time: '3:12', url: yt('R4pjPOlxqyg'),
+    note: 'חני דינור שרה את השיר במקור; כאן קובי מבצע בעצמו את הלחן שכתב למילים של נתן יונתן.',
+    credits: [c('מילים', 'נתן יונתן'), kp('לחן וביצוע'), c('ביצוע מקורי', 'חני דינור'), c('עריכה', 'אולפני גיטר')] },
+  { title: 'שוב אנחנו כאן', ev: 'seri', time: '2:50', url: yt('-mZJcD7rsA0'),
+    note: 'ביצוע קאמרי, שלוש שנים לפני האלבום – קול ופסנתר.',
+    credits: seriBand },
+  { title: 'פגישה אחרי שנים', ev: 'seri', time: '2:18', url: yt('jpGzEjyYiJM'),
+    note: 'קול ופסנתר, עם יאיר סרי.',
+    credits: seriBand },
+  { title: 'שחיה', ev: 'seri', time: '3:32', url: yt('0gqBtq0pUPc'),
+    note: 'קול ופסנתר, עם יאיר סרי.',
+    credits: seriBand }
+];
+
+const ev = (this.state && this.state.ev) ? this.state.ev : null;
+const list = all.filter((v) => !ev || v.ev === ev);
+const n = list.length;
+const selRaw = (this.state && typeof this.state.sel === 'number') ? this.state.sel : 0;
+const sel = Math.min(selRaw, n - 1);
+const go = (i) => () => this.setState({ sel: (i + n) % n });
+const pickEv = (k) => () => this.setState({ ev: k, sel: 0 });
+
+const cur = list[sel];
+const E = EV[cur.ev];
+
+return {
+  total: all.length,
+  evCount: evOrder.length,
+  poetCount: 6,
+  count: n,
+  filterLabel: ev ? ('מוצג: ' + EV[ev].title + ' · ' + EV[ev].place + ' · ' + EV[ev].year) : 'מוצגות: כל ההופעות, בסדר שקובי בחר',
+  allOn: ev ? 'false' : 'true',
+  allBg: ev ? 'transparent' : '#111111',
+  allFg: ev ? '#111111' : '#ffffff',
+  showAll: () => this.setState({ ev: null, sel: 0 }),
+  evenings: evOrder.map((k) => {
+    const songs = all.filter((v) => v.ev === k).map((v) => v.title);
+    const on = ev === k;
+    return {
+      title: EV[k].title, place: EV[k].place, date: EV[k].date, year: EV[k].year,
+      countLabel: songs.length + ' שירים', songs: songs.join(' · '),
+      pick: pickEv(k), on: on ? 'true' : 'false',
+      bg: on ? '#d2502d' : '#ffffff', fg: on ? '#ffffff' : '#111111',
+      sub: on ? '#ffffff' : '#3b3b3b', accent: on ? '#ffffff' : '#b8401f',
+      line: on ? '#ffffff' : '#111111'
+    };
+  }),
+  items: list.map((v, i) => ({
+    n: String(i + 1).padStart(2, '0'), title: v.title, year: EV[v.ev].year, time: v.time,
+    place: EV[v.ev].place.split(',')[0],
+    pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    sub: i === sel ? '#4a4a4a' : '#b5b2aa', num: i === sel ? '#b8401f' : '#e0663f'
+  })),
+  cur: Object.assign({ n: sel + 1, evTitle: E.title, place: E.place, year: E.year }, cur),
+  prev: go(sel - 1),
+  next: go(sel + 1),
+  poets: [
+    { name: 'רפי וייכרט', songs: 'ציפור בין חושך לאור · שוב אנחנו כאן · פגישה אחרי שנים · שחיה' },
+    { name: 'משה יצחקי', songs: 'פרח הלילה · אנה טיכו מציירת' },
+    { name: 'אלכסנדר שפיגלבלט', songs: 'איש ממתין אני · אהבתי שוב תצמח' },
+    { name: 'יעל טומשוב הולנדר', songs: 'רפסודה · לפעמים האהבה נגמרת [לאשר]' },
+    { name: 'נתן יונתן', songs: 'מנהטן · פינה יש לה' },
+    { name: 'יואב חייק', songs: 'ואחרי כל זה (עם קובי פז)' }
+  ],
+  musicians: [
+    { name: 'נירית מיליס', role: 'שירה' }, { name: 'הדר דגן', role: 'שירה' },
+    { name: 'ניר יצקן', role: 'פסנתר וקלידים' }, { name: 'יאיר סרי', role: 'פסנתר' },
+    { name: 'דפנה בר שדה', role: 'פסנתר וקלידים' }, { name: 'יוגב כהן', role: 'גיטרות' },
+    { name: 'אביעד יוגב', role: 'גיטרה ושירה' }, { name: 'ניצן עין הבר', role: 'סקסופון' },
+    { name: 'גלית צדוק', role: 'חליל' }, { name: 'גלעד אפרת', role: 'קונטרבס ובס' },
+    { name: 'ליהי אשל', role: 'בס ושירה' }, { name: 'שרון פטרובר', role: 'תופים' },
+    { name: 'מעיין זמרי', role: 'תופים, קאחון ושירה' }
+  ],
+  shows: [{}, {}, {}]
+};
+}
+}
+</script>
+</body>
+</html>
