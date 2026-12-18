@@ -1,0 +1,169 @@
+---
+// אחד משלנו – מוזיקה לתיאטרון – לפי design/EchadMishelanu.dc.html
+// הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי).
+import Layout from '../../layouts/Layout.astro';
+import PhotoRibbon from '../../components/theatre/PhotoRibbon.astro';
+import { url } from '../../data/routes';
+
+const credits = [
+  { role: 'מאת', name: 'בני ברבש' },
+  { role: 'בימוי', name: 'עמית גזית' },
+  { role: 'מוזיקה מקורית', name: 'קובי פז', me: true },
+  { role: 'תפאורה', name: 'אבי שכוי' },
+  { role: 'תלבושות', name: 'ענבר שפירא' },
+  { role: 'תאורה', name: 'דולב ציגל' },
+];
+
+const cast = [
+  { role: 'רפא', names: 'דניאל סטיופין / אפי מרדכי' },
+  { role: 'יותם', names: 'אסף בן לולו' },
+  { role: 'קרני', names: 'אבי גבריאלוב / ניצן ינקלוביץ' },
+  { role: 'ארז', names: 'פאולו אדוארדו מואורה / זוהר גלבוע' },
+  { role: 'נחשון', names: 'מתנאל בראשי' },
+  { role: 'דדה', names: 'רן גוזי / יונתן משעלי' },
+  { role: 'תמר', names: 'בתאל משיאן / לימור צרפתי' },
+  { role: 'ליזה', names: 'נופר הורביץ / ברקת מופקדי' },
+];
+---
+<Layout title="אחד משלנו – מוזיקה לתיאטרון" active="compositions"
+  description="אחד משלנו – מחזה מאת בני ברבש בתיאטרון בית צבי, בבימוי עמית גזית, עם מוזיקה מקורית של קובי פז.">
+
+  <section class="hero wrap">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('compositions')}>יצירה</a><span aria-hidden="true">/</span><a href={url('sitemap', 'studio')}>מוזיקה לתיאטרון</a><span aria-hidden="true">/</span><span aria-current="page">אחד משלנו</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">מוזיקה לתיאטרון · בית צבי</div>
+        <h1 class="head">אחד משלנו</h1>
+        <div class="head sub">מחזה מאת <span class="accent">בני ברבש</span></div>
+      </div>
+      <div class="hero-side">
+        <div class="role">
+          <div class="role-label">התפקיד שלי</div>
+          <div class="head role-name">מוזיקה מקורית</div>
+        </div>
+        <div class="btns">
+          <a href="#about" class="btn btn-dark">על ההצגה</a>
+          <a href="https://www.beit-zvi.com/?CategoryID=10&ArticleID=475" target="_blank" rel="noopener" class="btn btn-outline">ההצגה באתר בית צבי</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- תמונות: סצנות מתוך "אחד משלנו" בבית צבי (18 תמונות, ראו IMAGES-TODO.md) -->
+  <PhotoRibbon count={18} seconds={120} label="תמונות מההצגה">
+    מתוך גלריית ההצגה באתר בית צבי · העבירו את העכבר על הבאנר כדי לעצור
+  </PhotoRibbon>
+
+  <section id="about" class="wrap about">
+    <div class="about-text">
+      <h2 class="head">על ההצגה</h2>
+      <p class="head lead">דרמה מרתקת על אחוות לוחמים, נאמנות ומוסריות.</p>
+      <p>סיפור חברותם של שלושה חברים טובים, אמיר, יותם ורפא, שמתנדבים ליחידה מובחרת. רפא, נאלץ לפרוש מהטירונות עקב פציעה שנגרמה מרשלנותו של מפקדם הקשוח, והוא עובר לשרת כחוקר במשטרה הצבאית.</p>
+      <p>שלוש שנים לאחר מכן רפא נשלח לבסיס צבאי עליו מפקד יותם כדי לחקור תקרית בה נהרג נער פלסטיני שהיה חשוד ברצח חברם אמיר. רפא מוצא עצמו קרוע בין נאמנותו ואהבתו לחבריו לבין מחויבתו לחשיפת האמת, שכולם פרט לו מעדיפים לכסות. פרט לו ולחיילת צעירה בשם תמר.</p>
+      <p>המחזה עובד לסרט המפורסם בבימויו של אורי ברבש, שייצג את ישראל בפרס הסרט הזר בתחרות האוסקר בשנת 1989.</p>
+    </div>
+    <div class="makers">
+      <h3>יוצרי ההצגה</h3>
+      <dl>
+        {credits.map((c) => (
+          <div>
+            <dt>{c.role}</dt>
+            <dd class:list={['head', { me: c.me }]}>{c.name}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap quote-wrap">
+    <figure class="quote">
+      <blockquote class="head"><span class="accent">״</span>דרמה מעולה שמסתיימת בקרשנדו שמטלטל את הצופה. לרוץ לראות.<span class="accent">״</span></blockquote>
+      <figcaption>עליס בליטנטל, <a href="http://cafe.themarker.com/review/2019777/" target="_blank" rel="noopener">ביקורת בקפה דה מרקר</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap cast">
+    <div class="cast-head">
+      <h2 class="head">בהשתתפות</h2>
+      <div class="cast-hint">שמונה דמויות · השחקנים מתחלפים בין ההצגות</div>
+    </div>
+    <dl>
+      {cast.map((c) => (
+        <div>
+          <dt class="head">{c.role}</dt>
+          <dd>{c.names}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <h2 class="head">מעלים הצגה?</h2>
+        <p>מוזיקה מקורית לתיאטרון: שירים, פסקול ומעברים.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+    </div>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('sitemap', 'studio')}>→ לכל העבודות במוזיקה לתיאטרון ולסרטים</a>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(64px, 12vw, 170px); line-height: .86; letter-spacing: -2px; }
+  .sub { margin-top: 16px; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; }
+  .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
+  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
+  .hero-side .btns { margin-top: 24px; }
+
+  .about { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .about-text { flex: 1 1 560px; min-width: 0; }
+  .about h2 { margin: 0 0 20px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .about-text p { margin: 0 0 18px; font-size: 20px; line-height: 1.7; color: #2b2b2b; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text .lead { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; color: var(--ink); }
+  .makers { flex: 1 1 380px; min-width: 0; }
+  .makers h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+  .makers dl { margin: 0; border-top: 4px solid var(--ink); }
+  .makers dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #cfcabf; align-items: baseline; }
+  .makers dt { font-size: 16px; color: var(--muted); }
+  .makers dd { margin: 0; font-size: 22px; text-align: left; }
+  .makers dd.me { font-size: 26px; color: var(--link); }
+
+  .quote-wrap { padding-top: 72px; }
+  .quote { margin: 0; border-block: 4px solid var(--ink); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; }
+  .quote blockquote { flex: 3 1 600px; min-width: 0; margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; }
+  .quote figcaption { flex: 1 1 220px; font-size: 17px; color: var(--muted); }
+
+  .cast { padding-block: 80px; }
+  .cast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
+  .cast h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .cast-hint { font-size: 16px; color: var(--muted); }
+  .cast dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 32px; }
+  .cast dl > div { padding: 16px 0; border-bottom: 1px solid #cfcabf; }
+  .cast dt { font-size: 26px; line-height: 1.1; color: var(--link); }
+  .cast dd { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: #2b2b2b; }
+
+  .band { background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>

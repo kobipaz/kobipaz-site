@@ -1,0 +1,126 @@
+---
+// אודות – לפי design/About.dc.html
+// בגרסה הזו: פסקת "הסיפור שלי" (טקסט שמור מקום בעיצוב) הוסרה עד שיגיע הטקסט,
+// כפתור "לטופס יצירת קשר" הפך ל"צור קשר" (עמוד צור קשר), וכפתור הורדת קורות החיים (PDF) הוסר עד שיהיה קובץ.
+import Layout from '../layouts/Layout.astro';
+import { url } from '../data/routes';
+
+const artists = 'שלמה גרוניך · אילנית · שולי נתן · רן אלירן · גידי קורן · ישראל גוריון · דני גרנות · עדנה גורן · נתן יונתן · עוזי פוקס · יאיר קלינגר · נעמי פולני · נירה רבינוביץ׳ · ליא קניג · נורית הירש · תלמה אליגון רוז · עירית דותן · משי קליינשטיין · חני דינור · מיכה ביטון · אבשלום קור · קובי אריאלי · נחום היימן · להקת האחים והאחיות (סוזי מילר, מוני ארנון) · חיים רומנו · שלומי שבת · לאה שבת · דפנה ארמוני · אפי נצר · שרה׳לה שרון · גילה חסיד · אוסנת פז · נירית מיליס · מאיה ברנדסקי · עדי אברהמי';
+
+const blocks = [
+  { num: '01', title: 'השכלה', rows: [
+    { when: '2022–2023', what: 'אוניברסיטת בר אילן', detail: 'השלמה לתזה במחלקה למוזיקה, מסלול קומפוזיציה' },
+    { when: '2017–2019', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר שני בקומפוזיציה, ניצוח והלחנה למדיה (קולנוע, טלוויזיה ותיאטרון)' },
+    { when: '2012–2019', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר ראשון בחוג לחינוך מוזיקלי' },
+    { when: '2011–2015', what: 'האקדמיה למוזיקה ולמחול, ירושלים', detail: 'תואר ראשון במחלקה ליצירה רב־תחומית' },
+    { when: '2008–2011', what: 'בית הספר "רימון"', detail: 'ג׳אז ומוזיקה בת זמננו, מסלול עיבוד והלחנה' },
+  ] },
+  { num: '02', title: 'תפקידים', rows: [
+    { when: '2026', what: 'מנהל מגמת המוזיקה, תיכון טומשין, ראשון לציון', detail: 'מלמד את מקצועות הליבה ואת היחידה "מוזיקה וטכנולוגיה"; תכנן והקים את אולפן ההקלטות' },
+    { when: '2024–2026', what: 'מנהל מגמת המוזיקה, כפר הנוער "עתיד רזיאל", הרצליה', detail: 'תאוריה, מוזיקה וטכנולוגיה והדרכת הרכבים; תכנן והקים את אולפן ההקלטות' },
+    { when: '2019–2022', what: 'ראש מחלקת תאוריה, סאונד והפקה מוזיקלית', detail: 'מגמת המוזיקה האזורית של תל אביב, קונסרבטוריון "מיקיי", צהלה – הקים יחד עם פרופ׳ בועז בן משה' },
+    { when: '2017–2020', what: 'הקונסרבטוריון העירוני בת ים', detail: 'הוראת תאוריה ופיתוח שמיעה; ניצוח על תזמורת הנוער הייצוגית' },
+    { when: '2017', what: 'מגמת המוזיקה, תיכון "בגין", ראש העין', detail: 'ניהול 4 הרכבים והקמת מקהלת המגמה' },
+  ] },
+  { num: '03', title: 'מורים', rows: [
+    { when: 'קומפוזיציה', what: 'פרופ׳ צבי אבני, פרופ׳ עודד זהבי, יוסף ברדנשווילי, ד״ר דורון קאופמן', detail: 'פרופ׳ מיכאל וולפה, פרופ׳ מנחם ויזנברג, פרופ׳ חיים פרמונט, פרופ׳ ינעם ליף' },
+    { when: 'ניצוח', what: 'אהרון חרל״פ, ד״ר אלכס וסרמן, ירון גוטפריד', detail: '' },
+    { when: 'תזמור ועיבוד', what: 'רפי קדישזון, אילן מוכיח', detail: '' },
+    { when: 'סאונד והפקה', what: 'דוד לוריא', detail: 'בית הספר "רימון"' },
+    { when: 'כלים וקול', what: 'גיטרה קלאסית – אורי הרפז · בוזוקי וגיטרה חשמלית – חיים רומנו · פסנתר – אלן שטרנפלד, הדסה בן חיים', detail: 'פיתוח קול – הדסה בן חיים, רונית שפירא · גיטרה בס – יורי אורון, אריה וולניץ · תופים – רוני הולן' },
+  ] },
+  { num: '04', title: 'פרויקטים', rows: [
+    { when: '2027', what: 'מיל״ה – מופע מחווה למתי כספי', detail: 'קלידים, כלי הקשה, בס, גיטרה ושירה' },
+    { when: '2026', what: 'מיל״ה – מופע מחווה לארץ טרופית יפה', detail: 'גיטרה ושירה' },
+  ] },
+  { num: '05', title: 'תוכנות', rows: [
+    { when: 'אודיו', what: 'Cubase · Pro Tools · Fender Studio · LUNA', detail: 'הקלטה, עריכה ויצירת מוזיקה' },
+    { when: 'תיווי', what: 'Dorico', detail: '' },
+    { when: 'וידאו ועיצוב', what: 'DaVinci Resolve · Affinity', detail: 'עריכת וידאו, עיצוב ועיבוד תמונה' },
+  ] },
+];
+---
+<Layout title="אודות" active="about"
+  description="קובי פז – מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך. מנהל מוזיקלי ויוצר רב תחומי: השכלה, תפקידים, מורים ופרויקטים.">
+
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1 class="head">אודות</h1>
+      <p class="lead">מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך.<br />מנהל מוזיקלי ויוצר רב תחומי.</p>
+    </div>
+    <!-- פורטרט של קובי פז -->
+    <div class="ph portrait" aria-hidden="true"></div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap artists">
+      <h2 class="artists-label">בין האמנים איתם עבדתי</h2>
+      <p class="head artists-list">{artists}</p>
+    </div>
+  </section>
+
+  <section class="wrap resume-head">
+    <h2 class="head">רזומה</h2>
+  </section>
+
+  {blocks.map((b) => (
+    <section class="wrap block">
+      <div class="block-title"><span class="num">{b.num}</span><h3 class="head">{b.title}</h3></div>
+      <div class="rows">
+        {b.rows.map((r) => (
+          <div class="row">
+            <span class="when">{r.when}</span>
+            <span class="what-wrap">
+              <span class="what">{r.what}</span>
+              {r.detail && <span class="detail">{r.detail}</span>}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap cta">
+    <h2 class="head">נעבוד יחד?</h2>
+    <div class="btns">
+      <a href={url('contact')} class="btn btn-dark">צור קשר</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .hero-text { flex: 2 1 560px; min-width: 0; }
+  .hero h1 { margin: 0 0 20px; font-size: clamp(64px, 10vw, 120px); line-height: .95; }
+  .lead {
+    margin: 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.45; font-weight: 500;
+    border-top: 4px solid var(--ink); padding-top: 20px;
+  }
+  .portrait { flex: 1 1 340px; aspect-ratio: 4 / 5; max-width: 100%; }
+
+  .artists { padding-block: 64px; }
+  .artists-label { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #f0a58c; }
+  .artists-list { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.7; }
+
+  .resume-head { padding-block: 72px 24px; }
+  .resume-head h2 { margin: 0 0 8px; font-size: clamp(48px, 6vw, 72px); line-height: 1.1; }
+
+  .block { padding-block: 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; }
+  .block-title { flex: 0 0 240px; display: flex; gap: 12px; align-items: baseline; }
+  .num { font-size: 16px; font-weight: 700; color: var(--link); }
+  .block h3 { margin: 0; font-size: 34px; line-height: 1.15; }
+  .rows { flex: 1 1 560px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; border-bottom: 2px solid var(--ink); }
+  .when { flex: 0 0 120px; font-weight: 700; font-size: 16px; color: var(--link); }
+  .what-wrap { flex: 1 1 360px; min-width: 0; }
+  .what { display: block; font-size: 19px; font-weight: 700; }
+  .detail { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; }
+
+  .cta {
+    padding-block: 40px 80px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center;
+    justify-content: space-between; border-top: 4px solid var(--ink);
+  }
+  .cta h2 { margin: 0; font-size: clamp(40px, 5vw, 52px); line-height: 1; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btns .btn { font-size: 17px; padding-inline: 30px; }
+</style>

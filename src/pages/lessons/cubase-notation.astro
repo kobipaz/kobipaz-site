@@ -1,0 +1,144 @@
+---
+// קורס תיווי בקיובייס – לפי design/CubaseNotation.dc.html
+import Layout from '../../layouts/Layout.astro';
+import CourseHero from '../../components/lessons/CourseHero.astro';
+import CourseFacts from '../../components/lessons/CourseFacts.astro';
+import CourseSyllabus from '../../components/lessons/CourseSyllabus.astro';
+import CoursePlayer, { type Lesson } from '../../components/lessons/CoursePlayer.astro';
+import CourseOutro from '../../components/lessons/CourseOutro.astro';
+
+const playlist = 'PLNXPXaCZOuCAdFHnt4PeDpiO8lwssnZOd';
+
+const lessons: (Lesson & { terms: string })[] = [
+  { title: 'מבוא לתיווי בקיובייס', step: 'הכנסת תווים', terms: 'MIDI Editor · Score Editor',
+    desc: 'השיעור הראשון בסדרה: מכניסים תווים בשתי דרכים – בנגינה על מקלדת שליטה, ובכתיבה עם כלי העיפרון של התוכנה.',
+    tags: ['MIDI Editor', 'Score Editor', 'נגינה על מקלדת שליטה', 'כלי העיפרון'], id: '1v_n9HWQpPs' },
+  { title: 'יצירת צ׳ארט בקיובייס', step: 'צ׳ארט', terms: 'Arranger Track · Chord Track',
+    desc: 'מכינים צ׳ארט כללי לשיר: מכירים את ה־Arranger Track ואת ה־Chord Track, מסדרים את עימוד הצ׳ארט ומדפיסים אותו ישירות מהתוכנה.',
+    tags: ['Arranger Track', 'Chord Track', 'עימוד', 'הדפסה'], id: 'rZVl4sVdauI' },
+  { title: 'תיווי לפסנתר בקיובייס', step: 'פסנתר', terms: 'Voices · Split Point',
+    desc: 'כותבים לפסנתר בשתי שיטות: כתיבה בארבעה קולות (Voices), וכתיבה במצב של נקודת פיצול (Split Point).',
+    tags: ['ארבעה קולות – Voices', 'Split Point', 'תפקיד לפסנתר'], id: 'B2-DlJPRhII' },
+  { title: 'תיווי למערכת תופים בקיובייס', step: 'תופים', terms: 'Percussion Clef · Voices',
+    desc: 'מבינים איך ממוקם כל צליל של מערכת התופים בחמשה עם מפתח קצב, ואיך מחלקים את התפקיד לקולות – משלב הנגינה והכתיבה ועד ההדפסה.',
+    tags: ['מפתח קצב', 'מיקום הצלילים בחמשה', 'חלוקה לקולות', 'הדפסה'], id: 'JcgRIBtSYl4' },
+  { title: 'תיווי לגיטרה בס בקיובייס', step: 'בס', terms: 'Bass Clef',
+    desc: 'מכירים את מפתח פה (Bass Clef), מנגנים את תפקיד הבס, עורכים אותו ומדפיסים אותו לנגן.',
+    tags: ['מפתח פה – Bass Clef', 'נגינת התפקיד', 'עריכה', 'הדפסה לנגן'], id: '_W_gkThcdXE' },
+  { title: 'תיווי לקול בקיובייס', step: 'קול ומקהלה', terms: 'Lyrics',
+    desc: 'כותבים לקול – לזמר, לזמרת או למקהלה: מכניסים את המילים (Lyrics) מתחת לתווים ומדפיסים את התפקיד.',
+    tags: ['Lyrics – מילים מתחת לתווים', 'זמר, זמרת ומקהלה', 'הדפסת התפקיד'], id: 'e9F2CpvljDM' },
+];
+
+const facts = [
+  { role: 'מרצה', name: 'קובי פז', me: true },
+  { role: 'היקף', name: '6 שיעורי וידאו' },
+  { role: 'תוכנה', name: 'Cubase · Score Editor' },
+  { role: 'צפייה', name: 'חופשית ביוטיוב' },
+];
+
+const outcomes = [
+  { title: 'צ׳ארט לשיר', sub: 'מבנה ואקורדים, מעומד ומודפס', from: 'שיעור 02' },
+  { title: 'תפקיד פסנתר', sub: 'בארבעה קולות או ב־Split Point', from: 'שיעור 03' },
+  { title: 'תפקיד תופים', sub: 'במפתח קצב, מחולק לקולות', from: 'שיעור 04' },
+  { title: 'תפקיד בס', sub: 'במפתח פה, ערוך לנגן', from: 'שיעור 05' },
+  { title: 'תפקיד שירה', sub: 'עם המילים מתחת לתווים', from: 'שיעור 06' },
+];
+---
+<Layout title="קורס תיווי בקיובייס" active="lessons"
+  description="קורס וידאו חינמי של קובי פז: תיווי בקיובייס (Score Editor) – הכנסת תווים, צ׳ארט, ותפקידים לפסנתר, לתופים, לבס ולקול, מוכנים להדפסה.">
+
+  <CourseHero
+    crumb="קורס תיווי בקיובייס"
+    badge="קורס וידאו"
+    meta="6 שיעורים · צפייה חופשית ביוטיוב"
+    title="תיווי" accent="בקיובייס" size={150}
+    en="Music Notation in Cubase – Score Editor"
+    lede="מהתו הראשון ועד תפקיד מודפס לכל נגן"
+    text="סדרת שיעורים של קובי פז: הכנסת תווים, צ׳ארט, ותפקידים לפסנתר, לתופים, לבס ולקול – מוכנים להדפסה ישירות מהתוכנה."
+    start="להתחיל בשיעור 1"
+    playlist={`https://www.youtube.com/playlist?list=${playlist}`}
+  />
+
+  <section aria-hidden="true" class="wrap staff">
+    <svg viewBox="0 0 1216 140" width="100%" height="140" preserveAspectRatio="none">
+      <g stroke="#111111" stroke-width="1.5">
+        <line x1="0" y1="30" x2="1216" y2="30"></line><line x1="0" y1="50" x2="1216" y2="50"></line><line x1="0" y1="70" x2="1216" y2="70"></line><line x1="0" y1="90" x2="1216" y2="90"></line><line x1="0" y1="110" x2="1216" y2="110"></line>
+        <line x1="1214" y1="30" x2="1214" y2="110" stroke-width="5"></line><line x1="1204" y1="30" x2="1204" y2="110"></line>
+        <line x1="210" y1="30" x2="210" y2="110"></line><line x1="410" y1="30" x2="410" y2="110"></line><line x1="610" y1="30" x2="610" y2="110"></line><line x1="810" y1="30" x2="810" y2="110"></line><line x1="1010" y1="30" x2="1010" y2="110"></line>
+      </g>
+      <g fill="#111111">
+        <ellipse cx="60" cy="100" rx="10" ry="7" transform="rotate(-20 60 100)"></ellipse><ellipse cx="110" cy="90" rx="10" ry="7" transform="rotate(-20 110 90)"></ellipse><ellipse cx="160" cy="80" rx="10" ry="7" transform="rotate(-20 160 80)"></ellipse>
+        <ellipse cx="260" cy="70" rx="10" ry="7" transform="rotate(-20 260 70)"></ellipse><ellipse cx="310" cy="60" rx="10" ry="7" transform="rotate(-20 310 60)"></ellipse><ellipse cx="360" cy="50" rx="10" ry="7" transform="rotate(-20 360 50)"></ellipse>
+        <ellipse cx="660" cy="60" rx="10" ry="7" transform="rotate(-20 660 60)"></ellipse><ellipse cx="710" cy="70" rx="10" ry="7" transform="rotate(-20 710 70)"></ellipse><ellipse cx="760" cy="80" rx="10" ry="7" transform="rotate(-20 760 80)"></ellipse>
+        <ellipse cx="1060" cy="90" rx="10" ry="7" transform="rotate(-20 1060 90)"></ellipse><ellipse cx="1110" cy="100" rx="10" ry="7" transform="rotate(-20 1110 100)"></ellipse>
+      </g>
+      <g stroke="#111111" stroke-width="2">
+        <line x1="69" y1="97" x2="69" y2="50"></line><line x1="119" y1="87" x2="119" y2="40"></line><line x1="169" y1="77" x2="169" y2="30"></line>
+        <line x1="269" y1="67" x2="269" y2="20"></line><line x1="319" y1="57" x2="319" y2="10"></line><line x1="369" y1="47" x2="369" y2="4"></line>
+        <line x1="669" y1="57" x2="669" y2="10"></line><line x1="719" y1="67" x2="719" y2="20"></line><line x1="769" y1="77" x2="769" y2="30"></line>
+        <line x1="1069" y1="87" x2="1069" y2="40"></line><line x1="1119" y1="97" x2="1119" y2="50"></line>
+      </g>
+      <g fill="#d2502d">
+        <ellipse cx="460" cy="70" rx="13" ry="9" transform="rotate(-20 460 70)"></ellipse><ellipse cx="540" cy="50" rx="13" ry="9" transform="rotate(-20 540 50)"></ellipse>
+        <ellipse cx="880" cy="40" rx="13" ry="9" transform="rotate(-20 880 40)"></ellipse><ellipse cx="950" cy="60" rx="13" ry="9" transform="rotate(-20 950 60)"></ellipse>
+      </g>
+      <g stroke="#d2502d" stroke-width="2.5">
+        <line x1="472" y1="66" x2="472" y2="10"></line><line x1="552" y1="46" x2="552" y2="0"></line><line x1="472" y1="10" x2="552" y2="0" stroke-width="7"></line>
+        <line x1="892" y1="36" x2="892" y2="0"></line><line x1="962" y1="56" x2="962" y2="0"></line><line x1="892" y1="0" x2="962" y2="0" stroke-width="7"></line>
+      </g>
+    </svg>
+  </section>
+
+  <CourseFacts facts={facts} />
+
+  <CourseSyllabus
+    title="תוכנית הקורס"
+    hint="כל שיעור בונה על הקודם: קודם מכניסים תווים, אחר כך כותבים לכל כלי בהרכב."
+    items={lessons} min={360} minHeight={190} cta="לצפייה בשיעור ←"
+  />
+
+  <CoursePlayer
+    title="השיעורים"
+    hint={`${lessons.length} שיעורים · מומלץ לצפות לפי הסדר`}
+    lessons={lessons} playlist={playlist} unit="שיעור"
+  />
+
+  <section class="wrap outcomes">
+    <div class="out-top">
+      <h2 class="head">בסוף הקורס יהיו לכם ביד</h2>
+      <p>כל שיעור מסתיים בדף מודפס שאפשר לשים על כן התווים – לנגן, לזמרת או למקהלה.</p>
+    </div>
+    <ul>
+      {outcomes.map((o) => (
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 120 54" width="100%" height="54" preserveAspectRatio="none"><g stroke="#9a968e" stroke-width="1"><line x1="0" y1="6" x2="120" y2="6"></line><line x1="0" y1="16" x2="120" y2="16"></line><line x1="0" y1="26" x2="120" y2="26"></line><line x1="0" y1="36" x2="120" y2="36"></line><line x1="0" y1="46" x2="120" y2="46"></line></g><g fill="#d2502d"><ellipse cx="22" cy="36" rx="5" ry="3.6"></ellipse><ellipse cx="52" cy="26" rx="5" ry="3.6"></ellipse><ellipse cx="82" cy="31" rx="5" ry="3.6"></ellipse><ellipse cx="106" cy="16" rx="5" ry="3.6"></ellipse></g></svg>
+          <span class="head o-title">{o.title}</span>
+          <span class="o-sub">{o.sub}</span>
+          <span class="o-from">{o.from}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CourseOutro
+    bio="קובי פז – מעבד, מנהל מוזיקלי ומפיק, ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון, שם הקים את אולפן ההקלטות. כותב עיבודים לתזמורות ולמקהלות ומנצח על המקהלות ״שרים בגבעה״ ו״אקורד חדש״ – כך שהתווים בקורס הם הכלי שהוא עובד איתו כל יום."
+    ctaTitle="רוצים ללמוד תיווי באופן אישי?"
+    ctaText="שיעורים פרטיים באולפן או אונליין – בקיובייס, ב־Dorico ובהפקה מוזיקלית, לפי הקצב והחומרים שלכם."
+  />
+</Layout>
+
+<style>
+  .staff { padding-top: 40px; }
+  .staff svg { display: block; }
+
+  .outcomes { padding-block: 88px 24px; }
+  .out-top { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+  .out-top h2 { flex: 1 1 420px; margin: 0; font-size: clamp(40px, 5.5vw, 64px); line-height: 1; }
+  .out-top p { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .outcomes ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 20px; }
+  .outcomes li { background: #fff; border: 2px solid var(--ink); padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px; min-height: 230px; }
+  .o-title { font-size: 24px; line-height: 1.2; }
+  .o-sub { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .o-from { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--link); }
+</style>

@@ -1,0 +1,346 @@
+---
+// רסיטלים – הגשת הרכבי נגינה לבגרות – לפי design/Recitals.dc.html
+// התוכנייה: לחיצה על ביצוע פותחת חלון (<dialog>) עם נגן יוטיוב "קל". סינון לפי שפה – JS פשוט בתחתית.
+// בעיצוב, בחלק מהביצועים מופיע "[ביצוע מקורי]" במקום שם האמן המקורי – זו הערת עבודה, ולכן השורה לא מוצגת
+// (ראו todo). אין בעיצוב פרטי קשר, לכן "לפרטים וליצירת קשר" מוביל לעמוד "צור קשר".
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const all = [
+  { title: 'Johnny B. Goode', orig: 'צ׳אק ברי', lang: 'en', time: '2:40', id: 'gyBHjX_9XM4' },
+  { title: 'À Tout le Monde', orig: 'מגאדת׳', lang: 'en', time: '4:08', id: 'YczdpojXlBo' },
+  { title: 'The Messin’ Around Intermission', orig: '', lang: 'en', time: '2:19', id: 'incX2SZK4-s' },
+  { title: 'Runaway', orig: 'ג׳מירוקוואי', lang: 'en', time: '3:58', id: 'QpKqLPyqums' },
+  { title: 'Master of Puppets', orig: 'מטאליקה', lang: 'en', time: '2:47', id: 'thCGlXVFJ9o' },
+  { title: 'Love Is a Beautiful Thing', orig: '', lang: 'en', time: '3:45', id: '4f6eD_tgA0w' },
+  { title: 'לבד במדבר', orig: '', lang: 'he', time: '3:39', id: 'zJYlg8P7acA' },
+  { title: 'I Got the Blues', orig: '', lang: 'en', time: '4:48', id: '5mLiFQgp9mU' },
+  { title: 'אצלך בעולם', orig: '', lang: 'he', time: '3:43', id: 'sM9v0d0sTZI' },
+  { title: 'I Wanna Dance with Somebody', orig: 'ויטני יוסטון', lang: 'en', time: '4:44', id: '0lcRnoaRv-E' },
+];
+const n = all.length;
+const pad = (i: number) => (i + 1 < 10 ? '0' : '') + (i + 1);
+const first = all[0];
+
+const langs = [
+  { id: 'all', label: 'הכל' },
+  { id: 'he', label: 'בעברית' },
+  { id: 'en', label: 'בלועזית' },
+];
+
+const steps = [
+  { num: '01', title: 'בוחרים שירים', sub: 'רפרטואר שמתאים להרכב ולכל נגן בו, והעיבוד שלו.' },
+  { num: '02', title: 'מתאמנים כהרכב', sub: 'חזרות, הקשבה הדדית, דינמיקה ומעברים, עד שהלהקה נשמעת כאחת.' },
+  { num: '03', title: 'עולים לבמה', sub: 'הופעה חיה מול קהל ובוחנים, כחלק מבחינת הבגרות במוזיקה.' },
+];
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa56MYCgEXuo';
+---
+<Layout title="רסיטלים – הגשת הרכבי נגינה לבגרות" active="lessons"
+  description="רסיטלים – הרכבי נגינה בבגרות במוזיקה של משרד החינוך, בהדרכת קובי פז. תוכנית הערב: עשרה ביצועים לצפייה.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><a href={url('coaching')}>הדרכת הרכבים</a><span aria-hidden="true">/</span><span aria-current="page">רסיטלים</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow hero-kicker">הדרכת הרכבים · בגרות במוזיקה</div>
+        <h1 class="head">רסיטלים</h1>
+        <div class="head hero-sub">הגשת הרכבי נגינה לבגרות, <span class="accent">משרד החינוך</span></div>
+      </div>
+      <div class="hero-side">
+        <div class="role">
+          <div class="role-label">התפקיד שלי</div>
+          <div class="head role-name">הדרכת ההרכבים</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="wrap program-wrap" data-recitals={JSON.stringify(all)}>
+    <div class="program">
+      <div class="program-head">
+        <div>
+          <div class="eyebrow program-kicker">תוכנייה</div>
+          <h2 class="head">תוכנית הערב</h2>
+          <p>לוחצים על ביצוע, והבמה נפתחת.</p>
+        </div>
+        <div class="program-tools">
+          <div role="group" aria-label="סינון לפי שפה" class="filters">
+            {langs.map((f, i) => (
+              <button type="button" data-lang={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+            ))}
+          </div>
+          <a href={playlist} target="_blank" rel="noopener" class="all-link">▶ לכל הרסיטלים ברצף ביוטיוב ↗</a>
+        </div>
+      </div>
+
+      <ol aria-label="הביצועים" class="plist">
+        {all.map((p, i) => (
+          <li data-lang={p.lang}>
+            <button type="button" data-open={i} aria-haspopup="dialog" aria-label={`צפייה בביצוע ${i + 1}: ${p.title}`}>
+              <span class="head pnum">{pad(i)}</span>
+              <span class="pbody">
+                <span class="pline">
+                  <span dir="auto" class="head ptitle">{p.title}</span>
+                  <span aria-hidden="true" class="dots"></span>
+                  <span class="ptime">{p.time}</span>
+                </span>
+                <span class="pmeta">
+                  {p.orig && <span dir="auto">{p.orig}</span>}
+                  <span class="plang">{p.lang === 'he' ? 'עברית' : 'לועזית'}</span>
+                </span>
+              </span>
+              <span aria-hidden="true" class="pplay"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#f2efe8"></path></svg></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="program-foot">
+        <span>ההרכבים בהדרכת קובי פז</span>
+        <span><span data-shown>{n}</span> ביצועים מוצגים</span>
+      </div>
+    </div>
+
+    <dialog class="stage" aria-label={`נגן: ${first.title}`}>
+      <div class="stage-inner">
+        <div class="stage-top">
+          <div class="stage-count">על הבמה · ביצוע <span data-now-num>{pad(0)}</span> מתוך {n}</div>
+          <button type="button" data-close aria-label="סגירה וחזרה לתוכנייה" class="sq-btn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3 L13 13 M13 3 L3 13"></path></svg></button>
+        </div>
+        <div class="stage-video">
+          <YouTube id={first.id} title={first.title} playSize={104} />
+        </div>
+        <div class="stage-info">
+          <div class="stage-text">
+            <div dir="auto" class="head stage-title" data-now-title>{first.title}</div>
+            <div class="stage-meta"><span dir="auto" data-now-orig>{first.orig}</span><span data-now-sep hidden={!first.orig}> · </span><span data-now-time>{first.time}</span></div>
+          </div>
+          <div class="arrows">
+            <button type="button" data-step="-1" aria-label="הביצוע הקודם" class="sq-btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+            <button type="button" data-step="1" aria-label="הביצוע הבא" class="sq-btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+          </div>
+        </div>
+        <div class="chips-wrap">
+          <div class="chips-label">עוד בתוכנייה</div>
+          <div class="chips">
+            {all.map((p, i) => (
+              <button type="button" data-chip={i} aria-pressed={i === 0 ? 'true' : 'false'}><span class="chip-n">{pad(i)}</span> <span dir="auto">{p.title}</span></button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="on-dark behind">
+    <div class="wrap behind-inner">
+      <div class="behind-title">
+        <div class="eyebrow behind-kicker">מאחורי הרסיטל</div>
+        <h2 class="head">מהחזרה הראשונה <span class="accent">ועד הבחינה</span></h2>
+      </div>
+      <ol class="behind-list">
+        {steps.map((s) => (
+          <li>
+            <div class="head b-num">{s.num}</div>
+            <div class="head b-title">{s.title}</div>
+            <p>{s.sub}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div class="cta-text">
+        <h2 class="head">הדרכת הרכבים והכנה לבגרות בביצוע</h2>
+        <p>למגמות מוזיקה, לקונסרבטוריונים ולהרכבים שמתכוננים להופעה או לבגרות.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-dark cta-btn">לפרטים וליצירת קשר</a>
+    </div>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('coaching')}>→ להדרכת הרכבים</a>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+
+  .hero { padding-block: 24px 56px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 600px; min-width: 0; }
+  .hero-kicker { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(76px, 16vw, 220px); line-height: .86; letter-spacing: -2px; }
+  .hero-sub { margin-top: 20px; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; }
+  .hero-side { flex: 1 1 360px; min-width: 0; padding-bottom: 8px; }
+  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .role-name { font-size: clamp(28px, 3vw, 34px); line-height: 1.1; margin-top: 4px; }
+
+  /* התוכנייה */
+  .program-wrap { padding-bottom: 88px; }
+  .program { border: 4px solid var(--ink); background: #fbf9f4; }
+  .program-head {
+    border-bottom: 4px solid var(--ink); padding: 36px 40px 28px; display: flex; flex-wrap: wrap;
+    gap: 20px 40px; align-items: flex-end; justify-content: space-between;
+  }
+  .program-kicker { letter-spacing: 3px; }
+  .program-head h2 { margin: 6px 0 0; font-size: clamp(48px, 7vw, 80px); line-height: .95; }
+  .program-head p { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+  .program-tools { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button {
+    min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .all-link { font-size: 16px; font-weight: 700; }
+
+  .plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
+  .plist li { border-bottom: 1px solid #c9c3b6; border-left: 1px solid #c9c3b6; }
+  .plist li[hidden] { display: none; }
+  .plist button {
+    width: 100%; min-height: 112px; display: flex; align-items: center; gap: 20px; padding: 22px 32px; border: 0;
+    background: transparent; color: var(--ink); text-align: right; cursor: pointer;
+  }
+  .plist button:hover { background: #f2efe8; }
+  .plist button:hover .pplay { background: var(--accent); }
+  .pnum { font-size: 52px; line-height: 1; color: var(--accent); width: 72px; flex: none; }
+  .pbody { flex: 1; min-width: 0; }
+  .pline { display: flex; align-items: baseline; gap: 10px; }
+  .ptitle { font-size: 28px; line-height: 1.15; min-width: 0; }
+  .dots { flex: 1; min-width: 20px; border-bottom: 2px dotted #9a968e; transform: translateY(-6px); }
+  .ptime { font-size: 16px; font-weight: 700; flex: none; }
+  .pmeta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; font-size: 15px; color: var(--muted); }
+  .plang { border: 1px solid #6b6860; padding: 1px 8px; font-size: 13px; }
+  .pplay { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); flex: none; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+  .program-foot { padding: 20px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 640px) {
+    .program-head { padding: 28px 20px 22px; }
+    .plist button { padding: 18px 16px; gap: 12px; }
+    .pnum { font-size: 36px; width: 48px; }
+    .ptitle { font-size: 22px; }
+    .pplay { width: 40px; height: 40px; }
+    .program-foot { padding: 16px 20px; }
+  }
+
+  /* הבמה (חלון) */
+  .stage {
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
+    padding: 0; border: 0; background: rgba(17, 17, 17, .96); color: var(--bg); overflow-y: auto;
+  }
+  .stage::backdrop { background: rgba(17, 17, 17, .6); }
+  .stage-inner { max-width: 1040px; margin: 0 auto; padding: 32px var(--pad) 48px; }
+  .stage-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .stage-count { font-size: 15px; font-weight: 700; letter-spacing: 3px; color: var(--accent); }
+  .sq-btn {
+    width: 48px; height: 48px; flex: none; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .sq-btn:hover { background: rgba(255,255,255,.12); }
+  .stage-video { margin-top: 20px; }
+  .stage-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 24px; }
+  .stage-text { min-width: 0; }
+  .stage-title { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
+  .stage-meta { font-size: 18px; color: var(--on-dark-soft); margin-top: 8px; }
+  .arrows { display: flex; gap: 10px; }
+  .chips-wrap { margin-top: 36px; border-top: 1px solid #3a3a3a; padding-top: 18px; }
+  .chips-label { font-size: 14px; color: var(--on-dark-muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chips button {
+    min-height: 44px; padding: 6px 14px; border: 1px solid #6b6860; background: transparent; color: var(--bg);
+    font-size: 15px; cursor: pointer; text-align: right;
+  }
+  .chips button:hover { border-color: var(--bg); }
+  .chips button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .chip-n { font-weight: 700; }
+
+  /* מאחורי הרסיטל */
+  .behind-inner { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .behind-title { flex: 1 1 320px; min-width: 0; }
+  .behind-kicker { color: var(--accent); }
+  .behind h2 { margin: 8px 0 0; font-size: clamp(40px, 5vw, 60px); line-height: 1; }
+  .behind-list { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px; }
+  .behind-list li { border-top: 2px solid var(--bg); padding-top: 14px; }
+  .b-num { font-size: 44px; line-height: 1; color: var(--accent); }
+  .b-title { font-size: 26px; margin-top: 10px; }
+  .behind-list p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: var(--on-dark-soft); }
+
+  .cta { background: var(--accent); color: #fff; }
+  .cta-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .cta-text { min-width: 0; }
+  .cta h2 { margin: 0; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.05; }
+  .cta p { margin: 10px 0 0; font-size: 18px; }
+  .cta-btn { padding: 16px 30px; font-size: 17px; color: #fff; }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
+
+<script>
+  type Item = { title: string; orig: string; lang: string; time: string; id: string };
+  const root = document.querySelector<HTMLElement>('[data-recitals]')!;
+  const all: Item[] = JSON.parse(root.dataset.recitals!);
+  const dialog = root.querySelector<HTMLDialogElement>('dialog.stage')!;
+  const player = dialog.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const $ = (s: string) => dialog.querySelector<HTMLElement>(s)!;
+  const chips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+  const rows = [...root.querySelectorAll<HTMLLIElement>('.plist li')];
+  const langBtns = [...root.querySelectorAll<HTMLButtonElement>('button[data-lang]')];
+  const pad = (i: number) => (i + 1 < 10 ? '0' : '') + (i + 1);
+  let cur = 0;
+  let opener: HTMLElement | null = null;
+
+  function show(i: number, play: boolean) {
+    cur = (i + all.length) % all.length;
+    const it = all[cur];
+    $('[data-now-num]').textContent = pad(cur);
+    $('[data-now-title]').textContent = it.title;
+    $('[data-now-orig]').textContent = it.orig;
+    $('[data-now-sep]').hidden = !it.orig;
+    $('[data-now-time]').textContent = it.time;
+    dialog.setAttribute('aria-label', `נגן: ${it.title}`);
+    chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === cur)));
+    player.setVideo(it.id, it.title, play);
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () => {
+      opener = b;
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      // הסרטון נטען מיד, כי המשתמש כבר לחץ על "ניגון"
+      show(Number(b.dataset.open), true);
+    }),
+  );
+  dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => show(cur + Number(b.dataset.step), false)),
+  );
+  chips.forEach((c, i) => c.addEventListener('click', () => show(i, false)));
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    // עוצרים את הסרטון (חזרה לתמונה הממוזערת)
+    player.setVideo(all[cur].id, all[cur].title, false);
+    document.documentElement.style.overflow = '';
+    opener?.focus();
+  });
+
+  langBtns.forEach((fb) =>
+    fb.addEventListener('click', () => {
+      const l = fb.dataset.lang!;
+      langBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === fb)));
+      let shown = 0;
+      rows.forEach((li) => {
+        li.hidden = l !== 'all' && li.dataset.lang !== l;
+        if (!li.hidden) shown++;
+      });
+      root.querySelector('[data-shown]')!.textContent = String(shown);
+    }),
+  );
+</script>

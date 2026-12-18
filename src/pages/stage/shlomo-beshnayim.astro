@@ -1,0 +1,73 @@
+---
+// שלמה בשניים – לפי design/ShlomoBeShnayim.dc.html
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import Program from '../../components/stage/Program.astro';
+import Prose from '../../components/stage/Prose.astro';
+import Band from '../../components/stage/Band.astro';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE478-_HxaENVKJvDiG_jjeD_';
+
+const shots = [
+  { w: 665, alt: 'הטריו על הבמה מול וילון אדום, והקהל סביב שולחנות' },
+  { w: 510, alt: 'זמרת בגיטרה אקוסטית שרה למיקרופון, בשחור־לבן' },
+  { w: 247, alt: 'נגן התופים שר ומנגן במברשות, בשחור־לבן' },
+  { w: 227, alt: 'נגן גיטרה אקוסטית שר בחיוך, בשחור־לבן' },
+];
+
+const credits = [
+  { role: 'גיטרה ושירה', name: 'ענבר קדם' },
+  { role: 'גיטרה ושירה', name: 'קובי פז', me: true },
+  { role: 'כלי הקשה ושירה', name: 'יואב פינקלמן' },
+  { role: 'השירים', name: 'שלמה ארצי' },
+];
+
+const program = [
+  { title: 'נבראתי לך', note: 'משירי שלמה ארצי', id: 'JNnVYHST83c' },
+  { title: 'מנגב לך את הדמעות', note: 'משירי שלמה ארצי', id: 'SqQXTu5JCdM' },
+];
+---
+<Layout title="שלמה בשניים – טריו משירי שלמה ארצי" active="stage"
+  description="שלמה בשניים – טריו מוזיקלי משיריו של שלמה ארצי, עם ענבר קדם, יואב פינקלמן וקובי פז, והסיפורים שמאחורי השירים.">
+
+  <Hero current="שלמה בשניים" eyebrow="הפקת במה · מופע מחווה" role="גיטרה ושירה" h1Max={128}>
+    <Fragment slot="title">שלמה בשניים</Fragment>
+    <div class="h-sub">טריו מוזיקלי משיריו של <span class="accent">שלמה ארצי</span></div>
+    <div class="h-line">השירים, והסיפורים שמאחוריהם</div>
+    <Fragment slot="buttons">
+      <a href="#program" class="btn btn-dark">▶ לצפייה בשירים מהמופע</a>
+      <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+    </Fragment>
+  </Hero>
+
+  <section class="poster">
+    <!-- תמונה: שלושת חברי הטריו על רקע שחור -->
+    <div class="ph ph-dark poster-img" aria-hidden="true"></div>
+  </section>
+
+  <Ribbon shots={shots} h={340} duration={45} dark />
+
+  <section class="wrap credits-wrap">
+    <Credits credits={credits} />
+  </section>
+
+  <Program items={program} hint={`${program.length} סרטונים · בחרו קטע מהרשימה`} unit="קטע" playlist={playlist} />
+
+  <Prose title="על המופע" first>
+    <p>טריו מוזיקלי משיריו של שלמה ארצי. שלושה נגנים וזמרים – ענבר קדם, יואב פינקלמן וקובי פז – בגרסאות אינטימיות לשירים המוכרים והאהובים, ובין השירים גם הסיפורים שמאחוריהם.</p>
+  </Prose>
+
+  <Prose title="בין שירי המופע">
+    <p>נבראתי לך · מנגב לך את הדמעות</p>
+  </Prose>
+
+  <Band title="רוצים את המופע אצלכם?" text="שלמה בשניים מגיע לאולמות, למתנ״סים ולאירועים פרטיים." cta="להזמנת המופע" />
+</Layout>
+
+<style>
+  .poster { background: #000; }
+  .poster-img { max-width: 1440px; margin-inline: auto; aspect-ratio: 2563 / 1063; }
+  .credits-wrap { padding-bottom: 72px; }
+</style>

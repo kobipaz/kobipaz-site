@@ -1,0 +1,63 @@
+---
+// פתיחת עמוד קורס (משותף לעמודי הקורסים): פירורי לחם, תגית, כותרת ענקית, תקציר וכפתורים.
+// slot ברירת מחדל = תוכן נוסף מתחת לכותרת האנגלית (למשל "שימו לב" בסטודיו וואן).
+import { url } from '../../data/routes';
+
+interface Props {
+  crumb: string;        // שם העמוד בפירורי הלחם
+  badge: string;        // התגית הכתומה ("קורס וידאו")
+  meta: string;         // השורה שליד התגית
+  title: string;        // החלק הראשון של הכותרת
+  accent: string;       // החלק הכתום של הכותרת
+  en: string;           // שורת המשנה באנגלית
+  lede: string;         // משפט הפתיחה בגופן הכותרות
+  text: string;         // פסקת ההסבר
+  start: string;        // טקסט הכפתור "להתחיל בשיעור 1"
+  playlist: string;     // קישור לפלייליסט ביוטיוב
+  size?: number;        // גודל הכותרת במסך רחב (px)
+}
+const { crumb, badge, meta, title, accent, en, lede, text, start, playlist, size = 128 } = Astro.props;
+---
+<section class="wrap c-hero">
+  <nav aria-label="פירורי לחם" class="crumbs">
+    <a href={url('sitemap', 'lessons')}>קורסים ושיעורים</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
+  </nav>
+  <div class="row">
+    <div class="main">
+      <div class="tags">
+        <span class="badge">{badge}</span>
+        <span class="meta">{meta}</span>
+      </div>
+      <h1 class="head" style={`--h1:${size}px`}>{title} <span class="accent">{accent}</span></h1>
+      <div lang="en" dir="ltr" class="en">{en}</div>
+      <slot />
+    </div>
+    <div class="side">
+      <div class="intro">
+        <p class="head lede">{lede}</p>
+        <p class="text">{text}</p>
+      </div>
+      <div class="btns">
+        <a href="#lessons" class="btn btn-dark">▶ {start}</a>
+        <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .c-hero { padding-top: 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .main { flex: 1 1 660px; min-width: 0; }
+  .tags { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .badge { background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; padding: 5px 12px; }
+  .meta { font-size: 16px; font-weight: 700; color: var(--link); }
+  h1 { margin: 12px 0 0; font-size: clamp(48px, 10vw, var(--h1)); line-height: .92; letter-spacing: -1px; }
+  .accent { color: var(--accent); }
+  .en { margin-top: 14px; font-size: clamp(18px, 2vw, 22px); font-weight: 500; color: var(--muted); text-align: right; }
+  .side { flex: 1 1 340px; padding-bottom: 8px; }
+  .intro { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .lede { margin: 0; font-size: clamp(24px, 2.4vw, 28px); line-height: 1.3; }
+  .text { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+</style>

@@ -1,0 +1,147 @@
+---
+// רשימת קטעים ← נגן וידאו (לפי הדפוס של gvanim.astro): לחיצה על קטע מחליפה את הסרטון בנגן.
+import YouTube from '../YouTube.astro';
+
+export interface ProgramItem { title: string; note?: string; time?: string; id: string }
+interface Props {
+  items: ProgramItem[];
+  id?: string;             // מזהה הסקשן (לעוגן)
+  heading?: string;
+  sub?: string;            // שורה מתחת לכותרת
+  hint: string;            // למשל "10 סרטונים · בחרו שיר מהרשימה"
+  unit?: 'שיר' | 'קטע';    // "שיר 1 מתוך 10", "השיר הבא"
+  playlist?: string;       // קישור לפלייליסט ביוטיוב
+  playlistInHead?: boolean;
+  listNotes?: boolean;     // להציג את ההערה גם ברשימה
+  timeInNow?: boolean;     // "שיר 1 מתוך 19 · 3:54"
+  scroll?: boolean;        // רשימה ארוכה – גלילה פנימית
+}
+const {
+  items, id = 'program', heading = 'מהמופע', sub, hint, unit = 'שיר', playlist,
+  playlistInHead = false, listNotes = true, timeInNow = false, scroll = false,
+} = Astro.props;
+const first = items[0];
+---
+<section id={id} class="on-dark program">
+  <div class="wrap program-inner">
+    <div class="program-head">
+      <div>
+        <h2 class="head">{heading}</h2>
+        {sub && <div class="sub">{sub}</div>}
+      </div>
+      <div class="head-side">
+        <div class="hint">{hint}</div>
+        {playlist && playlistInHead && <a href={playlist} target="_blank" rel="noopener" class="pl-link">לפלייליסט המלא ביוטיוב ←</a>}
+      </div>
+    </div>
+
+    <div class="program-row" data-program={JSON.stringify(items)} data-time={timeInNow ? '1' : undefined}>
+      <ol aria-label={unit === 'שיר' ? 'רשימת השירים' : 'רשימת הקטעים'} class:list={['plist', { scroll }]}>
+        {items.map((p, i) => (
+          <li>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="head pn">{i + 1}</span>
+              <span class="pt"><span class="ptitle">{p.title}</span>{listNotes && p.note && <span class="pnote">{p.note}</span>}</span>
+              {p.time && <span class="ptime">{p.time}</span>}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="stage-player">
+        <YouTube id={first.id} title={first.title} />
+        <div class="now">
+          <div class="now-text" aria-live="polite">
+            <div class="now-n">{unit} <span data-now-n>1</span> מתוך {items.length}{timeInNow && <span data-now-time>{first.time ? ` · ${first.time}` : ''}</span>}</div>
+            <div class="head now-title" data-now-title>{first.title}</div>
+            <div class="now-note" data-now-note>{first.note}</div>
+          </div>
+          <div class="arrows">
+            <button type="button" data-step="-1" aria-label={`ה${unit} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+            <button type="button" data-step="1" aria-label={`ה${unit} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+          </div>
+        </div>
+        {playlist && !playlistInHead && <a href={playlist} target="_blank" rel="noopener" class="pl-link pl-under">לפלייליסט המלא ביוטיוב ←</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .program-inner { padding-block: 80px; }
+  .program-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .program-head h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .sub { font-size: 17px; color: var(--on-dark-soft); margin-top: 10px; }
+  .head-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  @media (max-width: 640px) { .head-side { align-items: flex-start; } }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+  .program .pl-link { display: inline-block; color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .pl-under { margin-top: 24px; }
+  .program-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .plist { flex: 1 1 360px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .plist.scroll { max-height: 640px; overflow-y: auto; }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 64px;
+  }
+  .plist.scroll button { padding: 12px; min-height: 56px; }
+  .plist button:hover { background: #1f1f1f; }
+  .pn { font-size: 22px; width: 32px; flex: none; color: var(--accent); }
+  .pt { flex: 1; min-width: 0; }
+  .ptitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .ptime { font-size: 14px; flex: none; color: var(--on-dark-muted); }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .pn { color: var(--link); }
+  .plist button[aria-pressed='true'] .pnote,
+  .plist button[aria-pressed='true'] .ptime { color: var(--muted); }
+
+  .stage-player { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .stage-player { position: static; order: -1; flex-basis: 100%; } }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
+  .now-text { min-width: 0; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .now-note { font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
+  .now-note:empty { display: none; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--bg); color: var(--ink); }
+</style>
+
+<script>
+  type Item = { title: string; note?: string; time?: string; id: string };
+  document.querySelectorAll<HTMLElement>('[data-program]').forEach((row) => {
+    const items: Item[] = JSON.parse(row.dataset.program!);
+    const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
+    const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+    const nEl = row.querySelector('[data-now-n]')!;
+    const timeEl = row.querySelector('[data-now-time]');
+    const tEl = row.querySelector('[data-now-title]')!;
+    const noteEl = row.querySelector('[data-now-note]')!;
+    let sel = 0;
+
+    function select(i: number, play: boolean) {
+      sel = (i + items.length) % items.length;
+      const it = items[sel];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
+      nEl.textContent = String(sel + 1);
+      if (timeEl) timeEl.textContent = it.time ? ` · ${it.time}` : '';
+      tEl.textContent = it.title;
+      noteEl.textContent = it.note ?? '';
+      player.setVideo(it.id, it.title, play);
+      // במסך צר הנגן מעל הרשימה – לגלול אליו
+      if (play && window.matchMedia('(max-width: 960px)').matches) {
+        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+    row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+    );
+  });
+</script>

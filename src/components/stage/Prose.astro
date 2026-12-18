@@ -1,0 +1,18 @@
+---
+// כותרת בצד וטקסט לידה ("על המופע", "העיבודים"...)
+interface Props { title: string; first?: boolean }
+const { title, first = false } = Astro.props;
+---
+<section class:list={['wrap', 'prose', { first }]}>
+  <h2 class="head">{title}</h2>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .prose { padding-block: 56px 0; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .prose.first { padding-top: 80px; }
+  .prose h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .body { flex: 2 1 560px; min-width: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+  .body :global(p) { margin: 0 0 18px; }
+  .body :global(p:last-child) { margin-bottom: 0; }
+</style>

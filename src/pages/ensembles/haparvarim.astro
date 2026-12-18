@@ -1,0 +1,295 @@
+---
+// הפרברים – לפי design/Haparvarim.dc.html
+// בגרסה הזו: נגן השמע הקבוע בתחתית הוסר (אין עדיין קובצי שמע).
+// הקישור "לכל הסרטונים ביוטיוב" הוסר עד שתהיה כתובת לערוץ.
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const facebook = 'https://www.facebook.com/TheParvarim';
+const booking = { phone: '+972522636490', phoneLabel: '052-2636490', email: 'kum.hafakot@gmail.com' };
+
+// הצילומים לרצועה הנעה (גובה 300px, רוחב לפי העיצוב)
+const shots = [
+  { w: 534, alt: 'הצמד על במה אדומה, ותמונה ישנה של ההרכב על המסך' },
+  { w: 392, alt: 'הצמד ואורח עם שתי גיטרות קלאסיות' },
+  { w: 534, alt: 'הצמד שר בהופעה בטלוויזיה' },
+  { w: 450, alt: 'הצמד מנגן באולפן רדיו מול המיקרופונים' },
+  { w: 534, alt: 'הבמה המלאה בהופעה בטלוויזיה, והקהל מלפנים' },
+  { w: 436, alt: 'הצמד בצילום תדמית עם גיטרות על רקע כהה' },
+  { w: 382, alt: 'שני הגיטריסטים שרים על במה עם וילון כהה' },
+  { w: 268, alt: 'הצמד עם שני אורחים מאחורי הקלעים' },
+  { w: 400, alt: 'הצמד ומתופף על הבמה, ועטיפת תקליט ישן על המסך' },
+  { w: 534, alt: 'הצמד שר מקרוב בהופעה בטלוויזיה' },
+  { w: 302, alt: 'הצמד באולפן גל״צ עם תקליטים ישנים של ההרכב' },
+  { w: 534, alt: 'הצמד על במה כחולה, ותמונה ישנה של ההרכב על המסך' },
+  { w: 533, alt: 'חזרה בשחור לבן עם נגן אקורדיון' },
+  { w: 534, alt: 'הבמה בתאורה סגולה בהופעה בטלוויזיה' },
+  { w: 369, alt: 'הצמד עם נגנים וזמרות אחרי הופעה' },
+  { w: 533, alt: 'הצמד ואורח שר על במה בתאורה כחולה וסגולה' },
+  { w: 534, alt: 'צילום קרוב של שתי גיטרות קלאסיות' },
+  { w: 533, alt: 'הצמד מנגן באולפן רדיו עם אוזניות' },
+  { w: 400, alt: 'הצמד מנגן מול מקהלה על הבמה' },
+  { w: 534, alt: 'הצמד על במה סגולה בהופעה בטלוויזיה' },
+  { w: 392, alt: 'הצמד עם נגנים וזמרת משתחווים לקהל בסוף הופעה' },
+  { w: 400, alt: 'הצמד על הבמה, אחד מכוון את הגיטרה' },
+  { w: 534, alt: 'סלפי עם אורחת באולפן' },
+  { w: 400, alt: 'ההרכב על במה מוארת מול הקהל' },
+  { w: 212, alt: 'הצמד עם אורח בחולצה אדומה' },
+  { w: 392, alt: 'הצמד שר ומנגן על במה בתאורה כחולה' },
+  { w: 534, alt: 'כרטיס VIP ותמונה עם חברים אחרי הופעה' },
+];
+
+const gigs = [
+  { date: '5.1.27', place: 'תיאטרון גבעתיים', url: 'https://bit.ly/4AbT2N8' },
+  { date: '14.1.27', place: 'מרכז תרבות סביון', url: 'https://bit.ly/4zSBKDL' },
+  { date: '20.1.27', place: 'מועדון ״הגולה״, פתח תקווה', url: 'https://bit.ly/48OMUyr' },
+];
+
+const videos = [
+  { g: 'בית היוצר 2026', title: 'פעם היו שם פרחים', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'jqni_N532T0' },
+  { g: 'בית היוצר 2026', title: 'בשקט, כמעט בסוד', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'fqrHeexnJlU' },
+  { g: 'הופעות', title: 'Avre tu puerta cerrada', where: 'אולם קיוב, אלמא, זכרון יעקב, 2025', id: '7E5odnSXDIU', lang: 'es' },
+  { g: 'הופעות', title: 'ערב של שושנים', where: 'אולם קיוב, אלמא, זכרון יעקב, 2025', id: 'c6jiax9kX8k' },
+  { g: 'בית היוצר 2026', title: 'זר של נרקיסים', where: 'בוקר מחווה למלחין אפי נצר · בית היוצר, נמל תל אביב, 2026', id: 'HinRTM_rHLU' },
+  { g: 'שירי לוחמים', title: 'זמר נוגה', where: 'ערב שירי לוחמים · בית חשמונאי, מועצה אזורית גזר, 2026', id: 'QVrp4_H6aL0' },
+  { g: 'שירי לוחמים', title: 'אור וירושלים', where: 'ערב שירי לוחמים · בית חשמונאי, מועצה אזורית גזר, 2026', id: 'ykdDuibm-XY' },
+  { g: 'הופעות', title: 'צל ומי באר', where: 'אולם קיוב, אלמא, זכרון יעקב, 2025', id: 'EVSukmISAxM' },
+  { g: 'כאן 11', title: 'ריח תפוח, אודם שני', where: 'כאן 11, שבועות 2024', id: 'HdZS54kZCgY' },
+  { g: 'כאן 11', title: 'תלבשי לבן', where: 'כאן 11, שבועות 2024', id: 'ZNYoI7Y364k' },
+  { g: 'הסינפונייטה באר שבע', title: 'אשה על החוף', where: 'קונצרט הפרברים עם הסינפונייטה באר שבע, 2024', id: 'SZvwNUaYWVU' },
+  { g: 'הסינפונייטה באר שבע', title: 'החולמים אחר השמש', where: 'קונצרט הפרברים עם הסינפונייטה באר שבע, 2024', id: 'STd1hUZ_-m4' },
+  { g: 'הופעות', title: 'לו ניתן', where: 'הופעה בנוקטורנו, ירושלים, 2024', id: 'kZJ3TXtNclI' },
+  { g: 'הופעות', title: 'זו אותה המנגינה', where: 'הופעה בתיאטרון גבעתיים, 2024', id: 'Rjr7dok_h9Q' },
+  { g: 'הופעות', title: 'מתוק התפוח', where: 'הופעה בזאפה חיפה, 2024', id: 'x9EhX-EAV-g' },
+  { g: 'הופעות', title: 'יש לי אהבה פשוטה', where: 'הופעה בזאפה חיפה, 2024', id: 'Nf4AIC9Yb-M' },
+];
+const featured = videos[0];
+const groups = ['הכל', 'בית היוצר 2026', 'שירי לוחמים', 'הסינפונייטה באר שבע', 'כאן 11', 'הופעות'];
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+---
+<Layout title="הפרברים – אורי הרפז וקובי פז" bare active="more"
+  description="צמד הפרברים – אורי הרפז וקובי פז. משנות ה־60 ועד היום: הופעות קרובות, סרטונים מהבמה והזמנת הופעה.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'ensembles')}>הרכבים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">הפרברים</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">צמד · משנות ה־60 ועד היום</div>
+        <h1 class="head">הפרברים</h1>
+        <div class="head hero-sub">אורי הרפז <span class="accent">·</span> קובי פז</div>
+      </div>
+      <div class="hero-side">
+        <p>צמד הפרברים, שהוקם בשנות ה־60 ופועל ברציפות עד היום, נמנה עם ההרכבים האהובים, המצליחים והמשפיעים בתולדות הזמר העברי.</p>
+        <div class="btns">
+          <a href="#videos" class="btn btn-dark">▶ לצפייה בהופעות</a>
+          <a href="#booking" class="btn btn-outline">להזמנת הופעה</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="תמונות מהופעות ומאחורי הקלעים" class="ribbon">
+    <!-- 27 תמונות מהופעות ומאחורי הקלעים (התיאור של כל אחת ב-alt שבמערך shots) -->
+    <div class="ribbon-track">
+      {[...shots, ...shots].map((p) => (
+        <div class="ph ribbon-img" style={`--w:${p.w}`} aria-hidden="true"></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap duo">
+    <!-- תמונה: קובי פז ואורי הרפז -->
+    <div class="ph duo-img" aria-hidden="true"></div>
+    <div class="duo-text">
+      <h2 class="head">הצמד</h2>
+      <p>אורי הרפז, וירטואוז הגיטרה ומאבני היסוד של הצמד במשך עשרות שנים, וקובי פז ממשיכים להביא אל הבמה את מיטב שירי הפרברים, ברוח הביצועים המקוריים, בהרמוניות הקוליות ובעיבודי הגיטרות שהפכו לסימן ההיכר של ההרכב.</p>
+      <p>במופע משולבות קלאסיקות ישראליות משיריהם של גדולי היוצרים בישראל, לצד פנינים מן המוזיקה הברזילאית והדרום־אמריקאית בגרסאותיהן העבריות, שהפכו לחלק בלתי נפרד מעולמם המוזיקלי של הפרברים.</p>
+      <div class="members">
+        <div><div class="head m-name">אורי הרפז</div><div class="m-role">רקינטו ושירה</div></div>
+        <div><div class="head m-name">קובי פז</div><div class="m-role">גיטרה ושירה</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap gigs-row">
+    <div class="gigs">
+      <h2 class="head">הופעות קרובות</h2>
+      <ul class="gig-list">
+        {gigs.map((g) => (
+          <li class="gig">
+            <span dir="ltr" class="head gig-date">{g.date}</span>
+            <span class="gig-place">{g.place}</span>
+            <a href={g.url} target="_blank" rel="noopener" class="gig-link">כרטיסים<span class="visually-hidden"> – {g.place}, {g.date}</span> ←</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div id="booking" class="booking">
+      <!-- תמונה: הפרברים בהופעה חיה -->
+      <div class="ph booking-img" aria-hidden="true"></div>
+      <div class="booking-body">
+        <h2 class="head">להזמנת הופעה של הפרברים</h2>
+        <p>לערבי זמר, אירועי קהילה, מתנ״סים ואירועים פרטיים.</p>
+        <div class="agent">
+          <div class="agent-label">הפקה והזמנות</div>
+          <div class="head agent-name">קום הפקות</div>
+          <div class="agent-links">
+            <a href={`tel:${booking.phone}`}>טלפון: <span dir="ltr">{booking.phoneLabel}</span></a>
+            <a href={`mailto:${booking.email}`}>מייל: <span dir="ltr">{booking.email}</span></a>
+            <a href={facebook} target="_blank" rel="noopener">הפרברים בפייסבוק ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" class="on-dark">
+    <div class="wrap videos">
+      <h2 class="head">מהבמה</h2>
+
+      <div class="featured">
+        <YouTube id={featured.id} title={featured.title} class="featured-video" />
+        <div class="featured-text">
+          <div class="featured-label">החדש ביותר</div>
+          <div class="head featured-title">{featured.title}</div>
+          <div class="featured-where">{featured.where}</div>
+        </div>
+      </div>
+
+      <div role="group" aria-label="סינון לפי הופעה" class="filters">
+        {groups.map((g, i) => (
+          <button type="button" data-g={g} aria-pressed={i === 0 ? 'true' : 'false'}>{g}</button>
+        ))}
+      </div>
+
+      <ul class="vgrid">
+        {videos.map((v, i) => (
+          <li data-g={v.g} data-featured={i === 0 ? '' : undefined} hidden={i === 0}>
+            <a href={yt(v.id)} target="_blank" rel="noopener" class="vcard">
+              <span class="vthumb">
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+                <span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="currentColor"></path></svg></span>
+              </span>
+              <span class="head vtitle" lang={v.lang} dir={v.lang ? 'ltr' : undefined}>{v.title}</span>
+              <span class="vwhere">{v.where}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" links={[{ label: 'הפרברים בפייסבוק', href: facebook }]} />
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { padding-block: 24px 40px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 560px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(80px, 14vw, 200px); line-height: .88; letter-spacing: -2px; }
+  .hero-sub { margin-top: 14px; font-size: clamp(26px, 3vw, 34px); line-height: 1.1; }
+  .hero-side { flex: 1 1 380px; padding-bottom: 8px; }
+  .hero-side p { margin: 0; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.6; }
+  .hero-side .btns { margin-top: 24px; }
+
+  .ribbon { overflow: hidden; }
+  .ribbon-track { display: flex; width: max-content; animation: prv-run 200s linear infinite; }
+  .ribbon-track:hover { animation-play-state: paused; }
+  @keyframes prv-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
+  .ribbon-img { height: 300px; width: calc(var(--w) * 1px); margin-left: 12px; flex: 0 0 auto; }
+  @media (max-width: 640px) { .ribbon-img { height: 200px; width: calc(var(--w) * 2px / 3); } }
+
+  .duo { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; }
+  .duo-img { flex: 0 1 460px; min-width: 0; width: 100%; max-width: 460px; aspect-ratio: 1 / 1; }
+  .duo-text { flex: 1 1 460px; min-width: 0; }
+  .duo h2, .gigs h2 { margin: 0 0 20px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .duo-text p { margin: 0; font-size: clamp(18px, 1.8vw, 20px); line-height: 1.7; color: #2b2b2b; }
+  .duo-text p + p { margin-top: 16px; }
+  .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 32px; margin-top: 32px; }
+  .members > div { border-top: 4px solid var(--ink); padding-top: 12px; }
+  .m-name { font-size: 30px; }
+  .m-role { font-size: 16px; color: var(--muted); margin-top: 2px; }
+
+  .gigs-row { padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .gigs { flex: 1 1 560px; min-width: 0; }
+  .gigs h2 { margin-bottom: 16px; }
+  .gig-list { list-style: none; margin: 0; padding: 0; }
+  .gig { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 18px 0; border-bottom: 2px solid var(--ink); }
+  .gig-date { font-size: 26px; width: 120px; text-align: right; }
+  .gig-place { flex: 1 1 220px; font-size: 18px; }
+  .gig-link { font-weight: 700; font-size: 15px; }
+
+  .booking { flex: 1 1 400px; min-width: 0; background: var(--accent); color: #fff; display: flex; flex-direction: column; }
+  .booking-img { width: 100%; aspect-ratio: 3 / 2; }
+  .booking-body { padding: 28px 28px 32px; }
+  @media (max-width: 640px) { .booking-body { padding: 24px 20px 28px; } }
+  .booking h2 { margin: 0; font-size: clamp(32px, 3.5vw, 40px); line-height: 1.05; }
+  .booking p { margin: 10px 0 20px; font-size: 17px; line-height: 1.5; }
+  .agent { border-top: 2px solid #fff; padding-top: 14px; }
+  .agent-label { font-size: 15px; font-weight: 700; }
+  .agent-name { font-size: 30px; line-height: 1.1; margin-top: 2px; }
+  .agent-links { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 18px; font-weight: 700; }
+  .agent-links a { color: #fff; overflow-wrap: anywhere; }
+  .agent-links a:hover { text-decoration: underline; }
+
+  .videos { padding-block: 80px; }
+  .videos h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .featured { display: flex; flex-wrap: wrap; margin-top: 36px; background: var(--accent); color: #fff; }
+  :global(.featured-video) { flex: 1 1 600px; min-width: 0; }
+  .featured-text { flex: 1 1 320px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  @media (max-width: 640px) { .featured-text { padding: 24px 20px; } }
+  .featured-label { font-size: 15px; font-weight: 700; }
+  .featured-title { font-size: clamp(36px, 4.5vw, 52px); line-height: 1; }
+  .featured-where { font-size: 17px; line-height: 1.5; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
+  .filters button {
+    font-size: 15px; font-weight: 700; padding: 10px 18px; min-height: 44px; border: 2px solid var(--bg);
+    background: transparent; color: var(--bg); cursor: pointer;
+  }
+  .filters button:hover { background: rgba(255,255,255,.12); }
+  .filters button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+
+  .vgrid {
+    list-style: none; margin: 32px 0 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 28px;
+  }
+  .vgrid li[hidden] { display: none; }
+  .vcard { display: flex; flex-direction: column; gap: 10px; color: var(--bg); }
+  .vcard:hover { color: var(--bg); }
+  .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #262626; overflow: hidden; }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vplay {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--bg); background: rgba(17,17,17,.45);
+    display: flex; align-items: center; justify-content: center; color: var(--bg); transition: background .15s;
+  }
+  .vcard:hover .vplay { background: var(--accent); border-color: var(--accent); }
+  .vtitle { font-size: 28px; line-height: 1.1; }
+  .vcard:hover .vtitle { text-decoration: underline; text-decoration-thickness: 2px; }
+  .vwhere { font-size: 15px; line-height: 1.5; color: var(--on-dark-muted); }
+</style>
+
+<script>
+  // סינון הסרטונים לפי הופעה. "הכל" מציג את כולם חוץ מהסרטון המוצג למעלה.
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const items = [...document.querySelectorAll<HTMLLIElement>('.vgrid li')];
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const g = b.dataset.g!;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((li) => {
+        li.hidden = g === 'הכל' ? li.hasAttribute('data-featured') : li.dataset.g !== g;
+      });
+    }),
+  );
+</script>

@@ -1,0 +1,31 @@
+---
+// באנר תמונות רץ (כמו בעיצובים של מקווה / אחד משלנו).
+// בינתיים כל תמונה היא מקום שמור (ph) – ראו IMAGES-TODO.md.
+interface Props {
+  count: number;      // כמה תמונות בבאנר
+  seconds?: number;   // משך סיבוב מלא
+  label: string;      // aria-label של האזור
+}
+const { count, seconds = 90, label } = Astro.props;
+const items = Array.from({ length: count * 2 }, (_, i) => i);
+---
+<section aria-label={label} class="ribbon">
+  <div class="track" style={`--dur:${seconds}s`}>
+    <!-- תמונות: סצנות מתוך ההצגה בבית צבי (ראו IMAGES-TODO.md) -->
+    {items.map(() => (
+      <div class="ph ph-dark shot" aria-hidden="true"></div>
+    ))}
+  </div>
+  <div class="wrap note"><slot /></div>
+</section>
+
+<style>
+  .ribbon { background: var(--ink); padding: 20px 0 14px; overflow: hidden; }
+  .track { display: flex; width: max-content; animation: ribbon-run var(--dur) linear infinite; }
+  .track:hover { animation-play-state: paused; }
+  @keyframes ribbon-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+  .shot { height: 360px; width: 541px; margin-left: 16px; flex: 0 0 auto; }
+  @media (max-width: 640px) { .shot { height: 220px; width: 331px; } }
+  .note { padding-top: 12px; font-size: 14px; color: var(--on-dark-muted); }
+</style>

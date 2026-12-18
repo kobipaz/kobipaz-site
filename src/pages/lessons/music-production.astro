@@ -1,0 +1,156 @@
+---
+// סדרת הפקה מוזיקלית (סרטונים קצרים בקיובייס) – לפי design/MusicProductionSeries.dc.html
+import Layout from '../../layouts/Layout.astro';
+import CourseHero from '../../components/lessons/CourseHero.astro';
+import CourseFacts from '../../components/lessons/CourseFacts.astro';
+import CourseSyllabus from '../../components/lessons/CourseSyllabus.astro';
+import CoursePlayer, { type Lesson } from '../../components/lessons/CoursePlayer.astro';
+import CourseOutro from '../../components/lessons/CourseOutro.astro';
+import { url } from '../../data/routes';
+
+const playlist = 'PLfwcUB3zQE460ulloslbjpLoSlR0qkei1';
+
+const lessons: Lesson[] = [
+  { title: 'טמפו אוטומטי בקיובייס', step: 'טמפו', len: '0:49', id: 'XpiLg7Git1k',
+    desc: 'לוקחים שיר מוכר ומוצאים את הטמפו שלו באופן אוטומטי בקיובייס.',
+    tags: ['מציאת טמפו אוטומטית', 'שיר קיים', 'Tempo Track'] },
+  { title: 'טמפו ידני בקיובייס', step: 'טמפו', len: '0:59', id: 's3387WTmD-M',
+    desc: 'מוצאים את הטמפו של השיר באופן ידני – טכניקה שמתאימה לשירים שהוקלטו בהופעה חיה, למשל, או לקטעים מורכבים.',
+    tags: ['מיפוי טמפו ידני', 'הקלטות חיות', 'קטעים מורכבים'] },
+  { title: 'הקלטת מידי בקיובייס', step: 'מידי', len: '0:59', id: 'Btqom5_DNdI',
+    desc: 'מזהים תפקידים מוזיקליים בשיר, בוחרים כלים במידי ומקליטים אותם על גבי השיר המקורי – אחרי מיפוי הטמפו.',
+    tags: ['זיהוי תפקידים', 'בחירת כלים', 'הקלטת מידי'] },
+  { title: 'עריכת מידי בקיובייס', step: 'מידי', len: '0:47', id: 'IoJHK1F_MRw',
+    desc: 'טכניקות לעריכת תפקידי המידי שהוקלטו בסרטון הקודם.',
+    tags: ['עריכת מידי', 'תיקון תפקידים'] },
+  { title: 'תכנות תופים במידי', step: 'תופים', len: '0:57', id: '0ujsJwa4fX8',
+    desc: 'מתכנתים תפקיד תופים במידי בקיובייס, על גבי השיר הקיים.',
+    tags: ['תכנות תופים', 'מידי', 'על גבי שיר קיים'] },
+  { title: 'אקורדים בקיובייס', step: 'הרמוניה', len: '1:00', id: 'm5ywz_o_Ezo',
+    desc: 'מזהים אקורדים משמיעה ומתוך תפקיד מידי, ומזינים אותם בחלון הפרויקט של קיובייס.',
+    tags: ['זיהוי אקורדים משמיעה', 'אקורדים מתוך מידי', 'חלון הפרויקט'] },
+  { title: 'נגינת תפקיד בס במידי', step: 'בס', len: '0:58', id: 'p9Cayf6cV-w',
+    desc: 'איך ידע בתולדות המוזיקה ובתורת המוזיקה עוזר בהפקה: מזהים את תפקיד הבס ומנגנים אותו מחדש במידי.',
+    tags: ['תורת המוזיקה בהפקה', 'זיהוי תפקיד בס', 'נגינה במידי'] },
+  { title: 'שימוש באקפלה על פלייבק מידי', step: 'שירה ומיקס', len: '1:00', id: 'T8qFXLbE2N0',
+    desc: 'לוקחים את השירה (אקפלה) שחולצה מהשיר המקורי ומלבישים אותה על הפלייבק שנבנה בסדרה מכלים וירטואליים – ועובדים עם קומפרסור, איקולייזר וריוורב.',
+    tags: ['אקפלה', 'פלייבק במידי', 'קומפרסור · EQ · ריוורב'] },
+];
+
+const facts = [
+  { role: 'מרצה', name: 'קובי פז', me: true },
+  { role: 'היקף', name: '8 סרטונים · כ־7.5 דקות' },
+  { role: 'תוכנה', name: 'Cubase' },
+  { role: 'צפייה', name: 'חופשית ביוטיוב' },
+];
+
+const lanes = [
+  { name: 'טמפו', from: '01–02', color: '#9a968e', blocks: [1] },
+  { name: 'מידי – כלים', from: '03–04', color: '#4f86c6', blocks: [3, 2, 3, 2] },
+  { name: 'תופים', from: '05', color: '#d2502d', blocks: [2, 2, 2, 2, 2] },
+  { name: 'אקורדים', from: '06', color: '#c9a227', blocks: [1, 1, 1, 1, 1, 1, 1, 1] },
+  { name: 'בס', from: '07', color: '#5fa36b', blocks: [3, 3, 3] },
+  { name: 'שירה (אקפלה)', from: '08', color: '#b36bb3', blocks: [2, 3, 2] },
+  { name: 'מיקס – קומפרסור, EQ, ריוורב', from: '08', color: '#6b6860', blocks: [1] },
+];
+---
+<Layout title="סדרת הפקה מוזיקלית" active="lessons"
+  description="סדרת סרטונים קצרים של קובי פז: הפקה מוזיקלית בקיובייס – משיר מוכר לפלייבק שלם במידי: טמפו, מידי, תופים, אקורדים, בס ושירה.">
+
+  <CourseHero
+    crumb="סדרת הפקה מוזיקלית"
+    badge="סדרת סרטונים קצרים"
+    meta="8 סרטונים · כדקה כל אחד · צפייה חופשית ביוטיוב"
+    title="סדרת הפקה" accent="מוזיקלית" size={128}
+    en="Music Production Series – Cubase"
+    lede="משיר מוכר – לפלייבק שלם במידי"
+    text="בסדרה זו אני מדגים ומלמד טכניקות ליצירה והפקה מוזיקלית: לוקחים שיר קיים, ממפים את הטמפו, מקליטים ועורכים מידי, תופים, אקורדים ובס – ובסוף מלבישים עליו את השירה המקורית."
+    start="להתחיל בסרטון 1"
+    playlist={`https://www.youtube.com/playlist?list=${playlist}`}
+  />
+
+  <CourseFacts facts={facts} class="facts" />
+
+  <section class="wrap layers">
+    <div class="l-top">
+      <h2 class="head">פרויקט אחד, שכבה אחרי שכבה</h2>
+      <div class="l-hint">כל הסדרה עובדת על אותו שיר. כל סרטון מוסיף ערוץ לפרויקט – עד שיש פלייבק שלם עם השירה.</div>
+    </div>
+    <div class="project">
+      <div lang="en" dir="ltr" class="p-bar"><span>Project – Cubase</span><span>1 · 5 · 9 · 13 · 17 · 21 · 25 · 29</span></div>
+      {lanes.map((l) => (
+        <div class="lane" style={`--c:${l.color}`}>
+          <div class="lane-name">
+            <span class="ln">{l.name}</span>
+            <span class="lf">סרטון {l.from}</span>
+          </div>
+          <div class="lane-blocks" dir="ltr" aria-hidden="true">
+            {l.blocks.map((b) => <div style={`flex:${b} 1 0`}></div>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CourseSyllabus
+    title="תוכנית הסדרה"
+    hint="כל סרטון ממשיך מהקודם – מומלץ לצפות לפי הסדר."
+    items={lessons} min={280} minHeight={190} cta="לצפייה בסרטון ←" small
+  />
+
+  <CoursePlayer
+    title="הסרטונים"
+    hint={`${lessons.length} סרטונים קצרים (Shorts) · כדקה כל אחד`}
+    lessons={lessons} playlist={playlist} unit="סרטון" vertical
+    next={{ label: 'בסרטון הבא:', last: 'זה הסרטון האחרון בסדרה' }}
+  />
+
+  <CourseOutro
+    bio="קובי פז – מפיק מוזיקלי, מעבד ואיש סאונד, בעלים של אולפני גיטר ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון, שם הקים את אולפן ההקלטות. בסדרה הוא מראה איך ידע בתורת המוזיקה – זיהוי אקורדים ותפקידים משמיעה – הופך לכלי עבודה בהפקה."
+    ctaTitle="שיעור פרטי – אונליין או בסטודיו"
+    ctaText="סאונד והפקה, עיבוד ותזמור, תאוריה ותיווי מוזיקלי."
+  />
+
+  <section class="wrap more-courses">
+    <div class="more-box">
+      <div class="more-h">עוד קורסים באתר</div>
+      <div class="more-links">
+        <a href={url('cubaseNotation')}>קורס תיווי בקיובייס – 6 שיעורים ←</a>
+        <a href={url('studioOnePrime')}>קורס הפקה ב־Studio One Prime – 4 שיעורים ←</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  :global(.facts) { padding-bottom: 64px !important; }
+
+  .layers { padding-bottom: 80px; }
+  .l-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .l-top h2 { margin: 0; font-size: clamp(40px, 5.5vw, 64px); line-height: 1; }
+  .l-hint { font-size: 17px; color: var(--muted); max-width: 420px; }
+  .project { margin-top: 32px; background: #1c1c1c; border: 2px solid var(--ink); color: var(--bg); }
+  .p-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 16px; font-size: 13px; color: #9a968e; border-bottom: 1px solid #333; }
+  .lane { display: flex; align-items: stretch; border-bottom: 1px solid #2e2e2e; min-height: 56px; }
+  .lane:last-child { border-bottom: 0; }
+  .lane-name {
+    flex: 0 0 clamp(130px, 22vw, 230px); padding: 10px 16px; border-left: 4px solid var(--c); background: #242424;
+    display: flex; flex-direction: column; justify-content: center; min-width: 0;
+  }
+  .ln { font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .lf { font-size: 13px; color: var(--on-dark-muted); }
+  .lane-blocks { flex: 1; min-width: 0; display: flex; gap: 6px; align-items: center; padding: 10px 14px; }
+  .lane-blocks div { height: 32px; min-width: 0; background: var(--c); opacity: .9; }
+  @media (max-width: 640px) {
+    .lane-name { padding: 8px 10px; }
+    .ln { font-size: 14px; }
+    .lane-blocks { gap: 3px; padding: 8px; }
+  }
+
+  .more-courses { padding-top: 56px; }
+  .more-box { border-top: 2px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .more-h { font-size: 17px; font-weight: 700; }
+  .more-links { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+  .more-links a { font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; color: var(--ink); }
+  .more-links a:hover { color: var(--link); }
+</style>

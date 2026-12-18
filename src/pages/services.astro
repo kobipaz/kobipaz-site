@@ -1,0 +1,154 @@
+---
+// שירותים – לפי design/Services.dc.html
+// קישורי "לפרטים" (בעיצוב: href="#") מובילים לעמוד המתאים באתר, ואם אין כזה – לעמוד צור קשר.
+import Layout from '../layouts/Layout.astro';
+import { url } from '../data/routes';
+
+const groups = [
+  { num: '01', title: 'הפקה באולפן', items: [
+    { name: 'הפקה מוזיקלית לאלבום', desc: 'עיבוד, הקלטה, ניהול מוזיקלי ומיקס', href: url('guitarStudio') },
+    { name: 'מיקס ומאסטרינג', desc: 'כטכנאי מיקס ומאסטרינג – גם להקלטות שנעשו במקום אחר', href: url('guitarStudio') },
+    { name: 'בניית אולפנים', desc: 'אולפנים ביתיים, חדרי הקלטה ופודקאסט – תכנון, רכישת ציוד וחיווט', href: url('contact') },
+  ] },
+  { num: '02', title: 'הפקות במה', items: [
+    { name: 'עיבודים וניהול מוזיקלי למופע', desc: 'למי שמפיק מופע משלו – מהעיבודים, דרך החזרות ועד הבמה', href: url('stage') },
+    { name: 'עיבודים', desc: 'להרכב, לתזמורת (אינסטרומנטלי) ולמקהלה (קולי)', href: url('arrangements') },
+    { name: 'ניצוח', desc: 'חבורות זמר ומקהלות, תזמורות והרכבים קאמריים', href: url('conductor') },
+    { name: 'הדרכת הרכבים', desc: 'הרכבי נוער והרכבי בוגרים', href: url('coaching') },
+  ] },
+  { num: '03', title: 'הלחנה', items: [
+    { name: 'מוזיקה לסרט', desc: 'הלחנת מוזיקה מקורית ועיצוב פסקול', href: url('filmTv') },
+    { name: 'מוזיקה להצגה', desc: 'הלחנה לתאטרון', href: url('sitemap', 'studio') },
+  ] },
+];
+
+const software = [
+  { name: 'Cubase', kind: 'הקלטה, עריכה והפקה' },
+  { name: 'Pro Tools', kind: 'הקלטה, עריכה והפקה' },
+  { name: 'Fender Studio', kind: 'הקלטה, עריכה והפקה' },
+  { name: 'LUNA', kind: 'הקלטה, עריכה והפקה' },
+  { name: 'Dorico', kind: 'תיווי' },
+  { name: 'MuseScore', kind: 'תיווי' },
+];
+
+const courses = [
+  { name: 'תיווי ב-Dorico', href: url('dorico') },
+  { name: 'Cubase', href: url('contact') },
+  { name: 'מיקס', href: url('contact') },
+  { name: 'עריכה דיגיטלית', href: url('contact') },
+  { name: 'הפקת שיר באולפן', href: url('contact') },
+  { name: 'הפקה והקלטת גיטרות לגיטריסטים', href: url('contact') },
+  { name: 'פודקאסט', href: url('contact') },
+];
+---
+<Layout title="שירותים" active="more"
+  description="השירותים של קובי פז: הפקה באולפן, מיקס ומאסטרינג, עיבודים, ניצוח, הדרכת הרכבים, הלחנה לסרט ולהצגה, לימוד תוכנה, שיעורים וקורסים.">
+
+  <section class="wrap intro">
+    <h1 class="head">שירותים</h1>
+    <p>כל מה שאפשר להזמין ממני – לפי תחום. בכל שירות: לפרטים וליצירת קשר.</p>
+  </section>
+
+  {groups.map((g) => (
+    <section class="wrap group">
+      <div class="g-head"><span class="num">{g.num}</span><h2 class="head">{g.title}</h2></div>
+      <div class="g-grid">
+        {g.items.map((s) => (
+          <a href={s.href} class="svc">
+            <span>
+              <span class="svc-name">{s.name}</span>
+              <span class="svc-desc">{s.desc}</span>
+            </span>
+            <span class="more">לפרטים ←</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap group">
+    <div class="g-head"><span class="num">04</span><h2 class="head">לימוד תוכנה</h2></div>
+    <p class="g-lead">שיעורים פרטיים באולפן או אונליין, בתוכנות האלה:</p>
+    <div class="sw-list">
+      {software.map((sw) => (
+        <div class="sw">
+          <span class="head sw-name" lang="en" dir="ltr">{sw.name}</span>
+          <span class="sw-kind">{sw.kind}</span>
+        </div>
+      ))}
+    </div>
+    <a href={url('contact')} class="sw-cta">לתיאום שיעור ←</a>
+  </section>
+
+  <section class="wrap group courses">
+    <div class="g-head"><span class="num">05</span><h2 class="head">שיעורים וקורסים</h2></div>
+    <p class="g-lead">שיעור פרטי באולפן או אונליין – הפקה מוזיקלית, תיווי, עריכה ומיקס. וקורסים בהתאמה אישית:</p>
+    <div class="c-grid">
+      {courses.map((c) => (
+        <div class="course">
+          <div class="head c-name">{c.name}</div>
+          <div class="c-meta">באולפן או אונליין</div>
+          <a href={c.href} class="c-link">לפרטים וליצירת קשר ←</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap studio">
+    <a href={url('guitarStudio')} class="studio-card">
+      <span>
+        <span class="studio-eyebrow">06 · עבודות אולפן</span>
+        <span class="head studio-title"><span lang="en" dir="ltr">Guitar Studios</span> · אולפני גיטר</span>
+        <span class="studio-list">הקלטה · הקלטה עם נגינה · סינגל + קליפ אולפן · פלייבק · עריכת סאונד · עריכת וידאו · מיקס ומאסטרינג · עיצוב גרפי · שיר במתנה · קליפ במתנה</span>
+      </span>
+      <span class="studio-btn">לאתר האולפן ←</span>
+    </a>
+  </section>
+</Layout>
+
+<style>
+  .intro { padding-block: 40px 48px; border-bottom: 4px solid var(--ink); }
+  .intro h1 { margin: 0 0 16px; font-size: clamp(64px, 10vw, 120px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 760px; }
+
+  .group { padding-block: 56px 8px; }
+  .g-head { display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px; }
+  .num { font-size: 16px; font-weight: 700; color: var(--link); }
+  .g-head h2 { margin: 0; font-size: clamp(36px, 4.5vw, 48px); line-height: 1.15; }
+  .g-lead { margin: 0 0 20px; font-size: 18px; color: var(--muted); }
+
+  .g-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 48px; }
+  .svc { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
+  .svc:hover { color: var(--ink); }
+  .svc:hover .svc-name { color: var(--link); }
+  .svc-name { display: block; font-size: 22px; font-weight: 700; }
+  .svc-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .more { font-size: 15px; font-weight: 700; color: var(--link); white-space: nowrap; }
+
+  .sw-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sw { border: 2px solid var(--ink); padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; min-width: 150px; }
+  .sw-name { font-size: 24px; text-align: right; }
+  .sw-kind { font-size: 14px; color: var(--muted); }
+  .sw-cta { display: inline-block; margin-top: 20px; font-size: 16px; font-weight: 700; }
+
+  .courses { padding-bottom: 24px; }
+  .courses .g-lead { margin-bottom: 24px; }
+  .c-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+  .course { border: 2px solid var(--ink); padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #f7f5f0; }
+  .c-name { font-size: 24px; line-height: 1.15; }
+  .c-meta { font-size: 15px; color: var(--muted); }
+  .c-link { margin-top: auto; font-size: 15px; font-weight: 700; }
+
+  .studio { padding-block: 56px 80px; }
+  .studio-card {
+    display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: center;
+    background: var(--ink); color: var(--bg); padding: clamp(28px, 4vw, 48px);
+  }
+  .studio-card:hover { color: var(--bg); }
+  .studio-card > span:first-child { flex: 1 1 420px; min-width: 0; }
+  .studio-eyebrow { display: block; font-size: 15px; font-weight: 700; color: #f0a58c; }
+  .studio-title { display: block; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.05; margin: 8px 0; }
+  .studio-list { display: block; font-size: 18px; color: var(--on-dark-soft); }
+  .studio-btn { background: var(--accent); color: #fff; padding: 16px 28px; font-weight: 700; font-size: 17px; }
+  .studio-card:hover .studio-btn { background: var(--link); }
+</style>

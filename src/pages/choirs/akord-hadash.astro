@@ -1,0 +1,617 @@
+---
+// חבורת הזמר "אקורד חדש" – לפי design/AkordHadash.dc.html (תת־אתר עם כותרת משלו)
+// בגרסה הזו: שני הטפסים (הזמנת הופעה, הצטרפות לחבורה) מוסתרים, ובמקומם טלפון ומייל.
+// לוח ההופעות: אין עדיין הופעות אמיתיות, לכן בשתי הלשוניות מוצג מצב ריק.
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import YouTube from '../../components/YouTube.astro';
+import AkordHeader from '../../components/akord-hadash/Header.astro';
+import { url } from '../../data/routes';
+
+const contact = {
+  phone: '+972503780380',
+  phoneLabel: '050-3780380',
+  email: 'accordhadash.choir@gmail.com',
+};
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45rOzUxzFPk3FN6FBVBiOyT';
+
+// הצילומים לרצועה הנעה (גובה 300px, רוחב לפי העיצוב)
+const shots = [
+  { w: 532, alt: 'החבורה על במה מוארת באורות כחולים, בשחור ולבן' },
+  { w: 650, alt: 'החבורה בחולצות שחורות מופיעה ברחבה פתוחה, וקובי פז בקלידים' },
+  { w: 444, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ, קובי פז כורע במרכז' },
+  { w: 533, alt: 'החבורה על במת מועדון, ופסנתר בקדמת הבמה' },
+  { w: 533, alt: 'החבורה בחולצות לבנות מופיעה ברחבה פתוחה מול מיקרופונים' },
+  { w: 650, alt: 'החבורה על במה עם שלט שבת תרבות, וקובי פז בקלידים' },
+  { w: 533, alt: 'קובי פז מדבר אל הקהל מול החבורה באולם' },
+  { w: 533, alt: 'החבורה בשחור ואדום בצילום קבוצתי בערב' },
+  { w: 644, alt: 'החבורה מופיעה ברחבה פתוחה בשעת בין ערביים' },
+  { w: 533, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ' },
+  { w: 533, alt: 'מפגש חגיגי של החבורה סביב שולחן, עם זרי פרחים על הראש' },
+];
+
+const gfCredits = [
+  { role: 'ביצוע', name: 'חבורת הזמר ״אקורד חדש״ בניצוחו של קובי פז' },
+  { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', me: true },
+  { role: 'מילים ולחן', name: 'פרנק מילר, ריצ׳רד דהר, טרי גילקיסון' },
+  { role: 'ביצוע מקורי', name: 'ארבעת האחים' },
+  { role: 'גרסה עברית', name: 'נחשון רודיטי' },
+  { role: 'בימוי', name: 'מ.ר. הפקות' },
+  { role: 'צילום וקולור קורקשן', name: 'רז בירגר' },
+  { role: 'עריכה', name: 'קובי פז (אולפני גיטר)' },
+  { role: 'הוקלט ב', name: 'אולפני מצלול ואולפני גיטר' },
+  { role: 'טכנאי הקלטה', name: 'עופר פרוינד, קובי פז' },
+  { role: 'עריכה ומיקס', name: 'קובי פז' },
+  { role: 'מאסטרינג', name: 'עופר פרוינד' },
+  { role: 'עיצוב גרפי', name: 'אולפני גיטר' },
+];
+
+const G = { reh: 'מתוך חזרות', st: 'הופעה בשבת תרבות', ks: 'קבלת שבת עירונית', live: 'קטעים מהופעות' } as const;
+type GroupKey = keyof typeof G;
+const videos: { g: GroupKey; title: string; note: string; time: string; id: string }[] = [
+  { g: 'reh', title: 'זאת שמעל לכל המצופה', note: 'מילים ולחן: דני סנדרסון', time: '2:23', id: 'NmSezw6JTKA' },
+  { g: 'reh', title: 'מי האיש', note: 'מתוך חזרה של החבורה', time: '2:08', id: 'kZnlUUK5PI8' },
+  { g: 'st', title: 'רוח סתיו', note: 'מילים: יחיאל מוהר · לחן: יוחנן זראי', time: '2:41', id: 'c1PRcwXQ5N4' },
+  { g: 'st', title: 'אנחנו לא צריכים', note: 'מילים: אבי קורן · לחן: שמואל אימברמן', time: '2:47', id: 'IDOxQlrEaq4' },
+  { g: 'st', title: 'נתתי לה חיי', note: 'במקור: להקת כוורת', time: '2:46', id: 'iVbUD3Kx6Xs' },
+  { g: 'st', title: 'ערב עירוני', note: 'מילים: נתן אלתרמן · לחן: יוני רכטר', time: '3:18', id: 'bjTnz7EFnnI' },
+  { g: 'ks', title: 'אדון עולם', note: 'קבלת שבת עירונית', time: '1:37', id: 'efzfAb-T9DI' },
+  { g: 'ks', title: 'מחרוזת חסידית', note: 'קבלת שבת עירונית', time: '1:12', id: '7zTuSDnx6_c' },
+  { g: 'ks', title: 'צ׳יריבים ציריבום', note: 'קבלת שבת עירונית', time: '1:45', id: 'tekZX7f3iQg' },
+  { g: 'ks', title: 'מחרוזת אביהו מדינה', note: 'קבלת שבת עירונית', time: '2:26', id: 'Bi79wJrxKuE' },
+  { g: 'live', title: 'פעם היו שם פרחים', note: 'שירם של ראלף לויתן ותלמה אליגון רוז · באירוע ״סובב ים המלח״ של איגוד המקהלות, חבורות הזמר והמנצחים, 2026', time: '3:27', id: 'AW0rfnVjEc4' },
+  { g: 'live', title: 'הטנגו של נפלי', note: 'נוסח עברי: חמוטל בן זאב', time: '3:07', id: 'cHAbxMr4Ud0' },
+];
+const filters: { id: 'all' | GroupKey; label: string }[] = [
+  { id: 'all', label: 'הכול' },
+  { id: 'reh', label: 'חזרות' },
+  { id: 'st', label: 'שבת תרבות' },
+  { id: 'ks', label: 'קבלת שבת עירונית' },
+  { id: 'live', label: 'הופעות' },
+];
+const countOf = (id: string) => (id === 'all' ? videos.length : videos.filter((v) => v.g === id).length);
+const first = videos[0];
+
+const collabs = [
+  { when: 'קבוע', title: 'כנסי המקהלות וחבורות הזמר של מיל״ה', text: 'החבורה משתתפת באופן קבוע בכנסים של מיל״ה – המרכז הישראלי למקהלות ולחבורות זמר.' },
+  {
+    when: 'פברואר 2025 · יהוד', title: 'כנס חבורות זמר ביהוד', text: 'ערב משותף של חבורות ומקהלות, ו״אקורד חדש״ שרה בו לצידן:',
+    with: [
+      { name: 'מקהלת אלונים מפרדס חנה ו״מראש ההר״ מהשומרון', cond: 'מנצח יוסי קירש' },
+      { name: 'אטיוד מיהוד', cond: 'מנצח יאיר שדה' },
+      { name: 'אנסמבל הנשים ״הרמוניה״ מהוד השרון', cond: 'מנצח רון גנג' },
+      { name: 'מקהלת הספניולים מחולון', cond: 'מנצחת גילה חסיד' },
+    ],
+  },
+  { when: '2026 · ים המלח', title: 'סובב ים המלח', text: 'החבורה הופיעה באירוע של איגוד המקהלות, חבורות הזמר והמנצחים הישראלי.', video: 'https://www.youtube.com/watch?v=AW0rfnVjEc4', videoLabel: 'פעם היו שם פרחים – מהאירוע' },
+];
+
+const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z';
+---
+<Layout title="חבורת הזמר אקורד חדש" active="more"
+  description="חבורת הזמר ״אקורד חדש״ מיהוד מונוסון חוגגת 20 שנה, בניצוחו ובניהולו המוזיקלי של קובי פז: הקליפ ״שדות ירוקים״, סרטונים מהחזרות ומההופעות, הזמנת הופעה והצטרפות לחבורה.">
+
+  <AkordHeader slot="header" />
+
+  <section class="wrap hero">
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">חבורת זמר · יהוד מונוסון והסביבה</div>
+        <h1 class="head"><span class="blue">אקורד</span> <span class="accent">חדש</span></h1>
+        <div class="head hero-sub">בניצוחו וניהולו המוזיקלי של קובי פז</div>
+        <div class="facts">
+          <div><div class="head fact-big">20</div><div class="fact-s">שנה של שירה משותפת</div></div>
+          <div><div class="head fact-big">שני</div><div class="fact-s">חזרה שבועית, בערב</div></div>
+          <div><div class="head fact-big">יהוד</div><div class="fact-s">מונוסון והסביבה</div></div>
+        </div>
+        <div class="btns">
+          <a href="#join" class="btn btn-dark">להצטרפות לחבורה</a>
+          <a href="#booking" class="btn btn-outline">להזמנת הופעה</a>
+          <a href="#greenfields" class="btn btn-outline">▶ הקליפ ״שדות ירוקים״</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <!-- תמונה: צילום קבוצתי בערב, קובי בקלידים -->
+        <div class="ph hero-img" aria-hidden="true"></div>
+        <div class="badge" aria-hidden="true">
+          <span>חוגגים</span><span class="head">20</span><span>שנה</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="תמונות מהחבורה" class="ribbon">
+    <!-- 11 תמונות מהחבורה (התיאור של כל אחת ב-alt שבמערך shots) -->
+    <div class="ribbon-track">
+      {[...shots, ...shots].map((p) => (
+        <div class="ph ribbon-img" style={`--w:${p.w}`} aria-hidden="true"></div>
+      ))}
+    </div>
+  </section>
+
+  <section id="meet" class="wrap meet">
+    <div class="sec-head">
+      <h2 class="head">הכירו את החבורה</h2>
+      <div class="sec-hint">3:12 · יוטיוב</div>
+    </div>
+    <YouTube id="L5KpeCAJfkQ" title="חבורת הזמר – אקורד חדש" playSize={112} class="ah-video">
+      <div class="cap cap-blue" aria-hidden="true"><span class="head">חבורת הזמר – אקורד חדש</span></div>
+    </YouTube>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="about-text">
+      <h2 class="head">על החבורה</h2>
+      <p>חבורת הזמר ״אקורד חדש״ מיהוד מונוסון חוגגת 20 שנה של שירה משותפת. החבורה נפגשת לחזרה שבועית בימי שני בערב, ומופיעה במגוון הופעות ברחבי הארץ.</p>
+      <p>המנצח והמנהל המוזיקלי של החבורה הוא קובי פז, מלחין ומעבד, וחצי מצמד <a href={url('haparvarim')}>הפרברים</a>. את העיבודים לחבורה הוא כותב בעצמו.</p>
+    </div>
+    <div class="conductor">
+      <div class="conductor-label">ניצוח, עיבודים וניהול מוזיקלי</div>
+      <div class="head conductor-name">קובי פז</div>
+      <div class="conductor-s">מלחין, מעבד וחצי מצמד הפרברים</div>
+      <a href={url('about')} class="conductor-more">עוד על קובי ←</a>
+    </div>
+  </section>
+
+  <section id="greenfields" class="on-dark">
+    <div class="wrap gf">
+      <div class="gf-eyebrow">קליפ מקורי של החבורה</div>
+      <h2 class="head">שדות ירוקים</h2>
+      <div class="gf-sub"><span dir="ltr" lang="en">Greenfields</span> · גרסה עברית: נחשון רודיטי</div>
+
+      <YouTube id="itNuBn-Px0Y" title="שדות ירוקים – חבורת הזמר אקורד חדש" playSize={112} class="ah-video gf-video">
+        <div class="cap cap-dark" aria-hidden="true"><span class="head">שדות ירוקים – חבורת הזמר אקורד חדש</span><span class="cap-time">3:45</span></div>
+      </YouTube>
+
+      <div class="gf-row">
+        <div class="gf-text">
+          <p>השיר ״שדות ירוקים״, או בשפת המקור <span dir="ltr" lang="en">״Greenfields״</span>, נכתב על ידי פרנק מילר, ריצ׳רד דהר וטרי גילקיסון בשנת 1960, והוקלט על ידי להקת ״ארבעת האחים״ <span dir="ltr" lang="en">(The Brothers Four)</span>.</p>
+          <p>לאחר פרוץ מלחמת ״חרבות ברזל״ כתב הפזמונאי נחשון רודיטי גרסה עברית לשיר, התואמת את מאורעות השבעה באוקטובר ואת אשר התרחש במדינת ישראל.</p>
+          <p>חבורת הזמר ״אקורד חדש״, בניהולו המוזיקלי ובניצוחו של המלחין והמעבד קובי פז, הקליטה את השיר, וכעת הוא יוצא באופן רשמי לאוויר העולם כקליפ.</p>
+          <p class="gf-legal">גרסה זו מאושרת באופן חוקי על ידי בעלי הזכויות הרשמיים מטעם היוצרים, והזכויות שמורות ליוצרים ולאקו״ם. אין לעשות שימוש בקליפ זה או בחלקים ממנו (וגם לא בהקלטה) ללא אישור כתוב מבעל המאסטר – אולפני גיטר.</p>
+        </div>
+        <dl class="gf-credits">
+          {gfCredits.map((c) => (
+            <div>
+              <dt>{c.role}</dt>
+              <dd class:list={{ me: c.me }}>{c.name}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos" class="wrap videos">
+    <div class="videos-head">
+      <div>
+        <h2 class="head">מהחזרות ומההופעות</h2>
+        <div class="sec-hint"><span data-count>{videos.length}</span> סרטונים · בחרו קטע מהרשימה</div>
+      </div>
+      <div role="group" aria-label="סינון לפי סוג" class="vfilters">
+        {filters.map((f, i) => (
+          <button type="button" data-f={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label} <span class="fn">{countOf(f.id)}</span></button>
+        ))}
+      </div>
+    </div>
+
+    <div class="vrow" data-videos={JSON.stringify(videos.map((v) => ({ ...v, group: G[v.g] })))}>
+      <ol aria-label="רשימת הסרטונים" class="vlist">
+        {videos.map((v, i) => (
+          <li data-g={v.g}>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="head vn">{i + 1}</span>
+              <span class="vt"><span class="vtitle">{v.title}</span><span class="vgroup">{G[v.g]}</span></span>
+              <span class="vtime">{v.time}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="vplayer">
+        <YouTube id={first.id} title={first.title}>
+          <span class="vbadge" data-now-group aria-hidden="true">{G[first.g]}</span>
+        </YouTube>
+        <div class="now">
+          <div class="now-text" aria-live="polite">
+            <div class="now-n">קטע <span data-now-n>1</span> מתוך <span data-count>{videos.length}</span></div>
+            <div class="head now-title" data-now-title>{first.title}</div>
+            <div class="now-note" data-now-note>{first.note}</div>
+          </div>
+          <div class="arrows">
+            <button type="button" data-step="-1" aria-label="הקטע הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+            <button type="button" data-step="1" aria-label="הקטע הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+          </div>
+        </div>
+        <a href={playlist} target="_blank" rel="noopener" class="playlist-link">לפלייליסט המלא ביוטיוב ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="collab" class="collab">
+    <div class="wrap collab-inner">
+      <div class="collab-head">
+        <h2 class="head">שיתופי פעולה</h2>
+        <p>החבורה משתתפת באופן קבוע בכנסי המקהלות וחבורות הזמר של עמותת מיל״ה, ושרה לצד מקהלות וחבורות מכל הארץ.</p>
+      </div>
+      <div class="collab-grid">
+        {collabs.map((c) => (
+          <div class="collab-card">
+            <div class="c-when">{c.when}</div>
+            <h3 class="head c-title">{c.title}</h3>
+            <p>{c.text}</p>
+            {c.with && (
+              <ul class="c-with">
+                {c.with.map((w) => <li><strong>{w.name}</strong> <span>· {w.cond}</span></li>)}
+              </ul>
+            )}
+            {c.video && <a href={c.video} target="_blank" rel="noopener" class="c-video">▶ {c.videoLabel}</a>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="gigs" class="wrap gigs">
+    <div class="gigs-head">
+      <h2 class="head">לוח הופעות</h2>
+      <div role="tablist" aria-label="סינון הופעות" class="tabs">
+        <button type="button" role="tab" id="tab-next" aria-controls="panel-next" aria-selected="true">הופעות קרובות</button>
+        <button type="button" role="tab" id="tab-past" aria-controls="panel-past" aria-selected="false" tabindex="-1">הופעות שהיו</button>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0" class="no-gigs">
+      <div class="no-gigs-text">
+        <div class="head">כרגע אין הופעות פתוחות לקהל</div>
+        <p>רוצים שהחבורה תשיר אצלכם? התקשרו או כתבו לנו, ונשמח לתאם.</p>
+      </div>
+      <a href="#booking" class="btn btn-blue">להזמנת הופעה</a>
+    </div>
+    <div role="tabpanel" id="panel-past" aria-labelledby="tab-past" tabindex="0" class="no-gigs" hidden>
+      <div class="no-gigs-text">
+        <div class="head">רגעים מהופעות שהיו</div>
+        <p>קטעים מהופעות קודמות של החבורה מחכים לכם בסרטונים.</p>
+      </div>
+      <a href="#videos" class="btn btn-blue">לסרטונים</a>
+    </div>
+  </section>
+
+  <section id="booking" class="on-dark">
+    <div class="wrap split">
+      <div class="split-text">
+        <h2 class="head">להזמנת הופעה</h2>
+        <p>החבורה מופיעה ברחבי הארץ באירועים, בפסטיבלים ובטקסים. דברו איתנו ישירות, בטלפון או במייל.</p>
+      </div>
+      <div class="box">
+        <div class="head box-title">בירור פרטים והזמנה</div>
+        <p class="box-hint">ספרו לנו על האירוע: סוג האירוע, התאריך המבוקש והמקום.</p>
+        <a href={`tel:${contact.phone}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={phoneIcon}></path></svg></span>
+          <span><span class="c-label">טלפון להזמנות: חגי</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
+        </a>
+        <a href={`mailto:${contact.email}?subject=${encodeURIComponent('הזמנת הופעה של אקורד חדש')}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
+          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="join-eyebrow">קול קורא</div>
+        <h2 class="head">להצטרף לחבורת הזמר</h2>
+        <p class="join-lead">תושבי יהוד מונוסון והסביבה – אם אתם יודעים ואוהבים לשיר, הצטרפו אלינו.</p>
+        <p>חבורת הזמר ״אקורד חדש״ חוגגת 20 שנה ומצרפת לשורותיה חברים חדשים. חזרה שבועית בימי שני בערב, ומגוון הופעות.</p>
+      </div>
+      <div class="box">
+        <div class="head box-title">רוצים לשיר איתנו?</div>
+        <p class="box-hint">התקשרו לחגי או כתבו לנו, וספרו קצת על עצמכם: איזה קול יש לכם (סופרן, אלט, טנור, בס – או שעוד לא בטוחים), והאם שרתם בעבר בחבורה.</p>
+        <a href={`tel:${contact.phone}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={phoneIcon}></path></svg></span>
+          <span><span class="c-label">לפרטים והצטרפות: חגי</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
+        </a>
+        <a href={`mailto:${contact.email}?subject=${encodeURIComponent('הצטרפות לאקורד חדש')}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
+          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('home')}>← חזרה לאתר של קובי פז</a>
+  </section>
+
+  <Footer slot="footer" links={[{ label: 'אקורד חדש ביוטיוב', href: playlist }]} />
+</Layout>
+
+<style>
+  :global(:root) { --ah-blue: #1f3c7a; --ah-yellow: #f4c430; --ah-soft: #d6dcea; }
+  .blue { color: var(--ah-blue); }
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-blue { background: var(--ah-blue); color: #fff; }
+  .btn-blue:hover { background: #16305f; color: #fff; }
+  .sec-hint { font-size: 16px; color: var(--muted); }
+
+  /* ראש העמוד */
+  .hero { padding-block: 40px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
+  .hero-main { flex: 1 1 520px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(72px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .hero-sub { margin-top: 18px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; }
+  .facts { margin-top: 22px; display: flex; flex-wrap: wrap; border-top: 4px solid var(--ink); }
+  .facts > div { flex: 1 1 140px; padding-top: 14px; }
+  .fact-big { font-size: 40px; line-height: 1; color: var(--ah-blue); }
+  .fact-s { font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+  .hero-main .btns { margin-top: 28px; }
+  .hero-media { flex: 1.3 1 560px; min-width: 0; position: relative; }
+  .hero-img { width: 100%; aspect-ratio: 2576 / 1450; }
+  .badge {
+    position: absolute; top: -22px; left: -18px; width: 132px; height: 132px; border-radius: 50%;
+    background: var(--ah-yellow); color: var(--ah-blue); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--bg);
+    font-size: 15px; font-weight: 700; line-height: 1;
+  }
+  .badge .head { font-size: 54px; line-height: 1; }
+  @media (max-width: 640px) {
+    .badge { top: -16px; left: -6px; width: 100px; height: 100px; font-size: 13px; }
+    .badge .head { font-size: 40px; }
+  }
+
+  /* רצועת תמונות */
+  .ribbon { background: var(--ah-blue); padding-block: 20px; overflow: hidden; }
+  .ribbon-track { display: flex; width: max-content; animation: ah-run 70s linear infinite; }
+  .ribbon-track:hover { animation-play-state: paused; }
+  @keyframes ah-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
+  .ribbon-img { height: 300px; width: calc(var(--w) * 1px); margin-left: 16px; flex: 0 0 auto; background: #2d4d8e; color: #9fb0d4; }
+  @media (max-width: 640px) { .ribbon-img { height: 200px; width: calc(var(--w) * 2px / 3); } }
+
+  /* סרטונים עם פס כיתוב */
+  .meet { padding-block: 72px 24px; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 24px; }
+  .sec-head h2, .about h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .cap {
+    position: absolute; bottom: 0; right: 0; left: 0; pointer-events: none; color: #fff;
+    padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline;
+  }
+  .cap .head { font-size: clamp(18px, 2.2vw, 26px); }
+  .cap-blue { background: var(--ah-blue); }
+  .cap-dark { background: var(--ink); }
+  .cap-time { font-size: 14px; color: var(--on-dark-muted); }
+  @media (max-width: 640px) { .cap { padding: 10px 14px; } }
+
+  /* על החבורה */
+  .about { padding-block: 64px 72px; display: flex; flex-wrap: wrap; gap: 32px 72px; }
+  .about-text { flex: 1 1 520px; min-width: 0; }
+  .about h2 { margin-bottom: 20px; }
+  .about-text p { margin: 0 0 18px; font-size: clamp(18px, 1.8vw, 20px); line-height: 1.7; color: #2b2b2b; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .conductor { flex: 1 1 360px; background: var(--ah-blue); color: #fff; padding: 28px 28px 24px; align-self: flex-start; }
+  .conductor-label { font-size: 15px; font-weight: 700; color: var(--ah-yellow); }
+  .conductor-name { font-size: 44px; line-height: 1.05; margin-top: 6px; }
+  .conductor-s { font-size: 17px; line-height: 1.6; color: var(--ah-soft); margin-top: 8px; }
+  .conductor-more { display: inline-block; margin-top: 18px; color: #fff; font-weight: 700; border-bottom: 2px solid var(--ah-yellow); padding-bottom: 2px; }
+  .conductor-more:hover { color: var(--ah-yellow); }
+
+  /* שדות ירוקים */
+  .gf { padding-block: 80px; }
+  .gf-eyebrow { font-size: 16px; font-weight: 700; color: var(--ah-yellow); }
+  .gf h2 { margin: 6px 0 0; font-size: clamp(56px, 8vw, 96px); line-height: .95; }
+  .gf-sub { margin-top: 10px; font-size: clamp(17px, 1.8vw, 20px); color: var(--on-dark-soft); }
+  :global(.gf-video) { margin-top: 32px; }
+  .gf-row { display: flex; flex-wrap: wrap; gap: 40px 72px; margin-top: 48px; }
+  .gf-text { flex: 1 1 520px; min-width: 0; }
+  .gf-text p { margin: 0 0 18px; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.7; color: #e4e1d9; }
+  .gf-text .gf-legal { margin: 0; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); border-top: 1px solid #3a3a3a; padding-top: 14px; }
+  .gf-credits { flex: 1 1 400px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; align-content: start; }
+  .gf-credits > div { border-top: 2px solid var(--bg); padding-top: 10px; }
+  .gf-credits dt { font-size: 14px; color: var(--on-dark-muted); }
+  .gf-credits dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--bg); }
+  .gf-credits dd.me { color: var(--ah-yellow); }
+
+  /* מהחזרות ומההופעות */
+  .videos { padding-block: 80px; }
+  .videos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; }
+  .videos-head h2 { margin: 0 0 8px; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+  .vfilters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vfilters button {
+    font-size: 15px; font-weight: 700; padding: 0 16px; min-height: 44px; border: 2px solid var(--ink);
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .vfilters button:hover { background: #e4dfd4; }
+  .vfilters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .fn { font-weight: 500; opacity: .75; }
+  .vrow { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .vlist { flex: 1 1 360px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 4px solid var(--ink); }
+  .vlist li { border-bottom: 1px solid #c9c4b8; }
+  .vlist li[hidden] { display: none; }
+  .vlist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
+    background: transparent; color: var(--ink); text-align: right; cursor: pointer; min-height: 64px;
+  }
+  .vlist button:hover { background: #e9e4d9; }
+  .vn { font-size: 22px; width: 32px; flex: none; color: var(--link); }
+  .vt { flex: 1; min-width: 0; }
+  .vtitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .vgroup { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .vtime { font-size: 14px; flex: none; color: var(--muted); }
+  .vlist button[aria-pressed='true'] { background: var(--ah-blue); color: #fff; }
+  .vlist button[aria-pressed='true'] .vn { color: var(--ah-yellow); }
+  .vlist button[aria-pressed='true'] .vgroup,
+  .vlist button[aria-pressed='true'] .vtime { color: var(--ah-soft); }
+
+  .vplayer { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .vplayer { position: static; order: -1; flex-basis: 100%; } }
+  .vplayer :global(lite-youtube) { background: var(--ah-blue); }
+  .vbadge {
+    position: absolute; top: 14px; right: 16px; pointer-events: none;
+    background: var(--ah-yellow); color: var(--ink); font-size: 14px; font-weight: 700; padding: 4px 10px;
+  }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
+  .now-text { min-width: 0; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--link); }
+  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .now-note { font-size: 17px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--ink); color: var(--bg); }
+  .playlist-link { display: inline-block; margin-top: 24px; color: var(--ink); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .playlist-link:hover { color: var(--link); }
+
+  /* שיתופי פעולה */
+  .collab { background: var(--ah-blue); color: #fff; }
+  .collab-inner { padding-block: 80px; }
+  .collab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px; }
+  .collab-head h2 { margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+  .collab-head p { flex: 0 1 520px; margin: 0; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.6; color: var(--ah-soft); }
+  .collab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; margin-top: 40px; }
+  .collab-card { border-top: 4px solid var(--ah-yellow); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .c-when { font-size: 15px; font-weight: 700; color: var(--ah-yellow); }
+  .c-title { margin: 0; font-size: 30px; line-height: 1.1; }
+  .collab-card p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ah-soft); }
+  .c-with { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .c-with li { font-size: 16px; line-height: 1.4; }
+  .c-with span { color: #b9c3da; }
+  .c-video { margin-top: 4px; color: #fff; font-weight: 700; border-bottom: 2px solid var(--ah-yellow); align-self: flex-start; padding-bottom: 2px; }
+  .c-video:hover { color: var(--ah-yellow); }
+
+  /* לוח הופעות */
+  .gigs { padding-block: 80px; }
+  .gigs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; }
+  .gigs-head h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .tabs { display: flex; border: 2px solid var(--ink); }
+  .tabs button {
+    font-size: 16px; font-weight: 700; padding: 12px 22px; min-height: 44px; border: 0;
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .tabs button:hover { background: #e4dfd4; }
+  .tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
+  @media (max-width: 420px) { .tabs button { padding: 10px 14px; font-size: 15px; } }
+  .no-gigs {
+    margin-top: 28px; border: 2px solid var(--ink); padding: 40px 32px; display: flex; flex-wrap: wrap;
+    gap: 20px 40px; align-items: center; justify-content: space-between;
+  }
+  .no-gigs[hidden] { display: none; }
+  @media (max-width: 640px) { .no-gigs { padding: 28px 20px; } }
+  .no-gigs-text { flex: 1 1 420px; min-width: 0; }
+  .no-gigs-text .head { font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
+  .no-gigs-text p { margin: 8px 0 0; font-size: 18px; line-height: 1.6; color: #2b2b2b; }
+
+  /* הזמנת הופעה / הצטרפות */
+  .split { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start; }
+  .split-text { flex: 1 1 360px; min-width: 0; }
+  .split h2 { margin: 0; font-size: clamp(42px, 5.5vw, 64px); line-height: 1; }
+  .split-text p { margin: 16px 0 0; font-size: 19px; line-height: 1.6; }
+  #booking .split-text p { color: #e4e1d9; }
+  .join { background: var(--ah-yellow); color: var(--ink); }
+  .join-eyebrow { font-size: 16px; font-weight: 700; color: var(--ah-blue); }
+  .join h2 { margin-top: 6px; }
+  .join .join-lead { font-size: 20px; }
+  .join .split-text p + p { margin-top: 12px; font-size: 18px; }
+
+  .box { flex: 1.4 1 520px; min-width: 0; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
+  @media (max-width: 640px) { .box { padding: 28px 20px; flex-basis: 100%; } }
+  .box-title { font-size: 32px; line-height: 1.1; }
+  .box-hint { margin: -6px 0 6px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .c-item { display: flex; align-items: center; gap: 14px; color: var(--ink); padding-top: 18px; border-top: 2px solid var(--ink); }
+  .on-dark .c-item { color: var(--ink); }
+  .c-item:hover, .on-dark .c-item:hover { color: var(--ah-blue); }
+  .c-ic { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--ah-blue); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .c-label { display: block; font-size: 14px; font-weight: 700; }
+  .c-big { font-size: 30px; line-height: 1.1; }
+  .c-mid { font-size: 20px; font-weight: 700; }
+  .c-email { overflow-wrap: anywhere; }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
+
+<script>
+  // --- רשימת הסרטונים: סינון, בחירה ונגן ---
+  type Item = { title: string; note: string; id: string; group: string; g: string };
+  const row = document.querySelector<HTMLElement>('[data-videos]')!;
+  const all: Item[] = JSON.parse(row.dataset.videos!);
+  const lis = [...row.querySelectorAll<HTMLLIElement>('.vlist li')];
+  const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const nEl = row.querySelector('[data-now-n]')!;
+  const tEl = row.querySelector('[data-now-title]')!;
+  const noteEl = row.querySelector('[data-now-note]')!;
+  const groupEl = row.querySelector('[data-now-group]')!;
+  const countEls = document.querySelectorAll('#videos [data-count]');
+  let visible = all.map((_, i) => i);
+  let sel = 0; // מקום ברשימה המסוננת
+
+  function select(k: number, play: boolean) {
+    sel = (k + visible.length) % visible.length;
+    const idx = visible[sel];
+    const it = all[idx];
+    lis.forEach((li, j) => li.querySelector('button')!.setAttribute('aria-pressed', String(j === idx)));
+    nEl.textContent = String(sel + 1);
+    tEl.textContent = it.title;
+    noteEl.textContent = it.note;
+    groupEl.textContent = it.group;
+    player.setVideo(it.id, it.title, play);
+    if (play && window.matchMedia('(max-width: 960px)').matches) {
+      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  lis.forEach((li, j) =>
+    li.querySelector('button')!.addEventListener('click', () => select(visible.indexOf(j), true)),
+  );
+  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+  );
+
+  const fbtns = [...document.querySelectorAll<HTMLButtonElement>('.vfilters button')];
+  fbtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.f!;
+      fbtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      visible = all.map((_, i) => i).filter((i) => f === 'all' || all[i].g === f);
+      lis.forEach((li, j) => {
+        const k = visible.indexOf(j);
+        li.hidden = k < 0;
+        if (k >= 0) li.querySelector('.vn')!.textContent = String(k + 1);
+      });
+      countEls.forEach((el) => (el.textContent = String(visible.length)));
+      select(0, false);
+    }),
+  );
+
+  // --- לוח הופעות: לשוניות (חצים, Home/End) ---
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#gigs [role="tab"]')];
+  function activate(t: HTMLButtonElement, focus = true) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activate(t, false));
+    t.addEventListener('keydown', (e) => {
+      // בעברית (RTL) החץ שמאלה מתקדם ללשונית הבאה
+      const rtl = getComputedStyle(t).direction === 'rtl';
+      let j = -1;
+      if (e.key === 'ArrowLeft') j = rtl ? i + 1 : i - 1;
+      else if (e.key === 'ArrowRight') j = rtl ? i - 1 : i + 1;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      activate(tabs[(j + tabs.length) % tabs.length]);
+    });
+  });
+</script>

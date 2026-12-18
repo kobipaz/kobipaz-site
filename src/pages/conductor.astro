@@ -1,0 +1,181 @@
+---
+// מנצח – לפי design/Conductor.dc.html
+// הושמטו הערות עבודה מהעיצוב: "[לא צוין]" בשורת התזמורת ו"[הזמרים – לא צוין]" בשורת הביצוע
+// (השורות האלה פשוט לא מוצגות).
+import Layout from '../layouts/Layout.astro';
+import MediaList from '../components/compositions/MediaList.astro';
+import NameBand from '../components/compositions/NameBand.astro';
+import Facts from '../components/compositions/Facts.astro';
+import CtaBand from '../components/compositions/CtaBand.astro';
+import { url } from '../data/routes';
+
+const CM = 'תזמורת קון מוטו';
+const RS = 'ערב מחווה לפזמונאית ולמשוררת רחל שפירא';
+const pieces: { key: string; tag: string; title: string; perf: string; orch: string; event: string; writers: string; more: string; year: string; len: string; note: string; id: string }[] = [
+  { key: 'rs', tag: 'קון מוטו · ערב מחווה לרחל שפירא', title: 'דרישת שלום', perf: 'עינת בירון', orch: CM, event: RS + ' – שיר הסיום', writers: 'מילים רחל שפירא · לחן יאיר קלינגר', more: 'הקלטה ומיקס אבי אלבז · מאסטרינג ועריכת וידאו אולפני גיטר', year: '2019', len: '4:37', note: 'השיר שחתם את ערב המחווה לרחל שפירא – עינת בירון עם תזמורת קון מוטו.', id: 'BlZsSAhXsnU' },
+  { key: 'rs', tag: 'קון מוטו · ערב מחווה לרחל שפירא', title: 'מה אברך', perf: 'נועם טביב ועינת בירון', orch: CM, event: RS, writers: 'מילים רחל שפירא · לחן יאיר רוזנבלום', more: '', year: '2019', len: '4:12', note: 'נועם טביב ועינת בירון שרים את ״מה אברך״ בערב המחווה לרחל שפירא, עם תזמורת קון מוטו.', id: 'j1pteA9l-fU' },
+  { key: 'y18', tag: 'עיבוד וניצוח', title: 'פנה הגשם', perf: 'שרון אלון', orch: '', event: '', writers: '', more: '', year: '2018', len: '2:19', note: 'עיבוד וניצוח: קובי פז.', id: '9QySK_Jyal0' },
+  { key: 'y18', tag: 'מתוך חזרה', title: 'שירים עד כאן', perf: '', orch: 'לקראת קונצרט עם הסינפונייטה הישראלית באר שבע', event: '', writers: 'מילים נתן יונתן · לחן נחום (נחצ׳ה) היימן', more: '', year: '2018', len: '0:57', note: 'קטע קצר מתוך חזרה עם הזמרים, לקראת קונצרט עם הסינפונייטה הישראלית באר שבע.', id: 'c3phbjIF3RE' },
+  { key: 'y18', tag: 'עיבוד וניצוח', title: 'מחול הדייגים', perf: 'רויטל רפאלי', orch: '', event: '', writers: '', more: '', year: '2018', len: '2:54', note: 'עיבוד וניצוח: קובי פז.', id: 'FG1rsxTUdWk' },
+];
+const count = pieces.length;
+
+const filters = [
+  { key: 'all', label: 'הכל' },
+  { key: 'rs', label: 'ערב מחווה לרחל שפירא' },
+  { key: 'y18', label: '2018' },
+];
+const band = ['תזמורת קון מוטו', 'הסינפונייטה הישראלית באר שבע', 'עינת בירון', 'נועם טביב', 'שרון אלון', 'רויטל רפאלי'];
+const facts = [
+  { role: 'התפקיד שלי', name: 'עיבוד וניצוח', me: true },
+  { role: 'קטעים בעמוד', name: `${count} קטעים` },
+  { role: 'תזמורות', name: 'קון מוטו · סינפונייטה באר שבע' },
+  { role: 'שנים', name: '2018–2019' },
+];
+const links = [
+  { name: 'עיבודים לתזמורת', href: url('arrangements'), desc: 'עיבודים לסינפונייטה באר שבע, לתזמורת הקאמרית של ראש העין ועוד' },
+  { name: 'חבורות זמר והרכבים קוליים', href: url('choirs'), desc: 'שרים בגבעה ואקורד חדש – ניהול מוזיקלי, ניצוח ועיבודים' },
+  { name: 'הפקות במה', href: url('stage'), desc: 'מופעים וערבי מחווה – עיבודים וניהול מוזיקלי' },
+];
+
+const items = pieces.map((p) => ({ id: p.id, title: p.title, sub: p.perf ? `${p.perf} · ${p.year}` : p.year, len: p.len, tag: p.tag, key: p.key }));
+---
+<Layout title="קובי פז – מנצח" bare active="compositions"
+  description="קובי פז – מעבד ומנצח על תזמורות והרכבים קאמריים: מהחזרה הראשונה עם הנגנים והזמרים ועד ערב ההופעה.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">מנצח</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">עיבוד · ניצוח · תזמורות והרכבים קאמריים</div>
+        <h1 class="head">קובי פז<br /><span class="accent">מנצח</span></h1>
+        <div class="lead">
+          <p class="head lead-big">מעבד ומנצח על תזמורות והרכבים קאמריים</p>
+          <p class="lead-small">העיבוד נכתב ליד השולחן, והניצוח מביא אותו לבמה – מהחזרה הראשונה עם הנגנים והזמרים ועד ערב ההופעה.</p>
+        </div>
+        <div class="btns">
+          <a href="#podium" class="btn btn-dark">▶ לצפייה בקטעים</a>
+          <a href={url('arrangements')} class="btn btn-outline">לכל העיבודים לתזמורת</a>
+        </div>
+      </div>
+      <figure class="art">
+        <svg role="img" aria-label="תבנית ניצוח בארבעה רבעים: למטה, שמאלה, ימינה ולמעלה" viewBox="0 0 380 380">
+<path d="M190 44 C 192 140, 196 230, 190 300 C 186 318, 176 312, 172 296 C 150 270, 100 252, 64 236 C 52 230, 56 216, 70 220 C 140 236, 250 238, 312 220 C 326 216, 330 230, 316 238 C 270 262, 210 250, 196 180 C 192 130, 190 90, 190 44" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="190" cy="300" r="15" fill="#d2502d"></circle><text x="190" y="306" text-anchor="middle" font-family="Secular One, sans-serif" font-size="17" fill="#ffffff">1</text>
+<circle cx="64" cy="232" r="15" fill="#d2502d"></circle><text x="64" y="238" text-anchor="middle" font-family="Secular One, sans-serif" font-size="17" fill="#ffffff">2</text>
+<circle cx="316" cy="226" r="15" fill="#d2502d"></circle><text x="316" y="232" text-anchor="middle" font-family="Secular One, sans-serif" font-size="17" fill="#ffffff">3</text>
+<circle cx="190" cy="44" r="15" fill="#111111"></circle><text x="190" y="50" text-anchor="middle" font-family="Secular One, sans-serif" font-size="17" fill="#f2efe8">4</text>
+</svg>
+        <figcaption><span>תבנית הניצוח ב־4/4</span><span class="cap-b">1 · 2 · 3 · 4</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <NameBand label="התזמורות והמבצעים" names={band} />
+  <Facts facts={facts} />
+
+  <section aria-labelledby="two" class="wrap two">
+    <h2 id="two" class="head">שני תפקידים, <span class="accent">יד אחת</span></h2>
+    <div class="two-grid">
+      <div>
+        <div class="two-k">01 · ליד השולחן</div>
+        <h3 class="head">העיבוד</h3>
+        <p>כתיבה לכל כלי בתזמורת ולכל קול – לפי ההרכב שעולה לבמה, הסולנים והאולם.</p>
+      </div>
+      <div class="hot">
+        <div class="two-k">02 · על הפודיום</div>
+        <h3 class="head">הניצוח</h3>
+        <p>חזרות עם הנגנים, הדרכה קולית לזמרים והובלת התזמורת בערב עצמו.</p>
+      </div>
+    </div>
+  </section>
+
+  <MediaList id="podium" items={items} filters={filters} filterLabel="סינון לפי ערב"
+    listLabel="רשימת הקטעים" prevLabel="הקטע הקודם" nextLabel="הקטע הבא" rowHeight={76}>
+    <Fragment slot="head">
+      <div class="sec-k">{count} קטעים · עיבוד וניצוח קובי פז</div>
+      <h2 class="head sec-h">על הפודיום</h2>
+    </Fragment>
+    {(_: unknown, i: number) => {
+      const p = pieces[i];
+      return (
+        <div>
+          <div class="d-k">קטע {i + 1} מתוך {count} · {p.year}</div>
+          <div class="head d-title">{p.title}</div>
+          <p class="d-note">{p.note}</p>
+          <dl class="d-dl">
+            {p.perf && <><dt>ביצוע</dt><dd class="b">{p.perf}</dd></>}
+            {p.orch && <><dt>תזמורת</dt><dd>{p.orch}</dd></>}
+            {p.event && <><dt>אירוע</dt><dd>{p.event}</dd></>}
+            {p.writers && <><dt>כותבים</dt><dd>{p.writers}</dd></>}
+            <dt>עיבוד וניצוח</dt><dd>קובי פז</dd>
+            {p.more && <><dt>הקלטה והפקה</dt><dd>{p.more}</dd></>}
+          </dl>
+        </div>
+      );
+    }}
+  </MediaList>
+
+  <section aria-labelledby="more" class="wrap more">
+    <div class="more-head">
+      <h2 id="more" class="head">עוד מהבמה <span class="accent">ומהפודיום</span></h2>
+      <p>חלק מהקטעים מופיעים גם בעמודים האלה, יחד עם עיבודים וערבים נוספים.</p>
+    </div>
+    <ul>
+      {links.map((l) => (
+        <li>
+          <a href={l.href}>
+            <span class="head l-name">{l.name} <span class="accent">←</span></span>
+            <span class="l-desc">{l.desc}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title="מחפשים מעבד ומנצח?">
+    <p>לקונצרט, לערב מחווה או להרכב קאמרי – מהעיבוד ועד הפודיום. כתבו לי ונדבר.</p>
+  </CtaBand>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  .hero { padding-block: 24px 56px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; margin-top: 18px; }
+  .hero-main { flex: 1 1 620px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(72px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .lead { border-top: 4px solid var(--ink); padding-top: 14px; margin-top: 32px; max-width: 620px; }
+  .lead-big { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3; }
+  .lead-small { margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+  .art { flex: 0 1 380px; margin: 0; }
+  .art svg { width: 100%; height: auto; display: block; background: #e8e3d8; }
+  .art figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  .cap-b { font-weight: 700; color: var(--link); }
+
+  .two { padding-bottom: 88px; }
+  .two h2, .more h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .two-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 32px 48px; margin-top: 32px; }
+  .two-grid > div { border-top: 4px solid var(--ink); padding-top: 18px; }
+  .two-grid > div.hot { border-top-color: var(--accent); }
+  .two-k { font-size: 15px; font-weight: 700; color: var(--link); }
+  .two h3 { margin: 6px 0 0; font-size: 34px; }
+  .two p { margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: #333; }
+
+  .sec-k { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .sec-h { margin: 6px 0 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+
+  .more { padding-top: 88px; }
+  .more-head { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+  .more-head h2 { flex: 1 1 520px; }
+  .more-head p { margin: 0; flex: 1 1 360px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .more ul { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
+  .more li { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .more a { display: block; color: var(--ink); }
+  .l-name { display: block; font-size: 28px; line-height: 1.15; }
+  .l-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 6px; }
+</style>

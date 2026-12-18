@@ -1,0 +1,29 @@
+---
+// כותרת תחתונה של תת־האתר "אולפני גיטר".
+// קישורי הרשתות של האולפן עוד לא ידועים – כל עוד הכתובת ריקה, הקישור לא מוצג.
+import { url } from '../../data/routes';
+
+const social = [
+  { label: 'יוטיוב אולפני גיטר', href: '' },
+  { label: 'פייסבוק אולפני גיטר', href: '' },
+  { label: 'אינסטגרם', href: '' },
+].filter((s) => s.href);
+---
+<footer class="gs-footer wrap">
+  <div class="links">
+    {social.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+  </div>
+  <div class="legal">
+    <a href={url('accessibility')}>הצהרת נגישות</a> · <a href={url('privacy')}>מדיניות פרטיות</a>
+  </div>
+</footer>
+
+<style>
+  .gs-footer {
+    padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 20px; font-size: 15px; color: var(--on-dark-muted);
+  }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .legal a { color: var(--on-dark-muted); }
+  .legal a:hover { color: var(--link-hover); }
+</style>

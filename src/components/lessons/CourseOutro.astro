@@ -1,0 +1,44 @@
+---
+// סוף עמוד קורס: "על המרצה" ופס כתום ליצירת קשר לשיעורים פרטיים.
+import { url } from '../../data/routes';
+
+interface Props {
+  bio: string;
+  ctaTitle: string;
+  ctaText: string;
+}
+const { bio, ctaTitle, ctaText } = Astro.props;
+---
+<section class="wrap teacher">
+  <h2 class="head">על המרצה</h2>
+  <div class="body">
+    <p>{bio}</p>
+    <a href={url('about')} class="more">עוד על קובי ←</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band-inner">
+    <div class="band-text">
+      <h2 class="head">{ctaTitle}</h2>
+      <p>{ctaText}</p>
+    </div>
+    <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+  </div>
+</section>
+
+<style>
+  .teacher { padding-block: 72px 88px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .teacher h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .body { flex: 2 1 560px; min-width: 0; }
+  .body p { margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+  .more { display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; color: var(--ink); }
+  .more:hover { color: var(--link); }
+
+  .band { background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band-text { flex: 1 1 520px; min-width: 0; }
+  .band h2 { margin: 0; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; line-height: 1.5; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+</style>

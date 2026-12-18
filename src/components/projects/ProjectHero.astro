@@ -1,0 +1,43 @@
+---
+// פתיח משותף לעמודי הפרויקטים: פירורי לחם, כותרת גדולה, ומשפט מוביל עם כפתורים בצד.
+// slots: title (תוכן ה-h1), under (מתחת לכותרת), lead (המשפט בצד), actions (כפתורים)
+import { url } from '../../data/routes';
+
+interface Props {
+  crumb: string;        // שם העמוד בפירורי הלחם
+  eyebrow: string;
+  size?: number;        // גודל הכותרת במסך רחב (px)
+  rule?: boolean;       // קו תחתון עבה בסוף הפתיח
+}
+const { crumb, eyebrow, size = 150, rule = false } = Astro.props;
+---
+<section class:list={['wrap', 'hero', { rule }]} style={`--h1:${size}px`}>
+  <nav aria-label="פירורי לחם" class="crumbs">
+    <a href={url('projects')}>פרויקטים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
+  </nav>
+  <div class="hero-row">
+    <div class="hero-main">
+      <div class="eyebrow">{eyebrow}</div>
+      <h1 class="head"><slot name="title" /></h1>
+      <slot name="under" />
+    </div>
+    <div class="hero-side">
+      <div class="lead"><slot name="lead" /></div>
+      <div class="btns"><slot name="actions" /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: 24px 48px; }
+  .hero.rule { padding-bottom: 56px; border-bottom: 4px solid var(--ink); }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  h1 { margin: 6px 0 0; font-size: clamp(52px, 10.5vw, var(--h1)); line-height: .9; letter-spacing: -1px; overflow-wrap: anywhere; }
+  h1 :global(.accent) { color: var(--accent); }
+  .hero-side { flex: 1 1 340px; min-width: 0; padding-bottom: 8px; }
+  .lead { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .lead :global(p) { margin: 0; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+</style>

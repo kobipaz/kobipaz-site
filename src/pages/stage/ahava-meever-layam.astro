@@ -1,0 +1,191 @@
+---
+// אהבה מעבר לים – לפי design/AhavaMeeverLayam.dc.html
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import Program from '../../components/stage/Program.astro';
+import Band from '../../components/stage/Band.astro';
+import { url } from '../../data/routes';
+
+const promoId = '7RdRW6W8P-U';
+const promoUrl = `https://www.youtube.com/watch?v=${promoId}`;
+const playlist = 'https://www.youtube.com/playlist?list=PLLZRYvIrRHQua4EVsMTsY3o7bZJbncqEl';
+
+// 19 תמונות מהמופע. בעיצוב: גובה 380, רוחב לפי התמונה (כאן מניחים 3:2 עד שיגיעו)
+const shots = Array.from({ length: 19 }, () => ({ w: 570, alt: 'מתוך המופע ״אהבה מעבר לים״' }));
+
+const note = 'שירה: אורלי סאיג · עיבודים וניהול מוזיקלי: קובי פז';
+const program = [
+  ['MAZgZO-7fZY', 'הטנגו של נפלי', '3:54'],
+  ['vMf7Bnb3QtE', 'הדרך לאי שם', '3:07'],
+  ['kCsGnoB09CA', 'אשה על החוף', '3:29'],
+  ['YD7hpBDkuAI', 'אלפונסינה והים', '4:59'],
+  ['5g56ic-YdzE', 'היה או אולי לא היה', '3:00'],
+  ['Hxnf428vFQA', 'טלי טלי טלי', '3:50'],
+  ['jfemMPAkbD8', 'אדיו', '3:21'],
+  ['7yw0GyXCrYw', 'בת אצילים', '3:16'],
+  ['_7fuqLPvEtU', 'שחרחורת', '3:46'],
+  ['vWwAnwibaHg', 'לילות מוסקבה ובדומיה', '4:32'],
+  ['5Y33YMVpkOc', 'עלש', '3:43'],
+  ['KkQ9g_TkYyM', 'שיר מגרש את החושך', '3:22'],
+  ['LsJrh8qUQYw', 'אהבה בת עשרים', '4:27'],
+  ['DMj5o91wUAc', 'אפילו דקה', '3:03'],
+  ['w2uVqp9WytM', 'זה חוזר', '2:54'],
+  ['LVAOciwx_NU', 'חיוכים', '2:56'],
+  ['KbKgu7pHP3c', 'מחרוזת אנגלית', '5:25'],
+  ['LqZ5NWrrgdQ', 'הו מה יהיה', '2:41'],
+  ['U5QCh5-n2oo', 'ארץ טרופית יפה', '3:08'],
+].map(([id, title, time]) => ({ id, title, time, note }));
+
+const credits = [
+  { role: 'שירה', name: 'אורלי סאיג' },
+  { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'מנחה ומספר', name: 'יורם רותם' },
+  { role: 'עיצוב סאונד', name: 'עופר פרויינד' },
+];
+const band = [
+  { role: 'פסנתר, גיטרה וקולות', name: 'קובי פז', me: true },
+  { role: 'גיטרה בס וקולות', name: 'איתי ביבר' },
+  { role: 'כלי נשיפה וקולות', name: 'גיא נחמיאס' },
+  { role: 'כלי הקשה וקולות', name: 'יואב פינקלמן' },
+];
+
+const songs = [
+  { title: 'הדרך לאי שם', by: 'מילים ולחן: מנוס חג׳ידאקיס', tr: 'תרגום: דפנה אילת' },
+  { title: 'אדיו קרידה', by: 'מילים ולחן: עממי', tr: '' },
+  { title: 'רחוק רחוק', by: 'מילים ולחן: חווה אלברשטיין', tr: '' },
+  { title: 'לילות מוסקבה', by: 'מילים: מיכאל מטוסובסקי · לחן: ואסילי סולוביוב סדוי', tr: 'תרגום: אביבה אור שלום' },
+  { title: 'אמור לי', by: 'מילים ולחן: אוז׳אלה', tr: 'תרגום: אהוד מנור' },
+  { title: 'מרוב אהבה', by: 'מילים: יוסי בנאי · לחן: מתי כספי', tr: '' },
+  { title: 'אלפונסינה והים', by: 'מילים: פליקס לונה · לחן: אריאל רמירז', tr: 'תרגום: אהוד מנור' },
+  { title: 'הטנגו של נפלי', by: 'לחן: לורנה מקנית · מילים: חאריס אלקסיו', tr: 'תרגום: חמוטל בן זאב' },
+];
+---
+<Layout title="אהבה מעבר לים – ערב זמר" active="stage"
+  description="אהבה מעבר לים – ערב זמר של שירי אהבה שעשו עלייה והפכו לנכסי צאן ברזל, עם אורלי סאיג ויורם רותם, בעיבודים ובניהול מוזיקלי של קובי פז.">
+
+  <Hero current="אהבה מעבר לים" middle={{ label: 'ערבי זמר', href: url('sitemap', 'stage') }}
+    eyebrow="ערב זמר · שירי אהבה מרחבי העולם" role="עיבודים וניהול מוזיקלי" h1Max={168}>
+    <Fragment slot="title"><span class="big">אהבה<br />מעבר לים</span></Fragment>
+    <div class="h-sub">שירים שעשו עלייה <span class="accent">והפכו לנכסי צאן ברזל</span></div>
+    <div slot="side" class="premiere">
+      <div class="pr-label">בכורה</div>
+      <div class="pr-text">20.2.2020 · מרכז האומנויות הרב תחומי, הוד השרון</div>
+    </div>
+    <Fragment slot="buttons">
+      <a href="#promo" class="btn btn-dark">▶ לצפייה בפרומו</a>
+      <a href="#music" class="btn btn-outline">השירים מהמופע</a>
+    </Fragment>
+  </Hero>
+
+  <Ribbon shots={shots} h={380} duration={140} dark>
+    <div class="wrap ribbon-note">תמונות מהמופע · העבירו את העכבר על הבאנר כדי לעצור</div>
+  </Ribbon>
+
+  <section id="promo" class="wrap promo">
+    <div class="sec-head">
+      <h2 class="head">הפרומו למופע</h2>
+      <a href={promoUrl} target="_blank" rel="noopener">לצפייה ביוטיוב ←</a>
+    </div>
+    <YouTube id={promoId} title="הפרומו של ״אהבה מעבר לים״" playSize={112} class="promo-video" />
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="about-text">
+      <h2 class="head">על המופע</h2>
+      <p class="head lead">המופע ״אהבה מעבר לים״ מציג שירי אהבה שעשו עליה מארצות ותרבויות שונות, תורגמו לעברית והפכו לנכסי צאן ברזל במוזיקה הישראלית, לצד שירים מוכרים ואהובים נוספים בניחוח של חו״ל, בעיבודים חדשים שנכתבו במיוחד עבור המופע.</p>
+      <p class="more">ערב קסום המלווה בסיפורים שמאחורי השירים.</p>
+    </div>
+    <div class="about-side">
+      <h3>יוצרי המופע</h3>
+      <dl class="rows">
+        {credits.map((c) => (
+          <div><dt>{c.role}</dt><dd class:list={['head', { me: c.me }]}>{c.name}</dd></div>
+        ))}
+      </dl>
+      <h3 class="h3-gap">על הבמה</h3>
+      <dl class="rows rows-tight">
+        {band.map((c) => (
+          <div><dt>{c.role}</dt><dd class:list={['head', { me: c.me }]}>{c.name}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <div class="music-gap">
+    <Program id="music" heading="השירים מהמופע" sub="צולם בהיכל התרבות גן שמואל, גן מנשה"
+      items={program} hint={`${program.length} שירים · בחרו שיר מהרשימה`} unit="שיר"
+      playlist={playlist} playlistInHead listNotes={false} timeInNow scroll />
+  </div>
+
+  <section aria-label="כרזת המופע" class="poster">
+    <div class="wrap poster-inner">
+      <!-- תמונה: כרזה – סירת מפרש על גלים -->
+      <div class="ph poster-img" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="amy-songs" class="wrap songs">
+    <div class="sec-head">
+      <h2 id="amy-songs" class="head">בין שירי המופע</h2>
+      <div class="sec-note">ועוד</div>
+    </div>
+    <ul class="song-grid">
+      {songs.map((t) => (
+        <li>
+          <div class="head s-title">{t.title}</div>
+          <div class="s-by">{t.by}</div>
+          {t.tr && <div class="s-tr">{t.tr}</div>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Band title="מפיקים מופע משלכם?" text="עיבודים, ניהול מוזיקלי, חזרות וליווי עד הבמה." />
+</Layout>
+
+<style>
+  .big { display: block; font-size: clamp(56px, 12vw, 168px); line-height: .88; letter-spacing: -2px; }
+  .premiere { border-top: 1px solid #cfcabf; margin-top: 16px; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .pr-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .pr-text { font-size: 17px; line-height: 1.4; }
+
+  .ribbon-note { padding-top: 12px; font-size: 14px; color: var(--on-dark-muted); }
+
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
+  .sec-head h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .sec-head a { font-weight: 700; font-size: 16px; }
+  .sec-note { font-size: 16px; color: var(--muted); }
+
+  .promo { padding-top: 80px; }
+  .promo :global(.promo-video) { margin-top: 28px; }
+
+  .about { padding-block: 80px 40px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .about-text { flex: 1 1 560px; min-width: 0; }
+  .about h2 { margin: 0 0 20px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .lead { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.45; }
+  .more { margin: 18px 0 0; font-size: 20px; line-height: 1.7; color: #2b2b2b; }
+  .about-side { flex: 1 1 380px; min-width: 0; }
+  .about-side h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+  .about-side .h3-gap { margin-top: 36px; }
+  .rows { margin: 0; border-top: 4px solid var(--ink); }
+  .rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #cfcabf; align-items: baseline; }
+  .rows-tight > div { padding-block: 12px; }
+  .rows dt { font-size: 16px; color: var(--muted); }
+  .rows dd { margin: 0; font-size: 22px; text-align: left; }
+  .rows dd.me { font-size: 26px; color: var(--link); }
+
+  .music-gap { margin-top: 40px; }
+
+  .poster { background: #0d4291; }
+  .poster-inner { padding-block: 48px; }
+  .poster-img { width: 100%; aspect-ratio: 16 / 9; background: #2a5aa3; color: #c9d6ee; }
+
+  .songs { padding-top: 80px; }
+  .song-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 0 32px; }
+  .song-grid li { padding: 18px 0; border-bottom: 1px solid #cfcabf; }
+  .s-title { font-size: 26px; line-height: 1.15; }
+  .s-by { font-size: 15px; line-height: 1.55; color: var(--muted); margin-top: 6px; }
+  .s-tr { font-size: 15px; line-height: 1.55; color: var(--link); }
+</style>

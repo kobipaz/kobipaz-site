@@ -1,0 +1,262 @@
+---
+// קורס תיווי ממוחשב בדוריקו – לפי design/DoricoCourse.dc.html
+// סרטון ההיכרות: נגן יוטיוב "קל" (במקום הקישור ליוטיוב שבעיצוב).
+// אין בעיצוב פרטי קשר, לכן הקריאה לפעולה מובילה לעמוד "צור קשר".
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const facts = [
+  { role: 'מרצה', name: 'קובי פז', me: true },
+  { role: 'היקף', name: '6 שיעורים' },
+  { role: 'מתכונת', name: 'אחד על אחד בזום' },
+  { role: 'תוכנה', name: 'Dorico', en: true },
+];
+
+const audience = ['מלחינים', 'מעבדים', 'מתזמרים', 'נגנים', 'כותבי שירים', 'מורים למוזיקה'];
+
+const skills = [
+  { num: '01', title: 'צ׳ארט מוזיקלי', en: 'Lead Sheet' },
+  { num: '02', title: 'כתיבה למקהלה', en: 'Choir' },
+  { num: '03', title: 'רביעיית מיתרים', en: 'String Quartet' },
+  { num: '04', title: 'כתיבה לתזמורת', en: 'Orchestra' },
+  { num: '05', title: 'כלי קצב', en: 'Percussion' },
+  { num: '06', title: 'יצירת פלייבק', en: 'Playback' },
+];
+
+const how = [
+  { big: '6', title: 'שיעורים', sub: 'קורס שלם, מהצ׳ארט הראשון ועד התזמורת והפלייבק.' },
+  { big: '1:1', title: 'אחד על אחד', sub: 'שיעור אישי – רק אתם וקובי, בקצב שלכם.' },
+  { big: 'Zoom', title: 'מכל מקום', sub: 'השיעורים מתקיימים בזום, מול המחשב שלכם.' },
+];
+
+const introId = 'aoRULEeb_SI';
+---
+<Layout title="קורס תיווי ממוחשב בדוריקו" active="lessons"
+  description="קורס פרטי בתיווי ממוחשב בתוכנת דוריקו (Steinberg Dorico) עם קובי פז: שישה שיעורים אחד על אחד בזום – צ׳ארט, מקהלה, רביעיית מיתרים, תזמורת, כלי קצב ופלייבק.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap" />
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'lessons')}>קורסים ושיעורים</a><span aria-hidden="true">/</span><span aria-current="page">קורס תיווי ממוחשב</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="tags">
+          <span class="tag">קורס פרטי</span>
+          <span class="tag-text">6 שיעורים · אחד על אחד · בזום</span>
+        </div>
+        <h1 class="head">תיווי <span class="accent">ממוחשב</span></h1>
+        <div class="hero-sub">
+          <span class="head">בתוכנת דוריקו</span>
+          <span lang="en" dir="ltr" class="hero-en">Steinberg Dorico</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="side-box">
+          <p class="head side-lead">כל הכלים לכתוב צ׳ארט, למקהלה, לרביעיית מיתרים, לתזמורת ולכלי קצב – ואפילו ליצור פלייבק</p>
+          <p class="side-text">שישה שיעורים אישיים עם קובי פז, בתוכנת התווים המתקדמת והקלה ביותר שקיימת היום.</p>
+        </div>
+        <div class="btns">
+          <a href="#contact" class="btn btn-accent">לתיאום הקורס</a>
+          <a href="#intro" class="btn btn-outline">▶ סרטון היכרות</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-hidden="true" class="wrap score-wrap">
+    <div class="score">
+      <svg dir="ltr" viewBox="0 0 1216 240" width="100%">
+        <g stroke="#111111" stroke-width="1"><line x1="34" y1="60" x2="1208" y2="60"></line><line x1="34" y1="70" x2="1208" y2="70"></line><line x1="34" y1="80" x2="1208" y2="80"></line><line x1="34" y1="90" x2="1208" y2="90"></line><line x1="34" y1="100" x2="1208" y2="100"></line><line x1="34" y1="150" x2="1208" y2="150"></line><line x1="34" y1="160" x2="1208" y2="160"></line><line x1="34" y1="170" x2="1208" y2="170"></line><line x1="34" y1="180" x2="1208" y2="180"></line><line x1="34" y1="190" x2="1208" y2="190"></line></g>
+        <g stroke="#111111" stroke-width="1.4"><line x1="34" y1="60" x2="34" y2="190"></line><line x1="399" y1="60" x2="399" y2="190"></line><line x1="668" y1="60" x2="668" y2="190"></line><line x1="937" y1="60" x2="937" y2="190"></line><line x1="1198" y1="60" x2="1198" y2="190"></line></g>
+        <rect x="1203" y="60" width="5" height="130" fill="#111111"></rect>
+        <path d="M30 60 C14 72 28 110 15 125 C28 140 14 178 30 190 C21 176 33 142 21 125 C33 108 21 74 30 60 Z" fill="#111111"></path>
+        <g fill="#111111" text-anchor="start" style="direction: ltr">
+          <text x="38" y="100" font-family="Noto Music" font-size="41">&#x1D11E;</text>
+          <text x="38" y="190" font-family="Noto Music" font-size="41">&#x1D122;</text>
+          <text x="72" y="65.4" font-family="Noto Music" font-size="41">&#x266F;</text><text x="83" y="80.4" font-family="Noto Music" font-size="41">&#x266F;</text><text x="72" y="165.4" font-family="Noto Music" font-size="41">&#x266F;</text><text x="83" y="180.4" font-family="Noto Music" font-size="41">&#x266F;</text>
+          <text x="104" y="79" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">3</text>
+          <text x="104" y="99" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">4</text>
+          <text x="104" y="169" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">3</text>
+          <text x="104" y="189" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">4</text>
+          <ellipse cx="175" cy="95" rx="6.2" ry="4.4" transform="rotate(-22 175 95)"></ellipse><line x1="180.6" y1="95" x2="180.6" y2="61" stroke="#111111" stroke-width="1.3"></line><ellipse cx="260" cy="85" rx="6.2" ry="4.4" transform="rotate(-22 260 85)"></ellipse><line x1="265.6" y1="85" x2="265.6" y2="51" stroke="#111111" stroke-width="1.3"></line><ellipse cx="345" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 345 70)"></ellipse><line x1="339.4" y1="70" x2="339.4" y2="104" stroke="#111111" stroke-width="1.3"></line><ellipse cx="175" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 175 170)"></ellipse><line x1="169.4" y1="170" x2="169.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="260" cy="150" rx="6.2" ry="4.4" transform="rotate(-22 260 150)"></ellipse><ellipse cx="260" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 260 160)"></ellipse><line x1="254.4" y1="150" x2="254.4" y2="194" stroke="#111111" stroke-width="1.3"></line><ellipse cx="345" cy="150" rx="6.2" ry="4.4" transform="rotate(-22 345 150)"></ellipse><ellipse cx="345" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 345 160)"></ellipse><line x1="339.4" y1="150" x2="339.4" y2="194" stroke="#111111" stroke-width="1.3"></line><ellipse cx="444" cy="65" rx="6" ry="4.3" transform="rotate(-22 444 65)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="438.4" y1="65" x2="438.4" y2="99" stroke="#111111" stroke-width="1.3"></line><ellipse cx="614" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 614 70)"></ellipse><line x1="608.4" y1="70" x2="608.4" y2="104" stroke="#111111" stroke-width="1.3"></line><ellipse cx="444" cy="185" rx="6.2" ry="4.4" transform="rotate(-22 444 185)"></ellipse><line x1="449.6" y1="185" x2="449.6" y2="151" stroke="#111111" stroke-width="1.3"></line><ellipse cx="529" cy="155" rx="6.2" ry="4.4" transform="rotate(-22 529 155)"></ellipse><ellipse cx="529" cy="165" rx="6.2" ry="4.4" transform="rotate(-22 529 165)"></ellipse><line x1="523.4" y1="155" x2="523.4" y2="199" stroke="#111111" stroke-width="1.3"></line><ellipse cx="614" cy="155" rx="6.2" ry="4.4" transform="rotate(-22 614 155)"></ellipse><ellipse cx="614" cy="165" rx="6.2" ry="4.4" transform="rotate(-22 614 165)"></ellipse><line x1="608.4" y1="155" x2="608.4" y2="199" stroke="#111111" stroke-width="1.3"></line><ellipse cx="713" cy="75" rx="6.2" ry="4.4" transform="rotate(-22 713 75)"></ellipse><line x1="707.4" y1="75" x2="707.4" y2="109.0" stroke="#111111" stroke-width="1.3"></line><ellipse cx="755" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 755 70)"></ellipse><line x1="749.4" y1="70" x2="749.4" y2="105.0" stroke="#111111" stroke-width="1.3"></line><ellipse cx="798" cy="65" rx="6.2" ry="4.4" transform="rotate(-22 798 65)"></ellipse><line x1="792.4" y1="65" x2="792.4" y2="100.9" stroke="#111111" stroke-width="1.3"></line><ellipse cx="840" cy="60" rx="6.2" ry="4.4" transform="rotate(-22 840 60)"></ellipse><line x1="834.4" y1="60" x2="834.4" y2="97.0" stroke="#111111" stroke-width="1.3"></line><polygon points="707.4,109 834.4,97 834.4,102.5 707.4,114.5"></polygon><ellipse cx="883" cy="55" rx="6.2" ry="4.4" transform="rotate(-22 883 55)"></ellipse><line x1="877.4" y1="55" x2="877.4" y2="89" stroke="#111111" stroke-width="1.3"></line><ellipse cx="713" cy="180" rx="6.2" ry="4.4" transform="rotate(-22 713 180)"></ellipse><line x1="718.6" y1="180" x2="718.6" y2="146" stroke="#111111" stroke-width="1.3"></line><ellipse cx="798" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 798 160)"></ellipse><ellipse cx="798" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 798 170)"></ellipse><line x1="792.4" y1="160" x2="792.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="883" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 883 160)"></ellipse><ellipse cx="883" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 883 170)"></ellipse><line x1="877.4" y1="160" x2="877.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="982" cy="60" rx="6" ry="4.3" transform="rotate(-22 982 60)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="976.4" y1="60" x2="976.4" y2="94" stroke="#111111" stroke-width="1.3"></line><circle cx="996" cy="55" r="2"></circle><ellipse cx="982" cy="150" rx="6" ry="4.3" transform="rotate(-22 982 150)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><ellipse cx="982" cy="170" rx="6" ry="4.3" transform="rotate(-22 982 170)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="976.4" y1="150" x2="976.4" y2="204" stroke="#111111" stroke-width="1.3"></line><circle cx="996" cy="145" r="2"></circle><circle cx="996" cy="165" r="2"></circle><text x="967" y="72.6" font-family="Noto Music" font-size="41">&#x1D110;</text>
+          <path d="M178 46 Q396 2 616 58 Q396 9 178 46 Z"></path>
+          <path d="M708 62 Q845 20 976 44 Q845 26 708 62 Z"></path>
+          <text x="130" y="26" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="17">Andante</text>
+          <text x="160" y="131" font-family="'Times New Roman', Georgia, serif" font-style="italic" font-weight="700" font-size="20">p</text>
+          <text x="178" y="131" font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="16">dolce</text>
+          <text x="700" y="131" font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="16">cresc.</text>
+          <text x="964" y="131" font-family="'Times New Roman', Georgia, serif" font-style="italic" font-weight="700" font-size="20">mf</text>
+          <text x="130" y="232" font-family="'Times New Roman', Georgia, serif" font-style="italic" font-size="16">con Pedale</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap facts-wrap">
+    <dl class="facts">
+      {facts.map((f) => (
+        <div>
+          <dt>{f.role}</dt>
+          <dd class:list={['head', { me: f.me }]} lang={f.en ? 'en' : undefined}>{f.name}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="audience">
+    <div class="wrap audience-inner">
+      <div class="sec-head">
+        <h2 class="head">הקורס הזה בשבילכם</h2>
+        <p>אם אתם כותבים מוזיקה, מעבדים אותה, מנגנים אותה או מלמדים אותה – הקורס הזה הוא בדיוק עבורכם.</p>
+      </div>
+      <ul class="aud-list">
+        {audience.map((name, i) => (
+          <li><span class="aud-n">0{i + 1}</span><span class="head aud-name">{name}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap skills">
+    <div class="sec-head">
+      <h2 class="head">מה תדעו לכתוב</h2>
+      <p>מהצ׳ארט הפשוט ועד פרטיטורה מלאה לתזמורת – ובסוף גם פלייבק שמושמע ישירות מהתווים.</p>
+    </div>
+    <ol class="skill-list">
+      {skills.map((s) => (
+        <li>
+          <span class="skill-top">
+            <span class="head skill-num">{s.num}</span>
+            <span lang="en" dir="ltr" class="skill-en">{s.en}</span>
+          </span>
+          <svg aria-hidden="true" viewBox="0 0 120 54" width="100%" height="44" preserveAspectRatio="none"><g stroke="#9a968e" stroke-width="1"><line x1="0" y1="6" x2="120" y2="6"></line><line x1="0" y1="16" x2="120" y2="16"></line><line x1="0" y1="26" x2="120" y2="26"></line><line x1="0" y1="36" x2="120" y2="36"></line><line x1="0" y1="46" x2="120" y2="46"></line></g><g fill="#111111"><ellipse cx="22" cy="36" rx="5" ry="3.6"></ellipse><ellipse cx="52" cy="26" rx="5" ry="3.6"></ellipse><ellipse cx="82" cy="31" rx="5" ry="3.6"></ellipse><ellipse cx="106" cy="16" rx="5" ry="3.6"></ellipse></g></svg>
+          <span class="head skill-title">{s.title}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="intro" class="on-dark">
+    <div class="wrap intro">
+      <div class="intro-text">
+        <div class="eyebrow intro-eyebrow">סרטון היכרות</div>
+        <h2 class="head">הכירו את הקורס</h2>
+        <a href={`https://www.youtube.com/watch?v=${introId}`} target="_blank" rel="noopener" class="intro-link">לצפייה ביוטיוב ←</a>
+      </div>
+      <div class="intro-video">
+        <YouTube id={introId} title="סרטון ההיכרות של קורס התיווי בדוריקו" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2 class="head">איך זה עובד</h2>
+    <ol class="how-list">
+      {how.map((h) => (
+        <li>
+          <div class="head how-big" lang={/^[A-Za-z]/.test(h.big) ? 'en' : undefined}>{h.big}</div>
+          <div class="head how-title">{h.title}</div>
+          <p>{h.sub}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap quote-wrap">
+    <figure class="quote">
+      <blockquote class="head">״דוריקו היא תוכנת התווים המתקדמת ביותר – <span class="accent">והקלה ביותר</span> – שקיימת היום בשוק.״</blockquote>
+      <figcaption><span class="q-name">קובי פז</span>מעבד, מנהל מוזיקלי ומורה</figcaption>
+    </figure>
+  </section>
+
+  <section id="contact" class="cta">
+    <a href={url('contact')} class="wrap cta-inner">
+      <h2 class="head">לפרטים נוספים ולתיאום הקורס</h2>
+      <span aria-hidden="true" class="cta-arrow"><svg width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="#ffffff" stroke-width="2"><path d="M14 8 H2"></path><path d="M7 3 L2 8 L7 13"></path></svg></span>
+    </a>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { padding-top: 24px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 660px; min-width: 0; }
+  .tags { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tag { background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; padding: 5px 12px; }
+  .tag-text { font-size: 16px; font-weight: 700; color: var(--link); }
+  .hero h1 { margin: 12px 0 0; font-size: clamp(60px, 10vw, 136px); line-height: .92; letter-spacing: -1px; }
+  .hero-sub { margin-top: 16px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .hero-sub .head { font-size: clamp(26px, 3vw, 34px); }
+  .hero-en { font-size: 22px; font-weight: 500; color: var(--muted); }
+  .hero-side { flex: 1 1 360px; padding-bottom: 8px; }
+  .side-box { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .side-lead { margin: 0; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.35; }
+  .side-text { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .hero-side .btns { margin-top: 24px; }
+
+  .score-wrap { padding-top: 44px; }
+  .score { background: #fff; border: 1px solid #d8d4ca; padding: 28px 32px 20px; }
+  @media (max-width: 640px) { .score { padding: 16px 12px 10px; } }
+  .score svg { display: block; height: auto; direction: ltr; unicode-bidi: isolate; }
+
+  .facts-wrap { padding-block: 8px 72px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  .facts > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .facts dt { font-size: 15px; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  .facts dd.me { color: var(--link); }
+
+  .sec-head { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+  .sec-head h2 { flex: 1 1 380px; margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+  .sec-head p { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
+
+  .audience { background: #fff; border-block: 2px solid var(--ink); }
+  .audience-inner { padding-block: 72px; }
+  .aud-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); border-top: 2px solid var(--ink); }
+  .aud-list li { padding: 22px 18px 24px; border-bottom: 1px solid #cfcbc2; border-left: 1px solid #cfcbc2; display: flex; flex-direction: column; gap: 6px; }
+  .aud-n { font-size: 14px; font-weight: 700; color: var(--link); }
+  .aud-name { font-size: 30px; line-height: 1.1; }
+
+  .skills { padding-block: 88px 80px; }
+  .skill-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 20px; }
+  .skill-list li { background: #fff; border: 2px solid var(--ink); padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 250px; }
+  .skill-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .skill-num { font-size: 44px; line-height: 1; color: var(--accent); }
+  .skill-en { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .skill-title { font-size: 28px; line-height: 1.15; }
+
+  .intro { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; }
+  .intro-text { flex: 1 1 340px; }
+  .intro-eyebrow { color: var(--accent); }
+  .intro h2 { margin: 8px 0 0; font-size: clamp(44px, 5.5vw, 64px); line-height: 1; }
+  .on-dark .intro-link { display: inline-block; margin-top: 26px; color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .intro-video { flex: 2 1 560px; min-width: 0; }
+
+  .how { padding-block: 88px 40px; }
+  .how h2 { margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
+  .how-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px 40px; }
+  .how-list li { border-top: 4px solid var(--ink); padding-top: 16px; }
+  .how-big { font-size: clamp(64px, 8vw, 88px); line-height: .9; color: var(--accent); }
+  .how-title { font-size: 28px; margin-top: 10px; }
+  .how-list p { margin: 8px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .quote-wrap { padding-block: 56px 96px; }
+  .quote { margin: 0; border-block: 2px solid var(--ink); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; }
+  .quote blockquote { flex: 3 1 560px; margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.25; }
+  .quote figcaption { flex: 1 1 220px; font-size: 17px; color: var(--muted); }
+  .q-name { display: block; font-weight: 700; color: var(--ink); }
+
+  .cta { background: var(--accent); color: #fff; }
+  .cta-inner { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center; justify-content: space-between; color: #fff; }
+  .cta-inner:hover { color: #fff; }
+  .cta h2 { margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.02; }
+  .cta-arrow { width: 72px; height: 72px; flex: none; background: var(--ink); display: flex; align-items: center; justify-content: center; transition: transform .15s; }
+  .cta-inner:hover .cta-arrow { transform: translateX(-6px); }
+
+  .hero-main, .hero-side, .intro-text, .sec-head h2, .sec-head p, .quote blockquote, .quote figcaption { min-width: 0; }
+</style>

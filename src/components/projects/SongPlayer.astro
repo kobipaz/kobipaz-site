@@ -1,0 +1,219 @@
+---
+// רשימת שירים + נגן יוטיוב, משותף לעמודי הפרויקטים (שיר לכל חג, שירים בסלון, במרפסת, האחיות רבינוביץ׳).
+// לחיצה על שיר ברשימה מחליפה את הסרטון בנגן. עם groups – גם סינון לפי מועד/סוג
+// (כפתורי סינון עם data-cat, גם מחוץ לרכיב, למשל לוח השנה העברית).
+import YouTube from '../YouTube.astro';
+
+export interface Song {
+  id: string;          // מזהה הסרטון ביוטיוב
+  title: string;
+  g?: string;          // מפתח קבוצה לסינון
+  tag?: string;        // שורה קטנה מעל השם ברשימה (מועד)
+  line?: string;       // שורה מתחת לשם ברשימה
+  side?: string;       // טקסט בצד השורה (משך / שנה)
+  sideTag?: boolean;   // הטקסט בצד בצבע הדגשה (תגית)
+  badge?: string;      // תגית על הנגן
+  meta?: string;       // תוספת אחרי "שיר N מתוך M"
+  with?: string;
+  orig?: string;
+  note?: string;
+  credits?: string;
+}
+interface Props {
+  items: Song[];
+  heading: string;
+  playlist?: string;
+  groups?: { k: string; label: string }[];
+  scroll?: boolean;    // רשימה ארוכה – גובה מוגבל עם גלילה
+}
+const { items, heading, playlist, groups, scroll = false } = Astro.props;
+const first = items[0];
+const groupLabel = (k?: string) => groups?.find((g) => g.k === k)?.label ?? '';
+// שיר לכל חג: במצב "הכול" התגית ברשימה היא שם הקבוצה, ובמצב מסונן – המועד המדויק
+const tagAll = (s: Song) => (groups ? groupLabel(s.g) : s.tag);
+const metaOf = (s: Song) => (groups ? ' · ' + groupLabel(s.g) : s.meta ?? '');
+const data = items.map((s) => ({ ...s, meta: metaOf(s) }));
+---
+<div class="sp" data-sp={JSON.stringify(data)} data-heading={heading}
+  data-groups={groups ? JSON.stringify(groups) : undefined}>
+  <div class="sp-head">
+    <h2 class="head" data-sp-heading>{heading}</h2>
+    <div class="hint"><span data-sp-count>{items.length}</span> שירים · בחרו שיר מהרשימה</div>
+  </div>
+
+  {groups && (
+    <div role="group" aria-label="סינון לפי סוג" class="chips">
+      {[{ k: 'all', label: 'הכול' }, ...groups].map((f) => (
+        <button type="button" data-cat={f.k} aria-pressed={f.k === 'all' ? 'true' : 'false'}>
+          {f.label} <span class="chip-n">{f.k === 'all' ? items.length : items.filter((s) => s.g === f.k).length}</span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  <div class="sp-row">
+    <ol aria-label="רשימת השירים" class:list={['plist', { scroll }]}>
+      {items.map((s, i) => (
+        <li data-g={s.g}>
+          <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="head pn">{i + 1}</span>
+            <span class="pt">
+              {(s.tag || groups) && <span class="ptag" data-all={tagAll(s)} data-one={s.tag}>{tagAll(s)}</span>}
+              <span class="ptitle">{s.title}</span>
+              {s.line && <span class="pnote">{s.line}</span>}
+            </span>
+            {s.side && <span class:list={['pside', { 'pside-tag': s.sideTag }]}>{s.side}</span>}
+          </button>
+        </li>
+      ))}
+    </ol>
+
+    <div class="sp-player">
+      <YouTube id={first.id} title={first.title}>
+        {items.some((s) => s.badge) && <div class="badge" data-f="badge" hidden={!first.badge}>{first.badge}</div>}
+      </YouTube>
+      <div class="now">
+        <div class="now-text" aria-live="polite">
+          <div class="now-n">שיר <span data-now-n>1</span> מתוך <span data-sp-count>{items.length}</span><span data-f="meta">{data[0].meta}</span></div>
+          <div class="head now-title" data-f="title">{first.title}</div>
+          <div class="now-with" data-f="with" hidden={!first.with}>{first.with}</div>
+          <div class="now-orig" data-f="orig" hidden={!first.orig}>{first.orig}</div>
+          <div class="now-note" data-f="note" hidden={!first.note}>{first.note}</div>
+          {items.some((s) => s.credits) && <div class="now-credits" data-f="credits" hidden={!first.credits}>{first.credits}</div>}
+        </div>
+        <div class="arrows">
+          <button type="button" data-step="-1" aria-label="השיר הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+          <button type="button" data-step="1" aria-label="השיר הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+        </div>
+      </div>
+      {playlist && <a href={playlist} target="_blank" rel="noopener" class="pl-link">לפלייליסט המלא ביוטיוב ←</a>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .sp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .sp-head h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chips button {
+    min-height: 44px; padding: 8px 18px; border: 2px solid #6a6760; background: transparent; color: var(--bg);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .chips button:hover { border-color: var(--bg); }
+  .chip-n { font-weight: 400; color: var(--on-dark-muted); }
+  .chips button[aria-pressed='true'] { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+  .chips button[aria-pressed='true'] .chip-n { color: var(--link); }
+
+  .sp-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .chips + .sp-row { margin-top: 32px; }
+  .plist { flex: 1 1 360px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .plist.scroll { max-height: 760px; overflow-y: auto; }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist li[hidden] { display: none; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 68px;
+  }
+  .plist button:hover { background: #1f1f1f; }
+  .pn { font-size: 22px; width: 32px; flex: none; color: var(--accent); }
+  .pt { flex: 1; min-width: 0; }
+  .ptag { display: block; font-size: 13px; font-weight: 700; color: #f08a68; }
+  .ptitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .pside { font-size: 14px; flex: none; color: var(--on-dark-muted); }
+  .pside-tag { font-size: 13px; color: #f08a68; max-width: 40%; text-align: left; }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .pn,
+  .plist button[aria-pressed='true'] .ptag,
+  .plist button[aria-pressed='true'] .pside-tag { color: var(--link); }
+  .plist button[aria-pressed='true'] .pnote,
+  .plist button[aria-pressed='true'] .pside:not(.pside-tag) { color: var(--muted); }
+
+  .sp-player { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .sp-player { position: static; order: -1; flex-basis: 100%; } }
+  .badge {
+    position: absolute; top: 14px; right: 16px; z-index: 2; pointer-events: none;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; padding: 4px 10px;
+  }
+  .badge[hidden], :global(lite-youtube:has(iframe)) .badge { display: none; }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
+  .now-text { min-width: 0; flex: 1 1 320px; }
+  .now-text [hidden] { display: none; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .now-with { font-size: 19px; font-weight: 700; margin-top: 10px; }
+  .now-orig { font-size: 16px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 6px; }
+  .now-note { font-size: 16px; line-height: 1.6; color: var(--on-dark-muted); margin-top: 8px; max-width: 620px; }
+  .now-credits { font-size: 15px; line-height: 1.7; color: var(--on-dark-soft); margin-top: 14px; border-top: 1px solid #3a3a3a; padding-top: 12px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--bg); color: var(--ink); }
+  .pl-link { display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+</style>
+
+<script>
+  type Song = { id: string; title: string; g?: string; badge?: string; meta: string; with?: string; orig?: string; note?: string; credits?: string };
+  document.querySelectorAll<HTMLElement>('[data-sp]').forEach((root) => {
+    const items: Song[] = JSON.parse(root.dataset.sp!);
+    const groups: { k: string; label: string }[] | null = root.dataset.groups ? JSON.parse(root.dataset.groups) : null;
+    const lis = [...root.querySelectorAll<HTMLLIElement>('.plist li')];
+    const buttons = lis.map((li) => li.querySelector('button')!);
+    const player = root.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+    const field = (k: string) => root.querySelector<HTMLElement>(`[data-f="${k}"]`);
+    const nEl = root.querySelector('[data-now-n]')!;
+    let visible = items.map((_, i) => i); // אינדקסים של השירים המוצגים
+    let pos = 0;                          // מיקום בתוך visible
+
+    function show(p: number, play: boolean) {
+      if (!visible.length) return;
+      pos = (p + visible.length) % visible.length;
+      const idx = visible[pos];
+      const s = items[idx];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === idx)));
+      nEl.textContent = String(pos + 1);
+      for (const k of ['badge', 'meta', 'title', 'with', 'orig', 'note', 'credits'] as const) {
+        const el = field(k);
+        if (!el) continue;
+        const v = (s as Record<string, string | undefined>)[k] ?? '';
+        el.textContent = v;
+        if (k !== 'meta' && k !== 'title') el.hidden = !v;
+      }
+      player.setVideo(s.id, s.title, play);
+      if (play && window.matchMedia('(max-width: 960px)').matches) {
+        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(visible.indexOf(i), true)));
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => show(pos + Number(b.dataset.step), false)),
+    );
+
+    if (!groups) return;
+    let cat = 'all';
+    const catButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const heading = root.querySelector('[data-sp-heading]')!;
+    function filter(k: string) {
+      cat = cat === k && k !== 'all' ? 'all' : k;
+      catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      visible = items.map((_, i) => i).filter((i) => cat === 'all' || items[i].g === cat);
+      lis.forEach((li, i) => {
+        const on = visible.includes(i);
+        li.hidden = !on;
+        if (on) li.querySelector('.pn')!.textContent = String(visible.indexOf(i) + 1);
+        const tag = li.querySelector<HTMLElement>('.ptag');
+        if (tag) tag.textContent = (cat === 'all' ? tag.dataset.all : tag.dataset.one) ?? '';
+      });
+      heading.textContent = cat === 'all' ? root.dataset.heading! : groups!.find((g) => g.k === cat)?.label ?? '';
+      root.querySelectorAll('[data-sp-count]').forEach((el) => (el.textContent = String(visible.length)));
+      root.querySelector('.plist')!.scrollTop = 0;
+      show(0, false);
+    }
+    catButtons.forEach((b) => b.addEventListener('click', () => filter(b.dataset.cat!)));
+  });
+</script>

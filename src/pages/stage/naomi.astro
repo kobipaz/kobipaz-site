@@ -1,0 +1,62 @@
+---
+// נעמי – ערב מחווה לנעמי פולני – לפי design/Naomi.dc.html
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Program from '../../components/stage/Program.astro';
+import Prose from '../../components/stage/Prose.astro';
+import Band from '../../components/stage/Band.astro';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE46HoJ9s2WL6FmWRsFhuOWzt';
+
+const credits = [
+  { role: 'מספר', name: 'אסף אשתר' },
+  { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'מפיק המופע', name: 'שוקי שצוב' },
+  { role: 'צילום', name: 'אילן לווי' },
+  { role: 'שנה', name: '2017' },
+];
+
+const program = [
+  { title: 'פגשתיך בשדה תלתן', note: 'מילים ולחן נעמי שמר · במקור להקת פיקוד צפון', time: '3:15', id: '-EJcubLr7ws' },
+  { title: 'דחילק מוטק\'ה · הפרוטה והירח', note: 'מחרוזת', time: '3:29', id: 'orOdKz2pCCA' },
+  { title: 'יש בחיפה חתיכה · הגנרל המקסיקני', note: 'מחרוזת', time: '1:49', id: 'OFBJ4mtXnkk' },
+  { title: 'שיר השכונה · ככה סתם', note: 'מחרוזת', time: '3:17', id: 'tDoKczqR_GM' },
+];
+---
+<Layout title="נעמי – ערב מחווה לנעמי פולני" active="stage"
+  description="נעמי – ערב מחווה לנעמי פולני דרך השירים שליוו אותה, בהנחיית אסף אשתר, בעיבודים ובניהול מוזיקלי של קובי פז.">
+
+  <Hero current="נעמי" eyebrow="הפקת במה · מופע מחווה" role="עיבודים וניהול מוזיקלי">
+    <Fragment slot="title">נעמי</Fragment>
+    <div class="h-sub">ערב מחווה ל<span class="accent">נעמי פולני</span></div>
+    <div class="h-line">השירים המלווים את נעמי פולני</div>
+    <Fragment slot="buttons">
+      <a href="#program" class="btn btn-dark">▶ לצפייה בשירים מהמופע</a>
+      <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+    </Fragment>
+  </Hero>
+
+  <section class="poster">
+    <!-- תמונה: כרזת המופע – דיוקן נעמי פולני מאויר -->
+    <div class="ph poster-img" aria-hidden="true"></div>
+  </section>
+
+  <section class="wrap credits-wrap">
+    <Credits credits={credits} />
+  </section>
+
+  <Program items={program} hint={`${program.length} סרטונים · בחרו קטע מהרשימה`} unit="קטע" playlist={playlist} />
+
+  <Prose title="על המופע" first>
+    <p>ערב מחווה לנעמי פולני, דרך השירים שליוו אותה. אסף אשתר מספר את הסיפור, ובין הקטעים עולים על הבמה השירים, רובם במחרוזות. את המופע הפיק שוקי שצוב, ואת העיבודים כתב וניהל מוזיקלית קובי פז.</p>
+  </Prose>
+
+  <Band title="מפיקים מופע משלכם?" text="עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה." />
+</Layout>
+
+<style>
+  .poster { background: #cb2726; }
+  .poster-img { max-width: 1280px; margin-inline: auto; aspect-ratio: 828 / 315; }
+  .credits-wrap { padding-bottom: 72px; }
+</style>

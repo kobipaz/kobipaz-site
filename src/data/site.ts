@@ -7,6 +7,7 @@ export const site = {
   whatsapp: '', // מספר בפורמט בינלאומי בלי +, למשל 9725XXXXXXXX
   email: '',
   social: {
+    spotify: '',
     youtube: '',
     instagram: '',
     facebook: '',

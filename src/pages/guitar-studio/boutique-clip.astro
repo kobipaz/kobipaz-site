@@ -1,0 +1,147 @@
+---
+// קליפ בוטיק – לפי design/BoutiqueClip.dc.html
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import GsHeader from '../../components/guitar-studio/GsHeader.astro';
+import GsFooter from '../../components/guitar-studio/GsFooter.astro';
+import GsCta from '../../components/guitar-studio/GsCta.astro';
+import { url } from '../../data/routes';
+
+const steps = [
+  { title: '1 · שיחה', text: 'מכירים את האירוע ואת מקבל המתנה' },
+  { title: '2 · כתיבה', text: 'מילים ולחן או עיבוד' },
+  { title: '3 · הקלטה', text: 'באולפן, וצילום הקליפ' },
+  { title: '4 · מסירה', text: 'שיר מוכן, וקליפ ערוך' },
+];
+
+// [שם השיר, לכבוד, סוג אירוע, מזהה יוטיוב]
+const gifts = [
+  ['אין כמו נירה רבינוביץ׳', 'לכבוד יום הולדתה ה־70 של נירה', 'יום הולדת', 'GHiH934nYbs'],
+  ['גיטרה וכינור', 'לכבוד החתונה של נעמה וגיא', 'חתונה', 'MkbA9EaNvTs'],
+  ['מכאן הדרך', 'לכבוד בר המצווה של דרור', 'בר / בת מצווה', 'tvjfEPGYcaU'],
+  ['חללית', 'לכבוד החתונה של נועם וגילי', 'חתונה', 'sXUrQdVQhWE'],
+  ['שבט אחים ואחיות', 'לכבוד יום הולדתה של נועה', 'יום הולדת', '1-9LkzDfhFs'],
+  ['שיר נבואה קוסמי עליז', 'לכבוד בר המצווה של גלעד', 'בר / בת מצווה', 'nN-4ZzAfa48'],
+  ['משהו חדש מתחיל', 'לכבוד בר המצווה של ירון', 'בר / בת מצווה', 'ql8cnpY0JT0'],
+  ['ישנן בנות', 'לכבוד החתונה של רעות ומיכאל', 'חתונה', 'lb4_7vGZpBg'],
+  ['אמרו לו', 'לכבוד החתונה של שי וליטל', 'חתונה', 'F9-SrC7OhZw'],
+  ['מתוקה מהחיים', 'לכבוד בת המצווה של עלמה אור', 'בר / בת מצווה', '52V_1Qp1ZJU'],
+  ['המשפחה שלי', 'לכבוד בת המצווה של יעל', 'בר / בת מצווה', 'cm4O4saTgYU'],
+  ['אמא שלי', 'לכבוד יום הנישואין של ההורים של רעות, גל ונוי', 'יום נישואין', 'tvYZPnC0ZJ8'],
+  ['רוזה', 'לכבוד החתונה של צביקי ואביגיל', 'חתונה', 'Hz4o0Ev02ck'],
+  ['מתוקים מהחיים', 'לכבוד החתונה של ירון ויעל', 'חתונה', 'sXgiXwb7INA'],
+  ['אהבה בסוף הקיץ', 'לכבוד החתונה של יעל וניב', 'חתונה', '7C7qKrw7Knw'],
+  ['הללויה', 'לכבוד בת המצווה של יעל', 'בר / בת מצווה', 'oRUXGMsSIGw'],
+].map(([title, occasion, kind, id]) => ({ title, occasion, kind, id }));
+
+const ALL = 'הכול';
+const kinds = [ALL, 'חתונה', 'בר / בת מצווה', 'יום הולדת', 'יום נישואין'];
+const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.kind === k).length);
+---
+<Layout title="קליפ בוטיק – אולפני גיטר"
+  description="קליפ בוטיק מאולפני גיטר: שיר שנכתב ומוקלט במיוחד ליום הולדת, לבר או בת מצווה ולחתונה, וקליפ שמצולם באולפן.">
+  <GsHeader slot="header" active="clip" />
+
+  <section class="light">
+    <div class="wrap intro">
+      <div class="eyebrow">אולפני גיטר · שיר וקליפ במתנה</div>
+      <h1 class="head">קליפ בוטיק</h1>
+      <div class="intro-body">
+        <p>שיר שנכתב ומוקלט במיוחד – ליום הולדת, לבר או בת מצווה, לחתונה. ובקליפ במתנה: גם וידאו שמצולם באולפן.</p>
+        <ol class="steps">
+          {steps.map((s) => (
+            <li><div class="head step-t">{s.title}</div><div class="step-d">{s.text}</div></li>
+          ))}
+        </ol>
+        <a href={url('contact')} class="btn btn-dark order">להזמנת קליפ בוטיק</a>
+      </div>
+
+      <div id="gifts" class="gifts" data-gifts>
+        <div class="gifts-head">
+          <h2 class="head">קליפים לאירועים שונים</h2>
+          <div class="gcount" aria-live="polite"><span data-shown>{gifts.length}</span> קליפים</div>
+        </div>
+        <div role="group" aria-label="סינון לפי אירוע" class="chips">
+          {kinds.map((k, i) => (
+            <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {k} <span class="cc">{count(k)}</span>
+            </button>
+          ))}
+        </div>
+        <ul class="ggrid">
+          {gifts.map((g) => (
+            <li data-kind={g.kind}>
+              <YouTube id={g.id} title={g.title} playSize={52}>
+                <span class="kind">{g.kind}</span>
+              </YouTube>
+              <div class="head gtitle">{g.title}</div>
+              <div class="gocc">{g.occasion}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <GsCta title="רוצים קליפ בוטיק משלכם?" />
+
+  <GsFooter slot="footer" />
+</Layout>
+
+<style>
+  /* אזור בהיר בתוך תת־האתר הכהה */
+  .light { background: var(--bg); color: var(--ink); --link: #b8401f; --link-hover: #8a2e14; }
+  .intro { padding-block: 72px; }
+  h1 { margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
+  .intro-body { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
+  .intro-body p { margin: 0; font-size: 20px; line-height: 1.5; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .steps li { border-top: 3px solid var(--ink); padding-top: 10px; }
+  .step-t { font-size: 22px; }
+  .step-d { font-size: 15px; color: var(--muted); }
+  .order { align-self: flex-start; margin-top: 12px; padding: 14px 26px; }
+
+  .gifts { margin-top: 64px; border-top: 4px solid var(--ink); padding-top: 18px; }
+  .gifts-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .gifts h2 { margin: 0; font-size: clamp(34px, 4vw, 44px); }
+  .gcount { font-size: 16px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chips button {
+    min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); background: transparent;
+    color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .chips button:hover { background: #e4dfd4; }
+  .chips .cc { font-weight: 400; color: var(--muted); }
+  .chips button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  .chips button[aria-pressed='true'] .cc { color: #f0a58c; }
+
+  .ggrid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 32px 24px; }
+  .ggrid li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ggrid li[hidden] { display: none; }
+  .kind {
+    position: absolute; top: 10px; right: 10px; background: var(--ink); color: var(--bg);
+    font-size: 12px; font-weight: 700; padding: 3px 8px; pointer-events: none;
+  }
+  .gtitle { font-size: 24px; line-height: 1.15; }
+  .gocc { font-size: 15px; color: var(--muted); }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-gifts]')!;
+  const chips = [...box.querySelectorAll<HTMLButtonElement>('.chips button')];
+  const cards = [...box.querySelectorAll<HTMLElement>('.ggrid li')];
+  const shown = box.querySelector('[data-shown]')!;
+  chips.forEach((chip, i) =>
+    chip.addEventListener('click', () => {
+      const k = chip.dataset.kind;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      let n = 0;
+      cards.forEach((card) => {
+        const on = i === 0 || card.dataset.kind === k;
+        card.hidden = !on;
+        if (on) n++;
+      });
+      shown.textContent = String(n);
+    }),
+  );
+</script>

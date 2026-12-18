@@ -1,0 +1,306 @@
+---
+// קורס הפקה ב־Studio One Prime – לפי design/StudioOnePrime.dc.html
+import Layout from '../../layouts/Layout.astro';
+import CourseHero from '../../components/lessons/CourseHero.astro';
+import CourseFacts from '../../components/lessons/CourseFacts.astro';
+import CourseSyllabus from '../../components/lessons/CourseSyllabus.astro';
+import CoursePlayer, { type Lesson } from '../../components/lessons/CoursePlayer.astro';
+import CourseOutro from '../../components/lessons/CourseOutro.astro';
+import { url } from '../../data/routes';
+
+const playlist = 'PLNXPXaCZOuCBTX4h5UV6H5S7SEoxXLXfh';
+
+const lessons: (Lesson & { terms: string })[] = [
+  { title: 'מבוא להפקה בסטודיו וואן', step: 'היכרות ופרויקט ראשון', terms: 'Song · Virtual Instruments · Loops',
+    desc: 'הסרטון הראשון בסדרה: מכירים את החלונות השונים בתוכנה בגרסתה החינמית, לומדים ליצור ולשמור פרויקט, ומוסיפים כלים וירטואליים ולופים.',
+    tags: ['החלונות בתוכנה', 'יצירת פרויקט ושמירה', 'כלים וירטואליים', 'לופים'], id: 'g5oqP0zBgNc' },
+  { title: 'הקלטה, עריכה ועבודה עם לופים', step: 'הקלטת כלים חיים', terms: 'Recording · Editing · Loops',
+    desc: 'מקליטים כלים חיים, עורכים את ההקלטה וממשיכים לעבוד עם לופים – ובסוף השיעור, מבוא ראשון למיקס.',
+    tags: ['הקלטת כלים חיים', 'עריכת ההקלטה', 'עבודה עם לופים', 'מבוא למיקס'], id: 'FwwymsQ5fTQ' },
+  { title: 'הקלטה ועריכת מידי וכלים וירטואליים', step: 'מידי', terms: 'MIDI · Virtual Instruments · MIDI Editor',
+    desc: 'מקליטים כלים וירטואליים (מידי) לשיר שעליו עובדים, ועורכים את ההקלטה בחלון ה־MIDI Editor.',
+    tags: ['הקלטת מידי', 'כלים וירטואליים', 'MIDI Editor', 'עריכת תווים'], id: 's-ANpxc4gCo' },
+  { title: 'כיצד למקסס בסטודיו וואן', step: 'מיקס וייצוא', terms: 'Mix Prep · Mixing · Export',
+    desc: 'מכינים את הקבצים השונים בתוכנה למיקס, מקססים את כל החומר שהקלטנו במהלך הסדרה, ולבסוף מייצאים קובץ מוגמר.',
+    tags: ['הכנת הקבצים למיקס', 'מיקס', 'ייצוא קובץ מוגמר'], id: 'XSIF5PyMdyo' },
+];
+
+const facts = [
+  { role: 'מרצה', name: 'קובי פז', me: true },
+  { role: 'היקף', name: '4 שיעורי וידאו' },
+  { role: 'תוכנה', name: 'Studio One Prime (חינמית)' },
+  { role: 'צפייה', name: 'חופשית ביוטיוב' },
+];
+
+const path = [
+  { title: 'פרויקט חדש', sub: 'יוצרים ושומרים את הפרויקט', from: 'שיעור 01' },
+  { title: 'לופים וכלים וירטואליים', sub: 'השלד הראשון של השיר', from: 'שיעורים 01–02' },
+  { title: 'כלים חיים', sub: 'הקלטה ועריכה', from: 'שיעור 02' },
+  { title: 'מידי', sub: 'כלים וירטואליים ו־MIDI Editor', from: 'שיעור 03' },
+  { title: 'מיקס וקובץ מוגמר', sub: 'הכנה, מיקס וייצוא', from: 'שיעור 04', last: true },
+];
+
+const needs = ['מחשב והתוכנה בגרסתה החינמית', 'כרטיס קול ומיקרופון – להקלטת כלים חיים', 'מקלדת שליטה – לשיעור המידי (מומלץ)'];
+---
+<Layout title="קורס הפקה ב־Studio One Prime" active="lessons"
+  description="קורס וידאו חינמי של קובי פז: הפקה מוזיקלית בגרסה החינמית של סטודיו וואן (היום Fender Studio) – לופים, כלים וירטואליים, הקלטה, מידי ומיקס.">
+
+  <CourseHero
+    crumb="קורס הפקה ב־Studio One Prime"
+    badge="קורס וידאו"
+    meta="4 שיעורים · תוכנה חינמית · צפייה חופשית ביוטיוב"
+    title="הפקה" accent="בסטודיו וואן" size={124}
+    en="Music Production in Studio One Prime"
+    lede="מפרויקט ריק ועד שיר מוקלט, ממוקסס ומוכן"
+    text="סדרת שיעורים של קובי פז בגרסה החינמית של סטודיו וואן: לופים, כלים וירטואליים, הקלטת כלים חיים, מידי ומיקס – על שיר אחד שנבנה לאורך כל הסדרה."
+    start="להתחיל בשיעור 1"
+    playlist={`https://www.youtube.com/playlist?list=${playlist}`}
+  >
+    <div class="note">
+      <span class="note-b">שימו לב:</span><span>התוכנה נקראת היום</span><span lang="en" dir="ltr" class="note-name">Fender Studio</span>
+    </div>
+  </CourseHero>
+
+  <section aria-hidden="true" class="wrap daw">
+    <div class="daw-row">
+      <div class="daw-svg" dir="ltr">
+<svg viewBox="0 0 1216 170" width="100%" height="170" preserveAspectRatio="none">
+<g fill="#4a4a4a" font-family="Heebo, sans-serif" font-size="12">
+<text x="23" y="12">1</text>
+<text x="121" y="12">2</text>
+<text x="219" y="12">3</text>
+<text x="317" y="12">4</text>
+<text x="415" y="12">5</text>
+<text x="513" y="12">6</text>
+<text x="611" y="12">7</text>
+<text x="709" y="12">8</text>
+<text x="807" y="12">9</text>
+<text x="905" y="12">10</text>
+<text x="1003" y="12">11</text>
+<text x="1101" y="12">12</text>
+<text x="1199" y="12">13</text>
+</g><g stroke="#111111" stroke-width="1">
+<line x1="0" y1="18" x2="1216" y2="18"></line>
+<line x1="20" y1="0" x2="20" y2="18"></line>
+<line x1="118" y1="0" x2="118" y2="18"></line>
+<line x1="216" y1="0" x2="216" y2="18"></line>
+<line x1="314" y1="0" x2="314" y2="18"></line>
+<line x1="412" y1="0" x2="412" y2="18"></line>
+<line x1="510" y1="0" x2="510" y2="18"></line>
+<line x1="608" y1="0" x2="608" y2="18"></line>
+<line x1="706" y1="0" x2="706" y2="18"></line>
+<line x1="804" y1="0" x2="804" y2="18"></line>
+<line x1="902" y1="0" x2="902" y2="18"></line>
+<line x1="1000" y1="0" x2="1000" y2="18"></line>
+<line x1="1098" y1="0" x2="1098" y2="18"></line>
+<line x1="1196" y1="0" x2="1196" y2="18"></line>
+</g>
+<g stroke="#cfcbc2" stroke-width="1">
+<line x1="0" y1="59" x2="1216" y2="59"></line>
+<line x1="0" y1="95" x2="1216" y2="95"></line>
+<line x1="0" y1="131" x2="1216" y2="131"></line>
+<line x1="0" y1="167" x2="1216" y2="167"></line>
+</g>
+<rect x="21" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="28" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="51" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="74" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="97" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="120" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="143" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="166" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="189" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="217" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="224" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="247" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="270" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="293" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="316" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="339" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="362" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="385" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="413" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="420" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="443" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="466" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="489" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="512" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="535" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="558" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="581" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="609" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="616" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="639" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="662" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="685" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="708" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="731" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="754" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="777" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="805" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="812" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="835" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="858" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="881" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="904" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="927" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="950" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="973" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="1001" y="26" width="194" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.5"></rect>
+<rect x="1008" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="1031" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="1054" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="1077" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="1100" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="1123" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="1146" y="34" width="3" height="14" fill="#111111"></rect>
+<rect x="1169" y="34" width="3" height="8" fill="#111111"></rect>
+<rect x="216" y="62" width="392" height="30" fill="#111111"></rect>
+<path d="M220 74.2 L223 73.6 L226 70.9 L229 72.3 L232 69.3 L235 69.5 L238 70.8 L241 68.0 L244 70.8 L247 68.7 L250 71.2 L253 71.6 L256 70.8 L259 70.3 L262 73.8 L265 74.4 L268 72.2 L271 69.8 L274 70.0 L277 70.0 L280 66.1 L283 70.9 L286 65.9 L289 69.3 L292 70.4 L295 70.9 L298 70.5 L301 69.1 L304 72.7 L307 72.5 L310 73.5 L313 72.9 L316 71.2 L319 72.3 L322 71.7 L325 70.3 L328 67.2 L331 68.5 L334 69.2 L337 67.8 L340 69.1 L343 70.6 L346 69.3 L349 70.9 L352 73.5 L355 73.5 L358 72.4 L361 69.9 L364 69.3 L367 70.5 L370 66.0 L373 70.5 L376 68.5 L379 66.5 L382 70.4 L385 68.9 L388 71.9 L391 69.8 L394 70.7 L397 72.6 L400 72.8 L403 73.0 L406 70.5 L409 69.8 L412 69.0 L415 68.9 L418 66.2 L421 65.3 L424 68.2 L427 67.4 L430 71.3 L433 68.7 L436 70.0 L439 69.9 L442 72.0 L445 74.1 L448 72.7 L451 70.6 L454 72.4 L457 69.5 L460 70.5 L463 70.5 L466 70.7 L469 66.5 L472 70.5 L475 70.3 L478 70.2 L481 69.1 L484 73.2 L487 73.1 L490 73.4 L493 71.2 L496 70.0 L499 68.5 L502 70.4 L505 69.1 L508 69.0 L511 65.7 L514 65.4 L517 70.4 L520 70.7 L523 71.0 L526 71.8 L529 71.8 L532 72.7 L535 74.1 L538 73.9 L541 71.5 L544 70.7 L547 68.9 L550 66.1 L553 67.1 L556 67.9 L559 67.4 L562 67.4 L565 71.4 L568 67.8 L571 69.6 L574 70.5 L577 72.2 L580 73.7 L583 72.6 L586 72.7 L589 69.5 L592 71.5 L595 71.0 L598 69.9 L601 70.0 L604 69.0 L604 85.0 L601 84.0 L598 84.1 L595 83.0 L592 82.5 L589 84.5 L586 81.3 L583 81.4 L580 80.3 L577 81.8 L574 83.5 L571 84.4 L568 86.2 L565 82.6 L562 86.6 L559 86.6 L556 86.1 L553 86.9 L550 87.9 L547 85.1 L544 83.3 L541 82.5 L538 80.1 L535 79.9 L532 81.3 L529 82.2 L526 82.2 L523 83.0 L520 83.3 L517 83.6 L514 88.6 L511 88.3 L508 85.0 L505 84.9 L502 83.6 L499 85.5 L496 84.0 L493 82.8 L490 80.6 L487 80.9 L484 80.8 L481 84.9 L478 83.8 L475 83.7 L472 83.5 L469 87.5 L466 83.3 L463 83.5 L460 83.5 L457 84.5 L454 81.6 L451 83.4 L448 81.3 L445 79.9 L442 82.0 L439 84.1 L436 84.0 L433 85.3 L430 82.7 L427 86.6 L424 85.8 L421 88.7 L418 87.8 L415 85.1 L412 85.0 L409 84.2 L406 83.5 L403 81.0 L400 81.2 L397 81.4 L394 83.3 L391 84.2 L388 82.1 L385 85.1 L382 83.6 L379 87.5 L376 85.5 L373 83.5 L370 88.0 L367 83.5 L364 84.7 L361 84.1 L358 81.6 L355 80.5 L352 80.5 L349 83.1 L346 84.7 L343 83.4 L340 84.9 L337 86.2 L334 84.8 L331 85.5 L328 86.8 L325 83.7 L322 82.3 L319 81.7 L316 82.8 L313 81.1 L310 80.5 L307 81.5 L304 81.3 L301 84.9 L298 83.5 L295 83.1 L292 83.6 L289 84.7 L286 88.1 L283 83.1 L280 87.9 L277 84.0 L274 84.0 L271 84.2 L268 81.8 L265 79.6 L262 80.2 L259 83.7 L256 83.2 L253 82.4 L250 82.8 L247 85.3 L244 83.2 L241 86.0 L238 83.2 L235 84.5 L232 84.7 L229 81.7 L226 83.1 L223 80.4 L220 79.8 Z" fill="#f2efe8"></path>
+<rect x="706" y="62" width="394" height="30" fill="#111111"></rect>
+<path d="M710 74.8 L713 74.1 L716 72.8 L719 72.2 L722 70.2 L725 71.4 L728 66.1 L731 67.3 L734 70.1 L737 69.7 L740 69.6 L743 70.2 L746 72.1 L749 70.2 L752 71.3 L755 73.9 L758 72.6 L761 73.0 L764 72.1 L767 70.3 L770 70.0 L773 66.4 L776 70.1 L779 70.9 L782 65.7 L785 68.7 L788 71.3 L791 70.3 L794 73.3 L797 72.6 L800 72.7 L803 71.5 L806 70.6 L809 71.4 L812 70.1 L815 70.6 L818 66.7 L821 67.8 L824 66.4 L827 69.3 L830 70.4 L833 68.1 L836 68.4 L839 70.3 L842 71.9 L845 73.0 L848 71.8 L851 72.4 L854 70.2 L857 70.1 L860 71.3 L863 71.0 L866 69.3 L869 69.5 L872 67.2 L875 66.4 L878 69.9 L881 68.7 L884 69.9 L887 71.6 L890 74.0 L893 73.3 L896 72.3 L899 71.6 L902 70.9 L905 68.0 L908 65.9 L911 66.0 L914 68.2 L917 67.5 L920 67.3 L923 71.7 L926 69.9 L929 70.2 L932 72.1 L935 73.0 L938 72.5 L941 72.5 L944 68.9 L947 70.2 L950 67.0 L953 65.4 L956 68.6 L959 68.7 L962 65.8 L965 67.7 L968 71.3 L971 72.2 L974 73.0 L977 71.8 L980 72.9 L983 73.4 L986 69.9 L989 68.0 L992 68.5 L995 69.5 L998 67.9 L1001 70.2 L1004 71.0 L1007 65.7 L1010 68.2 L1013 69.6 L1016 68.9 L1019 72.0 L1022 72.0 L1025 72.7 L1028 73.2 L1031 72.1 L1034 71.1 L1037 70.6 L1040 68.1 L1043 69.6 L1046 68.5 L1049 70.3 L1052 66.1 L1055 69.8 L1058 70.0 L1061 70.4 L1064 70.4 L1067 73.2 L1070 72.5 L1073 72.2 L1076 71.0 L1079 70.0 L1082 71.7 L1085 68.9 L1088 70.0 L1091 71.0 L1094 66.3 L1094 87.7 L1091 83.0 L1088 84.0 L1085 85.1 L1082 82.3 L1079 84.0 L1076 83.0 L1073 81.8 L1070 81.5 L1067 80.8 L1064 83.6 L1061 83.6 L1058 84.0 L1055 84.2 L1052 87.9 L1049 83.7 L1046 85.5 L1043 84.4 L1040 85.9 L1037 83.4 L1034 82.9 L1031 81.9 L1028 80.8 L1025 81.3 L1022 82.0 L1019 82.0 L1016 85.1 L1013 84.4 L1010 85.8 L1007 88.3 L1004 83.0 L1001 83.8 L998 86.1 L995 84.5 L992 85.5 L989 86.0 L986 84.1 L983 80.6 L980 81.1 L977 82.2 L974 81.0 L971 81.8 L968 82.7 L965 86.3 L962 88.2 L959 85.3 L956 85.4 L953 88.6 L950 87.0 L947 83.8 L944 85.1 L941 81.5 L938 81.5 L935 81.0 L932 81.9 L929 83.8 L926 84.1 L923 82.3 L920 86.7 L917 86.5 L914 85.8 L911 88.0 L908 88.1 L905 86.0 L902 83.1 L899 82.4 L896 81.7 L893 80.7 L890 80.0 L887 82.4 L884 84.1 L881 85.3 L878 84.1 L875 87.6 L872 86.8 L869 84.5 L866 84.7 L863 83.0 L860 82.7 L857 83.9 L854 83.8 L851 81.6 L848 82.2 L845 81.0 L842 82.1 L839 83.7 L836 85.6 L833 85.9 L830 83.6 L827 84.7 L824 87.6 L821 86.2 L818 87.3 L815 83.4 L812 83.9 L809 82.6 L806 83.4 L803 82.5 L800 81.3 L797 81.4 L794 80.7 L791 83.7 L788 82.7 L785 85.3 L782 88.3 L779 83.1 L776 83.9 L773 87.6 L770 84.0 L767 83.7 L764 81.9 L761 81.0 L758 81.4 L755 80.1 L752 82.7 L749 83.8 L746 81.9 L743 83.8 L740 84.4 L737 84.3 L734 83.9 L731 86.7 L728 87.9 L725 82.6 L722 83.8 L719 81.8 L716 81.2 L713 79.9 L710 79.2 Z" fill="#f2efe8"></path>
+<rect x="118" y="98" width="392" height="30" fill="#d2502d"></rect>
+<rect x="124" y="106" width="16" height="3" fill="#ffffff"></rect>
+<rect x="148" y="119" width="10" height="3" fill="#ffffff"></rect>
+<rect x="162" y="118" width="22" height="3" fill="#ffffff"></rect>
+<rect x="192" y="119" width="10" height="3" fill="#ffffff"></rect>
+<rect x="206" y="108" width="16" height="3" fill="#ffffff"></rect>
+<rect x="230" y="105" width="10" height="3" fill="#ffffff"></rect>
+<rect x="248" y="104" width="10" height="3" fill="#ffffff"></rect>
+<rect x="266" y="121" width="22" height="3" fill="#ffffff"></rect>
+<rect x="292" y="116" width="22" height="3" fill="#ffffff"></rect>
+<rect x="322" y="118" width="16" height="3" fill="#ffffff"></rect>
+<rect x="346" y="116" width="16" height="3" fill="#ffffff"></rect>
+<rect x="366" y="105" width="34" height="3" fill="#ffffff"></rect>
+<rect x="408" y="112" width="34" height="3" fill="#ffffff"></rect>
+<rect x="446" y="115" width="16" height="3" fill="#ffffff"></rect>
+<rect x="466" y="111" width="16" height="3" fill="#ffffff"></rect>
+<rect x="486" y="122" width="16" height="3" fill="#ffffff"></rect>
+<rect x="608" y="98" width="394" height="30" fill="#d2502d"></rect>
+<rect x="614" y="110" width="16" height="3" fill="#ffffff"></rect>
+<rect x="634" y="109" width="34" height="3" fill="#ffffff"></rect>
+<rect x="672" y="117" width="34" height="3" fill="#ffffff"></rect>
+<rect x="710" y="107" width="16" height="3" fill="#ffffff"></rect>
+<rect x="734" y="112" width="34" height="3" fill="#ffffff"></rect>
+<rect x="776" y="113" width="16" height="3" fill="#ffffff"></rect>
+<rect x="800" y="113" width="10" height="3" fill="#ffffff"></rect>
+<rect x="814" y="119" width="22" height="3" fill="#ffffff"></rect>
+<rect x="844" y="102" width="34" height="3" fill="#ffffff"></rect>
+<rect x="886" y="118" width="22" height="3" fill="#ffffff"></rect>
+<rect x="916" y="105" width="10" height="3" fill="#ffffff"></rect>
+<rect x="930" y="104" width="10" height="3" fill="#ffffff"></rect>
+<rect x="948" y="103" width="22" height="3" fill="#ffffff"></rect>
+<rect x="974" y="106" width="22" height="3" fill="#ffffff"></rect>
+<rect x="412" y="134" width="786" height="30" fill="#f2efe8" stroke="#111111" stroke-width="1.5"></rect>
+<path d="M416 145.4 L419 144.5 L422 142.4 L425 143.3 L428 142.0 L431 141.4 L434 141.0 L437 141.7 L440 142.0 L443 139.4 L446 143.1 L449 140.3 L452 143.9 L455 145.6 L458 146.1 L461 146.5 L464 144.7 L467 144.8 L470 143.9 L473 143.8 L476 143.9 L479 138.4 L482 141.2 L485 138.5 L488 140.4 L491 143.8 L494 141.2 L497 141.3 L500 142.4 L503 145.7 L506 146.7 L509 143.7 L512 143.4 L515 142.8 L518 143.4 L521 141.7 L524 140.1 L527 142.0 L530 139.1 L533 138.4 L536 143.8 L539 144.4 L542 143.0 L545 142.5 L548 145.1 L551 146.5 L554 145.0 L557 143.3 L560 142.2 L563 141.3 L566 141.2 L569 138.9 L572 138.2 L575 141.8 L578 142.6 L581 142.9 L584 143.6 L587 141.6 L590 143.3 L593 146.1 L596 144.9 L599 143.5 L602 142.6 L605 144.8 L608 141.4 L611 139.4 L614 141.3 L617 143.2 L620 139.9 L623 141.7 L626 141.5 L629 140.2 L632 142.8 L635 143.5 L638 146.4 L641 146.5 L644 145.4 L647 145.5 L650 143.3 L653 142.8 L656 138.9 L659 141.9 L662 143.3 L665 138.7 L668 142.6 L671 143.2 L674 143.0 L677 144.8 L680 144.9 L683 144.9 L686 146.4 L689 143.9 L692 145.1 L695 141.4 L698 143.6 L701 140.9 L704 141.5 L707 141.9 L710 140.1 L713 143.3 L716 139.4 L719 140.8 L722 144.5 L725 143.0 L728 144.6 L731 145.6 L734 143.9 L737 142.9 L740 142.7 L743 142.9 L746 140.7 L749 142.8 L752 139.0 L755 139.7 L758 141.1 L761 142.0 L764 141.5 L767 143.2 L770 143.0 L773 144.7 L776 145.6 L779 143.7 L782 145.3 L785 141.9 L788 140.5 L791 140.2 L794 138.4 L797 140.0 L800 143.1 L803 143.5 L806 141.0 L809 140.4 L812 143.8 L815 144.5 L818 146.5 L821 146.8 L824 144.5 L827 144.5 L830 143.6 L833 142.1 L836 143.5 L839 138.6 L842 138.6 L845 143.1 L848 141.0 L851 140.5 L854 142.5 L857 142.2 L860 143.3 L863 146.1 L866 145.1 L869 145.4 L872 143.0 L875 142.8 L878 140.2 L881 143.4 L884 138.7 L887 141.9 L890 143.3 L893 140.5 L896 143.2 L899 142.0 L902 144.0 L905 143.9 L908 145.0 L911 145.3 L914 145.6 L917 143.5 L920 142.6 L923 139.5 L926 143.3 L929 142.4 L932 140.8 L935 139.7 L938 142.3 L941 141.9 L944 141.3 L947 141.6 L950 144.3 L953 146.0 L956 146.5 L959 144.6 L962 144.2 L965 144.4 L968 141.7 L971 138.6 L974 138.2 L977 141.4 L980 138.6 L983 139.0 L986 143.8 L989 144.3 L992 142.5 L995 145.2 L998 145.9 L1001 145.3 L1004 144.0 L1007 144.2 L1010 144.2 L1013 142.4 L1016 141.2 L1019 138.8 L1022 141.3 L1025 142.7 L1028 138.9 L1031 140.9 L1034 143.0 L1037 142.6 L1040 144.8 L1043 145.9 L1046 146.4 L1049 144.9 L1052 144.0 L1055 143.2 L1058 142.2 L1061 138.9 L1064 142.5 L1067 143.4 L1070 139.6 L1073 142.5 L1076 143.9 L1079 143.1 L1082 142.2 L1085 145.8 L1088 144.7 L1091 144.8 L1094 143.2 L1097 144.2 L1100 144.4 L1103 140.9 L1106 140.5 L1109 142.8 L1112 138.2 L1115 141.2 L1118 142.2 L1121 140.6 L1124 141.4 L1127 143.8 L1130 146.0 L1133 145.1 L1136 145.6 L1139 143.1 L1142 143.1 L1145 143.7 L1148 143.7 L1151 138.9 L1154 141.3 L1157 140.1 L1160 142.9 L1163 139.4 L1166 142.0 L1169 140.9 L1172 143.4 L1175 145.6 L1178 145.9 L1181 145.9 L1184 145.0 L1187 142.3 L1190 141.7 L1193 142.1 L1193 155.9 L1190 156.3 L1187 155.7 L1184 153.0 L1181 152.1 L1178 152.1 L1175 152.4 L1172 154.6 L1169 157.1 L1166 156.0 L1163 158.6 L1160 155.1 L1157 157.9 L1154 156.7 L1151 159.1 L1148 154.3 L1145 154.3 L1142 154.9 L1139 154.9 L1136 152.4 L1133 152.9 L1130 152.0 L1127 154.2 L1124 156.6 L1121 157.4 L1118 155.8 L1115 156.8 L1112 159.8 L1109 155.2 L1106 157.5 L1103 157.1 L1100 153.6 L1097 153.8 L1094 154.8 L1091 153.2 L1088 153.3 L1085 152.2 L1082 155.8 L1079 154.9 L1076 154.1 L1073 155.5 L1070 158.4 L1067 154.6 L1064 155.5 L1061 159.1 L1058 155.8 L1055 154.8 L1052 154.0 L1049 153.1 L1046 151.6 L1043 152.1 L1040 153.2 L1037 155.4 L1034 155.0 L1031 157.1 L1028 159.1 L1025 155.3 L1022 156.7 L1019 159.2 L1016 156.8 L1013 155.6 L1010 153.8 L1007 153.8 L1004 154.0 L1001 152.7 L998 152.1 L995 152.8 L992 155.5 L989 153.7 L986 154.2 L983 159.0 L980 159.4 L977 156.6 L974 159.8 L971 159.4 L968 156.3 L965 153.6 L962 153.8 L959 153.4 L956 151.5 L953 152.0 L950 153.7 L947 156.4 L944 156.7 L941 156.1 L938 155.7 L935 158.3 L932 157.2 L929 155.6 L926 154.7 L923 158.5 L920 155.4 L917 154.5 L914 152.4 L911 152.7 L908 153.0 L905 154.1 L902 154.0 L899 156.0 L896 154.8 L893 157.5 L890 154.7 L887 156.1 L884 159.3 L881 154.6 L878 157.8 L875 155.2 L872 155.0 L869 152.6 L866 152.9 L863 151.9 L860 154.7 L857 155.8 L854 155.5 L851 157.5 L848 157.0 L845 154.9 L842 159.4 L839 159.4 L836 154.5 L833 155.9 L830 154.4 L827 153.5 L824 153.5 L821 151.2 L818 151.5 L815 153.5 L812 154.2 L809 157.6 L806 157.0 L803 154.5 L800 154.9 L797 158.0 L794 159.6 L791 157.8 L788 157.5 L785 156.1 L782 152.7 L779 154.3 L776 152.4 L773 153.3 L770 155.0 L767 154.8 L764 156.5 L761 156.0 L758 156.9 L755 158.3 L752 159.0 L749 155.2 L746 157.3 L743 155.1 L740 155.3 L737 155.1 L734 154.1 L731 152.4 L728 153.4 L725 155.0 L722 153.5 L719 157.2 L716 158.6 L713 154.7 L710 157.9 L707 156.1 L704 156.5 L701 157.1 L698 154.4 L695 156.6 L692 152.9 L689 154.1 L686 151.6 L683 153.1 L680 153.1 L677 153.2 L674 155.0 L671 154.8 L668 155.4 L665 159.3 L662 154.7 L659 156.1 L656 159.1 L653 155.2 L650 154.7 L647 152.5 L644 152.6 L641 151.5 L638 151.6 L635 154.5 L632 155.2 L629 157.8 L626 156.5 L623 156.3 L620 158.1 L617 154.8 L614 156.7 L611 158.6 L608 156.6 L605 153.2 L602 155.4 L599 154.5 L596 153.1 L593 151.9 L590 154.7 L587 156.4 L584 154.4 L581 155.1 L578 155.4 L575 156.2 L572 159.8 L569 159.1 L566 156.8 L563 156.7 L560 155.8 L557 154.7 L554 153.0 L551 151.5 L548 152.9 L545 155.5 L542 155.0 L539 153.6 L536 154.2 L533 159.6 L530 158.9 L527 156.0 L524 157.9 L521 156.3 L518 154.6 L515 155.2 L512 154.6 L509 154.3 L506 151.3 L503 152.3 L500 155.6 L497 156.7 L494 156.8 L491 154.2 L488 157.6 L485 159.5 L482 156.8 L479 159.6 L476 154.1 L473 154.2 L470 154.1 L467 153.2 L464 153.3 L461 151.5 L458 151.9 L455 152.4 L452 154.1 L449 157.7 L446 154.9 L443 158.6 L440 156.0 L437 156.3 L434 157.0 L431 156.6 L428 156.0 L425 154.7 L422 155.6 L419 153.5 L416 152.6 Z" fill="#111111"></path>
+<g><line x1="804" y1="0" x2="804" y2="170" stroke="#d2502d" stroke-width="3"></line><path d="M796 0 L812 0 L804 10 Z" fill="#d2502d"></path></g>
+</svg>
+      </div>
+      <div class="daw-labels" dir="ltr">
+        <span>Loops</span><span>Guitar</span><span class="midi">MIDI</span><span>Vocal</span>
+      </div>
+    </div>
+  </section>
+
+  <CourseFacts facts={facts} />
+
+  <CourseSyllabus
+    title="תוכנית הקורס"
+    hint="ארבעה שלבים, שיר אחד: כל שיעור ממשיך מהמקום שבו הקודם נעצר."
+    items={lessons} min={280} minHeight={250} cta="לצפייה בשיעור ←" small
+  />
+
+  <CoursePlayer
+    title="השיעורים"
+    hint={`${lessons.length} שיעורים · מומלץ לצפות לפי הסדר`}
+    lessons={lessons} playlist={playlist} unit="שיעור"
+    next={{ label: 'בשיעור הבא:', last: 'זה השיעור האחרון בסדרה – השיר מוכן.' }}
+  />
+
+  <section class="wrap journey">
+    <div class="j-top">
+      <h2 class="head">הדרך של שיר אחד</h2>
+      <p>לאורך הסדרה עובדים על אותו שיר – מהרגע שפותחים פרויקט חדש ועד הקובץ המוגמר שאפשר לשלוח ולהשמיע.</p>
+    </div>
+    <ol>
+      {path.map((o) => (
+        <li>
+          <span aria-hidden="true" class:list={['dot', { last: o.last }]}></span>
+          <span class="j-from">{o.from}</span>
+          <span class="head j-title">{o.title}</span>
+          <span class="j-sub">{o.sub}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap needs-wrap">
+    <div class="needs">
+      <div class="head needs-h">מה צריך כדי להתחיל?</div>
+      <ul>
+        {needs.map((d) => (
+          <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#d2502d" stroke-width="2.4"><path d="M2 8.5 L6 12 L14 3.5"></path></svg><span>{d}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CourseOutro
+    bio="קובי פז – מפיק מוזיקלי, מעבד ואיש סאונד, בעלים של אולפני גיטר ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון, שם הקים את אולפן ההקלטות. הקלטה, עריכה ומיקס הם העבודה היומיומית שלו – באולפן ועם התלמידים."
+    ctaTitle="רוצים ללמוד הפקה באופן אישי?"
+    ctaText="שיעורים פרטיים באולפן או אונליין – הפקה, הקלטה, עריכה ומיקס, על השירים והחומרים שלכם."
+  />
+
+  <section class="wrap more-course">
+    <div class="more-row">
+      <div><span class="more-b">עוד קורס באתר:</span> תיווי בקיובייס – 6 שיעורים, מהתו הראשון ועד תפקיד מודפס</div>
+      <a href={url('cubaseNotation')} class="more-link">לקורס תיווי בקיובייס ←</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .note { margin-top: 14px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; border: 2px solid var(--ink); padding: 8px 14px; font-size: 16px; }
+  .note-b { font-weight: 700; }
+  .note-name { font-weight: 700; color: var(--link); }
+
+  .daw { padding-top: 44px; }
+  .daw-row { display: flex; gap: 14px; align-items: stretch; }
+  .daw-svg { flex: 1; min-width: 0; }
+  .daw-svg svg { display: block; }
+  .daw-labels {
+    flex: none; width: 92px; display: flex; flex-direction: column; justify-content: space-around;
+    padding-top: 18px; padding-left: 10px; font-size: 13px; font-weight: 700; color: var(--muted); border-left: 2px solid var(--ink);
+  }
+  .daw-labels .midi { color: var(--link); }
+  @media (max-width: 640px) { .daw-labels { width: 64px; font-size: 12px; } }
+
+  .journey { padding-block: 88px 24px; }
+  .j-top { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+  .j-top h2 { flex: 1 1 420px; margin: 0; font-size: clamp(40px, 5.5vw, 64px); line-height: 1; }
+  .j-top p { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .journey ol {
+    list-style: none; margin: 44px 0 0; padding: 0; border-top: 4px solid var(--ink);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  }
+  .journey li { position: relative; padding: 30px 18px 24px 22px; display: flex; flex-direction: column; gap: 10px; border-left: 1px solid #cfcbc2; }
+  .dot { position: absolute; top: -13px; right: 18px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid var(--bg); }
+  .dot.last { background: var(--accent); }
+  .j-from { font-size: 13px; font-weight: 700; color: var(--link); }
+  .j-title { font-size: 26px; line-height: 1.15; }
+  .j-sub { font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+  .needs-wrap { padding-top: 64px; }
+  .needs { background: #fff; border: 2px solid var(--ink); padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; }
+  @media (max-width: 640px) { .needs { padding: 28px 20px; } }
+  .needs-h { flex: 1 1 300px; font-size: 34px; line-height: 1.15; }
+  .needs ul { flex: 2 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px 28px; font-size: 17px; line-height: 1.5; }
+  .needs li { display: flex; gap: 10px; align-items: flex-start; }
+  .needs svg { flex: none; margin-top: 4px; }
+
+  .more-course { padding-top: 56px; }
+  .more-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 22px; font-size: 17px; }
+  .more-b { font-weight: 700; }
+  .more-link { font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; color: var(--ink); }
+  .more-link:hover { color: var(--link); }
+</style>

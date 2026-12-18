@@ -1,0 +1,24 @@
+---
+// "עוד פרויקטים" – רשימת קישורים לפרויקטים האחרים
+import { url, type RouteKey } from '../../data/routes';
+interface Props { links: { key: RouteKey; label: string }[] }
+const { links } = Astro.props;
+---
+<section aria-labelledby="more-h" class="wrap more">
+  <h2 id="more-h" class="head">עוד פרויקטים</h2>
+  <div class="more-grid">
+    {links.map((l) => (
+      <a href={url(l.key)}><span class="head">{l.label}</span><span class="arr" aria-hidden="true">←</span></a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .more { padding-block: 64px 80px; }
+  .more h2 { margin: 0; font-size: 40px; border-top: 4px solid var(--ink); padding-top: 14px; }
+  .more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 40px; margin-top: 12px; }
+  .more-grid a { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
+  .more-grid a:hover { color: var(--link); }
+  .more-grid .head { font-size: 28px; }
+  .arr { font-size: 15px; font-weight: 700; color: var(--link); }
+</style>

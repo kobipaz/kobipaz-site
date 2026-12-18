@@ -1,0 +1,77 @@
+---
+// חבורות זמר והרכבים קוליים – לפי design/Choirs.dc.html
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../data/routes';
+---
+<Layout title="חבורות זמר והרכבים קוליים" active="more"
+  description="חבורות זמר והרכבים קוליים שקובי פז מנצח עליהם, מעבד להם ומנהל אותם מוזיקלית: אקורד חדש ושרים בגבעה.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap')}>כל העמודים</a><span aria-hidden="true">/</span><span aria-current="page">חבורות זמר והרכבים קוליים</span>
+    </nav>
+    <h1 class="head">חבורות זמר<br /><span class="accent">והרכבים קוליים</span></h1>
+    <p>חבורות שאני מנצח עליהן, מעבד להן ומנהל אותן מוזיקלית.</p>
+  </section>
+
+  <section class="wrap cards">
+    <a href={url('akordHadash')} class="card">
+      <div class="card-media">
+        <!-- תמונה: אקורד חדש בצילום קבוצתי, קובי בקלידים -->
+        <div class="ph card-img" aria-hidden="true"></div>
+        <div class="badge" aria-hidden="true"><span class="head">20</span><span>שנה</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">יהוד מונוסון · ניצוח, עיבודים וניהול מוזיקלי</div>
+        <h2 class="head card-title">אקורד חדש</h2>
+        <p>חבורת זמר שחוגגת 20 שנה, עם חזרה שבועית ומגוון הופעות – וגם קליפ מקורי, ״שדות ירוקים״.</p>
+        <span class="card-more">לעמוד החבורה ←</span>
+      </div>
+    </a>
+
+    <div class="card card-soon">
+      <!-- תמונה: חבורת שרים בגבעה, ראש העין -->
+      <div class="ph card-img" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-meta">ראש העין · ניצוח, עיבודים וניהול מוזיקלי</div>
+        <h2 class="head card-title">שרים בגבעה</h2>
+        <span class="card-more">בקרוב</span>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+
+  .hero { padding-block: 24px 40px; border-bottom: 4px solid var(--ink); }
+  .hero h1 { margin: 16px 0 0; font-size: clamp(52px, 8.5vw, 110px); line-height: .95; }
+  .hero p { margin: 18px 0 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 760px; }
+
+  .cards {
+    padding-block: 48px 80px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px;
+  }
+  .card { display: flex; flex-direction: column; color: var(--ink); background: #fff; border: 2px solid var(--ink); }
+  a.card:hover { color: var(--ink); }
+  a.card:hover .card-more { text-decoration: underline; }
+  .card-media { position: relative; }
+  .card-img { width: 100%; aspect-ratio: 16 / 10; }
+  .badge {
+    position: absolute; top: 14px; left: 14px; width: 84px; height: 84px; border-radius: 50%;
+    background: #f4c430; color: #1f3c7a; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .badge .head { font-size: 34px; line-height: 1; }
+  .badge span:last-child { font-size: 13px; font-weight: 700; line-height: 1; }
+  .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-meta { font-size: 15px; font-weight: 700; color: #1f3c7a; }
+  .card-title { margin: 0; font-size: clamp(36px, 4vw, 44px); line-height: 1; }
+  .card-body p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .card-more { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--link); }
+
+  .card-soon { background: transparent; border: 2px dashed #8a867c; }
+  .card-soon .card-img { background: #e6e2d8; }
+  .card-soon .card-meta, .card-soon .card-more { color: #6b6860; }
+  .card-soon .card-title { color: var(--muted); }
+  .card-soon .card-more { margin-top: 0; padding-top: 0; }
+</style>

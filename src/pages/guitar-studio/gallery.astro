@@ -1,0 +1,360 @@
+---
+// אולפני גיטר – גלריה. לפי design/StudioGallery.dc.html
+// סקירה: "באולפן" (תמונות כלליות) + כרטיסי אלבומים. כל אלבום נפתח בכתובת #album-N,
+// ולחיצה על תמונה פותחת אותה בגדול (lightbox). בינתיים משבצות במקום התמונות, ביחס של כל תמונה.
+import Layout from '../../layouts/Layout.astro';
+import GsHeader from '../../components/guitar-studio/GsHeader.astro';
+import GsFooter from '../../components/guitar-studio/GsFooter.astro';
+import GsCta from '../../components/guitar-studio/GsCta.astro';
+import { general, albums, type Photo } from '../../components/guitar-studio/galleryData';
+
+const GENERAL_NAME = 'באולפן';
+const FIRST = 12; // כמה תמונות כלליות מוצגות לפני "להצגת כל התמונות"
+const total = general.length + albums.reduce((n, a) => n + a.photos.length, 0);
+
+// משבצת בשורה "מוצדקת": גדלה לפי היחס של התמונה, כמו בעיצוב
+const tileStyle = ([, w, h]: Photo) =>
+  `--ar:${w}/${h};--g:${Math.round((w / h) * 100)};--b:${Math.round((w / h) * 250)}px`;
+
+// לחלון התמונה: שם הסט ויחסי התמונות. סט 0 = "באולפן", סט k = אלבום k
+const sets = [
+  { name: GENERAL_NAME, ratios: general.map(([, w, h]) => `${w}/${h}`) },
+  ...albums.map((a) => ({ name: a.name, ratios: a.photos.map(([, w, h]) => `${w}/${h}`) })),
+];
+const label = (setName: string, i: number, n: number) => `פתיחת תמונה ${i + 1} מתוך ${n} – ${setName}`;
+const isLatin = (s: string) => /^[A-Za-z]/.test(s);
+---
+<Layout title="גלריה – אולפני גיטר"
+  description="גלריית אולפני גיטר: רגעים מהאולפן – נגנים, זמרים וסשנים של הקלטה – ואלבומים מהפקות.">
+  <GsHeader slot="header" active="gallery" />
+
+  <div data-gallery data-sets={JSON.stringify(sets)}>
+    <!-- סקירה כללית -->
+    <div id="all" data-view="overview">
+      <section class="wrap intro">
+        <div>
+          <div class="eyebrow">אולפני גיטר</div>
+          <h1 class="head">גלריה</h1>
+          <p>רגעים מהאולפן – נגנים, זמרים וסשנים של הקלטה – ואלבומים מהפקות שעשינו.</p>
+        </div>
+        <div class="stats">
+          <div><div class="head stat-n">{total}</div><div class="stat-l">תמונות</div></div>
+          <div><div class="head stat-n">{albums.length}</div><div class="stat-l">אלבומי פרויקטים</div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="g-studio" class="wrap general">
+        <div class="sec-head">
+          <h2 id="g-studio" class="head">{GENERAL_NAME}</h2>
+          <div class="hint">{general.length} תמונות · לחיצה על תמונה פותחת אותה בגדול</div>
+        </div>
+        <div class="tiles" data-general>
+          <!-- תמונות כלליות מהאולפן: נגנים, זמרים, סשנים -->
+          {general.map((p, i) => (
+            <button type="button" class="tile" data-set="0" data-i={i} style={tileStyle(p)}
+              aria-label={label(GENERAL_NAME, i, general.length)} hidden={i >= FIRST}>
+              <span class="ph ph-dark" aria-hidden="true"></span>
+            </button>
+          ))}
+          <div class="filler" aria-hidden="true"></div>
+        </div>
+        {general.length > FIRST && (
+          <div class="more-row">
+            <button type="button" class="btn btn-outline-light" data-more aria-expanded="false"
+              data-more-label={`להצגת כל ${general.length} התמונות`} data-less-label="להצגת פחות תמונות">
+              להצגת כל {general.length} התמונות
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="g-projects" class="projects">
+        <div class="wrap projects-inner">
+          <div class="sec-head">
+            <h2 id="g-projects" class="head">אלבומים לפי פרויקט</h2>
+            <div class="hint">בחרו אלבום כדי לדפדף בו</div>
+          </div>
+          <div class="cards">
+            {albums.map((a, k) => (
+              <a href={`#album-${k + 1}`} class="card">
+                <!-- תמונות שער של האלבום -->
+                <span class="cover" aria-hidden="true">
+                  {a.covers.map(() => <span class="ph ph-dark"></span>)}
+                  <span class="cover-count">{a.photos.length} תמונות</span>
+                </span>
+                <span class="head card-name" lang={isLatin(a.name) ? 'en' : undefined} dir={isLatin(a.name) ? 'ltr' : undefined}>{a.name}</span>
+                <span class="card-go">לאלבום ←</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- אלבום אחד (מוצג לפי הכתובת #album-N) -->
+    {albums.map((a, k) => {
+      const prev = (k - 1 + albums.length) % albums.length;
+      const next = (k + 1) % albums.length;
+      const latin = isLatin(a.name);
+      return (
+        <section id={`album-${k + 1}`} data-view="album" class="wrap album" hidden>
+          <a href="#all" class="back">→ כל הגלריה</a>
+          <div class="album-head">
+            <div>
+              <div class="eyebrow">אלבום · אולפני גיטר</div>
+              <h1 class="head" lang={latin ? 'en' : undefined} dir={latin ? 'ltr' : undefined}>{a.name}</h1>
+            </div>
+            <div class="album-actions">
+              <span class="album-count">{a.photos.length} תמונות</span>
+              <button type="button" class="btn btn-accent" data-set={k + 1} data-i="0">דפדוף במסך מלא</button>
+            </div>
+          </div>
+          <div class="tiles album-tiles">
+            <!-- תמונות האלבום -->
+            {a.photos.map((p, i) => (
+              <button type="button" class="tile" data-set={k + 1} data-i={i} style={tileStyle(p)}
+                aria-label={label(a.name, i, a.photos.length)}>
+                <span class="ph ph-dark" aria-hidden="true"></span>
+              </button>
+            ))}
+            <div class="filler" aria-hidden="true"></div>
+          </div>
+          <nav aria-label="אלבומים נוספים" class="album-nav">
+            <a href={`#album-${prev + 1}`} class="prev"><span class="nav-l">→ האלבום הקודם</span><span class="head nav-n">{albums[prev].name}</span></a>
+            <a href={`#album-${next + 1}`} class="next"><span class="nav-l">האלבום הבא ←</span><span class="head nav-n">{albums[next].name}</span></a>
+          </nav>
+        </section>
+      );
+    })}
+
+    <!-- חלון תמונה בגדול -->
+    <dialog class="lb" aria-labelledby="lb-set">
+      <div class="lb-top">
+        <div class="lb-titles">
+          <div id="lb-set" class="head lb-set" data-lb-set></div>
+          <div class="lb-counter" data-lb-counter aria-live="polite"></div>
+        </div>
+        <button type="button" class="lb-close" data-lb-close aria-label="סגירה">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-arrow lb-prev" data-lb-step="-1" aria-label="התמונה הקודמת">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <!-- התמונה הנבחרת (בגודל מלא, בלי חיתוך) -->
+        <div class="ph ph-dark lb-img" data-lb-img role="img"></div>
+        <button type="button" class="lb-arrow lb-next" data-lb-step="1" aria-label="התמונה הבאה">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+      <div class="lb-thumbs" data-lb-thumbs></div>
+    </dialog>
+  </div>
+
+  <GsCta title="רוצים להקליט?" />
+
+  <GsFooter slot="footer" />
+</Layout>
+
+<style>
+  [hidden] { display: none !important; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sec-head h2 { margin: 0; font-size: clamp(40px, 5vw, 52px); }
+
+  .intro { padding-block: 32px 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .intro h1 { margin: 4px 0 0; font-size: clamp(60px, 8vw, 88px); line-height: 1; }
+  .intro p { margin: 14px 0 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--on-dark-soft); max-width: 620px; }
+  .stats { display: flex; gap: 32px; }
+  .stat-n { font-size: 44px; line-height: 1; color: var(--accent); }
+  .stat-l { font-size: 15px; color: var(--on-dark-muted); margin-top: 6px; }
+
+  .general { padding-bottom: 72px; }
+  .general .sec-head { border-top: 1px solid #3a3a3a; padding-top: 28px; }
+
+  /* שורות "מוצדקות": כל משבצת ביחס של התמונה שלה */
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .tile {
+    display: block; flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar);
+    padding: 0; border: 0; background: #262626; cursor: zoom-in;
+  }
+  .tile .ph { width: 100%; height: 100%; }
+  .tile:hover .ph { background: #333; }
+  .filler { flex: 100000 1 0px; height: 0; }
+  @media (max-width: 640px) { .tile { flex-basis: calc(var(--b) * .6); } }
+  .more-row { display: flex; justify-content: center; margin-top: 28px; }
+  .more-row .btn { font-size: 17px; padding-inline: 28px; color: var(--bg); }
+
+  .projects { background: #1b1b1b; border-top: 1px solid #3a3a3a; }
+  .projects-inner { padding-block: 64px 80px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 40px 28px; margin-top: 32px; }
+  .card { display: flex; flex-direction: column; gap: 12px; color: var(--bg); }
+  .card:hover { color: var(--bg); }
+  .cover { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #262626; display: flex; gap: 3px; }
+  .cover .ph { flex: 1 1 0px; min-width: 0; height: 100%; }
+  .card:hover .cover .ph { background: #333; }
+  .cover-count {
+    position: absolute; bottom: 12px; right: 12px; background: var(--ink); color: var(--bg);
+    font-size: 14px; font-weight: 700; padding: 5px 12px;
+  }
+  .card-name { font-size: 30px; line-height: 1.1; text-align: right; }
+  .card-go { font-size: 16px; font-weight: 700; color: var(--link); }
+
+  .album { padding-block: 24px 80px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 700; }
+  .album-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    margin-top: 12px; border-bottom: 1px solid #3a3a3a; padding-bottom: 24px;
+  }
+  .album-head h1 { margin: 4px 0 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; text-align: right; overflow-wrap: anywhere; }
+  .album-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .album-count { font-size: 17px; color: var(--on-dark-muted); }
+  .album-actions .btn { font-size: 17px; }
+  .album-tiles { margin-top: 28px; }
+  .album-nav {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    margin-top: 48px; border-top: 1px solid #3a3a3a; padding-top: 24px;
+  }
+  .album-nav a { color: var(--bg); min-height: 44px; padding-block: 8px; }
+  .album-nav a:hover .nav-n { color: var(--link-hover); }
+  .album-nav .next { text-align: left; margin-inline-start: auto; }
+  .nav-l { display: block; font-size: 14px; color: var(--on-dark-muted); }
+  .nav-n { display: block; font-size: 24px; }
+
+  /* חלון התמונה */
+  .lb {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: rgba(8, 8, 8, .97); color: var(--bg);
+  }
+  .lb[open] { display: flex; flex-direction: column; }
+  .lb::backdrop { background: rgba(8, 8, 8, .6); }
+  .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; }
+  .lb-titles { min-width: 0; }
+  .lb-set { font-size: 22px; line-height: 1.2; }
+  .lb-counter { font-size: 15px; color: var(--on-dark-muted); }
+  .lb-close {
+    width: 48px; height: 48px; flex: 0 0 48px; border: 2px solid #5a5a5a; border-radius: 50%;
+    background: transparent; color: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .lb-close:hover { border-color: var(--bg); }
+  .lb-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
+  .lb-img {
+    flex: 0 1 auto; min-width: 0; aspect-ratio: var(--ar, 4/3);
+    width: min(100%, calc((100dvh - 230px) * var(--arn, 1.333)));
+  }
+  .lb-arrow {
+    width: 56px; height: 56px; flex: 0 0 56px; border: 0; border-radius: 50%; background: #2a2a2a;
+    color: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .lb-next { background: var(--accent); color: #fff; }
+  .lb-arrow:hover { filter: brightness(1.2); }
+  @media (max-width: 640px) {
+    .lb-stage { gap: 6px; padding: 0 6px; }
+    .lb-arrow { width: 44px; height: 44px; flex-basis: 44px; }
+  }
+  .lb-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px 18px; }
+  .lb-thumbs :global(button) {
+    flex: 0 0 96px; height: 64px; padding: 0; border: 3px solid transparent; background: #262626;
+    opacity: .55; cursor: pointer;
+  }
+  .lb-thumbs :global(button[aria-current='true']) { border-color: var(--accent); opacity: 1; }
+  .lb-thumbs :global(button:hover) { opacity: .85; }
+</style>
+
+<style is:global>
+  body:has(dialog.lb[open]) { overflow: hidden; }
+</style>
+
+<script>
+  type GSet = { name: string; ratios: string[] };
+  const root = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const sets: GSet[] = JSON.parse(root.dataset.sets!);
+
+  // ---- מעבר בין הסקירה לאלבום, לפי הכתובת (#album-N) ----
+  const overview = root.querySelector<HTMLElement>('[data-view="overview"]')!;
+  const albumViews = [...root.querySelectorAll<HTMLElement>('[data-view="album"]')];
+  let current = '';
+  function route() {
+    const m = location.hash.match(/^#album-(\d+)$/);
+    const id = m && document.getElementById(`album-${m[1]}`) ? `album-${m[1]}` : 'all';
+    overview.hidden = id !== 'all';
+    albumViews.forEach((v) => (v.hidden = v.id !== id));
+    if (current && current !== id) window.scrollTo({ top: 0 });
+    current = id;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  // ---- "להצגת כל התמונות" ----
+  const moreBtn = root.querySelector<HTMLButtonElement>('[data-more]');
+  const extra = [...root.querySelectorAll<HTMLElement>('[data-general] .tile')].filter((t) => t.hidden);
+  moreBtn?.addEventListener('click', () => {
+    const open = moreBtn.getAttribute('aria-expanded') !== 'true';
+    extra.forEach((t) => (t.hidden = !open));
+    moreBtn.setAttribute('aria-expanded', String(open));
+    moreBtn.textContent = open ? moreBtn.dataset.lessLabel! : moreBtn.dataset.moreLabel!;
+  });
+
+  // ---- חלון התמונה ----
+  const lb = root.querySelector<HTMLDialogElement>('dialog.lb')!;
+  const setEl = lb.querySelector('[data-lb-set]')!;
+  const counterEl = lb.querySelector('[data-lb-counter]')!;
+  const img = lb.querySelector<HTMLElement>('[data-lb-img]')!;
+  const thumbsEl = lb.querySelector<HTMLElement>('[data-lb-thumbs]')!;
+  let s = 0;
+  let i = 0;
+  let thumbs: HTMLButtonElement[] = [];
+
+  function buildThumbs() {
+    thumbsEl.replaceChildren();
+    thumbs = sets[s].ratios.map((_, j) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `תמונה ${j + 1}`);
+      b.addEventListener('click', () => show(j));
+      thumbsEl.append(b);
+      return b;
+    });
+  }
+  function show(j: number) {
+    const set = sets[s];
+    const n = set.ratios.length;
+    i = (j + n) % n;
+    const [w, h] = set.ratios[i].split('/').map(Number);
+    img.style.setProperty('--ar', `${w}/${h}`);
+    img.style.setProperty('--arn', String(w / h));
+    img.setAttribute('aria-label', `${set.name} – תמונה ${i + 1} מתוך ${n}`);
+    setEl.textContent = set.name;
+    counterEl.textContent = `${i + 1} / ${n}`;
+    thumbs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+    thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  function open(setIdx: number, j: number) {
+    if (setIdx !== s || !thumbs.length) { s = setIdx; buildThumbs(); }
+    if (!lb.open) lb.showModal();
+    show(j);
+  }
+
+  root.querySelectorAll<HTMLElement>('[data-set][data-i]').forEach((el) =>
+    el.addEventListener('click', () => open(Number(el.dataset.set), Number(el.dataset.i))),
+  );
+  lb.querySelector('[data-lb-close]')!.addEventListener('click', () => lb.close());
+  lb.querySelectorAll<HTMLElement>('[data-lb-step]').forEach((b) =>
+    b.addEventListener('click', () => show(i + Number(b.dataset.lbStep))),
+  );
+  // מקלדת: בעברית "הבא" הוא חץ שמאלה
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i - 1); }
+  });
+  // החלקה במגע
+  let tx: number | null = null;
+  lb.addEventListener('touchstart', (e) => { tx = e.touches[0]?.clientX ?? null; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (tx == null || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    tx = null;
+    if (dx > 40) show(i + 1); else if (dx < -40) show(i - 1);
+  });
+</script>

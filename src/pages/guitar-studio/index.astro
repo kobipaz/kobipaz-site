@@ -1,0 +1,207 @@
+---
+// אולפני גיטר – לפי design/GuitarStudio.dc.html
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import GsHeader from '../../components/guitar-studio/GsHeader.astro';
+import GsFooter from '../../components/guitar-studio/GsFooter.astro';
+import GsCta from '../../components/guitar-studio/GsCta.astro';
+import { url } from '../../data/routes';
+
+const services = [
+  { name: 'שעת הקלטה', desc: 'הקלטה באולפן' },
+  { name: 'שעת הקלטה עם נגינה', desc: 'הקלטה שבה קובי גם מנגן' },
+  { name: 'הפקה מוזיקלית לסינגל + קליפ אולפן', desc: 'השיר מוקלט ומופק, והקליפ מצולם באולפן' },
+  { name: 'פלייבק', desc: 'ליווי מוזיקלי מוקלט – נגינה בלבד' },
+  { name: 'שעת עריכת סאונד', desc: 'עריכת אודיו' },
+  { name: 'שעת עריכת וידאו', desc: 'עריכת סרטונים וקליפים' },
+  { name: 'מיקס ומאסטרינג', desc: 'גם להקלטות שנעשו במקום אחר' },
+  { name: 'עיצוב גרפי', desc: '' },
+];
+
+const productions = [
+  {
+    title: 'הימים שעוד נכונו לנו', by: 'מיקה, גלעד וקובי', words: 'עידית פאנק', music: 'חנן יובל',
+    year: 'אולפני גיטר 2025', id: 'OJu33aNtWFg',
+    credits: [
+      { role: 'עיבוד', name: 'גלעד שפירא' },
+      { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
+      { role: 'שירה', name: 'מיקה עינב' },
+      { role: 'פסנתר', name: 'גלעד שפירא' },
+      { role: 'גיטרה אקוסטית, גיטרה בס', name: 'קובי פז' },
+      { role: 'הקלטה, עריכה, מיקס ומאסטרינג', name: 'קובי פז' },
+      { role: 'צילום ועריכת הקליפ', name: 'קובי פז' },
+    ],
+  },
+  {
+    title: 'שיר ההד', by: 'מיקה, גלעד וקובי', words: 'יעקב שבתאי', music: 'יוחנן זראי',
+    year: 'אולפני גיטר 2025', id: 'wuOKyayJLj4',
+    credits: [
+      { role: 'עיבוד', name: 'גלעד שפירא' },
+      { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
+      { role: 'שירה', name: 'מיקה עינב' },
+      { role: 'פסנתר ואקורדיון', name: 'גלעד שפירא' },
+      { role: 'גיטרה בס וכלי הקשה', name: 'קובי פז' },
+      { role: 'הקלטה, עריכה, מיקס ומאסטרינג', name: 'קובי פז' },
+      { role: 'צילום ועריכת הקליפ', name: 'קובי פז' },
+    ],
+  },
+];
+
+// שש תמונות מהאולפן (ריבועיות, מקשרות לגלריה)
+const studioTiles = [
+  'נגן סקסופון בחדר ההקלטות',
+  'חדר הבקרה – עמדת מיקס ומסכים',
+  'זמרת מול המיקרופון',
+  'סשן תופים באולפן',
+  'נגן אקורדיון באולפן',
+  'ידיים על בקר המיקס',
+];
+---
+<Layout title="אולפני גיטר – Guitar Studios"
+  description="אולפני גיטר – הפקה, הקלטה, מיקס ומאסטרינג, הפקות וידאו קליפ ועיצוב גרפי. האולפן של קובי פז.">
+  <GsHeader slot="header" />
+
+  <section class="wrap hero">
+    <div class="hero-main">
+      <h1>
+        <!-- לוגו Guitar Studios גדול (על רקע שחור) -->
+        <span class="ph ph-dark hero-logo" aria-hidden="true"></span>
+        <span lang="en" dir="ltr" class="visually-hidden">Guitar Studios</span>
+        <span class="head hero-name">אולפני גיטר</span>
+      </h1>
+      <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי</p>
+    </div>
+    <!-- תמונה: חדר הבקרה – עמדת מיקס, מוניטורים, גיטרות וקלידים -->
+    <div class="ph ph-dark hero-img" aria-hidden="true"></div>
+  </section>
+
+  <section id="services" class="wrap services">
+    <h2 class="head">שירותי האולפן</h2>
+    <div class="svc-grid">
+      {services.map((s) => (
+        <a href={url('studioServices')} class="svc">
+          <span>
+            <span class="svc-name">{s.name}</span>
+            {s.desc && <span class="svc-desc">{s.desc}</span>}
+          </span>
+          <span class="svc-more">לפרטים ←</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="productions" class="rule">
+    <div class="wrap productions">
+      <div class="sec-head">
+        <h2 class="head">הפקות אולפן</h2>
+        <div class="hint">הוקלט, מוקסס וצולם באולפני גיטר</div>
+      </div>
+      <div class="prod-grid">
+        {productions.map((p) => (
+          <article class="prod">
+            <YouTube id={p.id} title={`הקליפ ${p.title}`} playSize={84}>
+              <span class="badge">{p.year}</span>
+            </YouTube>
+            <h3 class="head">״{p.title}״</h3>
+            <div class="by">ביצוע: {p.by}</div>
+            <div class="wm">מילים: {p.words} · לחן: {p.music}</div>
+            <dl class="pcredits">
+              {p.credits.map((c) => (
+                <div>
+                  <dt>{c.role}</dt>
+                  <dd>{c.name}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap clip-strip">
+      <div class="clip-q">מחפשים שיר או קליפ אישי לאירוע משפחתי?</div>
+      <a href={url('boutiqueClip')}>לקליפ בוטיק ←</a>
+    </div>
+  </section>
+
+  <section id="studio" class="wrap studio">
+    <div class="studio-side">
+      <h2 class="head">האולפן והציוד</h2>
+    </div>
+    <div class="studio-main">
+      <div class="tiles">
+        {studioTiles.map((alt) => (
+          <a href={url('studioGallery')} class="tile" aria-label={`לגלריה: ${alt}`}>
+            <!-- תמונה מהאולפן (ריבוע) -->
+            <span class="ph ph-dark" aria-hidden="true"></span>
+          </a>
+        ))}
+      </div>
+      <a href={url('studioGallery')} class="more">לגלריה המלאה ←</a>
+    </div>
+  </section>
+
+  <GsCta title="רוצים להקליט?" />
+
+  <GsFooter slot="footer" />
+</Layout>
+
+<style>
+  .rule { border-top: 1px solid #3a3a3a; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+
+  .hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
+  .hero-main { flex: 1 1 520px; min-width: 0; }
+  .hero h1 { margin: 0; font-weight: 400; }
+  .hero-logo { display: flex; height: clamp(180px, 40vw, 300px); aspect-ratio: 1 / 1; }
+  .hero-name { display: block; font-size: clamp(40px, 5vw, 56px); line-height: 1.1; color: var(--accent); margin-top: 10px; }
+  .hero p { margin: 24px 0 0; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; max-width: 600px; }
+  .hero-img { flex: 1 1 440px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; }
+
+  .services { padding-bottom: 80px; }
+  .services h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 52px); }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 48px; }
+  .svc {
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+    padding: 20px 0; border-bottom: 1px solid #3a3a3a; color: var(--bg);
+  }
+  .svc:hover { color: var(--bg); }
+  .svc:hover .svc-more { color: var(--link-hover); }
+  .svc-name { display: block; font-size: 21px; font-weight: 700; }
+  .svc-desc { display: block; font-size: 15px; color: var(--on-dark-muted); margin-top: 4px; }
+  .svc-more { font-size: 15px; font-weight: 700; color: var(--link); white-space: nowrap; }
+
+  .productions { padding-block: 72px 80px; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .sec-head h2 { margin: 0; font-size: clamp(40px, 5vw, 52px); }
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px; margin-top: 32px; }
+  .prod { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .badge {
+    position: absolute; top: 14px; right: 16px; background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700; padding: 4px 10px; pointer-events: none;
+  }
+  .prod h3 { margin: 6px 0 0; font-size: clamp(32px, 4vw, 40px); line-height: 1.05; }
+  .by { font-size: 19px; font-weight: 700; }
+  .wm { font-size: 16px; color: var(--on-dark-soft); }
+  .pcredits { margin: 8px 0 0; border-top: 1px solid #3a3a3a; }
+  .pcredits > div { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 9px 0; border-bottom: 1px solid #2a2a2a; font-size: 15px; }
+  .pcredits dt { flex: 0 0 210px; color: var(--on-dark-muted); }
+  .pcredits dd { margin: 0; flex: 1 1 160px; }
+  @media (max-width: 520px) { .pcredits dt { flex-basis: 100%; } }
+
+  .clip-strip { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .clip-q { font-size: 18px; color: var(--on-dark-soft); }
+  .clip-strip a { font-size: 17px; font-weight: 700; }
+
+  .studio { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 40px; }
+  .studio-side { flex: 1 1 380px; }
+  .studio h2 { margin: 0 0 16px; font-size: clamp(40px, 5vw, 52px); }
+  .studio-main { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tile { display: block; aspect-ratio: 1 / 1; }
+  .tile .ph { width: 100%; height: 100%; }
+  .tile:hover .ph { background: #333; }
+  .more { align-self: flex-start; font-size: 17px; font-weight: 700; }
+</style>

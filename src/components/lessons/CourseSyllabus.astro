@@ -1,0 +1,63 @@
+---
+// "תוכנית הקורס": כרטיס לכל שיעור. לחיצה בוחרת את השיעור בנגן (CoursePlayer) וגוללת אליו.
+interface Props {
+  title: string;
+  hint: string;
+  items: { title: string; step: string; terms?: string; len?: string }[];
+  min?: number;        // רוחב מינימלי לעמודה
+  minHeight?: number;  // גובה מינימלי לכרטיס
+  cta: string;         // "לצפייה בשיעור ←"
+  small?: boolean;     // מספרים וכותרות קצת קטנים יותר
+}
+const { title, hint, items, min = 280, minHeight = 190, cta, small = false } = Astro.props;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="c-syl">
+  <div class="wrap inner">
+    <div class="top">
+      <h2 class="head">{title}</h2>
+      <div class="hint">{hint}</div>
+    </div>
+    <ol class:list={{ small }} style={`--min:${min}px;--mh:${minHeight}px`}>
+      {items.map((s, i) => (
+        <li>
+          <button type="button" data-pick={i}>
+            <span class="num-row">
+              <span class="head num">{pad(i)}</span>
+              <span class="step">{s.step}{s.len && ` · ${s.len}`}</span>
+            </span>
+            <span class="head title">{s.title}</span>
+            {s.terms && <span lang="en" dir="ltr" class="terms">{s.terms}</span>}
+            <span class="go">{cta}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .c-syl { background: #fff; border-block: 2px solid var(--ink); }
+  .inner { padding-block: 72px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 17px; color: var(--muted); max-width: 440px; }
+  ol {
+    list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid var(--ink);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr));
+  }
+  li { border-bottom: 1px solid #cfcbc2; border-left: 1px solid #cfcbc2; }
+  button {
+    width: 100%; height: 100%; min-height: var(--mh); display: flex; flex-direction: column; gap: 10px;
+    padding: 24px 24px 26px; border: 0; background: transparent; color: var(--ink); text-align: right; cursor: pointer;
+  }
+  button:hover { background: var(--bg); }
+  .num-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; }
+  .num { font-size: 56px; line-height: 1; color: var(--accent); }
+  .step { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .title { font-size: 28px; line-height: 1.15; }
+  .small .num { font-size: 52px; }
+  .small .title { font-size: 26px; }
+  .terms { font-size: 14px; color: var(--muted); text-align: right; }
+  .go { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--link); }
+</style>

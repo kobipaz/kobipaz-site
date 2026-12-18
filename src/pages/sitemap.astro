@@ -1,0 +1,216 @@
+---
+// כל העמודים – לפי design/SiteMap.dc.html
+// הרשימה נבנית מ-src/data/routes.ts: עמוד שהסטטוס שלו 'soon' מוצג באפור "· בקרוב" (בלי קישור).
+// עמודים שאינם בעיצוב נוספו לקטגוריה המתאימה, וכל כתובת חדשה שתתווסף ל-routes.ts
+// ולא שובצה כאן – משובצת אוטומטית לפי תחילת הכתובת שלה.
+import Layout from '../layouts/Layout.astro';
+import { routes, url, type RouteKey } from '../data/routes';
+
+type Item = { key: RouteKey; label?: string };
+type Section = { id: string; title: string; all?: { key: RouteKey; label: string }; items: Item[] };
+
+const sections: Section[] = [
+  {
+    id: 'stage', title: 'הפקות במה', all: { key: 'stage', label: 'כל הפקות הבמה ←' },
+    items: [
+      { key: 'gvanim', label: 'להקת המחול ״גוונים״ – 2026, ובקרוב 2027' },
+      { key: 'nochesDeLadino' },
+      { key: 'naomi' },
+      { key: 'tropicalTribute' },
+      { key: 'shlomoBeShnayim' },
+      { key: 'ahavaMeeverLayam' },
+    ],
+  },
+  {
+    id: 'studio', title: 'הפקות אולפן והלחנה',
+    items: [
+      { key: 'greekAlbum' },
+      { key: 'oneMoreSoul' },
+      { key: 'compositions' },
+      { key: 'arrangements' },
+      { key: 'conductor' },
+      { key: 'mikve', label: 'מוזיקה לתיאטרון: ״מקווה״' },
+      { key: 'echadMishelanu', label: 'מוזיקה לתיאטרון: ״אחד משלנו״' },
+      { key: 'filmTv' },
+    ],
+  },
+  {
+    id: 'ensembles', title: 'הרכבים מוזיקליים',
+    items: [{ key: 'haparvarim' }, { key: 'yoshvim' }, { key: 'magicDays' }],
+  },
+  {
+    id: 'choirs', title: 'חבורות זמר והרכבים קוליים', all: { key: 'choirs', label: 'כל החבורות ←' },
+    items: [{ key: 'akordHadash' }, { key: 'sharimBagiva' }],
+  },
+  {
+    id: 'projects', title: 'פרויקטים מוזיקליים', all: { key: 'projects', label: 'כל הפרויקטים ←' },
+    items: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs' }, { key: 'balcony' }, { key: 'rabinovichSisters' }],
+  },
+  {
+    id: 'lessons', title: 'קורסים ושיעורים',
+    items: [
+      { key: 'cubaseNotation' },
+      { key: 'studioOnePrime' },
+      { key: 'musicProduction' },
+      { key: 'dorico', label: 'קורס תיווי ממוחשב בדוריקו (אישי, בזום)' },
+      { key: 'musicTheory' },
+      { key: 'theoryOnTheBar' },
+      { key: 'recitals' },
+      { key: 'coaching' },
+      { key: 'graduates' },
+    ],
+  },
+  {
+    id: 'about', title: 'על קובי',
+    items: [
+      { key: 'home' },
+      { key: 'about' },
+      { key: 'services' },
+      { key: 'gallery' },
+      { key: 'apps' },
+      { key: 'contact' },
+      { key: 'en' },
+      { key: 'accessibility' },
+      { key: 'privacy' },
+    ],
+  },
+];
+
+// הרצועה העליונה: שלושת האתרים הנוספים, ומתחת לכל אחד העמודים שלו
+type Site = { key: RouteKey; name: string; en: string; enColor?: string; desc: string; subs: Item[] };
+const sites: Site[] = [
+  {
+    key: 'songwriter', name: 'קובי פז', en: 'Singer Songwriter', desc: 'זמר יוצר',
+    subs: [{ key: 'clips' }, { key: 'liveShows' }, { key: 'songwriterCompositions' }, { key: 'bikzeHabdidut' }],
+  },
+  {
+    key: 'guitarStudio', name: 'אולפני גיטר', en: 'Guitar Studios',
+    desc: 'אולפני הקלטה והפקה מוזיקלית, עיצוב גרפי, צילום ועריכת וידאו',
+    subs: [{ key: 'studioGallery', label: 'גלריה' }, { key: 'boutiqueClip' }],
+  },
+  {
+    key: 'akordHadash', name: 'אקורד חדש', en: 'Accord Hadash', enColor: '#f4c430',
+    desc: 'חבורת הזמר מיהוד מונוסון, בניצוחו של קובי פז', subs: [],
+  },
+];
+
+// שיבוץ אוטומטי של כתובות שלא מופיעות למעלה (למשל עמודי "בקרוב" חדשים)
+const placed = new Set<string>(['sitemap']);
+for (const s of sections) {
+  if (s.all) placed.add(s.all.key);
+  s.items.forEach((i) => placed.add(i.key));
+}
+for (const s of sites) {
+  placed.add(s.key);
+  s.subs.forEach((i) => placed.add(i.key));
+}
+const bySection = (id: string) => sections.find((s) => s.id === id)!;
+const bySite = (key: RouteKey) => sites.find((s) => s.key === key)!;
+const prefixes: [RegExp, () => Item[]][] = [
+  [/^\/stage\//, () => bySection('stage').items],
+  [/^\/(studio|compositions|arrangements|conductor|theatre)\//, () => bySection('studio').items],
+  [/^\/ensembles\//, () => bySection('ensembles').items],
+  [/^\/choirs\//, () => bySection('choirs').items],
+  [/^\/projects\//, () => bySection('projects').items],
+  [/^\/lessons\//, () => bySection('lessons').items],
+  [/^\/songwriter\//, () => bySite('songwriter').subs],
+  [/^\/guitar-studio\//, () => bySite('guitarStudio').subs],
+];
+for (const key of Object.keys(routes) as RouteKey[]) {
+  if (placed.has(key)) continue;
+  const path = routes[key].path;
+  const list = prefixes.find(([re]) => re.test(path))?.[1]() ?? bySection('about').items;
+  list.push({ key });
+}
+
+const isSoon = (key: RouteKey) => (routes[key].status as string) === 'soon';
+const label = (i: Item) => i.label ?? routes[i.key].title;
+---
+<Layout title="כל העמודים" active="more"
+  description="מפת האתר של קובי פז – כל העמודים לפי קטגוריות: הפקות במה, הפקות אולפן והלחנה, הרכבים, חבורות זמר, פרויקטים, קורסים ושיעורים.">
+
+  <section aria-label="אתרים נוספים" class="on-dark sites">
+    <div class="wrap sites-inner">
+      <span class="sites-label">ממשיכים לאתרים נוספים:</span>
+      <div class="sites-list">
+        {sites.map((s) => (
+          <div class="site">
+            <a href={url(s.key)} class="site-card">
+              <span>
+                <span class="head site-name">{s.name} <span lang="en" dir="ltr" style={s.enColor ? `color: ${s.enColor}` : undefined}>{s.en}</span></span>
+                <span class="site-desc">{s.desc}</span>
+              </span>
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 L4 12"></path><path d="M5 4 H12 V11"></path></svg>
+            </a>
+            {s.subs.length > 0 && (
+              <ul class="site-subs">
+                {s.subs.map((i) => (
+                  <li>{isSoon(i.key)
+                    ? <span class="soon">{label(i)} · בקרוב</span>
+                    : <a href={url(i.key)}>{label(i)}</a>}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap intro">
+    <div class="eyebrow">מפת האתר</div>
+    <h1 class="head">כל העמודים</h1>
+    <p>כל מה שיש באתר, לפי קטגוריות. עמודים שמסומנים „בקרוב״ עוד בעבודה.</p>
+  </section>
+
+  <section class="wrap grid">
+    {sections.map((s) => (
+      <div id={s.id} class="cat">
+        <h2 class="head">{s.title}</h2>
+        {s.all && <a href={url(s.all.key)} class="all">{s.all.label}</a>}
+        {s.items.map((i) => isSoon(i.key)
+          ? <span class="item soon">{label(i)} · בקרוב</span>
+          : <a href={url(i.key)} class="item">{label(i)}</a>)}
+      </div>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .sites-inner { padding-block: 18px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; }
+  .sites-label { font-size: 15px; font-weight: 700; color: var(--on-dark-muted); padding-top: 16px; }
+  .sites-list { display: flex; flex-wrap: wrap; gap: 12px; flex: 1 1 auto; }
+  .site { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .site-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border: 2px solid var(--bg); padding: 14px 20px; min-height: 44px; color: var(--bg);
+  }
+  .site-card:hover { background: rgba(255,255,255,.08); color: var(--bg); }
+  .site-card svg { flex: 0 0 auto; }
+  .site-name { display: block; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.1; }
+  .site-name [lang="en"] { color: var(--accent); }
+  .site-desc { display: block; font-size: 15px; color: var(--on-dark-soft); margin-top: 4px; }
+  .site-subs { list-style: none; margin: 0; padding: 0 4px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+  .site-subs a { color: var(--on-dark-soft); }
+  .site-subs a:hover { color: #fff; text-decoration: underline; }
+  .site-subs .soon { color: #8a877f; }
+
+  .intro { padding-block: 40px 48px; border-bottom: 4px solid var(--ink); }
+  .intro h1 { margin: 8px 0 16px; font-size: clamp(56px, 10vw, 120px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 760px; }
+
+  .grid {
+    padding-block: 48px 96px; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px 40px;
+  }
+  .cat { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; scroll-margin-top: 16px; }
+  .cat h2 {
+    align-self: stretch; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+    font-size: clamp(28px, 3vw, 34px); line-height: 1.15;
+  }
+  .all { font-size: 20px; font-weight: 700; }
+  .item { font-size: 18px; }
+  a.item { color: var(--ink); }
+  a.item:hover { color: var(--link); }
+  .soon { color: #6b6860; }
+</style>

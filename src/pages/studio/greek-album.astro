@@ -1,0 +1,283 @@
+---
+// האלבום היווני – לפי design/GreekAlbum.dc.html
+// הושמט: בלוק "העיבודים" (בעיצוב יש רק טקסט שמור לקובי) ונגן השמע התחתון.
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5';
+
+const songs = [
+  { title: 'ההולך באור', greek: 'Aspro Peristeri', singers: 'יואב יפת ועינת בירון', orig: 'יורגוס דלארס', writers: 'P. Kontelis / G. Hatzinasios', time: '3:26', id: 'cNeebWfefas' },
+  { title: 'אני אוהב אותך', greek: 'Roz', singers: 'יואב יפת ועינת בירון', orig: 'חאריס אלקסיו, דימיטרה גלאני ויאניס פאריוס', writers: 'Giannis Miliokas', time: '4:55', id: 'BHfEF5-Zu5w' },
+  { title: 'לא נראה', greek: 'Mia Pista Apo Fosforo', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לינה ניקולקופולו / ת׳אנוס מיקרוטסיקוס', time: '4:50', id: 'WEzp_N2hbgw' },
+  { title: 'המיקרופון שהתיתם', greek: 'To tango tis Nefelis', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לורנה מקניט / חאריס אלקסיו', time: '4:00', id: 'MbbMjW62wuQ' },
+  { title: 'אולי היום יפגשו', greek: 'Anathema Se', singers: 'קובי פז', orig: 'פנטליס תלסינוס', writers: 'Pantelis Thalassinos', time: '3:12', id: '5_lNz7f8KOw' },
+];
+const first = songs[0];
+
+const credits = [
+  { role: 'גרסאות עבריות', name: 'יענק׳לה גלפז' },
+  { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', me: true },
+  { role: 'שירה', name: 'יואב יפת · עינת בירון · קובי פז' },
+  { role: 'יצא לאור', name: '2023' },
+];
+
+const team = [
+  { role: 'גרסה עברית', name: 'יענק׳לה גלפז' },
+  { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', me: true },
+  { role: 'פסנתר ואקורדיון', name: 'גלעד שפירא' },
+  { role: 'גיטרות ובוזוקי', name: 'יוגב כהן' },
+  { role: 'חליל וסקסופונים', name: 'גיא נחמיאס' },
+  { role: 'תופים וכלי הקשה', name: 'יואב פינקלמן' },
+  { role: 'גיטרה בס', name: 'אייל שרף' },
+  { role: 'קולות וכלי הקשה נוספים', name: 'קובי פז', me: true },
+  { role: 'הקלטות', name: 'עופר פרוינד, קובי פז' },
+  { role: 'אולפנים', name: 'אולפני אייסקרים, אולפני גיטר' },
+  { role: 'עריכה דיגיטלית', name: 'קובי פז', me: true },
+  { role: 'מיקס', name: 'עופר פרוינד' },
+  { role: 'מאסטרינג', name: 'רונן הילל' },
+  { role: 'איור ועיצוב גרפי', name: 'עליזה אשכנזי' },
+  { role: 'תודה מיוחדת', name: 'קובי ויטמן' },
+];
+---
+<Layout title="האלבום היווני" active="studio"
+  description="האלבום היווני – שירים יווניים אהובים בגרסאות עבריות של המשורר יענק׳לה גלפז, בעיבוד והפקה מוזיקלית של קובי פז.">
+
+  <section class="hero wrap">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'studio')}>הפקות אולפן</a><span aria-hidden="true">/</span><span aria-current="page">האלבום היווני</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">הפקת אולפן · אלבום</div>
+        <h1 class="head">האלבום <span class="accent">היווני</span></h1>
+        <div class="head sub">שירים יווניים אהובים בגרסאות עבריות מפי המשורר יענק׳לה גלפז</div>
+      </div>
+      <div class="hero-side">
+        <div class="role">
+          <div class="role-label">התפקיד שלי</div>
+          <div class="head role-name">עיבודים וניהול מוזיקלי</div>
+        </div>
+        <div class="btns">
+          <a href="#songs" class="btn btn-dark">▶ להאזנה לשירים</a>
+          <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cover">
+    <div class="cover-inner">
+      <!-- תמונה: עטיפת הסינגל "ההולך באור" – קולאז׳ יווני (ראו IMAGES-TODO.md) -->
+      <div class="ph cover-img" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap credits-wrap">
+    <dl class="credits">
+      {credits.map((c) => (
+        <div>
+          <dt>{c.role}</dt>
+          <dd class:list={['head', { me: c.me }]}>{c.name}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="songs" class="on-dark program">
+    <div class="wrap program-inner">
+      <div class="program-head">
+        <h2 class="head">השירים</h2>
+        <div class="hint">{songs.length} שירים · בחרו שיר מהרשימה</div>
+      </div>
+
+      <div class="program-row" data-program={JSON.stringify(songs)}>
+        <ol aria-label="רשימת השירים" class="plist">
+          {songs.map((p, i) => (
+            <li>
+              <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="head pn">{i + 1}</span>
+                <span class="pt"><span class="ptitle">{p.title}</span><span class="pnote"><span lang="el-Latn" dir="ltr">{p.greek}</span> · {p.singers}</span></span>
+                <span class="ptime">{p.time}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div class="stage-player">
+          <YouTube id={first.id} title={first.title} />
+          <div class="now">
+            <div class="now-text" aria-live="polite">
+              <div class="now-n">שיר <span data-now-n>1</span> מתוך {songs.length}</div>
+              <div class="head now-title" data-now-title>{first.title}</div>
+              <div class="now-singers">ביצוע: <span data-now-singers>{first.singers}</span></div>
+            </div>
+            <div class="arrows">
+              <button type="button" data-step="-1" aria-label="השיר הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+              <button type="button" data-step="1" aria-label="השיר הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+            </div>
+          </div>
+          <dl class="orig">
+            <div><dt>השיר המקורי</dt><dd lang="el-Latn" dir="ltr" data-now-greek>{first.greek}</dd></div>
+            <div><dt>ביצוע מקורי</dt><dd data-now-orig>{first.orig}</dd></div>
+            <div><dt>מילים ולחן במקור</dt><dd data-now-writers>{first.writers}</dd></div>
+          </dl>
+          <a href={playlist} target="_blank" rel="noopener" class="pl-link">לפלייליסט המלא ביוטיוב ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap text-block">
+    <h2 class="head">על האלבום</h2>
+    <p>המשורר יענק׳לה גלפז כתב מילים עבריות לשירים יווניים אהובים, משירי יורגוס דלארס וחאריס אלקסיו ועד הטנגו של נפלי. את כל שירי הפרויקט עיבד והפיק מוזיקלית קובי פז, עם הרכב קבוע של נגנים: פסנתר ואקורדיון, בוזוקי וגיטרות, חליל וסקסופונים, תופים ובס. את השירים שרים יואב יפת, עינת בירון וקובי פז.</p>
+  </section>
+
+  <section class="wrap team">
+    <h2 class="head">קרדיטים</h2>
+    <dl>
+      {team.map((t) => (
+        <div>
+          <dt>{t.role}</dt>
+          <dd class:list={{ me: t.me }}>{t.name}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <h2 class="head">יש לכם אלבום בראש?</h2>
+        <p>עיבודים, הפקה מוזיקלית, הקלטות ועריכה, מהשיר הראשון ועד המאסטר.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+    </div>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('sitemap', 'studio')}>→ לכל הפקות האולפן</a>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(56px, 10.5vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .sub { margin-top: 18px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; max-width: 720px; }
+  .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
+  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
+  .hero-side .btns { margin-top: 24px; }
+
+  .cover { background: #fff; border-block: 2px solid var(--ink); }
+  .cover-inner { max-width: 1280px; margin-inline: auto; }
+  .cover-img { width: 100%; aspect-ratio: 1000 / 562; }
+
+  .credits-wrap { padding-bottom: 72px; }
+  .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  .credits > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .credits dt { font-size: 15px; color: var(--muted); }
+  .credits dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  .credits dd.me { color: var(--link); }
+
+  .program-inner { padding-block: 80px; }
+  .program-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .program-head h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+  .program-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .plist { flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 72px;
+  }
+  .plist button:hover { background: #1f1f1f; }
+  .pn { font-size: 22px; width: 32px; flex: none; color: var(--accent); }
+  .pt { flex: 1; min-width: 0; }
+  .ptitle { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .ptime { font-size: 14px; flex: none; color: var(--on-dark-muted); }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .pn { color: var(--link); }
+  .plist button[aria-pressed='true'] .pnote,
+  .plist button[aria-pressed='true'] .ptime { color: var(--muted); }
+
+  .stage-player { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .stage-player { position: static; order: -1; flex-basis: 100%; } }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
+  .now-text { min-width: 0; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .now-singers { font-size: 18px; font-weight: 700; margin-top: 8px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--bg); color: var(--ink); }
+  .orig { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px 24px; border-top: 1px solid #3a3a3a; padding-top: 16px; }
+  .orig dt { font-size: 14px; color: var(--on-dark-muted); }
+  .orig dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
+  .orig dd[dir='ltr'] { text-align: right; }
+  .on-dark .pl-link { display: inline-block; margin-top: 24px; color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+  .text-block { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .text-block h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .text-block p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+
+  .team { padding-block: 72px 88px; }
+  .team h2 { margin: 0; font-size: 40px; line-height: 1; border-top: 4px solid var(--ink); padding-top: 18px; }
+  .team dl { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 40px; }
+  .team dl > div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #c9c4b8; padding: 12px 0; }
+  .team dt { font-size: 16px; color: var(--muted); }
+  .team dd { margin: 0; font-size: 16px; font-weight: 700; text-align: left; }
+  .team dd.me { color: var(--link); }
+
+  .band { background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
+
+<script>
+  type Item = { title: string; greek: string; singers: string; orig: string; writers: string; id: string };
+  const row = document.querySelector<HTMLElement>('[data-program]')!;
+  const items: Item[] = JSON.parse(row.dataset.program!);
+  const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
+  const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const field = (k: string) => row.querySelector(`[data-now-${k}]`)!;
+  let sel = 0;
+
+  function select(i: number, play: boolean) {
+    sel = (i + items.length) % items.length;
+    const it = items[sel];
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
+    field('n').textContent = String(sel + 1);
+    field('title').textContent = it.title;
+    field('singers').textContent = it.singers;
+    field('greek').textContent = it.greek;
+    field('orig').textContent = it.orig;
+    field('writers').textContent = it.writers;
+    player.setVideo(it.id, it.title, play);
+    // במסך צר הנגן מעל הרשימה – לגלול אליו
+    if (play && window.matchMedia('(max-width: 960px)').matches) {
+      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+  );
+</script>

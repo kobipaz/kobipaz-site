@@ -1,0 +1,64 @@
+---
+// הכותרת של תת־האתר "קובי פז, זמר־יוצר" – לפי design/Songwriter.dc.html, Clips.dc.html ועוד.
+// פס "חזרה לאתר הראשי" + תפריט על רקע כתום. העמוד ממשיך את הרקע הכתום בראש העמוד שלו.
+import { url } from '../../data/routes';
+import Search from '../Search.astro';
+
+interface Props {
+  current?: 'songs' | 'clips' | 'compositions' | 'shows';
+  bookingHref?: string; // ברירת מחדל: צור קשר. בעמוד ההופעות: #booking
+}
+const { current, bookingHref = url('contact') } = Astro.props;
+
+const items = [
+  { id: 'songs', label: 'שירים', href: url('songwriter', 'songs') },
+  { id: 'clips', label: 'קליפים', href: url('clips') },
+  { id: 'compositions', label: 'שירים שהלחנתי לאחרים', href: url('songwriterCompositions') },
+  { id: 'shows', label: 'הופעות', href: url('liveShows') },
+  { id: 'bio', label: 'ביוגרפיה', href: url('about') },
+];
+---
+<div class="sw-back"><a href={url('home')}>← חזרה לאתר הראשי</a></div>
+<div class="sw-bar">
+  <header class="wrap sw-header">
+    <nav aria-label="תפריט הזמר־יוצר" class="sw-nav">
+      <a href={url('songwriter')} class="head sw-brand">קובי פז</a>
+      {items.map((it) => (
+        <a href={it.href} aria-current={current === it.id ? 'page' : undefined}>{it.label}</a>
+      ))}
+    </nav>
+    <div class="sw-actions">
+      <Search tone="dark" />
+      <a href={bookingHref} class="sw-cta">להזמנת הופעה</a>
+    </div>
+  </header>
+</div>
+
+<style>
+  /* צבעי תת־האתר: רקע חם יותר וקישורים כהים יותר */
+  :global(body) { background: #f6ece3; --link: #a8381a; --link-hover: #7a2810; }
+
+  .sw-back { background: var(--ink); color: var(--bg); font-size: 14px; padding: 8px var(--pad); text-align: center; }
+  .sw-back a { color: var(--bg); font-weight: 700; }
+  .sw-back a:hover { text-decoration: underline; }
+
+  .sw-bar { background: var(--accent); color: #fff; }
+  .sw-header {
+    padding-block: 22px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500;
+  }
+  .sw-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+  .sw-nav a { color: #fff; }
+  .sw-nav a:hover { text-decoration: underline; }
+  .sw-nav a[aria-current] { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--ink); }
+  .sw-nav a[aria-current]:hover { text-decoration: none; }
+  .sw-brand { font-size: 22px; line-height: 1.2; }
+  .sw-actions { display: flex; gap: 12px; align-items: center; }
+  .sw-cta { background: var(--ink); color: #fff; padding: 10px 20px; font-weight: 700; white-space: nowrap; }
+  .sw-cta:hover { background: #2b2b2b; color: #fff; }
+  @media (max-width: 640px) {
+    .sw-header { gap: 12px; }
+    .sw-nav { gap: 6px 16px; }
+    .sw-nav .sw-brand { flex-basis: 100%; }
+  }
+</style>

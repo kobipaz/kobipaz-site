@@ -1,0 +1,53 @@
+---
+// פתיח משותף לעמודי ההפקות: פירורי לחם, כותרת ענקית, "התפקיד שלי" וכפתורים.
+// slots: title (תוכן ה-h1), default (שורות מתחת לכותרת), side (שורה נוספת מתחת לתפקיד), buttons
+import { url } from '../../data/routes';
+
+interface Props {
+  current: string;                          // שם העמוד בפירורי הלחם
+  middle?: { label: string; href: string }; // רמת ביניים בפירורי הלחם
+  eyebrow: string;
+  role: string;
+  h1Max?: number;                           // גודל הכותרת בעיצוב (px)
+}
+const { current, middle, eyebrow, role, h1Max = 150 } = Astro.props;
+---
+<section class="hero wrap">
+  <nav aria-label="פירורי לחם" class="crumbs">
+    <a href={url('stage')}>הפקות במה</a><span aria-hidden="true">/</span>
+    {middle && <><a href={middle.href}>{middle.label}</a><span aria-hidden="true">/</span></>}
+    <span aria-current="page">{current}</span>
+  </nav>
+  <div class="hero-row">
+    <div class="hero-main">
+      <div class="eyebrow">{eyebrow}</div>
+      <h1 class="head" style={`--h1max:${h1Max}px`}><slot name="title" /></h1>
+      <slot />
+    </div>
+    <div class="hero-side">
+      <div class="role">
+        <div class="role-label">התפקיד שלי</div>
+        <div class="head role-name">{role}</div>
+      </div>
+      <slot name="side" />
+      <div class="btns"><slot name="buttons" /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(56px, 11vw, var(--h1max)); line-height: .9; letter-spacing: -1px; }
+  .hero-side { flex: 1 1 340px; min-width: 0; padding-bottom: 8px; }
+  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .role-name { font-size: clamp(28px, 3vw, 34px); line-height: 1.1; margin-top: 4px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  /* שורות מתחת לכותרת (מגיעות מה-slot) */
+  .hero-main :global(.h-sub) { margin-top: 14px; font-family: var(--font-head); font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
+  .hero-main :global(.h-line) { margin-top: 8px; font-size: 20px; font-weight: 500; color: var(--muted); }
+  .hero :global(.accent) { color: var(--accent); }
+</style>

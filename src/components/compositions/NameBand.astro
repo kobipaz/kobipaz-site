@@ -1,0 +1,24 @@
+---
+// פס שחור עם שמות (מבצעים / תזמורות / סרטים), מופרדים בלוכסן כתום
+interface Props { label: string; names: string[]; lang?: string; size?: number }
+const { label, names, lang, size = 36 } = Astro.props;
+---
+<section aria-label={label} class="on-dark nb">
+  <div class="wrap nb-inner head" lang={lang} dir={lang === 'en' ? 'ltr' : undefined} style={`--size:${size}px`}>
+    {names.map((s, i) => (
+      <span class="nb-item"><span class:list={{ alt: i % 2 === 1 }}>{s}</span>{i < names.length - 1 && <span aria-hidden="true" class="nb-sep">/</span>}</span>
+    ))}
+  </div>
+</section>
+
+<style>
+  .nb-inner {
+    padding-block: 36px; display: flex; flex-wrap: wrap; gap: 10px 0; align-items: baseline;
+    font-size: clamp(24px, 4vw, var(--size)); line-height: 1.25; color: #fff;
+  }
+  .nb-inner[dir='ltr'] { justify-content: flex-end; }
+  .nb-item { white-space: nowrap; max-width: 100%; }
+  @media (max-width: 480px) { .nb-item { white-space: normal; } }
+  .alt { color: var(--bg); }
+  .nb-sep { color: var(--accent); padding: 0 18px; }
+</style>

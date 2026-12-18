@@ -1,0 +1,196 @@
+---
+// רשימת סרטונים + נגן (כמו בעמוד "גוונים"), משותף לעמודי היצירה:
+// הלחנה, קולנוע וטלוויזיה, עיבודים לתזמורת, מנצח.
+// - רשימה משמאל, נגן יוטיוב "קל" מימין, חצים לקודם/הבא
+// - סינון אופציונלי (כפתורים עם aria-pressed)
+// - פרטי כל פריט מוגשים מראש מהעמוד דרך פונקציה בתוך התגית:
+//     <MediaList ...>{(item, i) => <>...</>}</MediaList>
+//   כל הפרטים נבנים בשרת; רק הפריט הנבחר מוצג.
+//   הילדים הישירים של הפרטים יושבים בעמודה הראשונה; ילד עם class="full" נמתח לכל הרוחב.
+import YouTube from '../YouTube.astro';
+
+export interface MediaItem {
+  id: string;          // מזהה ביוטיוב
+  title: string;
+  sub: string;         // שורת המשנה ברשימה
+  len?: string;        // משך / שנה בצד השורה
+  tag?: string;        // תווית על הנגן
+  key?: string;        // לסינון
+  lang?: string;       // שפת הכותרת (למשל en)
+}
+
+interface Props {
+  id: string;
+  items: MediaItem[];
+  listLabel: string;           // aria-label של הרשימה
+  prevLabel: string;
+  nextLabel: string;
+  filters?: { key: string; label: string }[];
+  filterLabel?: string;
+  sticky?: boolean;
+  rowHeight?: number;
+}
+const { id, items, listLabel, prevLabel, nextLabel, filters, filterLabel, sticky = false, rowHeight = 64 } = Astro.props;
+const first = items[0];
+const details = await Promise.all(items.map((it, i) => Astro.slots.render('default', [it, i])));
+const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
+---
+<section id={id} class="on-dark ml" data-ml={JSON.stringify(data)}>
+  <div class="wrap ml-inner">
+    <div class="ml-head">
+      <div class="ml-title"><slot name="head" /></div>
+      {filters && (
+        <div role="group" aria-label={filterLabel} class="ml-filters">
+          {filters.map((f, j) => (
+            <button type="button" data-filter={f.key} aria-pressed={j === 0 ? 'true' : 'false'}>
+              {f.label} · {f.key === 'all' ? items.length : items.filter((it) => it.key === f.key).length}
+            </button>
+          ))}
+        </div>
+      )}
+      <slot name="tools" />
+    </div>
+
+    <div class="ml-row">
+      <ol aria-label={listLabel} class="ml-list" style={`--row:${rowHeight}px`}>
+        {items.map((it, i) => (
+          <li data-key={it.key}>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="head ml-n">{i + 1}</span>
+              <span class="ml-t"><span class="ml-tt" lang={it.lang}>{it.title}</span><span class="ml-sub">{it.sub}</span></span>
+              {it.len && <span class="ml-len">{it.len}</span>}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class:list={['ml-player', { sticky }]}>
+        <YouTube id={first.id} title={first.title}>
+          {first.tag && <span class="ml-tag" data-tag>{first.tag}</span>}
+        </YouTube>
+        <div class="ml-now" aria-live="polite">
+          {details.map((html, i) => (
+            <div class="ml-d" data-d={i} hidden={i !== 0}><Fragment set:html={html} /></div>
+          ))}
+          <div class="ml-arrows">
+            <button type="button" data-step="-1" aria-label={prevLabel}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+            <button type="button" data-step="1" aria-label={nextLabel}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+          </div>
+        </div>
+        <a class="ml-yt" data-yt href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener">לצפייה ביוטיוב ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ml-inner { padding-block: 80px; }
+  .ml-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .ml-title { min-width: 0; }
+  .ml-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ml-filters button {
+    min-height: 44px; padding: 8px 16px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .ml-filters button:hover { background: #1f1f1f; }
+  .ml-filters button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+
+  .ml-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .ml-list { flex: 1 1 360px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .ml-list li { border-bottom: 1px solid #3a3a3a; }
+  .ml-list li[hidden] { display: none; }
+  .ml-list button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: var(--row);
+  }
+  .ml-list button:hover { background: #1f1f1f; }
+  .ml-n { font-size: 22px; width: 32px; flex: none; color: var(--accent); }
+  .ml-t { flex: 1; min-width: 0; }
+  .ml-tt { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .ml-sub { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .ml-len { font-size: 13px; flex: none; color: var(--on-dark-muted); }
+  .ml-list button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .ml-list button[aria-pressed='true'] .ml-n { color: var(--link); }
+  .ml-list button[aria-pressed='true'] .ml-sub,
+  .ml-list button[aria-pressed='true'] .ml-len { color: var(--muted); }
+
+  .ml-player { flex: 2 1 560px; min-width: 0; }
+  .ml-player.sticky { position: sticky; top: 24px; }
+  @media (max-width: 960px) { .ml-player, .ml-player.sticky { position: static; order: -1; flex-basis: 100%; } }
+  .ml-tag {
+    position: absolute; top: 14px; right: 16px; background: var(--bg); color: var(--ink);
+    font-size: 13px; font-weight: 700; padding: 4px 10px; pointer-events: none; max-width: calc(100% - 32px);
+  }
+  .ml-tag:empty { display: none; }
+
+  .ml-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-top: 20px; }
+  .ml-d { display: contents; }
+  .ml-d[hidden] { display: none; }
+  .ml-d > :global(*) { grid-column: 1; min-width: 0; }
+  .ml-d > :global(.full) { grid-column: 1 / -1; }
+  /* מחלקות משותפות לפרטים שהעמודים מעבירים */
+  .ml-d :global(.d-k) { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .ml-d :global(.d-title) { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .ml-d :global(.d-heb) { font-size: 18px; color: var(--on-dark-muted); margin-top: 4px; }
+  .ml-d :global(.d-note) { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #d9d5cc; }
+  .ml-d :global(.d-dl) { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 17px; line-height: 1.45; }
+  .ml-d :global(.d-dl dt) { color: var(--on-dark-muted); }
+  .ml-d :global(.d-dl dd) { margin: 0; }
+  .ml-d :global(.d-dl dd.b) { font-weight: 700; }
+  .ml-arrows { grid-column: 2; grid-row: 1; display: flex; gap: 10px; }
+  .ml-arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .ml-arrows button:hover { background: var(--bg); color: var(--ink); }
+  .ml-yt { display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+</style>
+
+<script>
+  type Item = { id: string; title: string; tag?: string; key?: string };
+  type Lite = HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  document.querySelectorAll<HTMLElement>('[data-ml]').forEach((root) => {
+    const items: Item[] = JSON.parse(root.dataset.ml!);
+    const lis = [...root.querySelectorAll<HTMLLIElement>('.ml-list li')];
+    const buttons = lis.map((li) => li.querySelector('button')!);
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-d]')];
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const player = root.querySelector('lite-youtube') as Lite;
+    const tag = root.querySelector<HTMLElement>('[data-tag]');
+    const yt = root.querySelector<HTMLAnchorElement>('[data-yt]')!;
+    let shown = items.map((_, i) => i);
+    let sel = 0;
+
+    function select(i: number, play: boolean) {
+      sel = i;
+      const it = items[i];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      panels.forEach((p, j) => (p.hidden = j !== i));
+      if (tag) tag.textContent = it.tag || '';
+      yt.href = `https://www.youtube.com/watch?v=${it.id}`;
+      player.setVideo(it.id, it.title, play);
+      // במסך צר הנגן מעל הרשימה – לגלול אליו
+      if (play && window.matchMedia('(max-width: 960px)').matches) {
+        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const pos = shown.indexOf(sel);
+        const n = shown.length;
+        select(shown[(pos + Number(b.dataset.step) + n) % n], false);
+      }),
+    );
+    filters.forEach((f) =>
+      f.addEventListener('click', () => {
+        const key = f.dataset.filter!;
+        filters.forEach((g) => g.setAttribute('aria-pressed', String(g === f)));
+        shown = items.map((_, i) => i).filter((i) => key === 'all' || items[i].key === key);
+        lis.forEach((li, i) => (li.hidden = !shown.includes(i)));
+        if (!shown.includes(sel)) select(shown[0], false);
+      }),
+    );
+  });
+</script>

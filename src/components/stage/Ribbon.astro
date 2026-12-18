@@ -1,0 +1,36 @@
+---
+// באנר תמונות רץ (CSS בלבד, נעצר במעבר עכבר). התמונות עוד לא הגיעו – מקומות שמורים בגודל של העיצוב.
+interface Shot { w: number; alt: string }   // w = רוחב בעיצוב (px) בגובה h
+interface Props {
+  shots: Shot[];
+  h: number;            // גובה בעיצוב (px)
+  gap?: number;
+  duration?: number;    // שניות לסיבוב
+  dark?: boolean;       // רקע שחור
+  label?: string;
+}
+const { shots, h, gap = 16, duration = 60, dark = false, label = 'תמונות מהמופע' } = Astro.props;
+---
+<section aria-label={label} class:list={['ribbon', { dark }]} style={`--h:${h}px;--gap:${gap}px;--dur:${duration}s`}>
+  <div class="ribbon-track">
+    {[...shots, ...shots].map((s, i) => (
+      <Fragment>
+        {i < shots.length && <Fragment set:html={`<!-- תמונה: ${s.alt} -->`} />}
+        <div class="ph ribbon-img" aria-hidden="true" style={`aspect-ratio:${s.w} / ${h}`}></div>
+      </Fragment>
+    ))}
+  </div>
+  <slot />
+</section>
+
+<style>
+  .ribbon { overflow: hidden; }
+  .ribbon.dark { background: var(--ink); padding-block: 20px; }
+  .ribbon-track { display: flex; width: max-content; animation: stage-run var(--dur) linear infinite; }
+  .ribbon-track:hover { animation-play-state: paused; }
+  @keyframes stage-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
+  .ribbon-img { height: var(--h); flex: 0 0 auto; margin-left: var(--gap); }
+  .dark .ribbon-img { background: #2a2a2a; color: #77746d; }
+  @media (max-width: 640px) { .ribbon-img { height: calc(var(--h) * .6); } }
+</style>

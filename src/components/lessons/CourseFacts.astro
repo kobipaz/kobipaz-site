@@ -1,0 +1,27 @@
+---
+// שורת העובדות של קורס (מרצה, היקף, תוכנה, צפייה)
+interface Props {
+  facts: { role: string; name: string; me?: boolean }[];
+  class?: string;
+}
+const { facts, class: cls } = Astro.props;
+---
+<section class:list={['wrap', 'c-facts', cls]}>
+  <dl>
+    {facts.map((f) => (
+      <div>
+        <dt>{f.role}</dt>
+        <dd class:list={['head', { me: f.me }]}>{f.name}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .c-facts { padding-top: 8px; padding-bottom: 72px; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  dl > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  dt { font-size: 15px; color: var(--muted); }
+  dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  dd.me { color: var(--link); }
+</style>

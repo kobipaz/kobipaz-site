@@ -1,0 +1,344 @@
+---
+// בקצה הבדידות – לפי design/AlbumBikzeHabdidut.dc.html
+// חוברת האלבום מדפדפת (JS פשוט). דפי החוברת עדיין משטחים שמורים (ראו IMAGES-TODO.md).
+// נגן השמע של העיצוב מוסתר עד שיגיעו קובצי ה-MP3. רשימת השירים נשארת, ולחיצה על שיר פותחת את הדף שלו בחוברת.
+import Layout from '../../layouts/Layout.astro';
+import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
+import Footer from '../../components/Footer.astro';
+import { url } from '../../data/routes';
+
+// 18 כפולות. בכל כפולה: [צד שמאל, צד ימין] – true אם יש דף. הכפולה הראשונה: העטיפה בלבד.
+const spreadHas: [boolean, boolean][] = [[true, false], ...Array.from({ length: 17 }, () => [true, true] as [boolean, boolean])];
+// מספור הדפים: העטיפה 1; בכל כפולה הדף הימני קודם (קריאה מימין לשמאל)
+const spreads = spreadHas.map(([l, r], i) => ({
+  l: l ? (i === 0 ? 1 : 2 * i + 1) : 0,
+  r: r ? 2 * i : 0,
+}));
+
+// [שם, אורך בשניות, הכפולה הראשונה של השיר בחוברת]
+const tracks: [string, number, number][] = [
+  ['אהבה על סף תהום', 164, 3],
+  ['בקצה הבדידות', 177, 5],
+  ['כמו יד של מאמין', 180, 6],
+  ['מאוחר מדי', 183, 7],
+  ['בשכונת הילדות', 276, 8],
+  ['פגישה אחרי שנים', 207, 9],
+  ['ערב רע', 238, 10],
+  ['שוב אנחנו כאן', 174, 12],
+  ['ציפור בין חושך לאור', 235, 13],
+  ['שחייה', 214, 14],
+];
+// איזה שיר מופיע בכל כפולה
+const viewSong: Record<number, number> = { 3: 1, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 8, 13: 9, 14: 10 };
+const names = spreads.map((_, i) => {
+  const s = viewSong[i];
+  if (s) return tracks[s - 1][0];
+  if (i === 0) return 'העטיפה';
+  if (i === 1) return 'הפתיחה';
+  if (i === 2) return 'ישר אל הלב – רפי וייכרט';
+  if (i === 15 || i === 16) return 'באולפן';
+  if (i === 17) return 'מקצה הבדידות והלאה · קרדיטים';
+  return '';
+});
+const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+// תמונות מההקלטות באולפן (רצועה נעה). r = רוחב/גובה
+const W = 453 / 300, T = 199 / 300;
+const shots = [
+  { r: W, alt: 'טכנאי ליד שולחן מיקס גדול באולפן' },
+  { r: W, alt: 'נגן חליל צד באוזניות, מול מיקרופון' },
+  { r: W, alt: 'טכנאית ליד הקונסולה בחדר הבקרה' },
+  { r: W, alt: 'נגן מאחורי זכוכית חדר ההקלטה' },
+  { r: W, alt: 'מתופף מנגן במערכת התופים' },
+  { r: T, alt: 'נגן יושב עם גיטרה חשמלית' },
+  { r: W, alt: 'נגן גיטרה בס בחולצה כחולה, באוזניות' },
+  { r: W, alt: 'פסנתרן מנגן מול דפי תווים' },
+  { r: W, alt: 'נגן אקורדיון בחדר הקלטה כחול' },
+  { r: W, alt: 'זמרת שרה מול מיקרופון' },
+  { r: W, alt: 'מפיק מול מסכי המחשב ושולחן המיקס' },
+  { r: W, alt: 'זמר שר מדף מילים מול מיקרופון' },
+  { r: W, alt: 'זוג מחייך באולפן, בשחור־לבן' },
+  { r: T, alt: 'נגן אוחז כלי הקשה קטן באוזניות' },
+  { r: W, alt: 'קלידן מנגן בקלידים ומחייך' },
+  { r: W, alt: 'נגן גיטרה אקוסטית באוזניות, ליד עמוד תווים' },
+  { r: W, alt: 'נגנית מתרכזת באור עמום' },
+  { r: W, alt: 'זמר באוזניות מול מיקרופון, ידיו על האוזניות' },
+  { r: W, alt: 'נגן גיטרה חשמלית בשחור־לבן' },
+];
+
+const credits = [
+  ['מילים', 'רפי וייכרט'], ['לחנים', 'קובי פז'],
+  ['עיבודים וניהול מוסיקלי', 'רמי הראל, קובי פז (שירים 5, 7, 9)'], ['הפקה', 'הוצאת ׳קשב לשירה׳'],
+  ['פסנתר, קלידים', 'רמי הראל, איתי קרן, קובי פז'], ['גיטרה בס', 'יוראי אורון, רן מוסמן'],
+  ['גיטרות חשמליות', 'אבי סינגולדה, אביעד יוגב'], ['גיטרות אקוסטיות', 'קובי פז, אבי סינגולדה'],
+  ['גיטרה קלאסית, מנדולינה', 'אבי סינגולדה'],
+  ['אקורדיון, חליל צד, סקסופון אלט, סקסופון סופרן, חליל ערבי', 'ניצן עין הבר'],
+  ['כלי הקשה, גלוקנשפיל', 'קובי פז'], ['תופים', 'ישראל נחום, מעיין זימרי'],
+  ['קולות', 'חני דינור, יואב חסיס, רמי הראל, איתי קרן, אביעד יוגב, רן מוסמן, מעיין זימרי, קובי פז'],
+  ['טכנאי הקלטה', 'יובל סגל, עופר פרוינד, קובי פז'], ['עוזרי טכנאי', 'יונתן קוסוב, עופרי תמים'],
+  ['עריכה דיגיטלית', 'יובל סגל, עופר פרוינד, קובי פז'], ['מיקס', 'יובל סגל'], ['מאסטרינג', 'יובל סגל, ארז כספי'],
+  ['הוקלט ב', 'Bardo | Guitar Studios'], ['צילומים', 'יונתן חיון, גיא פירסט'],
+  ['עיצוב גרפי', 'עליזה אשכנזי חיון'], ['תיווי', 'קובי פז'],
+  ['מופע השקה', 'בית היוצר של אקו״ם, 15.6.2016'], ['מפיק מופע ההשקה', 'שוקי שצוב'],
+];
+---
+<Layout title="בקצה הבדידות – קובי פז שר רפי וייכרט" bare
+  description="בקצה הבדידות (2016) – קובי פז שר רפי וייכרט: עשרה שירים, החוברת עם המילים והתווים, הסיפור והקרדיטים.">
+  <SongwriterHeader slot="header" current="songs" />
+
+  <section class="on-dark album">
+    <div class="wrap album-inner">
+      <div class="album-head">
+        <div>
+          <div class="album-kicker">אלבום · 2016 · 10 שירים</div>
+          <h1 class="head">בקצה הבדידות</h1>
+          <div class="album-sub">קובי פז שר רפי וייכרט</div>
+        </div>
+        <p>החוברת של האלבום, עם המילים והתווים של כל שיר. לוחצים על הדף – והחוברת מדפדפת.</p>
+      </div>
+
+      <div class="booklet" data-booklet={JSON.stringify({ spreads, names, viewSong, first: tracks.map((t) => t[2]) })}>
+        <div class="book" dir="ltr" role="group" aria-roledescription="חוברת" aria-label="חוברת האלבום">
+          <!-- דפי החוברת: 35 סריקות (ראו IMAGES-TODO.md) -->
+          <div class="half half-l"><div class="ph page" data-page="l" aria-hidden="true"><span class="pg-n"></span></div></div>
+          <div class="half half-r"><div class="ph page" data-page="r" aria-hidden="true" hidden><span class="pg-n"></span></div></div>
+          <div class="spine" aria-hidden="true" hidden></div>
+          <div class="leaf" aria-hidden="true" hidden>
+            <div class="face face-front"><div class="ph page" data-face="front"><span class="pg-n"></span></div></div>
+            <div class="face face-back"><div class="ph page" data-face="back"><span class="pg-n"></span></div></div>
+          </div>
+          <button type="button" class="turn turn-next" data-go="1" aria-label="לדף הבא"></button>
+          <button type="button" class="turn turn-prev" data-go="-1" aria-label="לדף הקודם" disabled></button>
+        </div>
+
+        <div class="book-nav">
+          <button type="button" class="bn bn-prev" data-go="-1" disabled>→ הדף הקודם</button>
+          <div class="page-label" aria-live="polite" data-label>כפולה 1 מתוך {spreads.length} · {names[0]}</div>
+          <button type="button" class="bn bn-next" data-go="1">הדף הבא ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="col">
+      <h2 class="head">השירים</h2>
+      <ol class="tracks" aria-label="השירים באלבום">
+        {tracks.map(([t, len, sp], i) => (
+          <li>
+            <button type="button" class="row" data-spread={sp} aria-label={`לדף של „${t}” בחוברת`}>
+              <span class="t-n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t-title">{t}</span>
+              <span class="t-now" data-now aria-hidden="true"></span>
+              <span class="t-len">{fmt(len)}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p class="t-credit">מילים: רפי וייכרט · לחנים: קובי פז</p>
+    </div>
+    <div class="col">
+      <h2 class="head">מקצה הבדידות והלאה</h2>
+      <div class="story-body">
+        <p>עוד בהיותי נער אהבתי לקרוא שירה ולא חלף זמן רב עד שהתחלתי להלחין שירי משוררים שמצאתי בספרים. בשנת 2010, כשישבתי עם רפי על ערב משירי איציק מאנגר בתרגום נתן יונתן, שרפי פרסם אז ב"קשב לשירה", קיבלתי מידיו ספר משלו. הייתה זו הפעם הראשונה שבה נחשפתי לשיריו. הצצתי בספר והשיר שלכד את עיני היה 'ציפור בין חושך לאור', אותו הלחנתי ראשון.</p>
+        <p>בשנת 2011 כבר היו שלושה שירים מולחנים. לקראת ערב השקה החלטנו לקיים הופעה שבה אבצע את שלושת השירים. כתבתי עיבודים להרכב נגנים, שאיתם למדתי באותה תקופה בבית הספר "רימון", ונכנסו לחזרות. לאט לאט ראינו איך השירים מזנקים מנייר התווים ונעשים מוחשיים. בהמשך החלטנו להקליט את שלושת השירים 'ציפור בין חושך לאור', 'ערב רע' ו'בשכונת הילדוּת' ולהוציאם לרדיו.</p>
+        <p>במהלך ארבע שנים השתעשענו ברעיון של הוצאת דיסק משותף ובתקופה זו נולדו עוד שבעה שירים. שישה מהם בחרתי מספריו השונים של רפי ואחד - 'שוב אנחנו כאן' - כתבנו ביחד מתוך פגישות ושיחות משותפות.</p>
+        <p>הבחירה בפסנתרן והמעבד רמי הראל, ידידנו המשותף, הייתה מבחינתנו טבעית והוכיחה את עצמה. כבר בפגישתנו הראשונה, שבה השמעתי לרמי את השירים, נוצר חיבור עמוק לחומרים ויצאנו לדרך. מקץ חודשים רבים של עבודה, אני שמח לברך על המוגמר ולהתכונן להופעות.</p>
+        <p class="sign">קובי פז</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="תמונות מההקלטות באולפן" class="reel">
+    <!-- 19 תמונות מההקלטות באולפן, פעמיים ברצף (ראו IMAGES-TODO.md) -->
+    <div class="reel-track">
+      {[...shots, ...shots].map((s) => (
+        <div class="ph reel-img" style={`--r:${s.r.toFixed(3)}`} aria-hidden="true" data-alt={s.alt}></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="credits-sec">
+    <div class="wrap credits-inner">
+      <h2 class="head">קרדיטים</h2>
+      <div class="credits">
+        {credits.map(([role, who]) => (
+          <div><div class="c-role">{role}</div><div lang={/^[A-Za-z]/.test(who) ? 'en' : undefined}>{who}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" links={[{ label: '← לכל השירים של קובי פז', href: url('songwriter', 'songs') }]} />
+</Layout>
+
+<style>
+  .album-inner { padding-block: 48px 56px; }
+  .album-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+  .album-kicker { font-size: 15px; font-weight: 700; color: #e8795a; }
+  .album h1 { margin: 6px 0 0; font-size: clamp(52px, 8vw, 88px); line-height: .95; }
+  .album-sub { margin-top: 10px; font-size: 22px; }
+  .album-head p { margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #c9c5bd; }
+
+  /* החוברת */
+  .book { position: relative; width: 100%; max-width: 1216px; margin: 0 auto; aspect-ratio: 2 / 1; perspective: 2400px; }
+  .half { position: absolute; top: 0; width: 50%; height: 100%; }
+  .half-l { left: 0; }
+  .half-r { left: 50%; }
+  .page { width: 100%; height: 100%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .page[hidden] { display: none; }
+  .pg-n { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--placeholder-ink); opacity: .7; }
+  .spine {
+    position: absolute; top: 0; left: 46%; width: 8%; height: 100%; pointer-events: none; z-index: 2;
+    background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.18) 45%, rgba(0,0,0,.32) 50%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 100%);
+  }
+  .spine[hidden] { display: none; }
+  .leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 3; }
+  .leaf[hidden] { display: none; }
+  .leaf.fwd { left: 0; transform-origin: right center; animation: kp-flip-fwd .8s cubic-bezier(.45,.05,.35,1) forwards; }
+  .leaf.back { left: 50%; transform-origin: left center; animation: kp-flip-back .8s cubic-bezier(.45,.05,.35,1) forwards; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .leaf.fwd .face-back { transform: rotateY(180deg); }
+  .leaf.back .face-back { transform: rotateY(-180deg); }
+  .face .page { box-shadow: none; }
+  @keyframes kp-flip-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+  @keyframes kp-flip-back { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+  @media (prefers-reduced-motion: reduce) { .leaf.fwd, .leaf.back { animation-duration: .01s; } }
+  .turn { position: absolute; top: 0; width: 50%; height: 100%; z-index: 4; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; }
+  .turn:disabled { cursor: default; }
+  .turn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .turn-next { left: 0; }
+  .turn-prev { left: 50%; }
+
+  .book-nav { max-width: 1216px; margin: 24px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .bn { border: 2px solid var(--bg); padding: 10px 20px; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px; }
+  .bn-prev { background: transparent; color: var(--bg); }
+  .bn-next { background: var(--bg); color: var(--ink); }
+  .bn:disabled { opacity: .4; cursor: default; }
+  .page-label { font-size: 15px; color: #c9c5bd; text-align: center; }
+  @media (max-width: 640px) { .page-label { order: -1; flex-basis: 100%; } }
+
+  /* השירים והסיפור */
+  .story { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .col { flex: 1 1 460px; min-width: 0; }
+  .story h2 { margin: 0 0 20px; font-size: clamp(36px, 4vw, 44px); line-height: 1.1; }
+  .tracks { margin: 0; padding: 0; list-style: none; }
+  .row {
+    width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 6px; min-height: 52px;
+    background: transparent; border: 0; border-bottom: 1px solid #d9c8ba; color: inherit; text-align: right; cursor: pointer;
+  }
+  .row:hover { background: #efe1d4; }
+  .row[aria-current] { background: #efe1d4; }
+  .t-n { font-size: 15px; font-weight: 700; color: var(--link); width: 26px; flex: none; }
+  .t-title { flex: 1; font-size: 19px; font-weight: 700; }
+  .t-now { font-size: 13px; font-weight: 700; color: var(--link); }
+  .t-len { font-size: 15px; color: var(--muted-2); width: 44px; text-align: left; flex: none; }
+  .t-credit { margin: 20px 0 0; font-size: 15px; color: var(--muted-2); }
+  .story-body { font-size: 18px; line-height: 1.75; color: #2b2b2b; display: flex; flex-direction: column; gap: 14px; }
+  .story-body p { margin: 0; }
+  .sign { font-weight: 700; }
+
+  /* רצועת התמונות */
+  .reel { padding-bottom: 72px; overflow: hidden; --h: 300px; }
+  @media (max-width: 640px) { .reel { --h: 200px; } }
+  .reel-track { display: flex; width: max-content; animation: kp-reel 170s linear infinite; }
+  .reel-track:hover { animation-play-state: paused; }
+  @keyframes kp-reel { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
+  .reel-img { height: var(--h); width: calc(var(--h) * var(--r)); margin-left: 12px; flex: 0 0 auto; }
+
+  .credits-sec { background: #ead9ca; }
+  .credits-inner { padding-block: 64px; }
+  .credits-sec h2 { margin: 0 0 24px; font-size: clamp(36px, 4vw, 44px); }
+  .credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px 40px; font-size: 16px; line-height: 1.5; }
+  .credits > div { border-bottom: 1px solid #cdb6a3; padding-bottom: 10px; }
+  .c-role { font-size: 13px; font-weight: 700; color: var(--link); }
+</style>
+
+<script>
+  type Data = { spreads: { l: number; r: number }[]; names: string[]; viewSong: Record<string, number>; first: number[] };
+  const root = document.querySelector<HTMLElement>('[data-booklet]')!;
+  const { spreads, names, viewSong }: Data = JSON.parse(root.dataset.booklet!);
+  const book = root.querySelector<HTMLElement>('.book')!;
+  const pageL = book.querySelector<HTMLElement>('[data-page="l"]')!;
+  const pageR = book.querySelector<HTMLElement>('[data-page="r"]')!;
+  const spine = book.querySelector<HTMLElement>('.spine')!;
+  const leaf = book.querySelector<HTMLElement>('.leaf')!;
+  const front = leaf.querySelector<HTMLElement>('[data-face="front"]')!;
+  const back = leaf.querySelector<HTMLElement>('[data-face="back"]')!;
+  const label = root.querySelector<HTMLElement>('[data-label]')!;
+  const nextBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-go="1"]')];
+  const prevBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-go="-1"]')];
+  const rows = [...document.querySelectorAll<HTMLButtonElement>('.row[data-spread]')];
+  const last = spreads.length - 1;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let view = 0;
+  let flipping = false;
+
+  // דף ריק (0) מוסתר; אחרת מוצג עם מספר הדף.
+  // כשיגיעו הסריקות: כאן מחליפים את המשטח בתמונה של הדף.
+  function paint(el: HTMLElement, n: number) {
+    el.hidden = !n;
+    el.querySelector('.pg-n')!.textContent = n ? String(n) : '';
+  }
+
+  function render() {
+    const s = spreads[view];
+    paint(pageL, s.l);
+    paint(pageR, s.r);
+    spine.hidden = !(s.l && s.r);
+    nextBtns.forEach((b) => (b.disabled = view === last));
+    prevBtns.forEach((b) => (b.disabled = view === 0));
+    label.textContent = `כפולה ${view + 1} מתוך ${spreads.length}` + (names[view] ? ` · ${names[view]}` : '');
+    const song = viewSong[view];
+    rows.forEach((r, i) => {
+      const on = song === i + 1;
+      if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
+      r.querySelector('[data-now]')!.textContent = on ? 'בחוברת עכשיו' : '';
+    });
+  }
+
+  function go(target: number) {
+    if (flipping || target === view || target < 0 || target > last) return;
+    if (reduced.matches) { view = target; render(); return; }
+    const cur = spreads[view];
+    const tgt = spreads[target];
+    const fwd = target > view;
+    flipping = true;
+    if (fwd) {
+      paint(pageL, tgt.l); paint(pageR, cur.r);
+      paint(front, cur.l); paint(back, tgt.r);
+    } else {
+      paint(pageL, cur.l); paint(pageR, tgt.r);
+      paint(front, cur.r); paint(back, tgt.l);
+    }
+    spine.hidden = !((fwd ? tgt.l : cur.l) && (fwd ? cur.r : tgt.r));
+    leaf.className = 'leaf ' + (fwd ? 'fwd' : 'back');
+    leaf.hidden = false;
+    const done = () => {
+      clearTimeout(timer);
+      leaf.removeEventListener('animationend', done);
+      leaf.hidden = true;
+      leaf.className = 'leaf';
+      view = target;
+      flipping = false;
+      render();
+    };
+    leaf.addEventListener('animationend', done);
+    const timer = setTimeout(done, 1000);
+  }
+
+  nextBtns.forEach((b) => b.addEventListener('click', () => go(view + 1)));
+  prevBtns.forEach((b) => b.addEventListener('click', () => go(view - 1)));
+  rows.forEach((r) => r.addEventListener('click', () => {
+    go(Number(r.dataset.spread));
+    book.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  // מקלדת: חץ שמאלה = הדף הבא (חוברת בעברית), חץ ימינה = הדף הקודם
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(view + 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(view - 1); }
+  });
+  render();
+</script>

@@ -1,0 +1,185 @@
+---
+// קובי פז, זמר־יוצר – לפי design/Songwriter.dc.html
+// בגרסה הזו: נגן השמע הקבוע בתחתית מוסתר (אין עדיין MP3).
+// "הופעות קרובות" – אין עדיין הופעות אמיתיות, לכן מוצג מצב ריק.
+// כפתורי ספוטיפיי/יוטיוב מוצגים רק כשיש קישור ב-site.ts.
+import Layout from '../../layouts/Layout.astro';
+import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+import { site } from '../../data/site';
+
+const social = site.social as Record<string, string>;
+const spotify = social.spotify || '';
+const youtube = social.youtube || '';
+
+const PL = '&list=PLfwcUB3zQE46JW-R_Onj8d7zy5h-TZkMi';
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}${PL}`;
+
+type Track = { title: string; href?: string; label?: string; external?: boolean };
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+
+const albums: { title: string; sub: string; cover: boolean; page?: string; tracks: Track[] }[] = [
+  {
+    title: 'בקצה הבדידות', sub: '2016 · קובי פז שר רפי וייכרט', cover: true, page: url('bikzeHabdidut'),
+    tracks: ['אהבה על סף תהום', 'בקצה הבדידות', 'כמו יד של מאמין', 'מאוחר מדי', 'בשכונת הילדות', 'פגישה אחרי שנים', 'ערב רע', 'שוב אנחנו כאן', 'ציפור בין חושך לאור', 'שחייה']
+      .map((t) => ({ title: t, href: url('bikzeHabdidut'), label: `${t} בדף האלבום` })),
+  },
+  {
+    title: 'ביני לבין עצמי', sub: 'שירים שלי', cover: false,
+    tracks: [
+      ['כמה שנים', 'u33g7WPVICQ'],
+      ['כל מה שרציתי', '6UfyMniFAYE'],
+      ['עד קצה העולם', 'OshG9cb51ek'],
+      ['אספי את כל אהבתי', '5vjkpuqWxSo'],
+      ['ביני לבין עצמי', '46iBqSbdndQ'],
+      ['חכי לי סלוניקי', 'OmPEbGDeg_k'],
+    ].map(([t, id]) => ({ title: t, href: yt(id), label: `להאזנה ל${t} ביוטיוב`, external: true })),
+  },
+  {
+    title: 'שירי משוררים', sub: 'לחנים לשירי משוררים', cover: false,
+    tracks: [
+      ['פרח הלילה', 'POhQsBAqMNc'],
+      ['אהבה ברשת', 'az_m70LLspQ'],
+      ['זיכרון מהמלחמה', '2Nry_aMUpHw'],
+      ['הפלגה', 'wjjlU68g8_c'],
+      ['אדוארד אדוארד', 'IZ2bIRkCGD4'],
+      ['הפעמון של העולם', 'R8IcRw7unN4'],
+      ['ואחרי כל זה', ''],
+    ].map(([t, id]) => (id ? { title: t, href: yt(id), label: `להאזנה ל${t} ביוטיוב`, external: true } : { title: t })),
+  },
+];
+
+// שלושת הקליפים הראשונים מעמוד הקליפים
+const clips = [
+  { id: 'az_m70LLspQ', title: 'אהבה ברשת' },
+  { id: 'VzoGfjcidaQ', title: 'בשכונת הילדות' },
+  { id: 'H0xMS9WMoCc', title: 'ערב רע' },
+];
+---
+<Layout title="קובי פז – זמר־יוצר" bare
+  description="קובי פז, זמר־יוצר: השירים, האלבומים „בקצה הבדידות” ו„ביני לבין עצמי”, לחנים לשירי משוררים, קליפים והופעות.">
+  <SongwriterHeader slot="header" />
+
+  <section class="hero">
+    <div class="wrap hero-row">
+      <div class="hero-main">
+        <div class="hero-eyebrow">זמר־יוצר</div>
+        <h1 class="head">קובי פז</h1>
+        <div class="btns">
+          <a href="#songs" class="btn btn-white">▶ להאזנה</a>
+          {spotify && <a href={spotify} target="_blank" rel="noopener" class="btn btn-line">ספוטיפיי</a>}
+          {youtube && <a href={youtube} target="_blank" rel="noopener" class="btn btn-line">יוטיוב</a>}
+        </div>
+      </div>
+      <!-- תמונה: קובי פז עם גיטרה -->
+      <div class="ph hero-img" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="songs" class="wrap songs">
+    <h2 class="head">השירים שלי</h2>
+    <div class="albums">
+      {albums.map((al) => (
+        <div class="album">
+          <div class="al-side">
+            <!-- תמונה: עטיפת האלבום, ריבוע -->
+            <div class="ph al-cover" aria-hidden="true"></div>
+            <div class="al-kind">אלבום</div>
+            <div class="head al-title">{al.title}</div>
+            <div class="al-sub">{al.sub}</div>
+            {al.page && <a href={al.page} class="al-link">לגרסה האינטראקטיבית של האלבום ←</a>}
+          </div>
+          <ol class="tracks" aria-label={`השירים באלבום ${al.title}`}>
+            {al.tracks.map((t, i) => (
+              <li>
+                {t.href
+                  ? <a href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} aria-label={t.label} class="t-play"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg></a>
+                  : <span class="t-play t-none" aria-hidden="true"></span>}
+                <span class="t-n">{pad(i)}</span>
+                <span class="t-title">{t.title}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap clips">
+      <div class="clips-head">
+        <h2 class="head">קליפים</h2>
+        <a href={url('clips')} class="more-link">לכל הקליפים ←</a>
+      </div>
+      <div class="clips-grid">
+        {clips.map((c) => <YouTube id={c.id} title={c.title} playSize={72} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap bottom">
+    <div class="shows">
+      <h2 class="head">הופעות קרובות</h2>
+      <div class="no-shows">
+        <div class="head">כרגע אין הופעות קרובות</div>
+        <a href={url('liveShows')}>להופעות שהיו ←</a>
+      </div>
+    </div>
+    <div class="me">
+      <h2 class="head">עליי</h2>
+      <div class="btns">
+        <a href={url('about')} class="btn btn-outline">לביוגרפיה</a>
+        <a href={url('contact')} class="btn btn-accent">להזמנת הופעה</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { background: var(--accent); color: #fff; }
+  .hero-row { padding-block: 24px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
+  .hero-main { flex: 1 1 520px; min-width: 0; }
+  .hero-eyebrow { font-size: 18px; font-weight: 700; }
+  .hero h1 { margin: 4px 0 0; font-size: clamp(88px, 13vw, 160px); line-height: .92; }
+  .hero .btns { margin-top: 28px; }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-white:hover { background: var(--bg); color: var(--ink); }
+  .btn-line { border-color: #fff; color: #fff; }
+  .btn-line:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .hero-img { flex: 0 1 440px; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; background: #e6d6c8; color: #7a6a5c; }
+
+  .songs { padding-block: 72px; }
+  .songs h2 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
+  .albums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; }
+  .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .al-side { flex: 0 0 180px; display: flex; flex-direction: column; gap: 8px; }
+  .al-cover { width: 180px; height: 180px; background: #e6d6c8; color: #7a6a5c; }
+  .al-kind { font-size: 14px; font-weight: 700; color: var(--link); }
+  .al-title { font-size: 28px; line-height: 1.1; }
+  .al-sub { font-size: 15px; color: var(--muted); }
+  .al-link { font-size: 15px; font-weight: 700; margin-top: 4px; }
+  .tracks { flex: 1 1 240px; margin: 0; padding: 0; list-style: none; }
+  .tracks li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #d9c8ba; }
+  .t-play { width: 44px; height: 44px; flex-shrink: 0; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .t-play:hover { background: var(--accent); }
+  .t-none { background: #d9c8ba; }
+  .t-n { font-size: 15px; font-weight: 700; color: var(--link); width: 24px; flex: none; }
+  .t-title { flex: 1; font-size: 18px; font-weight: 700; }
+
+  .clips { padding-block: 72px; }
+  .clips-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 0 0 28px; }
+  .clips-head h2 { margin: 0; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
+  .more-link { font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .clips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+
+  .bottom { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 48px; }
+  .bottom h2 { margin: 0 0 16px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
+  .shows { flex: 1 1 520px; }
+  .no-shows { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding: 16px 0; border-block: 2px solid var(--ink); }
+  .no-shows .head { font-size: 24px; }
+  .no-shows a { font-weight: 700; font-size: 15px; }
+  .me { flex: 1 1 380px; }
+</style>

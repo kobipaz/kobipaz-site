@@ -1,0 +1,22 @@
+---
+// רשימת קרדיטים ברשת (תפקיד / שם). me=true מדגיש את קובי.
+export interface Credit { role: string; name: string; me?: boolean }
+interface Props { credits: Credit[] }
+const { credits } = Astro.props;
+---
+<dl class="credits">
+  {credits.map((c) => (
+    <div>
+      <dt>{c.role}</dt>
+      <dd class:list={['head', { me: c.me }]}>{c.name}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  .credits > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .credits dt { font-size: 15px; color: var(--muted); }
+  .credits dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  .credits dd.me { color: var(--link); }
+</style>

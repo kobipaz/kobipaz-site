@@ -1,0 +1,308 @@
+---
+// הלחנה לקולנוע וטלוויזיה – לפי design/FilmTV.dc.html
+// התיאור של כל סרט קיים בעברית ובאנגלית; כפתורי השפה מחליפים ביניהם.
+import Layout from '../../layouts/Layout.astro';
+import MediaList from '../../components/compositions/MediaList.astro';
+import NameBand from '../../components/compositions/NameBand.astro';
+import Facts from '../../components/compositions/Facts.astro';
+import CtaBand from '../../components/compositions/CtaBand.astro';
+import { url } from '../../data/routes';
+
+type Txt = { paras: string[]; score: string; credits: { role: string; name: string }[] };
+const films: { title: string; heb: string; kind: string; year: string; tag: string; id: string; he: Txt; en: Txt }[] = [
+  {
+    title: 'The Lodz Guide', heb: 'המדריך ללודג׳', kind: 'סרט קצר', year: '2020', tag: 'פסטיבל הקולנוע ירושלים 2020', id: '3vaK0YP9scM',
+    he: {
+      paras: ['הסרט פתח את פסטיבל הקולנוע בירושלים ב־2020.'],
+      score: 'מוזיקה מקורית שכתבתי לסרט.',
+      credits: [
+        { role: 'הקרנה', name: 'פסטיבל הקולנוע בירושלים, 2020 – סרט הפתיחה' },
+        { role: 'מוזיקה מקורית', name: 'קובי פז' },
+      ],
+    },
+    en: {
+      paras: ['The film opened the Jerusalem Film Festival in 2020.'],
+      score: 'Original music I wrote for the film.',
+      credits: [
+        { role: 'Screening', name: 'Jerusalem Film Festival 2020 – opening film' },
+        { role: 'Original music', name: 'Kobi Paz' },
+      ],
+    },
+  },
+  {
+    title: 'Second Class Mail', heb: 'דואר מחלקה שנייה', kind: 'סרט אנימציה קצר', year: '1984 · פסקול 2019', tag: 'אנימציה · פסקול חדש', id: '3L1qyjc3e7g',
+    he: {
+      paras: [
+        'סרט של אליסון סנודן על אישה מבוגרת שמחפשת אהבה וחברה – עם סוף בלתי צפוי. אליסון יצרה אותו כסטודנטית בבית הספר הלאומי לקולנוע וטלוויזיה (NFTS) ב־1984. דייוויד כתב איתה את התסריט, עשה את הסאונד וחלק מהאנימציה. הסרט נעשה בשלושה חודשים בלבד, בסוף ארבע שנות לימוד שהוקדשו בעיקר לצילום חי.',
+        'בצוות היו שמות גדולים בעולם האנימציה – ניק פארק, מארק בייקר ובארי בייקר. הסרט אורך 4 דקות בלבד, אבל זכה בכמה פרסים, ביניהם סרט הסטודנטים הטוב ביותר באנסי, והיה מועמד לאוסקר. כאן – הגרסה המשוחזרת הדיגיטלית.',
+      ],
+      score: 'פסקול חדש שכתבתי לסרט ב־2019, כעבודת הגמר בקורס ״מוזיקה לסרטים״ של פרופ׳ סלבה גנלין, בלימודי התואר השני בהלחנה לקולנוע ולבמה באקדמיה למוסיקה ולמחול בירושלים.',
+      credits: [
+        { role: 'בימוי', name: 'אליסון סנודן' },
+        { role: 'תסריט, סאונד ואנימציה', name: 'דייוויד' },
+        { role: 'בצוות', name: 'ניק פארק, מארק בייקר, בארי בייקר' },
+        { role: 'פרסים', name: 'סרט הסטודנטים הטוב ביותר באנסי · מועמדות לאוסקר' },
+        { role: 'מוזיקה מקורית', name: 'קובי פז (2019)' },
+      ],
+    },
+    en: {
+      paras: [
+        'Second Class Mail is a film by Alison Snowden and is about an old woman’s quest for love and companionship, with an unexpected ending. Alison made it as a student at the National Film and Television School in 1984. David co-wrote it, did the sound and some of the animation. It was made in just three months at the end of their four year film school course, which otherwise, consisted of live action work.',
+        'The crew on the film included such big time animation names as Nick Park, Mark Baker and Barry Baker. Second Class Mail runs only 4 minutes, but it won a number of awards including best student film at Annecy and an Oscar nomination. This is the digitally restored version of the film.',
+      ],
+      score: 'A new score I wrote in 2019 as the final assignment in Prof. Slava Ganelin’s “Music for Films” course, during my Master’s studies in Composition for Film and Stage at the Jerusalem Academy of Music and Dance.',
+      credits: [
+        { role: 'Director', name: 'Alison Snowden' },
+        { role: 'Co-writer, sound, animation', name: 'David' },
+        { role: 'Crew', name: 'Nick Park, Mark Baker, Barry Baker' },
+        { role: 'Awards', name: 'Best Student Film, Annecy · Oscar nomination' },
+        { role: 'Original music', name: 'Kobi Paz (2019)' },
+      ],
+    },
+  },
+  {
+    title: 'Tom and Jerry', heb: 'טום וג׳רי', kind: 'סדרת סרטים מצוירים', year: 'מאז 1940', tag: 'סרט מצויר · פסקול חדש', id: 'CFwNTXqXQ88',
+    he: {
+      paras: ['טום וג׳רי היא סדרת סרטים מצוירים אמריקאית בסגנון קומדיית סלפסטיק, שיצרו ויליאם האנה וג׳וזף ברברה ב־1940. במרכזה היריבות בין טום, החתול, לג׳רי, העכבר. בפרקים רבים מופיעות גם כמה דמויות חוזרות.'],
+      score: 'פסקול חדש שכתבתי לפרק במסגרת לימודי התואר השני בהלחנה לקולנוע ולבמה, באקדמיה למוסיקה ולמחול בירושלים.',
+      credits: [
+        { role: 'יוצרים', name: 'ויליאם האנה וג׳וזף ברברה' },
+        { role: 'סוגה', name: 'קומדיית סלפסטיק מצוירת' },
+        { role: 'מוזיקה מקורית', name: 'קובי פז – תואר שני, האקדמיה למוסיקה ולמחול בירושלים' },
+      ],
+    },
+    en: {
+      paras: ['Tom and Jerry is an American comedy slapstick cartoon series created in 1940 by William Hanna and Joseph Barbera. It centers on a rivalry between the title characters Tom, a cat, and Jerry, a mouse. Many episodes also feature several recurring characters.'],
+      score: 'A new score I wrote for the episode as part of my Master’s studies in Composition for Film and Stage at the Jerusalem Academy of Music and Dance.',
+      credits: [
+        { role: 'Created by', name: 'William Hanna & Joseph Barbera' },
+        { role: 'Genre', name: 'Slapstick comedy cartoon' },
+        { role: 'Original music', name: 'Kobi Paz – Master’s studies, Jerusalem Academy of Music and Dance' },
+      ],
+    },
+  },
+];
+const count = films.length;
+
+const band = ['The Lodz Guide', 'Second Class Mail', 'Tom and Jerry', 'Jerusalem Film Festival', 'Annecy'];
+const facts = [
+  { role: 'התפקיד שלי', name: 'פסקול מקורי', me: true },
+  { role: 'סרטים בעמוד', name: `${count} סרטים` },
+  { role: 'סוגה', name: 'סרט קצר, אנימציה וסרטים מצוירים' },
+  { role: 'במסך הגדול', name: 'סרט הפתיחה, פסטיבל ירושלים 2020' },
+];
+const steps = [
+  { n: '01', en: 'Spotting', title: 'איפה נכנסת מוזיקה', text: 'צפייה בסרט וסימון הרגעים שבהם המוזיקה נכנסת, יוצאת או מחליפה כיוון.' },
+  { n: '02', en: 'Hit points', title: 'סנכרון לתמונה', text: 'כל חיתוך, צעד או מבט מקבל נקודה בזמן – והמוזיקה נבנית סביבן.', hot: true },
+  { n: '03', en: 'Scoring', title: 'כתיבה, תזמור ומיקס', text: 'הלחן, העיבוד וההפקה נכתבים יחד עם התמונה, עד הקובץ הסופי.' },
+];
+const links = [
+  { name: 'שירים שהלחנתי', href: url('compositions'), desc: 'לחנים לשירים של אמנים שונים' },
+  { name: 'מוזיקה לתיאטרון', href: url('mikve'), desc: 'מקווה, אחד משלנו – מוזיקה להצגות' },
+  { name: 'עיבודים לתזמורת', href: url('arrangements'), desc: 'עיבוד ותזמור לכל סוגי התזמורות וההרכבים' },
+];
+
+const items = films.map((f) => ({ id: f.id, title: f.title, lang: 'en', sub: `${f.heb} · ${f.kind}`, len: f.year, tag: f.tag }));
+const langs = [
+  { key: 'he', label: 'עברית', about: 'על הסרט', scoreLabel: 'המוזיקה' },
+  { key: 'en', label: 'English', about: 'About the film', scoreLabel: 'The score' },
+] as const;
+---
+<Layout title="הלחנה לקולנוע וטלוויזיה" active="compositions"
+  description="פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה. The Lodz Guide, Second Class Mail, Tom and Jerry.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><a href={url('compositions')}>הלחנה</a><span aria-hidden="true">/</span><span aria-current="page">קולנוע וטלוויזיה</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">פסקול · מוזיקה לתמונה · סרטים ואנימציה</div>
+        <h1 class="head">הלחנה<br /><span class="accent">לקולנוע</span><br />ולטלוויזיה</h1>
+        <p lang="en" dir="ltr" class="head en-sub">Film &amp; TV Scoring</p>
+        <div class="lead">
+          <p>פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה.</p>
+          <p lang="en" dir="ltr" class="en-r">New scores for existing films – music written to picture, timed to every cut, glance and movement.</p>
+        </div>
+        <div class="btns">
+          <a href="#screen" class="btn btn-dark">▶ לצפייה בסרטים</a>
+          <a href={url('compositions')} class="btn btn-outline">לשירים שהלחנתי</a>
+        </div>
+      </div>
+      <figure class="art">
+        <svg role="img" aria-label="סרט צילום עם שלוש תמונות, ומתחתיו חמשה עם תווים מסונכרנים לתמונות" viewBox="0 0 400 400">
+<rect x="20" y="70" width="360" height="130" fill="#111111"></rect>
+<g fill="#e8e3d8">
+<rect x="32" y="78" width="14" height="10"></rect><rect x="72" y="78" width="14" height="10"></rect><rect x="112" y="78" width="14" height="10"></rect><rect x="152" y="78" width="14" height="10"></rect><rect x="192" y="78" width="14" height="10"></rect><rect x="232" y="78" width="14" height="10"></rect><rect x="272" y="78" width="14" height="10"></rect><rect x="312" y="78" width="14" height="10"></rect><rect x="352" y="78" width="14" height="10"></rect>
+<rect x="32" y="182" width="14" height="10"></rect><rect x="72" y="182" width="14" height="10"></rect><rect x="112" y="182" width="14" height="10"></rect><rect x="152" y="182" width="14" height="10"></rect><rect x="192" y="182" width="14" height="10"></rect><rect x="232" y="182" width="14" height="10"></rect><rect x="272" y="182" width="14" height="10"></rect><rect x="312" y="182" width="14" height="10"></rect><rect x="352" y="182" width="14" height="10"></rect>
+</g>
+<rect x="32" y="98" width="104" height="74" fill="#3a3a3a"></rect>
+<rect x="148" y="98" width="104" height="74" fill="#d2502d"></rect>
+<rect x="264" y="98" width="104" height="74" fill="#3a3a3a"></rect>
+<path d="M188 120 L216 135 L188 150 Z" fill="#ffffff"></path>
+<g stroke="#111111" stroke-width="1.5">
+<line x1="20" y1="268" x2="380" y2="268"></line><line x1="20" y1="280" x2="380" y2="280"></line><line x1="20" y1="292" x2="380" y2="292"></line><line x1="20" y1="304" x2="380" y2="304"></line><line x1="20" y1="316" x2="380" y2="316"></line>
+</g>
+<g stroke="#d2502d" stroke-width="2" stroke-dasharray="4 5">
+<line x1="84" y1="204" x2="84" y2="330"></line><line x1="200" y1="204" x2="200" y2="330"></line><line x1="316" y1="204" x2="316" y2="330"></line>
+</g>
+<g fill="#111111">
+<ellipse cx="60" cy="298" rx="8" ry="6"></ellipse><rect x="66" y="262" width="2.5" height="36"></rect>
+<ellipse cx="100" cy="286" rx="8" ry="6"></ellipse><rect x="106" y="250" width="2.5" height="36"></rect>
+<ellipse cx="150" cy="310" rx="8" ry="6"></ellipse><rect x="156" y="274" width="2.5" height="36"></rect>
+<ellipse cx="232" cy="274" rx="8" ry="6"></ellipse><rect x="238" y="238" width="2.5" height="36"></rect>
+<ellipse cx="272" cy="292" rx="8" ry="6"></ellipse><rect x="278" y="256" width="2.5" height="36"></rect>
+<ellipse cx="346" cy="280" rx="8" ry="6"></ellipse><rect x="352" y="244" width="2.5" height="36"></rect>
+</g>
+<text x="200" y="362" text-anchor="middle" font-family="Heebo, sans-serif" font-size="15" font-weight="700" fill="#b8401f">00:01:12:08</text>
+</svg>
+        <figcaption><span>כל חיתוך – נקודת סנכרון</span><span lang="en" dir="ltr" class="cap-b">hit point</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <NameBand label="הסרטים והיוצרים" names={band} lang="en" />
+  <Facts facts={facts} size={26} />
+
+  <MediaList id="screen" items={items} listLabel="רשימת הסרטים" prevLabel="הסרט הקודם" nextLabel="הסרט הבא" rowHeight={84}>
+    <Fragment slot="head">
+      <div class="sec-k">{count} סרטים · פסקול חדש קובי פז</div>
+      <h2 class="head sec-h">על המסך <span lang="en" dir="ltr" class="sec-en">On Screen</span></h2>
+    </Fragment>
+    <div slot="tools" role="group" aria-label="שפת התיאור" class="langs">
+      {langs.map((g, j) => <button type="button" data-lang={g.key} aria-pressed={j === 0 ? 'true' : 'false'}>{g.label}</button>)}
+    </div>
+    {(_: unknown, i: number) => {
+      const f = films[i];
+      return (
+        <>
+          <div>
+            <div class="d-k">סרט {i + 1} מתוך {count} · {f.kind}</div>
+            <div lang="en" class="head d-title">{f.title}</div>
+            <div class="d-heb">{f.heb}</div>
+          </div>
+          <div class="full about-wrap">
+            {langs.map((g) => {
+              const T = f[g.key];
+              return (
+                <div class="about" data-about={g.key} lang={g.key} dir={g.key === 'en' ? 'ltr' : 'rtl'}>
+                  <div class="ab-k">{g.about}</div>
+                  {T.paras.map((p) => <p class="ab-p">{p}</p>)}
+                  <div class="score">
+                    <div class="ab-k">{g.scoreLabel}</div>
+                    <p>{T.score}</p>
+                  </div>
+                  <dl class="d-dl ab-dl">
+                    {T.credits.map((k) => <><dt>{k.role}</dt><dd>{k.name}</dd></>)}
+                  </dl>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      );
+    }}
+  </MediaList>
+
+  <section aria-labelledby="how" class="wrap how">
+    <h2 id="how" class="head">לכתוב <span class="accent">לתמונה</span> <span lang="en" dir="ltr" class="h-en">Writing to Picture</span></h2>
+    <ol>
+      {steps.map((s) => (
+        <li class:list={{ hot: s.hot }}>
+          <div class="st-k">{s.n} · <span lang="en">{s.en}</span></div>
+          <h3 class="head">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="more" class="wrap more">
+    <h2 id="more" class="head">עוד <span class="accent">יצירה</span></h2>
+    <ul>
+      {links.map((l) => (
+        <li>
+          <a href={l.href}>
+            <span class="head l-name">{l.name} <span class="accent">←</span></span>
+            <span class="l-desc">{l.desc}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title="מחפשים מוזיקה לסרט?">
+    <p>לסרט קצר, לאנימציה, לסדרה או לפרסומת – פסקול שנכתב לתמונה. כתבו לי ונדבר.</p>
+    <p lang="en" dir="ltr" class="en-r">Need a score for your film? Let's talk.</p>
+  </CtaBand>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .en-r { text-align: right; }
+
+  .hero { padding-block: 24px 56px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; margin-top: 18px; }
+  .hero-main { flex: 1 1 620px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(50px, 10vw, 132px); line-height: .92; letter-spacing: -1px; }
+  .en-sub { margin: 18px 0 0; font-size: clamp(24px, 2.4vw, 30px); color: var(--muted); text-align: right; }
+  .lead { border-top: 4px solid var(--ink); padding-top: 14px; margin-top: 22px; max-width: 620px; }
+  .lead p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+  .lead p.en-r { margin-top: 8px; font-size: 17px; }
+  .art { flex: 0 1 400px; margin: 0; }
+  .art svg { width: 100%; height: auto; display: block; background: #e8e3d8; }
+  .art figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  .cap-b { font-weight: 700; color: var(--link); }
+
+  .sec-k { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .sec-h { margin: 6px 0 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .sec-en { font-size: clamp(24px, 3vw, 36px); color: var(--on-dark-muted); }
+  .langs { display: flex; gap: 8px; }
+  .langs button {
+    min-height: 44px; padding: 8px 18px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .langs button:hover { background: #1f1f1f; }
+  .langs button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+
+  .about-wrap { margin-top: 6px; border-top: 2px solid #3a3a3a; padding-top: 18px; }
+  .about[data-about='en'] { display: none; }
+  :global(#screen[data-lang='en']) .about[data-about='en'] { display: block; }
+  :global(#screen[data-lang='en']) .about[data-about='he'] { display: none; }
+  .ab-k { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .ab-p { margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #d9d5cc; }
+  .score { margin-top: 20px; background: #1f1f1f; border-top: 3px solid var(--accent); padding: 16px 18px; }
+  .score p { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--bg); }
+  .about .ab-dl { font-size: 16px; }
+
+  .how { padding-top: 88px; }
+  .how h2, .more h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .h-en { font-size: clamp(20px, 2.4vw, 28px); color: var(--muted); }
+  .how ol { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 40px; }
+  .how li { border-top: 4px solid var(--ink); padding-top: 18px; }
+  .how li.hot { border-top-color: var(--accent); }
+  .st-k { font-size: 15px; font-weight: 700; color: var(--link); }
+  .how h3 { margin: 6px 0 0; font-size: 32px; }
+  .how p { margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: #333; }
+
+  .more { padding-top: 88px; }
+  .more ul { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
+  .more li { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .more a { display: block; color: var(--ink); }
+  .l-name { display: block; font-size: 28px; line-height: 1.15; }
+  .l-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 6px; }
+</style>
+
+<script>
+  // החלפת שפת התיאור (עברית / English)
+  const sec = document.getElementById('screen')!;
+  const btns = [...sec.querySelectorAll<HTMLButtonElement>('[data-lang]')];
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      sec.dataset.lang = b.dataset.lang;
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }),
+  );
+</script>

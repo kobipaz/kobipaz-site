@@ -1,0 +1,226 @@
+---
+// נגן השיעורים של קורס: רשימה + נגן יוטיוב "קל" + פרטי השיעור הנבחר.
+// vertical = סרטונים קצרים לאורך (Shorts), בשלוש עמודות כמו בעיצוב של סדרת ההפקה.
+// כפתורי [data-pick] בכל העמוד (למשל בתוכנית הקורס) בוחרים שיעור וגוללים לכאן.
+import YouTube from '../YouTube.astro';
+
+export interface Lesson {
+  title: string;
+  step: string;
+  desc: string;
+  tags: string[];
+  id: string;
+  len?: string;
+}
+interface Props {
+  title: string;          // "השיעורים"
+  hint: string;           // השורה שליד הכותרת
+  lessons: Lesson[];
+  playlist: string;       // מזהה הפלייליסט ביוטיוב
+  unit: string;           // "שיעור" / "סרטון"
+  next?: { label: string; last: string }; // שורת "בשיעור הבא"
+  vertical?: boolean;
+}
+const { title, hint, lessons, playlist, unit, next, vertical = false } = Astro.props;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+const watch = (id: string, i: number) => `https://www.youtube.com/watch?v=${id}&list=${playlist}&index=${i + 1}`;
+const playlistUrl = `https://www.youtube.com/playlist?list=${playlist}`;
+const n = lessons.length;
+const label = (i: number) => `${unit} ${i + 1} מתוך ${n} · ${lessons[i].step}${lessons[i].len ? ' · ' + lessons[i].len : ''}`;
+const nextText = (i: number) => (i < n - 1 ? lessons[i + 1].title : next?.last ?? '');
+const data = lessons.map((l, i) => ({
+  title: l.title, desc: l.desc, tags: l.tags, id: l.id,
+  label: label(i), url: watch(l.id, i), next: nextText(i), last: i === n - 1,
+}));
+const first = data[0];
+const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
+---
+<section id="lessons" class="on-dark c-player">
+  <div class="wrap inner">
+    <div class="top">
+      <h2 class="head">{title}</h2>
+      <div class="hint">{hint}</div>
+    </div>
+
+    <div class:list={['row', { vertical }]} data-course-player={JSON.stringify(data)}>
+      <ol aria-label={`רשימת ה${title}`} class="plist">
+        {lessons.map((l, i) => (
+          <li>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="head pn">{pad(i)}</span>
+              {vertical ? (
+                <>
+                  <span class="pt ptitle">{l.title}</span>
+                  <span class="plen">{l.len}</span>
+                </>
+              ) : (
+                <span class="pt">
+                  <span class="ptitle">{l.title}</span>
+                  <span class="psub">{l.step}</span>
+                </span>
+              )}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {vertical ? (
+        <>
+          <div class="video">
+            <YouTube id={first.id} title={first.title} playSize={84} class="short" />
+          </div>
+          <div class="info" aria-live="polite">
+            <div class="label" data-label>{first.label}</div>
+            <div class="head ctitle" data-title>{first.title}</div>
+            <p class="desc" data-desc>{first.desc}</p>
+            <div class="tags-h">ב{unitNext} הזה</div>
+            <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
+            <div class="next-box"><span class="next-label" data-next-label>{next?.label}</span> <span data-next>{first.next}</span></div>
+            <div class="ctrl">
+              <button type="button" class="arrow" data-step="-1" aria-label={`${unitNext} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+              <button type="button" class="arrow" data-step="1" aria-label={`${unitNext} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+              <a href={first.url} data-url target="_blank" rel="noopener" class="btn btn-accent">▶ לצפייה ביוטיוב</a>
+            </div>
+            <a href={playlistUrl} target="_blank" rel="noopener" class="pl-link pl-block">לפלייליסט המלא ←</a>
+          </div>
+        </>
+      ) : (
+        <div class="main">
+          <YouTube id={first.id} title={first.title} />
+          <div class="now">
+            <div class="info" aria-live="polite">
+              <div class="label" data-label>{first.label}</div>
+              <div class="head ctitle" data-title>{first.title}</div>
+              <p class="desc" data-desc>{first.desc}</p>
+              <div class="tags-h">ב{unitNext} הזה</div>
+              <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
+              {next && <div class="next-line"><span data-next-label>{next.label}</span> <span data-next>{first.next}</span></div>}
+            </div>
+            <div class="arrows">
+              <button type="button" class="arrow" data-step="-1" aria-label={`${unitNext} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+              <button type="button" class="arrow" data-step="1" aria-label={`${unitNext} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+            </div>
+          </div>
+          <div class="links">
+            <a href={first.url} data-url target="_blank" rel="noopener" class="btn btn-accent">▶ לצפייה ביוטיוב</a>
+            <a href={playlistUrl} target="_blank" rel="noopener" class="pl-link">לפלייליסט המלא ←</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner { padding-block: 80px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .row.vertical { gap: 40px; }
+
+  .plist { flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .vertical .plist { flex-basis: 340px; }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 72px;
+  }
+  .vertical .plist button { padding-block: 14px; min-height: 64px; }
+  .plist button:hover { background: #1f1f1f; }
+  .pn { font-size: 26px; width: 44px; flex: none; color: var(--accent); }
+  .vertical .pn { font-size: 24px; width: 40px; }
+  .pt { flex: 1; min-width: 0; }
+  .ptitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .vertical .ptitle { font-size: 18px; }
+  .psub { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .plen { font-size: 14px; flex: none; color: var(--on-dark-muted); }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .pn { color: var(--link); }
+  .plist button[aria-pressed='true'] .psub,
+  .plist button[aria-pressed='true'] .plen { color: var(--muted); }
+
+  .main { flex: 2 1 560px; min-width: 0; }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 22px; }
+  .now .info { flex: 1 1 360px; min-width: 0; }
+  .label { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .ctitle { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .vertical .ctitle { font-size: clamp(32px, 4vw, 44px); }
+  .desc { font-size: 18px; line-height: 1.6; color: var(--on-dark-soft); margin: 12px 0 0; max-width: 620px; }
+  .tags-h { margin-top: 18px; font-size: 14px; font-weight: 700; color: var(--on-dark-muted); }
+  .tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags :global(li) { border: 1px solid #5a5a5a; padding: 6px 12px; font-size: 15px; color: var(--bg); }
+  .next-line { margin-top: 18px; font-size: 15px; color: var(--on-dark-muted); }
+  .next-box { margin-top: 22px; border-top: 1px solid #3a3a3a; padding-top: 14px; font-size: 15px; color: var(--on-dark-muted); }
+  .next-label { font-weight: 700; color: var(--bg); }
+  .arrows, .ctrl { display: flex; gap: 10px; }
+  .ctrl { flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
+  .arrow {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .arrow:hover { background: var(--bg); color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 28px; align-items: center; }
+  .on-dark .btn-accent { color: #fff; }
+  .on-dark .pl-link { color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .pl-block { display: inline-block; margin-top: 18px; }
+
+  .video { flex: 0 1 320px; min-width: 260px; }
+  .vertical .info { flex: 1 1 340px; min-width: 0; }
+  :global(lite-youtube.lyt.short) { aspect-ratio: 9 / 16; }
+  @media (max-width: 640px) {
+    .video { flex-basis: 100%; min-width: 0; display: flex; justify-content: center; }
+    .video :global(lite-youtube) { width: min(100%, 320px); }
+  }
+  @media (max-width: 960px) {
+    .main { order: -1; flex-basis: 100%; }
+    .vertical .plist { order: 1; }
+  }
+</style>
+
+<script>
+  type Item = { title: string; desc: string; tags: string[]; id: string; label: string; url: string; next: string; last: boolean };
+  const row = document.querySelector<HTMLElement>('[data-course-player]');
+  if (row) {
+    const items: Item[] = JSON.parse(row.dataset.coursePlayer!);
+    const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
+    const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+    const q = (s: string) => row.querySelector<HTMLElement>(s);
+    const labelEl = q('[data-label]')!, titleEl = q('[data-title]')!, descEl = q('[data-desc]')!;
+    const tagsEl = q('[data-tags]')!, nextEl = q('[data-next]'), nextLabelEl = q('[data-next-label]');
+    const urlEls = row.querySelectorAll<HTMLAnchorElement>('[data-url]');
+    const nextLabel = nextLabelEl?.textContent ?? '';
+    let sel = 0;
+
+    function select(i: number, play: boolean) {
+      sel = (i + items.length) % items.length;
+      const it = items[sel];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
+      labelEl.textContent = it.label;
+      titleEl.textContent = it.title;
+      descEl.textContent = it.desc;
+      tagsEl.replaceChildren(...it.tags.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+      if (nextEl) nextEl.textContent = it.next;
+      // בשיעור האחרון אין "בשיעור הבא:" – רק משפט הסיום
+      if (nextLabelEl) nextLabelEl.textContent = it.last ? '' : nextLabel;
+      urlEls.forEach((a) => (a.href = it.url));
+      player.setVideo(it.id, it.title, play);
+      // במסך צר הנגן מעל הרשימה – לגלול אליו
+      if (play && window.matchMedia('(max-width: 960px)').matches) {
+        player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+    row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+    );
+    // כרטיסי "תוכנית הקורס" בוחרים שיעור וגוללים לנגן
+    document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) =>
+      b.addEventListener('click', () => {
+        select(Number(b.dataset.pick), false);
+        document.getElementById('lessons')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }),
+    );
+  }
+</script>

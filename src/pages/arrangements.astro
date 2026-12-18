@@ -1,0 +1,174 @@
+---
+// עיבודים לתזמורת – לפי design/Arrangements.dc.html
+// הושמטו הערות עבודה מהעיצוב: "[לא צוין]" (שורת התזמורת לא מוצגת), "[שם המופע]", "[שנה]"
+// ושלוש משבצות "[קטע יתווסף כאן]" בחלק של תזמורות הנוער.
+import Layout from '../layouts/Layout.astro';
+import MediaList from '../components/compositions/MediaList.astro';
+import NameBand from '../components/compositions/NameBand.astro';
+import Facts from '../components/compositions/Facts.astro';
+import CtaBand from '../components/compositions/CtaBand.astro';
+import { url } from '../data/routes';
+
+const B7 = 'הסינפונייטה הישראלית באר שבע';
+const RH = 'התזמורת הקאמרית של ראש העין';
+const works: { key: string; ens: string; title: string; perf: string; orch: string; writers: string; role: string; cond: string; more: string; year: string; len: string; note: string; id: string }[] = [
+  { key: 'b7', ens: 'סינפונייטה באר שבע', title: 'שירים עד כאן', perf: 'אנסמבל סולני האקדמיה למוסיקה ולמחול בירושלים', orch: B7, writers: 'מילים נתן יונתן · לחן נחום (נחצ׳ה) היימן', role: 'עיבוד והדרכה קולית', cond: 'קרין בן יוסף', more: '', year: '2021', len: '3:19', note: 'שיר הסיום שחתם קונצרט חגיגי של זמרי האקדמיה למוסיקה ולמחול בירושלים, בליווי הסינפונייטה הישראלית באר שבע.', id: '8ciX7dbt2o4' },
+  { key: 'b7', ens: 'סינפונייטה באר שבע', title: 'אשה על החוף', perf: 'הפרברים – אורי הרפז וקובי פז', orch: B7, writers: 'לחן מאנוס חדג׳ידאקיס · גרסה עברית נעמי שמר', role: 'עיבוד', cond: 'רני קלדרון (גם ניהול מוזיקלי)', more: '', year: '2024', len: '3:59', note: 'מתוך הקונצרט החגיגי ״שרים הפרברים״ – מיטב הקלאסיקות של צמד הפרברים עם הסינפונייטה הישראלית באר שבע.', id: 'SZvwNUaYWVU' },
+  { key: 'kp', ens: 'עיבוד וניצוח', title: 'פנה הגשם', perf: 'שרון אלון', orch: '', writers: '', role: 'עיבוד וניצוח', cond: '', more: '', year: '2018', len: '2:19', note: 'עיבוד וניצוח: קובי פז.', id: '9QySK_Jyal0' },
+  { key: 'kp', ens: 'עיבוד וניצוח', title: 'מחול הדייגים', perf: 'רויטל רפאלי', orch: '', writers: '', role: 'עיבוד וניצוח', cond: '', more: '', year: '2018', len: '2:54', note: 'עיבוד וניצוח: קובי פז.', id: 'FG1rsxTUdWk' },
+  { key: 'b7', ens: 'סינפונייטה באר שבע', title: 'נואיבה', perf: 'סיוון הדס', orch: B7, writers: 'מילים נירית ירון · לחן שלמה גרוניך', role: 'עיבוד', cond: '', more: '', year: '2014', len: '3:52', note: 'מתוך ערב מחווה לשלמה גרוניך עם סינפונייטת באר שבע.', id: 'X1VVMzW0KJA' },
+  { key: 'rh', ens: 'תזמורת ראש העין', title: 'כותל המזרח', perf: 'קובי פז', orch: RH, writers: 'דודו ברק ויוני רועה', role: 'עיבוד לתזמורת', cond: 'ולדימיר ריידר', more: 'צילום דוד להב · עריכה אולפני גיטר', year: '2015', len: '3:05', note: 'קובי פז שר את ״כותל המזרח״ יחד עם התזמורת הקאמרית של ראש העין.', id: '12rSTm9OOrk' },
+  { key: 'rh', ens: 'תזמורת ראש העין', title: 'הללויה', perf: 'קובי פז', orch: RH, writers: 'לאונרד כהן · תרגום קובי מידן', role: 'עיבוד לתזמורת', cond: 'ולדימיר ריידר', more: 'צילום דוד להב · עריכה אולפני גיטר', year: '2015', len: '3:03', note: 'קובי פז שר את ״הללויה״ של לאונרד כהן, בתרגום של קובי מידן, יחד עם התזמורת הקאמרית של ראש העין.', id: 'Cl26gKsn1kY' },
+  { key: 'b7', ens: 'סינפונייטה באר שבע', title: 'מחול השומרים', perf: 'סיגל חמדיאס', orch: B7, writers: '', role: 'עיבוד', cond: 'דורון סלומון', more: '', year: '2014', len: '2:59', note: 'עיבוד לשיר ״מחול השומרים״ (״יה ליל, הבא נצא במחולות״), עם הסינפונייטה באר שבע.', id: 'afaea10LxZ4' },
+];
+const count = works.length;
+
+const filters = [
+  { key: 'all', label: 'הכל' },
+  { key: 'b7', label: 'סינפונייטה באר שבע' },
+  { key: 'rh', label: 'תזמורת ראש העין' },
+  { key: 'kp', label: 'עיבוד וניצוח' },
+];
+const band = ['הסינפונייטה הישראלית באר שבע', 'התזמורת הקאמרית ראש העין', 'הפרברים', 'סיוון הדס', 'סיגל חמדיאס', 'שרון אלון', 'רויטל רפאלי', 'סולני האקדמיה למוסיקה ירושלים'];
+const facts = [
+  { role: 'התפקיד שלי', name: 'עיבוד, תזמור וניצוח', me: true },
+  { role: 'עיבודים בעמוד', name: `${count} עיבודים` },
+  { role: 'תזמורות', name: 'באר שבע · ראש העין' },
+  { role: 'שנים', name: '2014–2024' },
+];
+const types = [
+  ['תזמורת סימפונית', 'עיבוד מלא לכל כלי התזמורת, לסולן או לזמר'],
+  ['תזמורת קאמרית וסינפונייטה', 'הרכב בינוני – מיתרים, נשיפה ונגני קצב'],
+  ['הרכבי מיתרים', 'מרביעייה וחמישייה ועד תזמורת מיתרים'],
+  ['תזמורות נוער', 'עיבודים שמותאמים לרמת הנגינה של התזמורת'],
+  ['זמרים ומקהלות עם תזמורת', 'כתיבה לקולות ולתזמורת יחד, כולל הדרכה קולית'],
+  ['להקה ותזמורת', 'הרכב פופ או צמד אקוסטי שעולה לבמה עם תזמורת'],
+];
+
+const items = works.map((w) => ({ id: w.id, title: w.title, sub: `${w.perf} · ${w.year}`, len: w.len, tag: w.ens, key: w.key }));
+---
+<Layout title="עיבודים לתזמורת" active="compositions"
+  description="עיבוד ותזמור לכל סוגי התזמורות וההרכבים – משירי ארץ ישראל ועד לאונרד כהן. עיבודים של קובי פז לסינפונייטה הישראלית באר שבע, לתזמורת הקאמרית של ראש העין ועוד.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">עיבודים לתזמורת</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">עיבוד · תזמור · ניצוח · {count} עיבודים</div>
+        <h1 class="head">עיבודים<br /><span class="accent">לתזמורת</span></h1>
+      </div>
+      <div class="hero-side">
+        <div class="lead">
+          <p class="head lead-big">עיבוד ותזמור לכל סוגי התזמורות וההרכבים</p>
+          <p class="lead-small">משירי ארץ ישראל ועד לאונרד כהן – עיבודים לסולנים, לזמרים ולהרכבים שעולים לבמה עם תזמורת.</p>
+        </div>
+        <div class="btns">
+          <a href="#works" class="btn btn-dark">▶ לצפייה בעיבודים</a>
+          <a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE44pCg3yPLTvNkpU3SCw6rr8" target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NameBand label="התזמורות וההרכבים" names={band} />
+  <Facts facts={facts} />
+
+  <MediaList id="works" items={items} filters={filters} filterLabel="סינון לפי תזמורת"
+    listLabel="רשימת העיבודים" prevLabel="העיבוד הקודם" nextLabel="העיבוד הבא" rowHeight={72} sticky>
+    <h2 slot="head" class="head sec-h">העיבודים</h2>
+    {(_: unknown, i: number) => {
+      const w = works[i];
+      return (
+        <div>
+          <div class="d-k">עיבוד {i + 1} מתוך {count} · {w.year}</div>
+          <div class="head d-title">{w.title}</div>
+          <p class="d-note">{w.note}</p>
+          <dl class="d-dl">
+            <dt>ביצוע</dt><dd class="b">{w.perf}</dd>
+            {w.orch && <><dt>תזמורת</dt><dd>{w.orch}</dd></>}
+            {w.writers && <><dt>כותבים</dt><dd>{w.writers}</dd></>}
+            <dt>{w.role}</dt><dd>קובי פז</dd>
+            {w.cond && <><dt>ניצוח</dt><dd>{w.cond}</dd></>}
+            {w.more && <><dt>צילום ועריכה</dt><dd>{w.more}</dd></>}
+          </dl>
+        </div>
+      );
+    }}
+  </MediaList>
+
+  <section aria-labelledby="types" class="wrap types">
+    <div class="types-head">
+      <h2 id="types" class="head">לכל סוגי התזמורות <span class="accent">וההרכבים</span></h2>
+      <p>כל עיבוד נכתב לפי ההרכב שעולה לבמה – מספר הנגנים, הכלים והסולנים.</p>
+    </div>
+    <ul>
+      {types.map(([name, desc], i) => (
+        <li>
+          <span class="head t-n">{String(i + 1).padStart(2, '0')}</span>
+          <span><span class="head t-name">{name}</span><span class="t-desc">{desc}</span></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="youth" class="wrap youth">
+    <div class="youth-head">
+      <h2 id="youth" class="head">תזמורות <span class="accent">נוער</span></h2>
+      <p>עיבודים שנכתבו לנגנים צעירים – מותאמים לתזמורת שעולה לבמה.</p>
+    </div>
+    <div class="youth-card">
+      <div class="yc-text">
+        <div class="head yc-title">תזמורת כפר הנוער עתיד רזיאל</div>
+        <p>מופע שלם שכל העיבודים בו נכתבו על ידי קובי פז.</p>
+      </div>
+      <dl>
+        <dt>עיבודים</dt><dd>קובי פז</dd>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand title="מחפשים עיבוד לתזמורת?">
+    <p>לקונצרט, לערב מחווה או לסולן שעולה לבמה עם תזמורת – כתבו לי ונדבר.</p>
+  </CtaBand>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(64px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
+  .lead { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .lead-big { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3; }
+  .lead-small { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+  .sec-h { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+
+  .types, .youth { padding-top: 88px; }
+  .types h2, .youth h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .types-head { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
+  .types-head h2 { flex: 1 1 520px; }
+  .types-head p { margin: 0; flex: 1 1 360px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .types ul { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px 32px; }
+  .types li { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; gap: 14px; align-items: baseline; }
+  .t-n { font-size: 20px; color: var(--accent); flex: none; }
+  .t-name { display: block; font-size: 26px; line-height: 1.15; }
+  .t-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  .youth-head { border-top: 4px solid var(--ink); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 16px 64px; align-items: flex-end; justify-content: space-between; }
+  .youth-head p { margin: 0; flex: 0 1 460px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .youth-card { margin-top: 28px; background: var(--ink); color: var(--bg); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) { .youth-card { padding: 24px 20px; } }
+  .yc-text { flex: 1 1 520px; min-width: 0; }
+  .yc-title { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
+  .yc-text p { margin: 10px 0 0; font-size: 18px; line-height: 1.55; color: #d9d5cc; }
+  .youth-card dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 16px; font-size: 17px; }
+  .youth-card dt { color: var(--on-dark-muted); }
+  .youth-card dd { margin: 0; font-weight: 700; }
+</style>

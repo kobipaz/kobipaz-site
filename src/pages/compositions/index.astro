@@ -1,0 +1,161 @@
+---
+// הלחנה – שירים שהלחנתי לאמנים שונים – לפי design/Compositions.dc.html
+// נגן התחתון (פלייליסט) הושמט; הנגן ברשימה הוא נגן יוטיוב "קל".
+import Layout from '../../layouts/Layout.astro';
+import MediaList from '../../components/compositions/MediaList.astro';
+import NameBand from '../../components/compositions/NameBand.astro';
+import Facts from '../../components/compositions/Facts.astro';
+import CtaBand from '../../components/compositions/CtaBand.astro';
+import { url } from '../../data/routes';
+
+const FULL = 'לחן, עיבוד והפקה מוזיקלית';
+const songs = [
+  { title: 'פרידה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'a2P_5DvV4q8' },
+  { title: 'אש באשה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'BXUJBbRfSPs' },
+  { title: 'מה שהייתי רוצה', singer: 'מאור משי גרינר', lyrics: 'אוסנת פז', role: FULL, id: 'MPHA8duPkTs' },
+  { title: 'פגישה עיוורת', singer: 'מאור משי גרינר', lyrics: 'אוסנת פז', role: FULL, id: 'tJYfQ_8l2DI' },
+  { title: 'קפה ומאפה', singer: 'יואב יפת ועינת בירון', lyrics: 'צפריר פלמן', role: FULL, id: 'jk1G2UjLidw' },
+  { title: 'מה עושים כשכועסים', singer: 'קובי פז', lyrics: 'חגית בנזימן', role: 'לחן ועיבוד', id: 'dggy45xAhX4' },
+  { title: 'שריטה', singer: 'מור בוני וקובי פז', lyrics: 'דודו ברק', role: FULL, id: 'jy6b6KGdzz8' },
+  { title: 'פינג הפינגווין', singer: 'קובי פז', lyrics: 'סיגל בר-און', role: 'לחן ועיבוד', id: 'iz9BvVVdb1o' },
+  { title: 'מה עושים כשכועסים', singer: 'יהורם גאון', lyrics: 'חגית בנזימן', role: 'לחן', arr: 'אריאל קשת', id: 'aDZ3MS4kzFI' },
+  { title: 'פינה יש לה', singer: 'חני דינור', lyrics: 'נתן יונתן', role: FULL, id: 'X9d92wi39ak' },
+  { title: 'שיר לאביגיל', singer: 'מור בוני', lyrics: 'שירי בין', role: FULL, id: 'Pf8jRrrfsNA' },
+  { title: 'אנה טיכו מציירת', singer: 'עינת בירון', lyrics: 'פרופ׳ משה יצחקי', role: 'לחן, עיבוד ותזמור', cond: 'הילל בלוך', ens: 'תזמורת קון מוטו, האקדמיה למוסיקה ולמחול, ירושלים 2018', id: 'I8yU_S8WyJI' },
+  { title: 'זיכרון אחד של אהבה', singer: 'מאיה רוז', lyrics: 'קובי פז', role: FULL, id: '_M4G9VsPHk0' },
+  { title: 'לובן הכותנה', singer: 'מאי כהן', lyrics: 'ברכה גולדשמיט', role: FULL, id: '4Sj7EMfogGI' },
+  { title: 'השיר של פנינה', singer: 'קובי פז', lyrics: 'עמוס אטינגר', role: FULL, id: 'd7_-I2GtEGI' },
+] as { title: string; singer: string; lyrics: string; role: string; arr?: string; cond?: string; ens?: string; id: string }[];
+const count = songs.length;
+
+const singers = ['אלונה אלכסנדר', 'מאור משי גרינר', 'יהורם גאון', 'חני דינור', 'יואב יפת', 'עינת בירון', 'מור בוני', 'מאיה רוז', 'מאי כהן'];
+
+// כותבי המילים – לפי סדר ההופעה ברשימה
+const writers: { name: string; list: string[] }[] = [];
+for (const s of songs) {
+  let w = writers.find((x) => x.name === s.lyrics);
+  if (!w) writers.push((w = { name: s.lyrics, list: [] }));
+  if (!w.list.includes(s.title)) w.list.push(s.title);
+}
+
+const facts = [
+  { role: 'לחן', name: 'קובי פז', me: true },
+  { role: 'שירים בעמוד', name: `${count} שירים` },
+  { role: 'כותבי מילים', name: `${writers.length} כותבות וכותבים` },
+  { role: 'ברוב השירים גם', name: 'עיבוד והפקה מוזיקלית' },
+];
+
+const items = songs.map((s) => ({ id: s.id, title: s.title, sub: `ביצוע: ${s.singer}` }));
+---
+<Layout title="הלחנה – שירים שהלחנתי לאמנים שונים" active="compositions"
+  description="שירים שהלחין קובי פז לאמנים שונים – לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלו.">
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">הלחנה</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">לחנים מקוריים · {count} שירים</div>
+        <h1 class="head">ה<span class="accent">לחנ</span>ה</h1>
+      </div>
+      <div class="hero-side">
+        <div class="lead">
+          <p class="head lead-big">שירים שהלחנתי לאמנים שונים</p>
+          <p class="lead-small">לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלי.</p>
+        </div>
+        <div class="btns">
+          <a href="#songs" class="btn btn-dark">▶ להאזנה לשירים</a>
+          <a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE47RFxxX-atf0JxTjiJJoDy1" target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <NameBand label="המבצעים" names={singers} size={40} />
+  <Facts facts={facts} />
+
+  <section aria-labelledby="story" class="wrap story">
+    <div class="story-side">
+      <div class="story-k">איך הכול התחיל</div>
+      <h2 id="story" class="head">״לבלות כל היום באולפן עם <span class="accent">השירים שלי</span>״</h2>
+    </div>
+    <div class="story-body">
+      <p>הייתי בן 10 כשכתבתי את השיר הראשון שלי. אני זוכר את ההתרגשות שאחזה בי אז, מבריאתה של יצירה מקורית, והיא מלווה אותי עד היום עם כל כתיבה או הלחנה של שיר חדש.</p>
+      <p>בגיל 11 אמרתי לאבא שלי שאני רוצה להקליט את השירים שלי, אז הוא קנה לי טייפ דאבל קאסט של <span lang="en">Kenwood</span>, ובגיל 13 כבר היו לי מספר שירים שכתבתי והלחנתי.</p>
+      <p>כיתה ז׳, שיעור ספרות בבית הספר ״תיכון חדש״ בתל אביב. למדנו את הבלדה ״אדוארד אדוארד״, והמורה ביקשה מכל התלמידים להכין עבודה יצירתית בנושא אותה בלדה. אני זוכר שחלק עשו תיאטרון בובות וחלק ציירו. אני הלחנתי את השיר.</p>
+      <p>כשביצעתי אותו בכיתה, אני זוכר את המורה (דליה) דומעת ויוצאת מהכיתה באומרה ״אני כבר חוזרת״. כעבור מספר דקות היא שבה לכיתה עם מנהלת בית הספר וביקשה שאבצע את השיר שוב. וזו הייתה החוויה הראשונה שלי בביצוע שיר מקורי שלי מול קהל.</p>
+      <p>כאן נולדה האהבה שלי להלחנת שירי משוררים (חלפי, יונתן, אלתרמן ורבים אחרים).</p>
+    </div>
+  </section>
+
+  <MediaList id="songs" items={items} listLabel="רשימת השירים" prevLabel="השיר הקודם" nextLabel="השיר הבא" sticky>
+    <h2 slot="head" class="head sec-h">השירים</h2>
+    <div slot="tools" class="hint">{count} שירים · בחרו שיר מהרשימה</div>
+    {(_: unknown, i: number) => {
+      const s = songs[i];
+      return (
+        <div>
+          <div class="d-k">שיר {i + 1} מתוך {count}</div>
+          <div class="head d-title">{s.title}</div>
+          <dl class="d-dl">
+            <dt>ביצוע</dt><dd class="b">{s.singer}</dd>
+            <dt>מילים</dt><dd>{s.lyrics}</dd>
+            <dt>{s.role}</dt><dd>קובי פז</dd>
+            {s.arr && <><dt>עיבוד</dt><dd>{s.arr}</dd></>}
+            {s.cond && <><dt>ניצוח</dt><dd>{s.cond}</dd></>}
+            {s.ens && <><dt>תזמורת</dt><dd>{s.ens}</dd></>}
+          </dl>
+        </div>
+      );
+    }}
+  </MediaList>
+
+  <section class="wrap writers">
+    <h2 class="head">כותבי המילים</h2>
+    <ul>
+      {writers.map((w) => (
+        <li>
+          <div class="head w-name">{w.name}</div>
+          <div class="w-songs">{w.list.join(' · ')}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <CtaBand title="יש לכם מילים שמחכות ללחן?">
+    <p>כותבים, זמרות וזמרים שרוצים לעבוד יחד על שיר חדש מוזמנים לכתוב לי.</p>
+  </CtaBand>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 640px; min-width: 0; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(84px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
+  .lead { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .lead-big { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3; }
+  .lead-small { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+  .story { padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .story-side { flex: 1 1 320px; border-top: 4px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .story-k { font-size: 14px; font-weight: 700; color: var(--link); }
+  .story h2 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; }
+  .story-body { flex: 2 1 560px; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.7; }
+  .story-body p { margin: 0; }
+
+  .sec-h { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+
+  .writers { padding-top: 80px; }
+  .writers h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .writers ul { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
+  .writers li { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .w-name { font-size: 28px; line-height: 1.15; }
+  .w-songs { font-size: 16px; color: var(--muted); margin-top: 4px; }
+</style>

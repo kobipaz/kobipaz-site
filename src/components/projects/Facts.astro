@@ -1,0 +1,24 @@
+---
+// שורת עובדות (תפקיד / שם) מתחת לפתיח
+interface Props { facts: { role: string; name: string; me?: boolean }[] }
+const { facts } = Astro.props;
+---
+<section class="wrap facts-wrap">
+  <dl class="facts">
+    {facts.map((c) => (
+      <div>
+        <dt>{c.role}</dt>
+        <dd class:list={['head', { me: c.me }]}>{c.name}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .facts-wrap { padding-bottom: 72px; }
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  .facts > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .facts dt { font-size: 15px; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  .facts dd.me { color: var(--link); }
+</style>

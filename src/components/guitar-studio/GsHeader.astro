@@ -1,0 +1,68 @@
+---
+// כותרת משותפת לתת־האתר "אולפני גיטר" – לפי GuitarStudio / StudioGallery / BoutiqueClip.dc.html
+// כוללת את פס "חזרה לאתר" וגם את צבעי הרקע הכהה של תת־האתר (style is:global למטה).
+import { url } from '../../data/routes';
+import Search from '../Search.astro';
+
+interface Props { active?: 'gallery' | 'clip' }
+const { active } = Astro.props;
+
+const items = [
+  { id: 'services', label: 'שירותים', href: url('guitarStudio', 'services') },
+  { id: 'productions', label: 'הפקות אולפן', href: url('guitarStudio', 'productions') },
+  { id: 'studio', label: 'האולפן והציוד', href: url('guitarStudio', 'studio') },
+  { id: 'gallery', label: 'גלריה', href: url('studioGallery') },
+  { id: 'clip', label: 'קליפ בוטיק', href: url('boutiqueClip') },
+];
+---
+<div class="gs-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+
+<header class="gs-header wrap">
+  <a href={url('guitarStudio')} class="gs-brand">
+    <!-- לוגו Guitar Studios (על רקע שחור) -->
+    <span class="ph ph-dark gs-logo" aria-hidden="true"></span>
+    <span lang="en" dir="ltr" class="visually-hidden">Guitar Studios</span>
+    <span class="gs-name">אולפני גיטר</span>
+  </a>
+  <nav aria-label="תפריט האולפן" class="gs-nav">
+    {items.map((it) => (
+      <a href={it.href} aria-current={active === it.id ? 'page' : undefined}>{it.label}</a>
+    ))}
+  </nav>
+  <div class="gs-actions">
+    <Search tone="dark" />
+    <a href={url('contact')} class="btn btn-accent gs-cta">לתיאום הקלטה</a>
+  </div>
+</header>
+
+<style>
+  .gs-back { background: var(--accent); color: #fff; font-size: 14px; padding: 8px var(--pad); text-align: center; }
+  .gs-back a { color: #fff; font-weight: 700; }
+  .gs-back a:hover { color: #fff; text-decoration: underline; }
+
+  .gs-header {
+    padding-block: 22px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px 24px; font-size: 15px; font-weight: 500;
+  }
+  .gs-brand { display: flex; align-items: center; gap: 12px; color: var(--bg); }
+  .gs-logo { width: 64px; height: 64px; flex: none; }
+  .gs-name { font-size: 16px; font-weight: 700; color: var(--on-dark-muted); }
+  .gs-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .gs-nav a { color: var(--bg); padding-block: 4px; border-bottom: 2px solid transparent; }
+  .gs-nav a:hover { color: var(--link-hover); }
+  .gs-nav a[aria-current] { color: var(--link); font-weight: 700; border-bottom-color: var(--accent); }
+  .gs-actions { display: flex; gap: 14px; align-items: center; }
+  .gs-cta { min-height: 0; padding: 10px 20px; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .gs-nav { order: 3; flex-basis: 100%; gap: 8px 18px; border-top: 1px solid #3a3a3a; padding-top: 12px; font-size: 16px; }
+  }
+</style>
+
+<style is:global>
+  /* תת־האתר "אולפני גיטר" כהה: רקע שחור וקישורים בכתום בהיר */
+  body:has(.gs-header) {
+    background: var(--ink); color: var(--bg);
+    --link: #f0a58c; --link-hover: #ffc7b3;
+  }
+</style>

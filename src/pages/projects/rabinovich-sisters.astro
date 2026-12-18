@@ -1,0 +1,58 @@
+---
+// האחיות רבינוביץ׳ – לפי design/RabinovichSisters.dc.html
+import Layout from '../../layouts/Layout.astro';
+import ProjectHero from '../../components/projects/ProjectHero.astro';
+import Facts from '../../components/projects/Facts.astro';
+import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
+import MoreProjects from '../../components/projects/MoreProjects.astro';
+
+const W = 'הדסה, גליה ונירה רבינוביץ׳';
+const raw = [
+  { title: 'מחרוזת חסידית', occ: 'שירים מבית אבא', year: '2008', orig: 'שלום עליכם · איי די די די דיי · כן בקודש · יברכך · והאר עינינו · ישראל ישראל', note: 'שלוש האחיות נאספו יחדיו באולפן להקלטת מחרוזת חסידית השוזרת בתוכה שירים מבית אביהן.', credits: 'עיבוד והפקה מוזיקלית: קובי פז · גיטרות, קווקיניו: אורי הרפז · אקורדיון: יונה גרשפלד, חיים חדד · קלרינט: קובי גיא · פסנתר, קלידים ותכנותים: קובי פז · הוקלט באולפני גיטר, 2008 · מיקס ומאסטרינג: אריאל אשכנזי, אולפן נטו', id: 'mZIKdyxQq_4' },
+  { title: 'מי האיש', occ: 'ראש השנה', year: '2013', orig: 'לחן: ברוך חייט · מילים: מתוך תהילים ל״ד', note: '„מי האיש החפץ חיים״ בעיבוד חדש של קובי פז, שנכתב לכבוד ראש השנה 2013.', credits: 'עיבוד והפקה מוזיקלית: קובי פז · אקורדיון: עוזי רוזנבלט · פסנתר, גיטרות, בס, תופים: קובי פז', id: 'oeRZDCNbNBI' },
+  { title: 'דיינו', occ: 'פסח', year: '2013', orig: 'מן ההגדה', note: 'לפני 40 שנה הקליטו נירה רבינוביץ׳ ושלמה ניצן תקליט עם שירי פסח, ואל „דיינו״ הצטרפו שתי אחיותיה של נירה, הדסה וגליה. לכבוד פסח 2013 נאספו שוב שלוש האחיות באולפן והקליטו מחדש את השיר בעיבודו של קובי פז.', credits: 'פסנתר: גילה חסיד · חצוצרה: יוסי פרי · קלרינט: קובי גיא · גיטרה בס, גיטרה חשמלית, קלידים ותופים: קובי פז · הוקלט באולפני גיטר', id: 'rj779bThBVI' },
+];
+
+const songs: Song[] = raw.map((v) => ({
+  id: v.id, title: v.title, line: `${v.occ} · ${v.year}`, badge: v.occ,
+  meta: ' · ' + v.year, with: W, orig: v.orig, note: v.note, credits: v.credits,
+}));
+
+const facts = [
+  { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', me: true },
+  { role: 'שירה', name: W },
+  { role: 'שנים', name: '2008 – 2013' },
+  { role: 'הקלטה', name: 'אולפני גיטר' },
+];
+---
+<Layout title="האחיות רבינוביץ׳" active="more"
+  description="האחיות רבינוביץ׳ – הדסה, גליה ונירה רבינוביץ׳ נפגשות באולפני גיטר לעיבודים חדשים של קובי פז, לשירים מבית אביהן ולשירי החגים.">
+
+  <ProjectHero crumb="האחיות רבינוביץ׳" eyebrow="פרויקט · 2008–2013" size={130} rule>
+    <Fragment slot="title">האחיות <span class="accent">רבינוביץ׳</span></Fragment>
+    <div slot="under" class="head names">{W}</div>
+    <p slot="lead" class="head lead-big">שלוש האחיות נפגשות באולפני גיטר לעיבודים חדשים של קובי פז – לשירים מבית אביהן ולשירי החגים</p>
+    <a slot="actions" href="#songs" class="btn btn-dark">▶ לצפייה בשירים</a>
+  </ProjectHero>
+
+  <Facts facts={facts} />
+
+  <section id="songs" class="on-dark">
+    <div class="wrap songs-inner">
+      <SongPlayer items={songs} heading="השירים" />
+    </div>
+  </section>
+
+  <MoreProjects links={[
+    { key: 'shirLeCholChag', label: 'שיר לכל חג' },
+    { key: 'livingRoomSongs', label: 'שירים בסלון' },
+    { key: 'balcony', label: 'שירים במרפסת' },
+  ]} />
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .names { margin-top: 14px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+  .lead-big { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; }
+  .songs-inner { padding-block: 80px; }
+</style>

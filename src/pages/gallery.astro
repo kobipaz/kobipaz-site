@@ -1,0 +1,140 @@
+---
+// גלריה – לפי design/Gallery.dc.html
+// כל אלבום הוא תיקייה (שם התיקייה = שם האלבום). בינתיים רק לאלבום "בין האמנים איתם עבדתי" יש תמונות.
+import Layout from '../layouts/Layout.astro';
+
+interface GPhoto { caption: string; alt: string }
+interface GAlbum { id: string; name: string; photos: GPhoto[] }
+
+const artists = [
+  'גבי ברלין', 'חיים רומנו', 'ישראל גוריון', 'נירה רבינוביץ׳', 'אפי נצר ורן אלירן',
+  'רן אלירן ושולי נתן', 'יאיר קלינגר', 'ליא קניג', 'תלמה אליגון רוז', 'נעמי פולני',
+  'עוזי פוקס', 'רן אלירן', 'רן אלירן ושולי נתן', 'שרה׳לה שרון', 'אבשלום קור',
+  'קובי אריאלי', 'להקת האחים והאחיות',
+].map((name) => ({ caption: name, alt: `קובי פז עם ${name}` }));
+
+const albums: GAlbum[] = [
+  { id: 'artists', name: 'בין האמנים איתם עבדתי', photos: artists },
+  { id: 'stage', name: 'הפקות במה', photos: [] },
+  { id: 'studio', name: 'באולפן', photos: [] },
+  { id: 'ensembles', name: 'הרכבים ולהקות', photos: [] },
+  { id: 'coaching', name: 'הדרכת הרכבים', photos: [] },
+  { id: 'backstage', name: 'מאחורי הקלעים', photos: [] },
+];
+const DEFAULT = 'artists'; // בעיצוב האלבום הזה נבחר
+---
+<Layout title="גלריה" active="gallery" description="גלריה – רגעים מהבמה, מהאולפן ומהדרך של קובי פז.">
+
+  <section class="wrap intro">
+    <h1 class="head">גלריה</h1>
+    <p>רגעים מהבמה, מהאולפן ומהדרך.</p>
+  </section>
+
+  <div data-gallery data-default={DEFAULT}>
+    <div role="group" aria-label="אלבומים" class="wrap chips">
+      <button type="button" data-pick="all" aria-pressed="false">הכל</button>
+      {albums.map((a) => (
+        <button type="button" data-pick={a.id} aria-pressed={a.id === DEFAULT ? 'true' : 'false'}>{a.name}</button>
+      ))}
+    </div>
+
+    <section class="on-dark photos" id="albums">
+      <div class="wrap photos-inner">
+        {albums.map((a) => (
+          <div class="album" data-album={a.id} data-empty={a.photos.length ? undefined : ''} hidden={a.id !== DEFAULT}>
+            <div class="album-head">
+              <h2 class="head">{a.name}</h2>
+              {a.photos.length > 0 && <span class="album-count">אלבום · {a.photos.length} תמונות</span>}
+            </div>
+            {a.photos.length ? (
+              <div class="masonry">
+                {a.photos.map((p) => (
+                  <figure>
+                    <!-- תמונה: קובי פז עם האמן -->                    <div class="ph ph-dark photo" aria-hidden="true"></div>
+                    <figcaption class="head">{p.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <p class="empty">התמונות של האלבום הזה יעלו בקרוב.</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap more">
+      <h2 class="head">אלבומים נוספים</h2>
+      <div class="cards">
+        {albums.map((a) => (
+          <a href="#albums" class="card" data-card={a.id} data-pick={a.id} hidden={a.id === DEFAULT}>
+            <!-- תמונת שער של האלבום -->
+            <div class="ph cover" aria-hidden="true"></div>
+            <div class="card-row">
+              <span class="head card-name">{a.name}</span>
+              <span class="card-count">{a.photos.length ? `${a.photos.length} תמונות` : 'בקרוב'}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  [hidden] { display: none !important; }
+
+  .intro { padding-block: 40px; }
+  .intro h1 { margin: 0 0 20px; font-size: clamp(72px, 11vw, 120px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; font-weight: 500; border-top: 4px solid var(--ink); padding-top: 20px; }
+
+  .chips { padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips button {
+    min-height: 44px; padding: 9px 18px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .chips button:hover { background: #e4dfd4; }
+  .chips button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+  .photos-inner { padding-block: 64px 72px; display: flex; flex-direction: column; gap: 64px; }
+  .album-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 32px; }
+  .album-head h2 { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1; }
+  .album-count { font-size: 16px; color: #f0a58c; font-weight: 700; }
+  .masonry { columns: 3 300px; column-gap: 20px; }
+  figure { margin: 0 0 24px; break-inside: avoid; }
+  /* היחס האמיתי ייקבע לפי כל תמונה (בעיצוב: גובה אוטומטי, בלי חיתוך) */
+  .photo { width: 100%; aspect-ratio: 4 / 3; }
+  figcaption { padding-top: 10px; font-size: 20px; line-height: 1.3; }
+  .empty { margin: 0; font-size: 18px; color: var(--on-dark-muted); }
+
+  .more { padding-block: 72px 40px; }
+  .more h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 52px); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 28px; }
+  .card { color: var(--ink); display: block; }
+  .card:hover { color: var(--ink); }
+  .card:hover .cover { background: #d2ccbf; }
+  .cover { aspect-ratio: 3 / 2; }
+  .card-row {
+    padding-block: 12px; border-bottom: 2px solid var(--ink);
+    display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  }
+  .card-name { font-size: 26px; }
+  .card-count { font-size: 14px; color: var(--link); font-weight: 700; white-space: nowrap; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const chips = [...root.querySelectorAll<HTMLButtonElement>('.chips button')];
+  const albums = [...root.querySelectorAll<HTMLElement>('[data-album]')];
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
+
+  function pick(id: string) {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.pick === id)));
+    // "הכל": כל האלבומים שיש בהם תמונות
+    albums.forEach((a) => (a.hidden = id === 'all' ? a.hasAttribute('data-empty') : a.dataset.album !== id));
+    cards.forEach((c) => (c.hidden = c.dataset.card === id));
+  }
+  chips.forEach((c) => c.addEventListener('click', () => pick(c.dataset.pick!)));
+  // כרטיס "אלבומים נוספים": בוחר את האלבום וגולל אליו (הקישור עצמו מוביל ל-#albums)
+  cards.forEach((c) => c.addEventListener('click', () => pick(c.dataset.pick!)));
+</script>

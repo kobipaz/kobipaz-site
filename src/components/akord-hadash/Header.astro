@@ -1,0 +1,91 @@
+---
+// הכותרת של תת־האתר "אקורד חדש" – לפי design/AkordHadash.dc.html
+// פס צהוב "חזרה לאתר של קובי פז", ומתחתיו פס כחול עם שם החבורה, תפריט העמוד וכפתור "הצטרפו אלינו".
+import { url } from '../../data/routes';
+import Search from '../Search.astro';
+
+const items = [
+  { href: '#meet', label: 'הכירו אותנו' },
+  { href: '#greenfields', label: 'שדות ירוקים' },
+  { href: '#videos', label: 'מהחזרות ומההופעות' },
+  { href: '#about', label: 'על החבורה' },
+  { href: '#collab', label: 'שיתופי פעולה' },
+  { href: '#gigs', label: 'לוח הופעות' },
+  { href: '#booking', label: 'להזמנת הופעה' },
+];
+---
+<div class="ah-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+
+<header class="ah-header">
+  <div class="wrap ah-inner">
+    <a href={url('akordHadash')} aria-label="אקורד חדש – ראש העמוד" class="ah-brand">
+      <span class="ah-name">אקורד חדש</span>
+      <span class="ah-sub">חבורת הזמר · <span dir="ltr" lang="en">Accord Hadash</span></span>
+    </a>
+    <button class="ah-toggle" type="button" aria-expanded="false" aria-controls="ah-nav">
+      <span aria-hidden="true">☰</span> תפריט
+    </button>
+    <nav id="ah-nav" aria-label="תפריט החבורה" class="ah-nav">
+      {items.map((it) => <a href={it.href}>{it.label}</a>)}
+    </nav>
+    <div class="ah-actions">
+      <Search tone="dark" />
+      <a href="#join" class="ah-join">הצטרפו אלינו</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .ah-back { background: #f4c430; font-size: 14px; padding: 8px var(--pad); text-align: center; }
+  .ah-back a { color: var(--ink); font-weight: 700; }
+  .ah-back a:hover { text-decoration: underline; }
+
+  .ah-header { background: #1f3c7a; color: #fff; }
+  .ah-inner {
+    padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px 28px; font-size: 15px; font-weight: 700;
+  }
+  .ah-brand { color: #fff; display: flex; flex-direction: column; line-height: 1; }
+  .ah-brand:hover { color: #fff; }
+  .ah-name { font-family: var(--font-head); font-size: 34px; font-weight: 400; }
+  .ah-sub { font-size: 13px; font-weight: 500; color: #f4c430; margin-top: 4px; }
+  .ah-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  .ah-nav a { color: #fff; }
+  .ah-nav a:hover { color: #f4c430; }
+  .ah-actions { display: flex; gap: 12px; align-items: center; }
+  .ah-join { background: #f4c430; color: var(--ink); padding: 10px 20px; min-height: 44px; display: inline-flex; align-items: center; }
+  .ah-join:hover { background: #fff; color: var(--ink); }
+  .ah-toggle {
+    display: none; background: transparent; color: #fff; border: 2px solid #fff;
+    padding: 8px 14px; font-weight: 700; font-size: 15px; min-height: 44px; cursor: pointer;
+  }
+  .ah-toggle:hover { background: rgba(255,255,255,.12); }
+
+  @media (max-width: 1100px) {
+    .ah-toggle { display: inline-flex; gap: 6px; align-items: center; margin-inline-start: auto; }
+    .ah-actions { order: 2; }
+    .ah-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; border-top: 2px solid rgba(255,255,255,.5); }
+    .ah-nav.open { display: flex; }
+    .ah-nav a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 18px; }
+  }
+  @media (max-width: 480px) {
+    .ah-actions { flex-basis: 100%; justify-content: space-between; }
+    .ah-name { font-size: 30px; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.ah-toggle');
+  const nav = document.getElementById('ah-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  // בחירת קישור בתפריט הפתוח סוגרת אותו
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

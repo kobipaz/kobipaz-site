@@ -1,0 +1,21 @@
+---
+// פס "רוצים להקליט?" בתחתית עמודי אולפני גיטר.
+// בעיצוב: "לטופס יצירת קשר" + "וואטסאפ" בלי מספר. אין טפסים באתר, ובעמוד אין פרטי קשר – לכן כפתור אחד לעמוד צור קשר.
+import { url } from '../../data/routes';
+
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<section class="gs-cta-band">
+  <div class="wrap inner">
+    <h2 class="head">{title}</h2>
+    <a href={url('contact')} class="btn btn-accent">צור קשר</a>
+  </div>
+</section>
+
+<style>
+  .gs-cta-band { border-top: 1px solid #3a3a3a; }
+  .inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  h2 { margin: 0; font-size: clamp(38px, 5vw, 56px); line-height: 1; }
+  .btn { font-size: 17px; padding: 16px 30px; min-height: 56px; }
+</style>

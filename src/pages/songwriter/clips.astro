@@ -1,0 +1,203 @@
+---
+// קליפים – לפי design/Clips.dc.html
+// הנגן: רשימה ← נגן יוטיוב קל (כמו בעמוד "גוונים"). נגן השמע הקבוע בתחתית מוסתר.
+import Layout from '../../layouts/Layout.astro';
+import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+import { site } from '../../data/site';
+
+type Credit = { role: string; name: string; me?: boolean };
+const c = (role: string, name: string): Credit => ({ role, name });
+const k = (role: string, name = 'קובי פז'): Credit => ({ role, name, me: true });
+
+const clips: { title: string; year: string; time: string; id: string; note: string; credits: Credit[] }[] = [
+  {
+    title: 'אהבה ברשת', year: '2021', time: '3:59', id: 'az_m70LLspQ',
+    note: 'הסינגל השני מהאלבום השני של קובי פז ורפי וייכרט',
+    credits: [
+      c('מילים', 'רפי וייכרט'), k('לחן, עיבוד והפקה מוזיקלית'), c('בימוי', 'אילן לווי, ניר (נוני) אפרתי'),
+      c('צילום', 'ENG-TV'), c('הקלטה ומיקס', 'עופר פרוינד'), c('מאסטרינג', 'רונן הילל'),
+      c('עיצוב ואיור', 'עליזה אשכנזי'), c('אורחים מיוחדים', 'רפי וייכרט, אולגה דובינסקי'),
+    ],
+  },
+  {
+    title: 'בשכונת הילדות', year: '2012', time: '4:51', id: 'VzoGfjcidaQ',
+    note: 'הסינגל השני מאלבום הבכורה, „בקצה הבדידות” – קובי פז שר רפי וייכרט',
+    credits: [
+      c('מילים', 'רפי וייכרט'), k('לחן'), k('הפקה', 'אולפני גיטר'), c('בימוי ועריכה', 'יונתן חיון'),
+      c('צילום', 'יונתן חיון, גיא פירסט'), c('מפיקה', 'שימרית פרייזלר'), c('הילד', 'נדב שבת'),
+    ],
+  },
+  {
+    title: 'ערב רע', year: '2011', time: '4:08', id: 'H0xMS9WMoCc',
+    note: 'קליפ הבכורה – הסנונית הראשונה של קובי פז ורפי וייכרט',
+    credits: [
+      c('מילים', 'רפי וייכרט'), k('לחן והפקה מוזיקלית'), k('גיטרה אקוסטית ושירה'), c('בימוי ועריכה', 'יונתן חיון'),
+      c('צילום', 'גיא פירסט, יונתן חיון'), c('הקלטה ומיקס', 'עופר פרוינד'), c('נגנים', 'אביעד יוגב, איתי קרן, רן מוסמן, מעיין זימרי'),
+    ],
+  },
+  {
+    title: 'Anathema Se', year: '2020', time: '3:16', id: 'YXRvh-zosVI',
+    note: 'גרסה אינסטרומנטלית לשיר של פנטליס תלסינוס, שהוקלטה באולפן הביתי בתקופת הקורונה',
+    credits: [
+      c('כתיבה וביצוע מקורי', 'פנטליס תלסינוס'), k('עיבוד, נגינה והקלטה'), c('כלים', 'פסנתר, גיטרה אקוסטית, בס, מלודיקה'),
+      c('מיקס', 'דוד יעקובוביץ׳'), k('מאסטרינג'), k('הפקה', 'אולפני גיטר'),
+    ],
+  },
+];
+const first = clips[0];
+const youtube = site.social.youtube;
+---
+<Layout title="קליפים – קובי פז, זמר־יוצר" bare
+  description="הקליפים של קובי פז: „אהבה ברשת”, „בשכונת הילדות”, „ערב רע” ו־Anathema Se – לחן, עיבוד והפקה מוזיקלית.">
+  <SongwriterHeader slot="header" current="clips" />
+
+  <section class="sw-hero">
+    <div class="wrap hero-row">
+      <div class="hero-main">
+        <nav aria-label="פירורי לחם" class="crumbs">
+          <a href={url('songwriter')}>זמר־יוצר</a><span aria-hidden="true">/</span><span aria-current="page">קליפים</span>
+        </nav>
+        <h1 class="head">קליפים</h1>
+      </div>
+      <p>{clips.length} קליפים, מקליפ הבכורה „ערב רע” ועד „אהבה ברשת”. שירים שקובי הלחין, עיבד והפיק – למילים של רפי וייכרט ושל כותבים נוספים.</p>
+    </div>
+  </section>
+
+  <section id="clips" class="on-dark">
+    <div class="wrap player-wrap">
+      <div class="player-row" data-clips={JSON.stringify(clips.map(({ title, id }) => ({ title, id })))}>
+        <div class="player">
+          <YouTube id={first.id} title={first.title} playSize={104} />
+          {clips.map((v, i) => (
+            <div class="now" data-panel={i} hidden={i !== 0}>
+              <div class="now-head">
+                <div class="now-text">
+                  <div class="now-n">{v.year} · קליפ {i + 1} מתוך {clips.length}</div>
+                  <h2 class="head now-title" lang={/^[A-Za-z]/.test(v.title) ? 'en' : undefined}>{v.title}</h2>
+                  <div class="now-note">{v.note}</div>
+                </div>
+                <div class="arrows">
+                  <button type="button" data-step="-1" aria-label="הקליפ הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+                  <button type="button" data-step="1" aria-label="הקליפ הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+                </div>
+              </div>
+              <dl class="credits">
+                {v.credits.map((cr) => (
+                  <div><dt>{cr.role}</dt><dd class:list={['head', { me: cr.me }]}>{cr.name}</dd></div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        <ol aria-label="רשימת הקליפים" class="plist">
+          {clips.map((v, i) => (
+            <li>
+              <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="thumb" aria-hidden="true"><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" /></span>
+                <span class="pt">
+                  <span class="ptitle" lang={/^[A-Za-z]/.test(v.title) ? 'en' : undefined}>{v.title}</span>
+                  <span class="psub">{v.year} · {v.time}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+          {youtube && <li class="channel"><a href={youtube} target="_blank" rel="noopener">לערוץ היוטיוב של קובי ←</a></li>}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <div>
+      <h2 class="head">רוצים לשמוע עוד?</h2>
+      <p>השירים מהאלבומים „כל מה שרציתי” ו„בקצה הבדידות” מחכים בעמוד השירים.</p>
+    </div>
+    <div class="btns">
+      <a href={url('songwriter', 'songs')} class="btn btn-dark">▶ לשירים</a>
+      <a href={url('contact')} class="btn btn-accent">להזמנת הופעה</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .sw-hero { background: var(--accent); color: #fff; }
+  .hero-row { padding-block: 16px 56px; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; }
+  .hero-main { flex: 1 1 600px; min-width: 0; }
+  .sw-hero .crumbs, .sw-hero .crumbs a, .sw-hero .crumbs [aria-current] { color: #fff; }
+  .sw-hero h1 { margin: 8px 0 0; font-size: clamp(72px, 12vw, 150px); line-height: .9; }
+  .hero-row > p { flex: 1 1 360px; margin: 0; padding-bottom: 10px; font-size: 20px; line-height: 1.6; }
+
+  .player-wrap { padding-block: 72px 80px; }
+  .player-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .player { flex: 2 1 600px; min-width: 0; }
+  @media (max-width: 960px) { .player { flex-basis: 100%; } }
+  .now-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 22px; }
+  .now-text { min-width: 0; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-title { margin: 4px 0 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; }
+  .now-note { font-size: 18px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--bg); color: var(--ink); }
+  .credits { margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px 28px; }
+  .credits > div { border-top: 2px solid var(--bg); padding-top: 10px; }
+  .credits dt { font-size: 14px; color: var(--on-dark-muted); }
+  .credits dd { margin: 4px 0 0; font-size: 22px; line-height: 1.2; }
+  .credits dd.me { color: #e0663f; }
+
+  .plist { flex: 1 1 340px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); position: sticky; top: 24px; }
+  @media (max-width: 960px) { .plist { position: static; } }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 72px;
+  }
+  .plist button:hover { background: #1f1f1f; }
+  .thumb { width: 112px; flex: none; aspect-ratio: 16 / 9; background: #262626; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pt { flex: 1; min-width: 0; }
+  .ptitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .psub { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 3px; }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .psub { color: var(--muted); }
+  .plist button[aria-pressed='true'] .thumb { outline: 3px solid var(--accent); }
+  .plist .channel { border: 0; padding-top: 22px; }
+  .channel a { font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+  .more { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .more h2 { margin: 0; font-size: clamp(36px, 4.5vw, 48px); line-height: 1.05; }
+  .more p { margin: 8px 0 0; font-size: 18px; color: #3b3b3b; }
+</style>
+
+<script>
+  type Item = { title: string; id: string };
+  const row = document.querySelector<HTMLElement>('[data-clips]')!;
+  const items: Item[] = JSON.parse(row.dataset.clips!);
+  const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
+  const panels = [...row.querySelectorAll<HTMLElement>('[data-panel]')];
+  const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  let sel = 0;
+
+  function select(i: number, play: boolean) {
+    sel = (i + items.length) % items.length;
+    const it = items[sel];
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
+    panels.forEach((p, j) => (p.hidden = j !== sel));
+    player.setVideo(it.id, it.title, play);
+    if (play && window.matchMedia('(max-width: 960px)').matches) {
+      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+  );
+</script>

@@ -1,0 +1,104 @@
+---
+// הפקות במה – עמוד הקטגוריה, לפי design/Stage.dc.html
+import Layout from '../../layouts/Layout.astro';
+import { url, type RouteKey } from '../../data/routes';
+
+const shows: { kind: string; name: string; desc: string; role: string; page: RouteKey }[] = [
+  { kind: 'מחול', name: 'להקת המחול ״גוונים״', desc: 'מופע הבכורה 2026, ובקרוב מופע 2027. בניהול אומנותי של אילנה שגב', role: 'עיבודים וניהול מוזיקלי', page: 'gvanim' },
+  { kind: 'מופעי מחווה', name: 'יושבים על הגדר', desc: 'מחווה לשיריו של אריק איינשטיין, עם הסיפורים שמאחורי השירים', role: 'עיבוד וניהול מוזיקלי', page: 'yoshvim' },
+  { kind: 'מופעי מחווה', name: 'אין כמו הסמבה', desc: 'מחווה לאנטוניו קרלוס ג׳ובים ולתוכנית "ארץ טרופית יפה"', role: 'עיבוד וניהול מוזיקלי', page: 'einKmoHasamba' },
+  { kind: 'מופעי מחווה', name: 'מג׳יק דייז', desc: 'מחווה לרוקנרול הבריטי ולקאנטרי של שנות ה-50 וה-60', role: 'עיבוד וניהול מוזיקלי', page: 'magicDays' },
+  { kind: 'מופעי מחווה', name: 'שלמה בשניים', desc: 'מופע משירי שלמה ארצי – טריו עם ענבר קדם ויואב פינקלמן, והסיפורים שמאחורי השירים', role: 'נגינה ושירה', page: 'shlomoBeShnayim' },
+  { kind: 'מופעי מחווה', name: 'נעמי', desc: 'ערב מחווה לנעמי פולני, דרך השירים שליוו אותה, בהנחיית אסף אשתר', role: 'עיבוד וניהול מוזיקלי', page: 'naomi' },
+  { kind: 'מופעי מחווה', name: 'מחווה לארץ טרופית יפה', desc: 'המנצחים של מיל״ה שרים ומנגנים', role: 'גיטרה קלאסית, יוקללה ושירה', page: 'tropicalTribute' },
+  { kind: 'תזמורת', name: 'ערב מחווה לרחל שפירא', desc: 'תזמורת קון מוטו, האקדמיה למוזיקה ולמחול בירושלים', role: 'עיבוד וניצוח', page: 'rachelShapira' },
+  { kind: 'תזמורת', name: 'מחווה לעמנואל זמיר וחבורת האש', desc: 'אנסמבל נגני וזמרי האקדמיה למוסיקה ולמחול בירושלים', role: 'עיבוד וניצוח', page: 'emanuelZamir' },
+  { kind: 'ערב זמר', name: 'לילות לאדינו', desc: 'רומנסות וסיפורים מבית ההורים, בהנחיית יורם רותם', role: 'עיבוד וניהול מוזיקלי', page: 'nochesDeLadino' },
+  { kind: 'ערב זמר', name: 'אהבה מעבר לים', desc: 'שירים שתורגמו ועשו עלייה לארץ ישראל, בהנחיית יורם רותם', role: 'עיבוד וניהול מוזיקלי', page: 'ahavaMeeverLayam' },
+  { kind: 'ערב זמר', name: 'שולי נתן ורן אלירן', desc: 'מופע לכבוד 50 שנה לשחרור ירושלים', role: 'עיבוד וניהול מוזיקלי', page: 'shuliNatanRanEliran' },
+  { kind: 'ערב זמר', name: 'היא והוא וההיא', desc: 'השירים שבינו לבינה ובינה לבינו, ממיטב הזמר העברי', role: 'עיבוד וניהול מוזיקלי', page: 'hiVehuVehahi' },
+  { kind: 'ערב זמר', name: 'זוכרים את דולב', desc: 'ערב מוזיקלי לזכרו של סא״ל דולב קיצר', role: 'עיבוד וניהול מוזיקלי', page: 'zochrimEtDolev' },
+];
+const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת', 'מחול'];
+---
+<Layout title="הפקות במה" active="stage"
+  description="הפקות הבמה של קובי פז – מופעי מחווה, ערבי זמר, תזמורות ומחול: מהעיבוד הראשון, דרך החזרות ועד הבמה.">
+
+  <section class="wrap intro">
+    <div class="eyebrow">קובי פז – מנהל ומפיק מוזיקלי</div>
+    <h1 class="head">הפקות במה</h1>
+    <p>מופעי מחווה, ערבי זמר ותזמורות – מהעיבוד הראשון, דרך החזרות ועד הבמה.</p>
+  </section>
+
+  <div class="wrap filters" role="group" aria-label="סינון" data-filters>
+    {kinds.map((k, i) => (
+      <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>
+    ))}
+  </div>
+
+  <section class="wrap grid" aria-label="רשימת ההפקות" data-shows>
+    {shows.map((s) => (
+      <a href={url(s.page)} class="card" data-kind={s.kind}>
+        <!-- תמונה מהמופע (ראו IMAGES-TODO.md) -->
+        <div class="ph card-img" aria-hidden="true"></div>
+        <div class="kind">{s.kind}</div>
+        <div class="head name">{s.name}</div>
+        <div class="desc">{s.desc}</div>
+        <div class="role">התפקיד שלי: {s.role}</div>
+      </a>
+    ))}
+  </section>
+
+  <section class="on-dark band">
+    <div class="wrap band-inner">
+      <div>
+        <h2 class="head">מפיקים מופע משלכם?</h2>
+        <p>עיבודים, ניהול מוזיקלי, חזרות וליווי עד הבמה.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-accent">לפרטים וליצירת קשר</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro { padding-block: 40px 48px; border-bottom: 4px solid var(--ink); }
+  .intro h1 { margin: 8px 0 16px; font-size: clamp(64px, 12vw, 120px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; max-width: 760px; }
+
+  .filters { padding-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .filters button {
+    font-size: 15px; font-weight: 700; padding: 10px 18px; min-height: 44px; border: 2px solid var(--ink);
+    background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .filters button:hover { background: #e4dfd4; }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+  .grid { padding-block: 36px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 40px 32px; }
+  .card { display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
+  .card[hidden] { display: none; }
+  .card:hover { color: var(--ink); }
+  .card:hover .name { color: var(--link); }
+  .card-img { aspect-ratio: 4 / 3; }
+  .kind { font-size: 14px; font-weight: 700; color: var(--link); }
+  .name { font-size: 28px; line-height: 1.1; }
+  .desc { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .role { font-size: 14px; border-top: 1px solid #c9c3b6; padding-top: 8px; margin-top: auto; }
+
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; color: var(--on-dark-soft); }
+  .band .btn { font-size: 17px; padding-inline: 30px; color: #fff; }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filters]')!;
+  const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-shows] .card')];
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const k = b.dataset.kind!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => (c.hidden = k !== 'הכל' && c.dataset.kind !== k));
+    }),
+  );
+</script>

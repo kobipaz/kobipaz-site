@@ -1,0 +1,23 @@
+---
+// פס כתום בסוף העמוד עם קריאה ליצירת קשר
+import { url } from '../../data/routes';
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<section class="band">
+  <div class="wrap band-inner">
+    <div>
+      <h2 class="head">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+  </div>
+</section>
+
+<style>
+  .band { background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+</style>

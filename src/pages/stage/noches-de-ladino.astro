@@ -1,0 +1,132 @@
+---
+// לילות לאדינו – לפי design/NochesDeLadino.dc.html
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import Program from '../../components/stage/Program.astro';
+import Prose from '../../components/stage/Prose.astro';
+import Band from '../../components/stage/Band.astro';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45CQoQX-XZbO2t8Bpd0AzO8';
+
+const credits = [
+  { role: 'יוצר ומפיק המופע', name: 'שוקי שצוב' },
+  { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'עורך ומספר', name: 'יורם רותם' },
+  { role: 'ייעוץ אומנותי', name: 'מתילדה כהן סראנו' },
+  { role: 'מפיק בפועל', name: 'ניר ברונשטיין' },
+  { role: 'מולטימדיה', name: 'דודי סרוסי' },
+  { role: 'עיצוב הכרזה', name: 'עליזה אשכנזי חיון' },
+  { role: 'מפיקים', name: 'הפקות יפות בע״מ' },
+  { role: 'מציגים', name: 'פדי גרופ – מוזיקה והפקות' },
+  { role: 'שנה', name: '2016' },
+];
+
+const cast = [
+  { name: 'בטי קליין', role: 'שירה, נבל, אקורדיון וגיטרה', lead: true },
+  { name: 'שבי קציר', role: 'שירה וגיטרה', lead: true },
+  { name: 'קובי פז', role: 'פסנתר, עיבודים וניהול מוזיקלי', lead: true, me: true },
+  { name: 'גיא נחמיאס', role: 'כלי נשיפה' },
+  { name: 'יוגב כהן', role: 'גיטרות ובוזוקי' },
+  { name: 'אייל שרף', role: 'גיטרה בס' },
+  { name: 'יואב פינקלמן', role: 'תופים וכלי הקשה' },
+];
+
+const W = 450, T = 200;
+const shots = [
+  { w: W, alt: 'האולם המלא מול הבמה, והירח של הכרזה על המסך' },
+  { w: W, alt: 'זמר בחליפה שר ליד הקלידים' },
+  { w: W, alt: 'זמרת עם אקורדיון אדום ונגן קלרינט, ומאחוריהם התופים' },
+  { w: W, alt: 'נגן גיטרה אקוסטית יושב על כיסא בר' },
+  { w: W, alt: 'כל ההרכב על הבמה באור כחול ואדום' },
+  { w: W, alt: 'זמרת וזמר שרים יחד מול המיקרופונים' },
+  { w: W, alt: 'נגן גיטרה בס בכובע מצחייה' },
+  { w: W, alt: 'הבמה כולה, וירח מלא על המסך שמאחור' },
+  { w: T, alt: 'זמרת בחולצה אדומה שרה ליד הנבל' },
+  { w: W, alt: 'המגיש מספר סיפור לקהל' },
+  { w: W, alt: 'הנגנים על הבמה: סקסופון, קלידים וכלי הקשה' },
+  { w: W, alt: 'זמרת עם אקורדיון וזמר בשירה משותפת' },
+  { w: W, alt: 'נגן בתאורה כחולה, ליד עמוד התווים' },
+  { w: W, alt: 'ההרכב בשורה על הבמה, עם נבל וכלי מיתר' },
+  { w: T, alt: 'נגנית נבל על הבמה' },
+  { w: W, alt: 'הבמה תחת אלומות אור, ומסך צבעוני מאחור' },
+  { w: T, alt: 'נגן סקסופון סופרן' },
+  { w: W, alt: 'נגן גיטרה בס מקרוב, בתאורה סגולה' },
+  { w: W, alt: 'הקהל באולם, מבט מהיציע אל הבמה' },
+  { w: T, alt: 'המתופף מאחורי מערכת התופים' },
+];
+
+const program = [
+  { title: 'מחרוזת אוסה סה', note: 'מחרוזת', time: '2:41', id: 'jziiunCjRSs' },
+  { title: 'אוברטורה', note: 'פתיחה כלית', time: '1:08', id: 'KMbgJaGtv0M' },
+  { title: 'אדיו', note: 'Adio', time: '3:26', id: '9U8gcN726y8' },
+  { title: 'אברהם אבינו', note: 'Cuando el rey Nimrod', time: '2:56', id: 'p0QlKeJK-go' },
+  { title: 'צור משלו אכלנו', note: 'Los bilbilicos', time: '3:17', id: '0UyiuxlkYs8' },
+  { title: 'La Vida Do Por El Raki', note: 'עם Zorba the Greek', time: '5:29', id: 'JUYBgsEK9lM' },
+  { title: 'Morenica', note: 'שחרחורת', time: '4:20', id: 'juQekUqx_RA' },
+  { title: 'Aide To Malono', note: 'Noches de Ladino', time: '3:19', id: '9BHyX5Bncl4' },
+  { title: 'Alevanta Jaco', note: 'Noches de Ladino', time: '3:35', id: 'nW8Tro4SwDI' },
+  { title: 'מחרוזת שירי ילדים בלאדינו', note: 'מחרוזת', time: '3:28', id: 'uODdryg5XeE' },
+];
+---
+<Layout title="לילות לאדינו – Noches de Ladino" active="stage"
+  description="לילות לאדינו – רומנסות וסיפורים מבית ההורים, בהנחיית יורם רותם, בעיבודים ובניהול מוזיקלי של קובי פז.">
+
+  <Hero current="לילות לאדינו" eyebrow="הפקת במה" role="עיבודים וניהול מוזיקלי">
+    <Fragment slot="title">לילות <span class="accent">לאדינו</span></Fragment>
+    <div lang="es" dir="ltr" class="es">Noches de Ladino</div>
+    <div class="h-sub">רומנסות וסיפורים מבית ההורים</div>
+    <Fragment slot="buttons">
+      <a href="#program" class="btn btn-dark">▶ לצפייה בשירים מהמופע</a>
+      <a href="https://www.facebook.com/groups/2220834924808623/" target="_blank" rel="noopener" class="btn btn-outline">קבוצת הפייסבוק של המופע</a>
+    </Fragment>
+  </Hero>
+
+  <section class="poster">
+    <!-- תמונה: כרזת המופע – ירח מלא מעל סמטה -->
+    <div class="ph ph-dark poster-img" aria-hidden="true"></div>
+  </section>
+
+  <section class="wrap credits-wrap">
+    <Credits credits={credits} />
+  </section>
+
+  <section aria-labelledby="ldn-stage" class="wrap cast">
+    <h2 id="ldn-stage" class="head">על הבמה</h2>
+    <div class="cast-grid">
+      {cast.map((m) => (
+        <div class:list={['member', { lead: m.lead }]}>
+          <div class:list={['head', 'm-name', { me: m.me }]}>{m.name}</div>
+          <div class="m-role">{m.role}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="ribbon-gap"><Ribbon shots={shots} h={300} gap={12} duration={180} /></div>
+
+  <Program items={program} hint={`${program.length} סרטונים · בחרו שיר מהרשימה`} unit="שיר" playlist={playlist} />
+
+  <Prose title="על המופע" first>
+    <p>ערב של רומנסות, שירי עם וסיפורים בלאדינו, השפה שהביאו איתם יוצאי ספרד. השירים עוברים מבית ההורים אל הבמה, ובין שיר לשיר נשמעים הסיפורים שמאחוריהם. את המופע יצר והפיק שוקי שצוב, את הערב ערך וסיפר יורם רותם, בייעוץ אומנותי של מתילדה כהן סראנו, ואת העיבודים כתב וניהל מוזיקלית קובי פז. על הבמה שרים בטי קליין ושבי קציר, ולצידם הרכב של חמישה נגנים.</p>
+  </Prose>
+
+  <Band title="מפיקים מופע משלכם?" text="עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה." />
+</Layout>
+
+<style>
+  .es { margin-top: 14px; font-size: 22px; font-weight: 500; color: var(--muted); text-align: right; }
+  .poster { background: #000; }
+  .poster-img { max-width: 1280px; margin-inline: auto; aspect-ratio: 16 / 9; }
+  .credits-wrap { padding-bottom: 72px; }
+  .cast { padding-bottom: 72px; }
+  .cast h2 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px; }
+  .member { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .member.lead { border-top-color: var(--accent); }
+  .m-name { font-size: clamp(28px, 3vw, 34px); line-height: 1.1; }
+  .m-name.me { color: var(--link); }
+  .m-role { font-size: 17px; color: var(--muted); margin-top: 4px; }
+  .ribbon-gap { padding-bottom: 72px; }
+</style>

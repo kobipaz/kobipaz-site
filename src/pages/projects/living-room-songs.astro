@@ -1,0 +1,104 @@
+---
+// שירים בסלון – Living Room Songs – לפי design/LivingRoomSongs.dc.html
+import Layout from '../../layouts/Layout.astro';
+import ProjectHero from '../../components/projects/ProjectHero.astro';
+import Facts from '../../components/projects/Facts.astro';
+import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
+import CtaBand from '../../components/projects/CtaBand.astro';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE46RH_JMn8Bf9Bx1vgCcwujN';
+
+const raw = [
+  { title: 'יוצא לאור', with: 'טל זהר דוד וקובי פז', year: '2023', time: '4:59', orig: 'מילים ולחן: אהוד בנאי', note: 'מוקדש לזכרם של מני ואיילת גודארד מקיבוץ בארי, שנרצחו ב־7 באוקטובר', id: 'jIygQIXoKHA' },
+  { title: 'האור בקצה', with: 'נעמה נחום וקובי פז', year: '2024', time: '4:13', orig: 'יעקב גלעד ויהודה פוליקר · בביצוע אריק איינשטיין', note: 'עיבוד: נעמה נחום וקובי פז', id: 'fzcFt5dF5bc' },
+  { title: 'לאורך הים', with: 'בר דמתי וקובי פז', year: '2024', time: '4:35', orig: 'מילים ולחן: אילה אשרוב · בביצוע עפרה חזה', note: 'יצא בערב יום הזיכרון תשפ״ד', id: 'fZkgs-5RfrE' },
+  { title: 'אחרי הנצח', with: 'עדי יונתן, גיא עמית וקובי פז', year: '2024', time: '3:53', orig: 'מילים ולחן: איתן דרמון', note: 'שירה עדי יונתן · גיטרה קלאסית קובי פז · בס גיא עמית', id: 'mZVwZXqvzjo' },
+  { title: 'Leaving on a Jet Plane', with: 'נוף צ׳חייק וקובי פז', year: '2018', time: '3:43', orig: 'John Denver · בביצוע Peter, Paul and Mary', note: 'הוקלט בלייב בסלון', id: '667y45a6C6c' },
+  { title: 'Streets of London', with: 'מור בוני וקובי פז', year: '2018', time: '3:56', orig: 'Ralph McTell', note: 'הוקלט בלייב בסלון', id: 'gSzLBCPHjW4' },
+  { title: 'עיר לבנה', with: 'עינת בירון וקובי פז', year: '2018', time: '2:36', orig: 'נעמי שמר · בביצוע לוליק לוי', note: 'השיר על העיר תל אביב', id: 'qG7tin0gkHw' },
+  { title: 'Take Me Home, Country Roads', with: 'ג׳ני צ׳רנובילסקי וקובי פז', year: '2018', time: '2:53', orig: 'Bill Danoff, Taffy Nivert ו־John Denver', note: 'השיר החמישי בפרויקט', id: 'wbTBrh_djTg' },
+  { title: 'A Day in the Life of a Fool', with: 'שיר טל עזר וקובי פז', year: '2018', time: '3:07', orig: 'Manhã de Carnaval · Luiz Bonfá ו־Antônio Maria', note: 'מתוך הסרט Orfeu Negro', id: 'ZfY_qbhyfnI' },
+  { title: 'הגבירה בחום', with: 'יובל שלזינגר וקובי פז', year: '2018', time: '4:21', orig: 'ז׳ורז׳ מוסטקי · תרגום יעקב שבתאי', note: 'בביצוע הראשון בעברית: יוסי בנאי ואילנה רובינא', id: 'z0bMRMiIboU' },
+  { title: 'לו יהי – Let It Be', with: 'עינת בירון וקובי פז', year: '2019', time: '4:50', orig: 'נעמי שמר · על פי Let It Be של הביטלס', note: 'עיבוד שמשלב את שני הלחנים', id: 'W2I3o6ZDT6E' },
+  { title: 'The Shadow of Your Smile', with: 'קובי פז', year: '2018', time: '1:24', orig: 'Johnny Mandel ו־Paul Francis Webster', note: 'קלידים ושירה · השיר שפתח את הסלון', id: 'WnRl2qFqsg8' },
+  { title: 'Tango to Evora – הטנגו של אבורה', with: 'קובי פז', year: '2025', time: '2:17', orig: 'Loreena McKennitt · מתוך האלבום The Visit (1991)', note: 'ביצוע משותף של קובי פז עם עצמו – גיטרות וקלידים. המנגינה הולידה גם את השיר היווני „הטנגו של נפלי”. עיבוד ונגינה: קובי פז · מיקס ומאסטרינג: עופר פרוינד', id: 'P7x9-y7E9ks' },
+  { title: 'Como La Luna', with: 'קובי פז', year: '2025', time: '2:38', orig: '', note: 'ביצוע סולו – קובי פז מנגן בכל הכלים', id: 'zu-047w4fYs' },
+  { title: 'שיר על נחלים', with: 'גלעד שפירא וקובי פז', year: '2020', time: '2:38', orig: '', note: 'קובי פז מארח את גלעד שפירא', id: 'Tz7keNbzMws' },
+];
+
+const songs: Song[] = raw.map((v) => ({
+  id: v.id, title: v.title, line: v.year ? `${v.with} · ${v.year}` : v.with, side: v.time,
+  meta: v.year ? ' · ' + v.year : '', with: v.with, orig: v.orig, note: v.note,
+}));
+
+const facts = [
+  { role: 'מארח, נגן ומפיק', name: 'קובי פז', me: true },
+  { role: 'שירים בפרויקט', name: raw.length + ' שירים' },
+  { role: 'שנים', name: '2018 – 2025' },
+  { role: 'הקלטה, מיקס, צילום ועריכה', name: 'קובי פז · אולפני גיטר' },
+];
+---
+<Layout title="שירים בסלון – Living Room Songs" active="more"
+  description="שירים בסלון – Living Room Songs: קובי פז מארח בסלון ביתו אמנים צעירים לדואטים לשירים מוכרים ואהובים, מוקלטים ומצולמים בלייב.">
+
+  <ProjectHero crumb="שירים בסלון" eyebrow="פרויקט מתמשך · מאז 2018">
+    <Fragment slot="title">שירים <span class="accent">בסלון</span></Fragment>
+    <div slot="under" lang="en" dir="ltr" class="en-sub">Living Room Songs</div>
+    <Fragment slot="lead">
+      <p class="head lead-big">קובי פז מארח בסלון ביתו אמנים צעירים לדואטים לשירים מוכרים ואהובים</p>
+      <p lang="en" dir="ltr" class="lead-en">In his living room, Kobi Paz hosts young artists for duets of well-known, well-loved songs.</p>
+    </Fragment>
+    <Fragment slot="actions">
+      <a href="#songs" class="btn btn-dark">▶ לצפייה בשירים</a>
+      <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
+    </Fragment>
+  </ProjectHero>
+
+  <section class="logo-band">
+    <div class="wrap logo-inner">
+      <!-- לוגו Living Room Songs: גיטרה, פסנתר וחצוצרה אדומים -->
+      <div class="ph logo-ph" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <Facts facts={facts} />
+
+  <section id="songs" class="on-dark">
+    <div class="wrap songs-inner">
+      <SongPlayer items={songs} heading="שירים בסלון" playlist={playlist} />
+    </div>
+  </section>
+
+  <section class="wrap about">
+    <h2 class="head">על הפרויקט</h2>
+    <p>הפרויקט התחיל ב־2018 עם שירים מהעולם ומהזמר העברי, וחזר ב־2023–2024 עם ביצועים שהוקדשו לימי המלחמה, לנופלים ולמשפחותיהם. כל שיר מוקלט ומצולם בלייב, עם אמן או אמנית אחרים בכל פעם.</p>
+  </section>
+
+  <section class="wrap about about-2">
+    <h2 class="head">איך זה מוקלט</h2>
+    <p>הכול בלייב, בסלון. בשירי 2018 הקול והכלים נכנסו להקלטה במכשיר Zoom R24, משם למיקסר Roland GO:MIXER ומשם ישר לטלפון שצילם את הווידאו. את המיקס והמאסטרינג קובי עשה אחר כך ב־Pro Tools וב־Cubase. בשירים החדשים ההקלטה, המיקס, הצילום והעריכה נעשו באולפני גיטר.</p>
+  </section>
+
+  <CtaBand title="רוצים לשיר בסלון?" text="זמרות וזמרים שרוצים להצטרף לשיר הבא בפרויקט מוזמנים לכתוב לי." />
+  <div class="after-band"></div>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .en-sub { margin-top: 14px; font-size: 22px; font-weight: 500; color: var(--muted); text-align: right; }
+  .lead-big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+  .lead-en { margin-top: 12px !important; font-size: 18px; line-height: 1.5; color: var(--muted); text-align: left; }
+
+  .logo-band { background: #fff; border-block: 2px solid var(--ink); }
+  .logo-inner { padding-block: 40px; }
+  .logo-ph { width: 100%; max-width: 1100px; margin-inline: auto; aspect-ratio: 3 / 1; }
+
+  .songs-inner { padding-block: 80px; }
+
+  .about { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .about-2 { padding-top: 56px; padding-bottom: 80px; }
+  .about h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .about p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+
+  .after-band { height: 40px; }
+</style>

@@ -1,0 +1,24 @@
+---
+// פס כתום "צרו קשר" בתחתית עמודי היצירה
+import { url } from '../../data/routes';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="head">{title}</h2>
+      <slot />
+    </div>
+    <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--accent); color: #fff; margin-top: 88px; }
+  .cta-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .cta h2 { margin: 0; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.05; }
+  .cta :global(p) { margin: 10px 0 0; font-size: 18px; }
+  .cta :global(p + p) { margin-top: 6px; font-size: 17px; }
+  .cta .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+</style>

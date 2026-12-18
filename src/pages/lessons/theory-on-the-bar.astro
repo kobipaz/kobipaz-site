@@ -1,0 +1,327 @@
+---
+// תאוריה על הבר – לפי design/TheoryOnTheBar.dc.html
+// תשעה סרטוני Shorts. בוחרים "תיבה", והסרטון נטען בנגן האנכי (נגן יוטיוב "קל").
+// הסינון לפי נושא והמעבר בין התיבות – JS פשוט בתחתית.
+// אין בעיצוב פרטי קשר, לכן "לתיאום שיעור" מוביל לעמוד "צור קשר".
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const topicName = { scales: 'סולמות ומודוסים', chords: 'אקורדים והרמוניה', notes: 'צלילים ומרווחים' } as const;
+type Topic = keyof typeof topicName;
+const bars: { title: string; topic: Topic; q: string; time: string; id: string; badge?: string }[] = [
+  { title: 'זהו את המודוס', topic: 'scales', q: 'שומעים קטע מנגינה. באיזה מודוס הוא כתוב?', time: '0:30', id: 'vE7596I26GQ' },
+  { title: 'מז׳ור VS מינור', topic: 'scales', q: 'מה באמת מבדיל בין סולם מז׳ורי לסולם מינורי?', time: '0:28', id: 'x00nefPWE-w' },
+  { title: 'מהלכים הרמוניים', topic: 'chords', q: 'מהלך אקורדים מוכר. מה הם האקורדים?', time: '0:22', id: 'PJIfLwQoOdI' },
+  { title: 'זיהוי מרווחים', topic: 'notes', q: 'שני צלילים. מה המרווח ביניהם?', time: '0:14', id: 'Ry8cIJ7uPo0', badge: 'הכי נצפה' },
+  { title: 'סולמות', topic: 'scales', q: 'כמה סימנים יש בסולם? חידה קצרה על סימני היתק.', time: '0:17', id: 'Rmxmqq0fnnU' },
+  { title: 'אקורדים של גיטריסטים', topic: 'chords', q: 'אקורד שכל גיטריסט מנגן. איך קוראים לו בתאוריה?', time: '0:20', id: '25TjjxN89VQ' },
+  { title: 'הסולם המינורי היחסי', topic: 'scales', q: 'לכל סולם מז׳ורי יש מינור יחסי. איך מוצאים אותו?', time: '0:31', id: 'ee0XrMT-P3E' },
+  { title: 'כמה צלילים יש במוזיקה?', topic: 'notes', q: 'שאלה שנשמעת פשוטה. התשובה גדולה משבע.', time: '0:17', id: 'wFfhXsvxlHk' },
+  { title: 'זיהוי שירים והיפוכי אקורדים', topic: 'chords', q: 'מזהים את השיר, ואחר כך את ההיפוך של האקורד.', time: '0:59', id: 'hcQyUgURFEg', badge: 'הדרן' },
+];
+const n = bars.length;
+const pad = (i: number) => (i + 1 < 10 ? '0' : '') + (i + 1);
+const first = bars[0];
+
+const filters = [
+  { id: 'all', label: 'הכל' },
+  { id: 'scales', label: topicName.scales },
+  { id: 'chords', label: topicName.chords },
+  { id: 'notes', label: topicName.notes },
+];
+
+const practice = [
+  { num: '01', title: 'שומעים את השאלה', sub: 'כל טיפ פותח באתגר קצר: לזהות, לספור או לשמוע.' },
+  { num: '02', title: 'עוצרים ועונים', sub: 'על הכלי, בראש או בקול. העיקר להתחייב לתשובה.' },
+  { num: '03', title: 'בודקים, ולתיבה הבאה', sub: 'התשובה וההסבר מגיעים מיד, וכל הסדרה פחות מארבע דקות.' },
+];
+
+const more = [
+  { key: 'cubaseNotation', title: 'קורס תיווי בקיובייס' },
+  { key: 'dorico', title: 'קורס תיווי בדוריקו' },
+  { key: 'studioOnePrime', title: 'הפקה ב־Studio One' },
+  { key: 'musicProduction', title: 'סדרת הפקה מוזיקלית' },
+] as const;
+
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKOgXdNWDJq7o';
+---
+<Layout title="תאוריה על הבר" active="lessons"
+  description="תאוריה על הבר – סדרת טיפים קצרים בתאוריה מוזיקלית של קובי פז: כל תיבה היא טיפ אחד, בפחות מדקה. סולמות, מודוסים, אקורדים ומרווחים.">
+
+  <section class="on-dark top">
+    <div class="wrap top-inner">
+      <nav aria-label="פירורי לחם" class="crumbs">
+        <a href={url('sitemap', 'lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><span aria-current="page">תאוריה על הבר</span>
+      </nav>
+      <div class="title-box">
+        <svg aria-hidden="true" width="100%" height="150" preserveAspectRatio="none" viewBox="0 0 1000 150" class="staff-bg">
+          <g stroke="#f2efe8" stroke-width="1.2"><line x1="0" y1="15" x2="1000" y2="15"></line><line x1="0" y1="45" x2="1000" y2="45"></line><line x1="0" y1="75" x2="1000" y2="75"></line><line x1="0" y1="105" x2="1000" y2="105"></line><line x1="0" y1="135" x2="1000" y2="135"></line><line x1="333" y1="15" x2="333" y2="135"></line><line x1="666" y1="15" x2="666" y2="135"></line></g>
+        </svg>
+        <div class="kicker">סדרת טיפים · תאוריה לכל מוזיקאי</div>
+        <h1 class="head">תאוריה <span class="accent">על הבר</span></h1>
+      </div>
+      <div class="top-row">
+        <p class="head lead"><span dir="ltr" lang="en">Bar</span> באנגלית הוא תיבה בתווים. כאן כל תיבה היא טיפ אחד בתאוריה מוזיקלית, <span class="accent">בפחות מדקה</span>.</p>
+        <dl class="stats">
+          <div><dt>תיבות</dt><dd class="head">9</dd></div>
+          <div><dt>כל הסדרה</dt><dd class="head">3:58</dd></div>
+          <div><dt>שנה</dt><dd class="head">2024</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="score" class="wrap score" data-bars={JSON.stringify(bars)}>
+    <div class="score-head">
+      <div>
+        <div class="eyebrow score-kicker">הפרטיטורה</div>
+        <h2 class="head">בוחרים תיבה</h2>
+        <p>כל טיפ נפתח בשאלה. עצרו את הסרטון, נסו לענות, ורק אז תמשיכו.</p>
+      </div>
+      <div role="group" aria-label="סינון לפי נושא" class="filters">
+        {filters.map((f, i) => (
+          <button type="button" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="score-row">
+      <ol aria-label="תיבות הסדרה" class="bars">
+        {bars.map((b, i) => (
+          <li data-topic={b.topic} class:list={['bar', { final: i === n - 1 }]} style={`--nt: ${-15 - i * 5}px`}>
+            <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`תיבה ${i + 1}: ${b.title}, ${b.time}`}>
+              <span class="bar-top">
+                <span class="head bar-num">{pad(i)}</span>
+                <span class="bar-badge">{b.badge}</span>
+              </span>
+              <svg aria-hidden="true" width="100%" height="56" viewBox="0 0 200 56" preserveAspectRatio="none" class="bar-staff">
+                <g stroke="currentColor" stroke-width="1"><line x1="0" y1="8" x2="200" y2="8"></line><line x1="0" y1="18" x2="200" y2="18"></line><line x1="0" y1="28" x2="200" y2="28"></line><line x1="0" y1="38" x2="200" y2="38"></line><line x1="0" y1="48" x2="200" y2="48"></line></g>
+              </svg>
+              <span class="note-anchor" aria-hidden="true"><span class="note"></span></span>
+              <span class="bar-body">
+                <span class="bar-topic">{topicName[b.topic]}</span>
+                <span class="head bar-title">{b.title}</span>
+                <span class="bar-q">{b.q}</span>
+                <span class="bar-time">▶ {b.time}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <aside aria-label="נגן" class="phone-col">
+        <div class="phone">
+          <YouTube id={first.id} title={first.title} playSize={92} class="phone-video">
+            <div class="phone-overlay" aria-hidden="true">
+              <div class="notch"></div>
+              <div class="ph-count">תיבה <span data-now-num>{pad(0)}</span> מתוך {n}</div>
+              <div class="ph-info">
+                <div class="head ph-title" data-now-title>{first.title}</div>
+                <div class="ph-time" data-now-time>{first.time}</div>
+              </div>
+            </div>
+          </YouTube>
+        </div>
+        <div class="phone-nav">
+          <button type="button" data-step="-1" aria-label="לתיבה הקודמת" class="pn-prev">→ הקודמת</button>
+          <a href={playlist} target="_blank" rel="noopener" class="pn-all">לכל הסדרה ביוטיוב ↗</a>
+          <button type="button" data-step="1" aria-label="לתיבה הבאה" class="pn-next">הבאה ←</button>
+        </div>
+      </aside>
+    </div>
+    <div class="shown"><span data-shown>{n}</span> תיבות מוצגות · התיבה התשיעית היא הדרן: שיר, אקורד והיפוך.</div>
+  </section>
+
+  <section class="practice">
+    <div class="wrap practice-inner">
+      <div class="practice-title">
+        <div class="eyebrow">איך מתרגלים עם זה</div>
+        <h2 class="head">שאלה, עצירה, <span class="accent">תשובה</span></h2>
+      </div>
+      <ol class="practice-list">
+        {practice.map((p) => (
+          <li>
+            <div class="head p-num">{p.num}</div>
+            <div class="head p-title">{p.title}</div>
+            <p>{p.sub}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2 class="head">רוצים לדעת עוד?</h2>
+        <p>שיעורים בתאוריה מוזיקלית, בהפקה וביצירה מוזיקלית.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-dark cta-btn">לתיאום שיעור</a>
+    </div>
+  </section>
+
+  <section class="wrap more">
+    <div class="eyebrow">עוד בשיעורים וקורסים</div>
+    <ul class="more-list">
+      {more.map((m) => <li><a href={url(m.key)} class="head">{m.title} ←</a></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+
+  /* פתיחה כהה */
+  .top-inner { padding-block: 28px 64px; }
+  .top .crumbs { color: var(--on-dark-muted); }
+  .top .crumbs a { color: #e9a48c; }
+  .top .crumbs [aria-current] { color: var(--bg); }
+  .title-box { margin-top: 26px; position: relative; }
+  .staff-bg { position: absolute; top: 34px; left: 0; right: 0; opacity: .22; }
+  .kicker { position: relative; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 2px; }
+  .top h1 { position: relative; margin: 8px 0 0; font-size: clamp(64px, 14vw, 200px); line-height: .9; letter-spacing: -2px; }
+  .top-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; margin-top: 36px; }
+  .lead { flex: 1 1 520px; min-width: 0; margin: 0; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.3; }
+  .stats { flex: 1 1 420px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stats > div { border-top: 3px solid var(--bg); padding-top: 10px; }
+  .stats dt { font-size: 14px; color: var(--on-dark-muted); }
+  .stats dd { margin: 4px 0 0; font-size: clamp(32px, 4vw, 44px); line-height: 1; }
+
+  /* הפרטיטורה */
+  .score { padding-block: 72px 88px; }
+  .score-head { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-end; justify-content: space-between; }
+  .score-kicker { letter-spacing: 3px; }
+  .score-head h2 { margin: 6px 0 0; font-size: clamp(48px, 6vw, 72px); line-height: .95; }
+  .score-head p { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button {
+    min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+  .score-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; margin-top: 40px; }
+  .bars {
+    flex: 1 1 640px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    border-top: 3px solid var(--ink); border-right: 3px solid var(--ink);
+  }
+  .bar { border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); background: var(--bg); color: var(--ink); }
+  .bar.final { border-left-width: 8px; }
+  .bar[hidden] { display: none; }
+  .bar:has([aria-pressed='true']) { background: var(--ink); color: var(--bg); }
+  .bar button {
+    width: 100%; height: 100%; min-height: 250px; display: flex; flex-direction: column; padding: 0; border: 0;
+    background: transparent; color: inherit; text-align: right; cursor: pointer;
+  }
+  .bar button:hover .bar-title { color: var(--link); }
+  .bar button[aria-pressed='true']:hover .bar-title { color: inherit; }
+  .bar-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 0; font-size: 14px; font-weight: 700; }
+  .bar-num { font-size: 22px; color: var(--accent); }
+  .bar-badge { opacity: .75; }
+  .bar-staff { display: block; margin-top: 6px; color: #9a968e; }
+  .bar button[aria-pressed='true'] .bar-staff { color: #6b6860; }
+  .note-anchor { position: relative; display: block; height: 0; }
+  .note {
+    position: absolute; top: var(--nt); left: 50%; width: 22px; height: 15px; margin-left: -11px;
+    border-radius: 50%; background: var(--ink); transform: rotate(-20deg);
+  }
+  .bar button[aria-pressed='true'] .note { background: var(--accent); }
+  .bar-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; flex: 1; }
+  .bar-topic { font-size: 13px; font-weight: 700; color: var(--link); }
+  .bar button[aria-pressed='true'] .bar-topic { color: #e9a48c; }
+  .bar-title { font-size: 25px; line-height: 1.15; }
+  .bar-q { font-size: 15px; line-height: 1.5; opacity: .85; }
+  .bar-time { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 700; }
+
+  .phone-col { flex: 0 1 360px; min-width: 0; position: sticky; top: 24px; margin: 0 auto; }
+  @media (max-width: 1100px) { .phone-col { position: static; flex-basis: 100%; max-width: 360px; } }
+  .phone { background: var(--ink); border-radius: 44px; padding: 14px; box-shadow: 0 18px 40px rgba(17, 17, 17, .25); }
+  :global(.phone-video.lyt) { aspect-ratio: 9 / 16; border-radius: 32px; }
+  .phone-overlay { position: absolute; inset: 0; pointer-events: none; color: var(--bg); z-index: 1; }
+  .phone-overlay::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(17,17,17,.55), rgba(17,17,17,0) 30%, rgba(17,17,17,0) 60%, rgba(17,17,17,.8)); }
+  :global(.phone-video .lyt-play) { z-index: 2; }
+  :global(.phone-video:has(iframe)) .phone-overlay { display: none; }
+  :global(.phone-video iframe) { z-index: 3; }
+  .notch { position: absolute; top: 14px; left: 50%; width: 90px; height: 24px; margin-left: -45px; border-radius: 12px; background: var(--ink); }
+  .ph-count { position: absolute; top: 56px; right: 18px; left: 18px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 2px; }
+  .ph-info { position: absolute; bottom: 22px; right: 18px; left: 18px; }
+  .ph-title { font-size: 26px; line-height: 1.15; }
+  .ph-time { font-size: 14px; color: var(--on-dark-muted); margin-top: 6px; }
+
+  .phone-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+  .phone-nav button {
+    min-height: 48px; padding: 0 16px; border: 2px solid var(--ink); background: transparent;
+    font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; flex: none;
+  }
+  .phone-nav .pn-next { background: var(--ink); color: var(--bg); }
+  .pn-all { font-size: 15px; font-weight: 700; text-align: center; }
+  .shown { margin-top: 16px; font-size: 15px; color: var(--muted); }
+
+  /* איך מתרגלים */
+  .practice { background: #ebe6db; border-block: 3px solid var(--ink); }
+  .practice-inner { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .practice-title { flex: 1 1 300px; min-width: 0; }
+  .practice h2 { margin: 8px 0 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .practice-list { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px; }
+  .practice-list li { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .p-num { font-size: 44px; line-height: 1; color: var(--accent); }
+  .p-title { font-size: 26px; margin-top: 10px; }
+  .practice-list p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+
+  .cta { background: var(--accent); color: #fff; }
+  .cta-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .cta h2 { margin: 0; font-size: clamp(38px, 5vw, 56px); line-height: 1.05; }
+  .cta p { margin: 10px 0 0; font-size: 19px; }
+  .cta-btn { padding: 16px 30px; font-size: 17px; color: #fff; }
+
+  .more { padding-block: 64px 56px; }
+  .more-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border-top: 3px solid var(--ink); }
+  .more-list li { border-bottom: 1px solid #c9c3b6; padding: 18px 0; }
+  .more-list a { font-size: 24px; color: var(--ink); }
+  .more-list a:hover { color: var(--link); }
+</style>
+
+<script>
+  type Bar = { title: string; topic: string; time: string; id: string };
+  const root = document.querySelector<HTMLElement>('[data-bars]')!;
+  const bars: Bar[] = JSON.parse(root.dataset.bars!);
+  const items = [...root.querySelectorAll<HTMLLIElement>('.bar')];
+  const buttons = items.map((li) => li.querySelector('button')!);
+  const filterBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const player = root.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+  const pad = (i: number) => (i + 1 < 10 ? '0' : '') + (i + 1);
+  let cur = 0;
+
+  function select(i: number, play: boolean) {
+    cur = (i + bars.length) % bars.length;
+    const b = bars[cur];
+    buttons.forEach((btn, j) => btn.setAttribute('aria-pressed', String(j === cur)));
+    $('[data-now-num]').textContent = pad(cur);
+    $('[data-now-title]').textContent = b.title;
+    $('[data-now-time]').textContent = b.time;
+    player.setVideo(b.id, b.title, play);
+    if (play && window.matchMedia('(max-width: 1100px)').matches) {
+      player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  buttons.forEach((btn, i) => btn.addEventListener('click', () => select(i, true)));
+  root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((btn) =>
+    btn.addEventListener('click', () => select(cur + Number(btn.dataset.step), false)),
+  );
+  filterBtns.forEach((fb) =>
+    fb.addEventListener('click', () => {
+      const t = fb.dataset.filter!;
+      filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === fb)));
+      let shown = 0;
+      items.forEach((li) => {
+        li.hidden = t !== 'all' && li.dataset.topic !== t;
+        if (!li.hidden) shown++;
+      });
+      $('[data-shown]').textContent = String(shown);
+    }),
+  );
+</script>

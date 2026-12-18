@@ -1,0 +1,37 @@
+---
+// פס הנעה לפעולה בסוף העמוד, ומתחתיו "לכל הפקות הבמה"
+import { url } from '../../data/routes';
+
+interface Props {
+  title: string;
+  text: string;
+  cta?: string;
+  href?: string;
+  back?: boolean;
+}
+const { title, text, cta = 'לפרטים וליצירת קשר', href = url('contact'), back = true } = Astro.props;
+---
+<section class="band">
+  <div class="wrap band-inner">
+    <div>
+      <h2 class="head">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a href={href} class="btn btn-dark">{cta}</a>
+  </div>
+</section>
+{back && (
+  <section class="wrap back">
+    <a href={url('stage')}>→ לכל הפקות הבמה</a>
+  </section>
+)}
+
+<style>
+  .band { margin-top: 80px; background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
