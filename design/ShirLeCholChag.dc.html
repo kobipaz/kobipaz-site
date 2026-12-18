@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>שיר לכל חג – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #b8401f; font-weight: 700">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="Projects.dc.html">פרויקטים מוזיקליים</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">שיר לכל חג</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 640px">
+<div style="font-size: 16px; font-weight: 700; color: #b8401f">פרויקט מתמשך · מאז 2012</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 150px; line-height: 0.9; font-weight: 400; letter-spacing: -1px">שיר <span style="color: #d2502d">לכל חג</span></h1>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<p style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.3">ביצועים חדשים לחגים ומועדים שונים לשירים מוכרים ואהובים</p>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#songs" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">▶ לצפייה בשירים</a>
+<a href="https://www.youtube.com/playlist?list=PLNXPXaCZOuCDr7pGRcaGaWiJh8xehwvSG" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">הפלייליסט ביוטיוב</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="year-h" style="background: #ffffff; border-top: 2px solid #111111; border-bottom: 2px solid #111111">
+<div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 44px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 id="year-h" style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 40px; font-weight: 400">לאורך השנה העברית</h2>
+<div style="font-size: 15px; color: #4a4a4a">לחיצה על מועד מציגה את השירים שלו</div>
+</div>
+<ol style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 4px solid #111111">
+<sc-for list="{{cal}}" as="m">
+<li style="border-left: 1px solid #d8d4cb">
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="width: 100%; min-height: 128px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font-family: inherit; text-align: right; padding: 14px 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: {{m.mc}}">{{m.month}}</span>
+<span style="font-family: 'Secular One', sans-serif; font-size: 22px; line-height: 1.15">{{m.label}}</span>
+<span style="margin-top: auto; font-size: 14px; color: {{m.sc}}">{{m.count}} שירים</span>
+</button>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; padding-top: 28px">
+<sc-for list="{{facts}}" as="c" hint-placeholder-count="4">
+<div style="border-top: 2px solid #111111; padding-top: 12px">
+<dt style="font-size: 15px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.15; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section id="songs" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">{{heading}}</h2>
+<div style="font-size: 16px; color: #b5b2aa">{{shown}} שירים · בחרו שיר מהרשימה</div>
+</div>
+
+<div role="group" aria-label="סינון לפי סוג" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
+<sc-for list="{{chips}}" as="f">
+<button onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="min-height: 44px; padding: 8px 18px; border: 2px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{f.label}} <span style="font-weight: 400; color: {{f.cc}}">{{f.count}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; align-items: flex-start">
+
+<ol aria-label="רשימת השירים" style="flex: 1 1 380px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8; max-height: 760px; overflow-y: auto">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="10">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 68px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 20px; width: 30px; flex: none; color: {{p.num}}">{{p.n}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 13px; font-weight: 700; color: {{p.tag}}">{{p.occ}}</span>
+<span style="display: block; font-size: 19px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="display: block; font-size: 14px; color: {{p.sub}}; margin-top: 2px">{{p.with}}</span>
+</span>
+<span style="font-size: 14px; flex: none; color: {{p.sub}}">{{p.year}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 2 1 560px; min-width: 0; position: sticky; top: 24px">
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 96px; height: 96px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; top: 14px; right: 16px; background: #d2502d; color: #ffffff; font-size: 14px; font-weight: 700; padding: 4px 10px">{{cur.occ}}</div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[הסרטון מיוטיוב ייטען כאן]</div>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px">
+<div style="min-width: 0; flex: 1 1 320px">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">שיר {{cur.n}} מתוך {{shown}} · {{cur.group}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 48px; line-height: 1.05; margin-top: 4px">{{cur.title}}</div>
+<div style="font-size: 19px; font-weight: 700; margin-top: 10px">{{cur.with}}</div>
+<div style="font-size: 16px; line-height: 1.5; color: #cfcbc2; margin-top: 6px">{{cur.orig}}</div>
+<div style="font-size: 16px; line-height: 1.6; color: #b5b2aa; margin-top: 8px; max-width: 620px">{{cur.note}}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="השיר הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="השיר הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+</div>
+</div>
+<a href="https://www.youtube.com/playlist?list=PLNXPXaCZOuCDr7pGRcaGaWiJh8xehwvSG" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לפלייליסט המלא ביוטיוב ←</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על הפרויקט</h2>
+<div style="flex: 2 1 560px">
+<p style="margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">לכל חג – וגם ליום השואה, ליום הזיכרון ולימים שבין לבין – קובי מזמין זמרת, זמר או נגן, כותב עיבוד חדש לשיר שמתאים לרגע, ומקליט ומצלם אותו בלייב, בסלון או באולפני גיטר. כך נאספו לאורך יותר מעשור שירי חג אהובים, פיוטים מהתפילה, שירי זיכרון, ושירים שקיבלו משמעות חדשה בימי מלחמת חרבות ברזל.</p>
+<p style="margin: 16px 0 0; font-size: 15px; color: #8a8780">[טקסט זמני – לאשר או להחליף בטקסט של קובי]</p>
+</div>
+</section>
+
+<section aria-labelledby="guests-h" style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 80px">
+<h2 id="guests-h" style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 40px; font-weight: 400; border-top: 4px solid #111111; padding-top: 14px">אורחות ואורחים בפרויקט</h2>
+<p style="margin: 18px 0 0; font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.6; color: #111111">{{guests}}</p>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">החג הבא כבר בדרך</h2>
+<p style="margin: 10px 0 0; font-size: 18px">זמרות, זמרים ונגנים שרוצים להתארח בשיר הבא מוזמנים לכתוב לי.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">ליצירת קשר</a>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 40px auto 0; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: שיר לכל חג</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+const L = 'PLNXPXaCZOuCDr7pGRcaGaWiJh8xehwvSG';
+const yt = (id) => 'https://www.youtube.com/watch?v=' + id + '&list=' + L;
+const groups = [
+  { k: 'tishrei', label: 'ראש השנה ויום כיפור', month: 'תשרי', cal: true },
+  { k: 'sukkot', label: 'סוכות ושמחת תורה', month: 'תשרי', cal: true },
+  { k: 'hanukkah', label: 'חנוכה', month: 'כסלו', cal: true },
+  { k: 'pesach', label: 'פסח', month: 'ניסן', cal: true },
+  { k: 'shoah', label: 'יום השואה', month: 'ניסן', cal: true },
+  { k: 'zikaron', label: 'יום הזיכרון', month: 'אייר', cal: true },
+  { k: 'tuBeAv', label: 'ט״ו באב – חג האהבה', month: 'אב', cal: true },
+  { k: 'war', label: 'חרבות ברזל', month: '2023', cal: false },
+  { k: 'world', label: 'שירים לכל עת', month: '', cal: false }
+];
+const all = [
+  { g: 'tishrei', title: 'מחרוזת שירי ראש השנה', occ: 'ראש השנה · 2014', year: '2014', with: 'עוזי רוזנבלט – אקורדיון', orig: 'נעמי שמר · לוין קיפניס · נחום נרדי', note: 'מחרוזת בלקנית בניחוח ג׳אז ממיטב שירי החג. עיבוד והפקה מוזיקלית: קובי פז. הוקלט באולפני גיטר.', id: 'LyKTErscRgI' },
+  { g: 'tishrei', title: 'אדון הסליחות', occ: 'ברכת שנה טובה · 2011', year: '2011', with: 'קובי פז – עיבוד ונגינה', orig: 'ניגון מן הסליחות', note: 'ברכת השנה החדשה של אולפני גיטר ללקוחות ולחברים, עם נעימת הניגון ברקע.', id: 'EmwnlHMdct4' },
+  { g: 'tishrei', title: 'אבינו מלכנו', occ: 'יום כיפור · 2017', year: '2017', with: 'קובי פז וחברים, מוזיקאים מראש העין', orig: 'מן התפילה', note: 'עיבוד חדש של קובי פז לתפילה המוכרת, לכבוד יום הכיפורים תשע״ח.', id: '7nuJuhe65c4' },
+  { g: 'tishrei', title: 'שיר לחודש תשרי', occ: 'תחילת השנה · 2018', year: '2018', with: 'עם נוף צחייק', orig: 'מילים ולחן: דתיה בן דור · בביצוע נירה רבינוביץ׳', note: 'ביצוע חדש לקראת השנה החדשה.', id: '3cVz1viR9K4' },
+  { g: 'tishrei', title: 'כחומר ביד היוצר', occ: 'יום כיפור · 2020', year: '2020', with: 'קובי פז ואיתי עמרן', orig: 'פיוט מן התפילה · לחן: שלום חריטונוב', note: 'ערב יום כיפור בימי הקורונה, ההפגנות והפילוג בין חילונים לדתיים. דואט חדש לפיוט שמרגש את קובי מדי שנה בבית הכנסת.', id: 'rhGbmN74ewU' },
+  { g: 'sukkot', title: 'שלומית בונה סוכה', occ: 'סוכות · 2013', year: '2013', with: 'עם גילה חסיד – שירה ופסנתר', orig: 'נעמי שמר · טקסט חדש: עידן יעקב וקובי פז', note: 'עיבוד עדכני בצל מחאת הדיור. עיבוד והפקה מוזיקלית: קובי פז.', id: 'ZnVMdU5e_ko' },
+  { g: 'sukkot', title: 'שיר תשרי', occ: 'שמחת תורה · 2013', year: '2013', with: 'עם מורן לארי', orig: 'רחל שפירא ודני עמיהוד · בביצוע חווה אלברשטיין', note: 'הפקה מיוחדת לשמחת תורה, בעיבוד חדש.', id: 'oflDpd7vR8A' },
+  { g: 'sukkot', title: 'שיר תשרי – דואט', occ: 'סוכות ושמחת תורה · 2018', year: '2018', with: 'קובי פז ואיזבל בן גיא', orig: 'רחל שפירא ודני עמיהוד · בביצוע חווה אלברשטיין', note: 'הקליפ מראה את ההקלטה ואת כתיבת העיבוד בתווים במחשב – בקיובייס, פרו טולס ודוריקו. קובי ניגן בפסנתר וכתב את העיבוד.', id: 'dUrUP3H6pUk' },
+  { g: 'hanukkah', title: 'נרותיי הזעירים', occ: 'חנוכה · 2016', year: '2016', with: 'עם מור בוני · רקדנים: יסמין ניזרי ויונתן אנגל', orig: 'שיר ביידיש שנכתב לפני יותר ממאה שנה', note: 'עיבוד, הפקה, מיקס ומאסטרינג: קובי פז. איפור: שירי ינאי וחופית שרון. טכנאי הקלטה: ולרי שפולנסקי. הוקלט ונערך באולפני גיטר.', id: '0tbTwQnSas8' },
+  { g: 'tuBeAv', title: 'כתם הפרי', occ: 'ט״ו באב – חג האהבה · 2017', year: '2017', with: 'עם טל גבע עמיר', orig: 'בביצוע להקת אתניקס', note: 'עיבוד חדש ומרענן. עיבוד, הפקה, הקלטה, מיקס, צילום ועיצוב: קובי פז.', id: 'NeW_kHm5i-c' },
+  { g: 'pesach', title: 'ארבעת האחים', occ: 'פסח · 2014', year: '2014', with: 'קובי פז ורונן לבשטיין', orig: 'נעמי שמר · בשילוב Ghost Riders in the Sky', note: 'עיבוד שמשלב שיר קאנטרי אמריקאי (שהופיע גם ב„האחים בלוז״) וקטע מ„הטוב, הרע והמכוער״. קליפ אולפן מאחורי הקלעים.', id: 'u8eljq6fD1Q' },
+  { g: 'pesach', title: 'והיא שעמדה', occ: 'פסח · ברכת אולפני גיטר · 2012', year: '2012', with: 'קובי פז – שירה ומגוון כלים', orig: 'מן ההגדה', note: 'הצצה אל מאחורי הקלעים: כך מפיקים שיר.', id: 'zMidzhgBejc' },
+  { g: 'pesach', title: 'והיא שעמדה – ביצוע סולו', occ: 'פסח · 2026', year: '2026', with: 'קובי פז', orig: 'מן ההגדה', note: 'ביצוע סולו – קובי פז מנגן בכל הכלים.', id: 'ZDD0CzY7tSk', url: 'https://www.youtube.com/shorts/ZDD0CzY7tSk' },
+  { g: 'pesach', title: 'Go Down Moses', occ: 'פסח · 2022', year: '2022', with: 'קובי פז – שירה וכל הכלים', orig: 'ספיריטואל אמריקאי', note: 'ביצוע, עיבוד, מיקס ומאסטרינג: קובי פז.', id: 'znTMnsVpRdk' },
+  { g: 'pesach', title: 'את תלכי בשדה', occ: 'פסח · 2026', year: '2026', with: 'מור בוני, קובי פז ואודי ורזגר', orig: 'מילים: לאה גולדברג · לחן: חיים ברקני', note: 'ביצוע חי באולפני גיטר, בשלהי מלחמת „עם כלביא״. הפקה, הקלטה ומיקס: קובי פז.', id: '06MHVozLi3c' },
+  { g: 'shoah', title: 'פרח', occ: 'יום השואה · 2014', year: '2014', with: 'טלי, רוני וקובי פז', orig: 'מילים: צרויה להב · לחן: יהודה פוליקר', note: 'שלושת האחים, דור שלישי לניצולי שואה.', id: '3KpkUQP2Vl0' },
+  { g: 'shoah', title: 'תחת זיו כוכבי שמיים', occ: 'יום השואה · 2012', year: '2012', with: 'רוני ימנר וקובי פז', orig: 'מילים: אברהם סוצקובר · לחן: אברהם ברודנא · תרגום: יצחק כפכפי', note: 'נכתב בגטו בימי מלחמת העולם השנייה.', id: '_vNNEEZqwKU' },
+  { g: 'zikaron', title: 'החול יזכור', occ: 'יום הזיכרון · 2012', year: '2012', with: 'רוני ימנר וקובי פז', orig: 'מילים: נתן יונתן · לחן: נחום היימן', note: 'בקליפ תמונות של הנופלים במלחמות ישראל ובפעולות האיבה. הפקה מוזיקלית: קובי פז.', id: 'mmzww8_Hytc' },
+  { g: 'zikaron', title: 'שיר ארץ', occ: 'יום הזיכרון · 2013', year: '2013', with: 'רוני ימנר · פסנתר: רונן לבשטיין · חליל: מיכל לבשטיין', orig: 'מילים: נתן יונתן · לחן: סשה ארגוב', note: 'עיבוד חדש ליום הזיכרון. עיבוד והפקה מוזיקלית, גיטרות, קלידים, בס ותופים: קובי פז. צילום: גליה פז. ייעוץ אומנותי: שמרית פרייסלר. הפקה: אולפני גיטר.', id: 'NKNcP0OkCfg', ch: true },
+  { g: 'zikaron', title: 'עמק דותן', occ: 'יום הזיכרון · 2014', year: '2014', with: 'גילה חסיד ואורי הרפז', orig: 'בביצוע להקת פיקוד צפון', note: 'נכתב אחרי מלחמת ששת הימים, ויצא לרדיו בערב יום הזיכרון תשע״ד.', id: 'M5Sx9DMatOE' },
+  { g: 'zikaron', title: 'היה הוא אפור', occ: 'יום הזיכרון · 2015', year: '2015', with: 'מאור גרינר', orig: 'מילים: עודד אבישר · לחן: משה וילנסקי · בביצוע נחמה הנדל', note: 'עיבוד והפקה מוזיקלית: קובי פז. בימוי: טל לאופר.', id: 'ztLCtJ-F5kQ' },
+  { g: 'zikaron', title: 'מי ידע שכך יהיה', occ: '50 שנה למלחמת יום הכיפורים', year: '2023', with: 'עדי יונתן, מור פרץ וקובי פז', orig: 'מילים ולחן: עוזי חיטמן', note: 'בגרסתו הראשונה, מיולי 1973, השיר לא אושר לשידור, וחיטמן שינה את המילים לגרסה המוכרת. עיבוד והפקה מוזיקלית: קובי פז.', id: 'UAY18n4qesA' },
+  { g: 'war', title: 'תפילה לשלום חיילי צה״ל', occ: 'חרבות ברזל', year: '2023', with: 'עדי צ׳זרה', orig: 'נוסח: הרב שלמה גורן · לחן „ארץ צבי״ של דובי זלצר', note: 'מוקדש לחיילים שחירפו נפשם במלחמה.', id: 'TRP-qywUVkk' },
+  { g: 'war', title: 'שבורי לב', occ: 'חרבות ברזל', year: '2023', with: 'עדי יונתן וקובי פז', orig: 'מילים: חנן בן ארי · לחן: חנן בן ארי ואוריאל ויינברגר', note: 'לזכר הנרצחים במלחמת חרבות ברזל.', id: '6PDZMqjLGxQ' },
+  { g: 'war', title: 'אנחנו לא צריכים', occ: 'היום ה־38 למלחמה', year: '2023', with: 'אופיר דליגדיש וקובי פז', orig: 'מילים: אבי קורן · בביצוע שלמה ארצי', note: 'למען החטופים ומשפחותיהם. אבי קורן ז״ל היה חבר קרוב של קובי, והם בילו יחד שעות ארוכות באולפן.', id: 'iJ2ZwLeX_bE' },
+  { g: 'war', title: 'ביקור מולדת', occ: 'היום ה־48 למלחמה', year: '2023', with: 'קובי פז', orig: 'יהונתן גפן ודיוויד ברוזה · בביצוע דיוויד ברוזה', note: 'לילדים החטופים בעזה.', id: 'S0J0vs-bhwE' },
+  { g: 'world', title: 'Moscow Nights', occ: 'שירים לכל עת · 2018', year: '2018', with: 'איזבל בן גיא וקובי פז (באנגלית)', orig: 'Vasily Solovyov-Sedoi · Mikhail Matusovsky', note: 'אחד השירים הרוסיים המוכרים בכל הזמנים; נולד ב־1955 בשם „לילות לנינגרד״.', id: 'lDYvLKxBwKQ' },
+  { g: 'world', title: 'Yesterday', occ: 'ימי הקורונה', year: '2021', with: 'קובי פז ואיזבל בן גיא', orig: 'Lennon–McCartney · The Beatles', note: 'הקליפ מראה את תהליך העבודה על השיר.', id: '-J4iZhBnvpw' },
+];
+const st = this.state || {};
+const cat = st.cat || 'all';
+const list = cat === 'all' ? all : all.filter((v) => v.g === cat);
+const n = list.length;
+const sel = (typeof st.sel === 'number' && st.sel < n) ? st.sel : 0;
+const go = (i) => () => this.setState({ cat: cat, sel: (i + n) % n });
+const pickCat = (k) => () => this.setState({ cat: (cat === k && k !== 'all') ? 'all' : k, sel: 0 });
+const cnt = (k) => all.filter((v) => v.g === k).length;
+const gl = (k) => (groups.find((x) => x.k === k) || {}).label || '';
+const c = list[sel];
+return {
+  count: all.length,
+  shown: n,
+  heading: cat === 'all' ? 'כל השירים' : gl(cat),
+  cal: groups.filter((x) => x.cal).map((x) => ({
+    month: x.month, label: x.label, count: cnt(x.k), pick: pickCat(x.k), on: cat === x.k ? 'true' : 'false',
+    bg: cat === x.k ? '#111111' : 'transparent', fg: cat === x.k ? '#f2efe8' : '#111111',
+    mc: cat === x.k ? '#f08a68' : '#b8401f', sc: cat === x.k ? '#b5b2aa' : '#4a4a4a'
+  })),
+  chips: [{ k: 'all', label: 'הכול' }].concat(groups).map((x) => ({
+    label: x.label, count: x.k === 'all' ? all.length : cnt(x.k), pick: pickCat(x.k), on: cat === x.k ? 'true' : 'false',
+    bg: cat === x.k ? '#f2efe8' : 'transparent', fg: cat === x.k ? '#111111' : '#f2efe8',
+    bd: cat === x.k ? '#f2efe8' : '#6a6760', cc: cat === x.k ? '#b8401f' : '#b5b2aa'
+  })),
+  facts: [
+    { role: 'יוזם, מעבד ומפיק', name: 'קובי פז', color: '#b8401f' },
+    { role: 'שירים בפרויקט', name: all.length + ' שירים', color: '#111111' },
+    { role: 'שנים', name: '2012 – 2026', color: '#111111' },
+    { role: 'הקלטה וצילום', name: 'בסלון ובאולפני גיטר', color: '#111111' }
+  ],
+  items: list.map((v, i) => ({
+    n: i + 1, title: v.title, with: v.with, year: v.year, occ: cat === 'all' ? gl(v.g) : v.occ, pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    num: i === sel ? '#b8401f' : '#d2502d', sub: i === sel ? '#4a4a4a' : '#b5b2aa', tag: i === sel ? '#b8401f' : '#f08a68'
+  })),
+  cur: Object.assign({ n: sel + 1, url: yt(c.id), group: gl(c.g) }, c),
+  prev: go(sel - 1),
+  next: go(sel + 1),
+  guests: 'עוזי רוזנבלט · מורן לארי · גילה חסיד · אורי הרפז · טלי ורוני פז · רוני ימנר · מאור גרינר · מור בוני · טל גבע עמיר · אופיר דליגדיש · נוף צחייק · איזבל בן גיא · איתי עמרן · עדי יונתן · מור פרץ · עדי צ׳זרה · אודי ורזגר · מיכל ורונן לבשטיין'
+};
+}
+}
+</script>
+</body>
+</html>
