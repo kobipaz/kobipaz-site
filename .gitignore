@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # Internal server notes - not for the public repo
 CLAUDE.md
+
+# Search index built for the dev preview (npm run search:dev)
+public/pagefind/

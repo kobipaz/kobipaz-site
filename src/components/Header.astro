@@ -1,6 +1,7 @@
 ---
 import { url } from '../data/routes';
 import Logo from './Logo.astro';
+import Search from './Search.astro';
 
 interface Props { active?: string }
 const { active } = Astro.props;
@@ -26,6 +27,7 @@ const items = [
     ))}
   </nav>
   <div class="header-actions">
+    <Search />
     <a href={url('en')} class="lang" lang="en">EN</a>
     <a href={url('contact')} class="btn btn-dark contact-btn">צור קשר</a>
   </div>

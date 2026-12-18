@@ -1,0 +1,132 @@
+---
+// חיפוש באתר (Pagefind): כפתור זכוכית מגדלת שפותח חלון חיפוש.
+// האינדקס נבנה אחרי הבנייה (npm run build). בתצוגה המקדימה: npm run search:dev
+interface Props { tone?: 'light' | 'dark' }  // light = כפתור כהה על רקע בהיר (ברירת מחדל)
+const { tone = 'light' } = Astro.props;
+---
+<button type="button" class:list={['search-btn', `search-btn-${tone}`]} data-search-open aria-label="חיפוש באתר" aria-haspopup="dialog">
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.8-4.8"></path></svg>
+</button>
+
+<style>
+  .search-btn {
+    width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 2px solid currentColor; cursor: pointer; padding: 0; flex: none;
+  }
+  .search-btn-light { color: var(--ink); }
+  .search-btn-light:hover { background: var(--ink); color: var(--bg); }
+  .search-btn-dark { color: #fff; }
+  .search-btn-dark:hover { background: #fff; color: var(--ink); }
+</style>
+
+<style is:global>
+  dialog.site-search {
+    width: min(760px, calc(100vw - 24px)); max-height: min(86vh, 900px); margin: 6vh auto auto;
+    padding: 0; border: 4px solid var(--ink); background: var(--bg); color: var(--ink);
+    font-family: var(--font-body);
+  }
+  dialog.site-search::backdrop { background: rgba(17,17,17,.6); }
+  .site-search-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px 0; }
+  .site-search-head h2 { margin: 0; font-family: var(--font-head); font-weight: 400; font-size: 32px; }
+  .site-search-close {
+    width: 44px; height: 44px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    font-size: 22px; line-height: 1; cursor: pointer;
+  }
+  .site-search-close:hover { background: var(--ink); color: var(--bg); }
+  .site-search-body { padding: 16px 24px 24px; }
+  .site-search-msg { font-size: 16px; color: var(--muted); }
+
+  /* התאמת Pagefind UI לעיצוב האתר */
+  .site-search .pagefind-ui {
+    --pagefind-ui-scale: .9;
+    --pagefind-ui-primary: #b8401f;
+    --pagefind-ui-text: #111111;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #111111;
+    --pagefind-ui-tag: #ece7dc;
+    --pagefind-ui-border-width: 2px;
+    --pagefind-ui-border-radius: 0;
+    --pagefind-ui-font: 'Heebo', sans-serif;
+  }
+  .site-search .pagefind-ui__result-link { color: var(--ink); font-family: var(--font-head); font-weight: 400; font-size: 22px; }
+  .site-search .pagefind-ui__result-link:hover { color: var(--link); }
+  .site-search .pagefind-ui__result-excerpt mark { background: #f6d3c6; color: inherit; }
+  .site-search .pagefind-ui__button { font-weight: 700; }
+  /* RTL: האייקון וכפתור הניקוי בצד הנכון */
+  .site-search .pagefind-ui__search-input { padding-inline: calc(54px * var(--pagefind-ui-scale)) calc(70px * var(--pagefind-ui-scale)); }
+  .site-search .pagefind-ui__form::before { left: auto; right: calc(23px * var(--pagefind-ui-scale)); }
+  .site-search .pagefind-ui__search-clear { right: auto; left: calc(2px * var(--pagefind-ui-scale)); }
+</style>
+
+<script>
+  let dialog: HTMLDialogElement | null = null;
+  let loaded = false;
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'site-search';
+    dialog.setAttribute('dir', 'rtl');
+    dialog.setAttribute('lang', 'he');
+    dialog.setAttribute('aria-labelledby', 'site-search-title');
+    dialog.innerHTML = `
+      <div class="site-search-head">
+        <h2 id="site-search-title">חיפוש באתר</h2>
+        <button type="button" class="site-search-close" aria-label="סגירת החיפוש">✕</button>
+      </div>
+      <div class="site-search-body"><div id="site-search-ui"></div></div>`;
+    dialog.querySelector('.site-search-close')!.addEventListener('click', () => dialog!.close());
+    // לחיצה על הרקע שמחוץ לחלון סוגרת אותו
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog!.close(); });
+    document.body.append(dialog);
+  }
+
+  async function load() {
+    if (loaded) return;
+    loaded = true;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/pagefind/pagefind-ui.css';
+    document.head.append(css);
+    try {
+      await new Promise<void>((ok, fail) => {
+        const s = document.createElement('script');
+        s.src = '/pagefind/pagefind-ui.js';
+        s.onload = () => ok();
+        s.onerror = () => fail();
+        document.head.append(s);
+      });
+      // @ts-ignore – נטען בזמן ריצה
+      new window.PagefindUI({
+        element: '#site-search-ui',
+        showSubResults: true,
+        showImages: false,
+        resetStyles: false,
+        autofocus: true,
+        translations: { placeholder: 'מה מחפשים?', zero_results: 'לא נמצאו תוצאות עבור [SEARCH_TERM]' },
+      });
+    } catch {
+      loaded = false;
+      dialog!.querySelector('#site-search-ui')!.innerHTML =
+        '<p class="site-search-msg">החיפוש עוד לא זמין בתצוגה הזו.</p>';
+    }
+  }
+
+  async function open() {
+    if (!dialog) build();
+    dialog!.showModal();
+    await load();
+    dialog!.querySelector<HTMLInputElement>('.pagefind-ui__search-input')?.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest?.('[data-search-open]')) open();
+  });
+  // קיצור מקלדת: "/" פותח חיפוש
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) {
+      e.preventDefault();
+      open();
+    }
+  });
+</script>

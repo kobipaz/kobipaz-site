@@ -7,11 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "search:dev": "astro build && pagefind --site dist --output-path public/pagefind"
   },
   "dependencies": {
     "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }
