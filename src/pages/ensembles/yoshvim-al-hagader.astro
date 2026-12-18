@@ -1,0 +1,297 @@
+---
+// יושבים על הגדר – לפי design/YoshvimAlHagader.dc.html
+// בגרסה הזו: הטפסים (רשימת תפוצה, בירור פרטים) מוסתרים, ובמקומם טלפון, וואטסאפ ומייל.
+// לוח ההופעות: אין עדיין הופעות אמיתיות, לכן מוצג המצב "אין הופעות פתוחות לקהל".
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const contact = {
+  phone: '+972523629508',
+  phoneLabel: '052-3629508',
+  whatsapp: 'https://wa.me/972523629508',
+  email: 'yoshvimalhagader@gmail.com',
+};
+
+const shots = [
+  { where: 'נוקטורנו לייב, ירושלים' },
+  { where: 'שוהם' },
+  { where: 'בית תרבות שרת, פתח תקווה' },
+];
+
+const songs = [
+  { t: 'קפה טורקי', s: 'blue' },
+  { t: 'קח לך אשה', s: 'line' },
+  { t: 'יש בי אהבה', s: 'accent' },
+  { t: 'אוהב להיות בבית', s: 'line' },
+  { t: 'שיר השיירה', s: 'dark' },
+  { t: 'אמא אדמה', s: 'line' },
+  { t: 'עוף גוזל', s: 'blue' },
+];
+
+const cast = [
+  { name: 'ליאור גל', role: 'שירה וגיטרה' },
+  { name: 'קובי פז', role: 'שירה וקלידים' },
+  { name: 'אור בנימין', role: 'תופים וכלי הקשה' },
+];
+---
+<Layout title="יושבים על הגדר – מופע מחווה לאריק איינשטיין" bare active="more"
+  description="יושבים על הגדר – מופע מחווה לשיריו של אריק איינשטיין: ביצועים חיים, מילים על המסך לשירה משותפת, והסיפורים שמאחורי השירים.">
+
+  <div class="show-bar">
+    <nav aria-label="תפריט המופע" class="wrap show-nav">
+      <span class="head show-name">יושבים על הגדר</span>
+      <a href="#promo">קליפ</a>
+      <a href="#show">המופע</a>
+      <a href="#songs">השירים</a>
+      <a href="#gigs">לוח הופעות</a>
+      <a href="#updates">עדכונים</a>
+      <a href="#booking" class="show-cta">להזמנת המופע</a>
+    </nav>
+  </div>
+
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'ensembles')}>הרכבים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">יושבים על הגדר</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">מופע מחווה · אריק איינשטיין</div>
+        <h1 class="head"><span class="blue">יושבים על</span> <span class="accent">הגדר</span></h1>
+        <div class="head hero-sub">לשיריו היפים של גדול זמרי ישראל – אריק איינשטיין</div>
+      </div>
+      <div class="hero-side">
+        <p>ביצועים חיים, מילים על המסך לשירה משותפת, והסיפורים שמאחורי השירים שכולנו גדלנו עליהם.</p>
+        <div class="btns">
+          <a href="#booking" class="btn btn-dark">להזמנת המופע</a>
+          <a href="#promo" class="btn btn-outline">▶ לצפייה בקליפ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="promo" class="wrap">
+    <YouTube id="UIzPDQLG1WU" title="קליפ הפרומו של יושבים על הגדר" playSize={112} class="promo">
+      <div class="promo-caption head" aria-hidden="true">קליפ הפרומו של המופע</div>
+    </YouTube>
+  </section>
+
+  <section aria-label="תמונות מהופעות" class="ribbon">
+    <div class="ribbon-track">
+      {[...shots, ...shots].map((p, i) => (
+        <figure aria-hidden={i >= shots.length ? 'true' : undefined}>
+          <!-- תמונה מהופעה (ראו IMAGES-TODO.md) -->
+          <div class="ph ribbon-img"></div>
+          <figcaption>{p.where}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section id="show" class="wrap about">
+    <div class="about-text">
+      <h2 class="head">על המופע</h2>
+      <p>אריק איינשטיין – גדול זמרי ישראל, זמר־יוצר, שחקן, קומיקאי ותסריטאי – הותיר אחריו אוצר של שירים שהפכו לפסקול חיינו.</p>
+      <p>״יושבים על הגדר״ הוא מופע מוזיקלי מרגש המוקדש ליצירתו, ומשלב ביצועים חיים, הקרנת מילות השירים לשיתוף הקהל וסיפורים מרתקים על הרקע לכתיבתם.</p>
+      <div class="approval">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        המופע מתקיים באישור משפחת איינשטיין
+      </div>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-ic" style="background: var(--accent)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>
+        <div><div class="head feat-t">מצגת מילים</div><div class="feat-s">המילים על המסך – והקהל שר איתנו</div></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic" style="background: var(--blue)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg></div>
+        <div><div class="head feat-t">הסיפורים</div><div class="feat-s">הרקע לכתיבה, והרגעים שמאחורי השירים</div></div>
+      </div>
+      <div class="feat">
+        <div class="feat-ic" style="background: var(--ink)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg></div>
+        <div><div class="head feat-t">השירים</div><div class="feat-s">שכולנו גדלנו עליהם</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="songs" class="wrap songs">
+    <h2 class="head">בין שירי המופע</h2>
+    <div class="song-list">
+      {songs.map((s) => <span class={`head song song-${s.s}`}>{s.t}</span>)}
+      <span class="more">ועוד רבים משיריו האהובים</span>
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap cast">
+      <h2 class="head">על הבמה</h2>
+      <div class="cast-grid">
+        {cast.map((c) => (
+          <div><div class="head cast-name">{c.name}</div><div class="cast-role">{c.role}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="gigs" class="wrap gigs">
+    <h2 class="head">לוח הופעות</h2>
+    <div class="no-gigs">
+      <div class="no-gigs-text">
+        <div class="head">כרגע אין הופעות פתוחות לקהל</div>
+        <p>כתבו לנו, ונעדכן אתכם כשתתפרסם הופעה חדשה.</p>
+      </div>
+      <a href="#updates" class="btn btn-accent">לקבלת עדכונים</a>
+    </div>
+  </section>
+
+  <section id="updates" class="updates">
+    <div class="wrap updates-inner">
+      <div class="updates-text">
+        <h2 class="head">רוצים לדעת מתי ההופעה הבאה?</h2>
+        <p>שלחו לנו הודעה בוואטסאפ או במייל, ונעדכן אתכם על הופעות חדשות.</p>
+      </div>
+      <div class="btns">
+        <a href={contact.whatsapp} target="_blank" rel="noopener" class="btn btn-dark">וואטסאפ</a>
+        <a href={`mailto:${contact.email}`} class="btn btn-outline-light">מייל</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="wrap booking-inner">
+      <div class="booking-text">
+        <h2 class="head">להזמנת המופע ולפרטים</h2>
+        <p>לערבי תרבות, מתנ״סים, אירועי קהילה, אירועי חברה ואירועים פרטיים. דברו איתנו ישירות:</p>
+      </div>
+      <div class="booking-box">
+        <div class="head box-title">בירור פרטים והזמנה</div>
+        <a href={`tel:${contact.phone}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+          <span><span class="c-label">טלפון להזמנות</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
+        </a>
+        <a href={contact.whatsapp} target="_blank" rel="noopener" class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>
+          <span><span class="c-label">וואטסאפ</span><span class="c-mid">שלחו הודעה</span></span>
+        </a>
+        <a href={`mailto:${contact.email}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
+          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" links={[{ label: 'גם: הפרברים', href: url('haparvarim') }]} note="המופע מתקיים באישור משפחת איינשטיין" />
+</Layout>
+
+<style>
+  :global(:root) { --blue: #1d4f91; }
+  .blue { color: var(--blue); }
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .show-bar { background: var(--blue); color: #fff; }
+  .show-nav { padding-block: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; font-size: 15px; font-weight: 700; }
+  .show-nav a { color: #fff; }
+  .show-nav a:hover { text-decoration: underline; }
+  .show-name { font-size: 20px; margin-inline-end: auto; }
+  .show-nav .show-cta { background: var(--bg); color: var(--blue); padding: 8px 16px; }
+  .show-nav .show-cta:hover { background: #fff; text-decoration: none; }
+
+  .hero { padding-block: 28px 40px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 600px; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(64px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
+  .hero-sub { margin-top: 18px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; }
+  .hero-side { flex: 1 1 360px; padding-bottom: 8px; }
+  .hero-side p { margin: 0; font-size: 20px; line-height: 1.6; }
+  .hero-side .btns { margin-top: 24px; }
+
+  :global(.promo)::before { content: ''; position: absolute; inset: 0; background: rgba(17,17,17,.28); pointer-events: none; z-index: 1; }
+  :global(.promo .lyt-play) { z-index: 2; }
+  .promo-caption {
+    position: absolute; bottom: 0; right: 0; left: 0; z-index: 2; pointer-events: none;
+    background: var(--ink); color: #fff; padding: 14px 20px; font-size: clamp(18px, 2vw, 26px);
+  }
+  :global(.promo:has(iframe))::before { display: none; }
+  :global(.promo:has(iframe)) .promo-caption { display: none; }
+  :global(.promo iframe) { z-index: 3; }
+
+  .ribbon { margin-top: 64px; background: var(--ink); padding-block: 20px; overflow: hidden; }
+  .ribbon-track { display: flex; width: max-content; animation: yag-run 40s linear infinite; }
+  .ribbon-track:hover { animation-play-state: paused; }
+  @keyframes yag-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
+  .ribbon figure { margin: 0 0 0 16px; position: relative; flex: 0 0 auto; }
+  .ribbon-img { height: 300px; width: 534px; background: #2a2a2a; color: #77746d; }
+  @media (max-width: 640px) { .ribbon-img { height: 200px; width: 356px; } }
+  .ribbon figcaption { position: absolute; bottom: 12px; right: 12px; background: var(--bg); color: var(--ink); padding: 6px 12px; font-size: 15px; font-weight: 700; }
+
+  .about { padding-block: 80px 40px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .about-text { flex: 1 1 520px; }
+  .about h2, .songs h2, .cast h2 { margin: 0 0 20px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .about-text p { margin: 0 0 18px; font-size: 20px; line-height: 1.7; color: #2b2b2b; }
+  .approval {
+    margin-top: 10px; display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--blue);
+    color: var(--blue); padding: 10px 16px; font-weight: 700; font-size: 16px;
+  }
+  .features { flex: 1 1 400px; }
+  .feat { display: flex; gap: 20px; align-items: flex-start; padding: 22px 0; border-top: 2px solid var(--ink); }
+  .feat:first-child { border-top-width: 4px; }
+  .feat:last-child { border-bottom: 2px solid var(--ink); }
+  .feat-ic { flex: 0 0 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .feat-t { font-size: 28px; line-height: 1.1; }
+  .feat-s { font-size: 17px; color: var(--muted); margin-top: 4px; }
+
+  .songs { padding-block: 40px 80px; }
+  .songs h2 { margin-bottom: 24px; }
+  .song-list { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+  .song { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; padding: 8px 18px; }
+  .song-blue { background: var(--blue); color: #fff; }
+  .song-accent { background: var(--accent); color: #fff; }
+  .song-dark { background: var(--ink); color: var(--bg); }
+  .song-line { border: 3px solid var(--ink); padding: 5px 16px; }
+  .more { font-size: 20px; font-weight: 700; color: var(--muted); padding: 0 6px; }
+
+  .cast { padding-block: 72px; }
+  .cast h2 { margin-bottom: 32px; }
+  .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px; }
+  .cast-grid > div { border-top: 4px solid var(--accent); padding-top: 14px; }
+  .cast-name { font-size: 36px; }
+  .cast-role { font-size: 17px; color: #c9c6be; margin-top: 2px; }
+
+  .gigs { padding-block: 80px; }
+  .gigs h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .no-gigs { margin-top: 28px; border: 2px solid var(--ink); padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) { .no-gigs { padding: 28px 20px; } }
+  .no-gigs-text { flex: 1 1 420px; }
+  .no-gigs-text .head { font-size: 32px; line-height: 1.15; }
+  .no-gigs-text p { margin: 8px 0 0; font-size: 18px; line-height: 1.6; color: #2b2b2b; }
+
+  .updates { background: var(--accent); color: #fff; }
+  .updates-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: center; justify-content: space-between; }
+  .updates-text { flex: 1 1 420px; }
+  .updates h2 { margin: 0; font-size: clamp(38px, 4.5vw, 52px); line-height: 1; }
+  .updates p { margin: 12px 0 0; font-size: 19px; line-height: 1.6; }
+  .updates .btn { min-width: 140px; font-size: 17px; }
+  .updates .btn-dark { color: #fff; }
+  .updates .btn-outline-light { color: #fff; }
+
+  .booking { background: var(--blue); color: #fff; }
+  .booking-inner { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start; }
+  .booking-text { flex: 1 1 360px; }
+  .booking h2 { margin: 0; font-size: clamp(44px, 5.5vw, 64px); line-height: 1; }
+  .booking-text p { margin: 16px 0 0; font-size: 19px; line-height: 1.6; }
+  .booking-box { flex: 1.4 1 520px; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
+  @media (max-width: 640px) { .booking-box { padding: 28px 20px; flex-basis: 100%; } }
+  .box-title { font-size: 32px; line-height: 1.1; margin-bottom: 6px; }
+  .c-item { display: flex; align-items: center; gap: 14px; color: var(--ink); padding-top: 18px; border-top: 2px solid var(--ink); }
+  .c-item:hover { color: var(--blue); }
+  .c-ic { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .c-label { display: block; font-size: 14px; font-weight: 700; }
+  .c-big { font-size: 30px; line-height: 1.1; }
+  .c-mid { font-size: 20px; font-weight: 700; }
+  .c-email { word-break: break-all; }
+</style>

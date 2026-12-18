@@ -1,0 +1,264 @@
+---
+// להקת המחול "גוונים" – לפי design/Gvanim.dc.html
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+const credits = [
+  { role: 'ניהול אומנותי וכוריאוגרפיה', name: 'אילנה שגב' },
+  { role: 'כוריאוגרפיה ובימוי', name: 'עמית פרמינגר' },
+  { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'שירה', name: 'נירית מיליס' },
+];
+
+const program = [
+  { title: 'לחיי העם הזה', note: 'להקת המחול ״גוונים״', time: '1:20', id: '9GlJisw_O8I' },
+  { title: 'הימים האחרים', note: 'שירה: נירית מיליס', time: '1:35', id: 'TKeFILQ_Ho4' },
+  { title: 'בכרם תימן', note: 'שירה: נירית מיליס', time: '2:32', id: 'EX0150CZ6p4' },
+  { title: 'מחרוזת תרנגולים על גשר הירקון', note: 'מחרוזת', time: '4:02', id: '8nOvQnJ_kUo' },
+  { title: 'מחרוזת געגועים', note: 'מחרוזת · שירה: נירית מיליס', time: '3:07', id: 'CDUh7jv7-2c' },
+  { title: 'מחרוזת רועים', note: 'מחרוזת · שירה: נירית מיליס', time: '3:22', id: 'jVknklheB0U' },
+  { title: 'מחרוזת הקמת המדינה', note: 'מחרוזת', time: '1:43', id: '1hg67Y3JafE' },
+  { title: 'מחרוזת נווה מדבר', note: 'מחרוזת', time: '2:13', id: 'vTqcUHHMHgo' },
+  { title: 'פינאלה', note: 'סיום המופע', time: '1:33', id: 'XZYeCCShQwc' },
+  { title: 'מקום לדאגה', note: 'יהונתן גפן ומתי כספי · שירה: נירית מיליס · רקדנים: סתיו ועמית', time: '2:07', id: '7QvlZquSZqc' },
+];
+const first = program[0];
+---
+<Layout title="להקת המחול ״גוונים״ – מופע הבכורה 2026" active="stage"
+  description="להקת המחול ״גוונים״ מראשון לציון – מופע הבכורה 2026, בעיבודים ובניהול מוזיקלי של קובי פז.">
+
+  <section class="hero wrap">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('stage')}>הפקות במה</a><span aria-hidden="true">/</span><span aria-current="page">להקת המחול ״גוונים״ – מופע הבכורה</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-main">
+        <div class="eyebrow">ראשון לציון</div>
+        <h1 class="head"><span class="pre">להקת המחול</span>״גוונים״</h1>
+        <div class="head year">מופע הבכורה <span class="accent">2026</span></div>
+      </div>
+      <div class="hero-side">
+        <div class="role">
+          <div class="role-label">התפקיד שלי</div>
+          <div class="head role-name">עיבודים וניהול מוזיקלי</div>
+        </div>
+        <div class="btns">
+          <a href="#program" class="btn btn-dark">▶ לצפייה בקטעים מהמופע</a>
+          <a href="#show2027" class="btn btn-outline">בקרוב: מופע 2027</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cover">
+    <!-- תמונה: רקדני "גוונים" בתלבושות לבנות על הבמה, והלהקה מאחוריהם (ראו IMAGES-TODO.md) -->
+    <div class="ph cover-img" aria-hidden="true"></div>
+    <dl class="credits">
+      {credits.map((c) => (
+        <div>
+          <dt>{c.role}</dt>
+          <dd class:list={['head', { me: c.me }]}>{c.name}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section id="program" class="on-dark program">
+    <div class="wrap program-inner">
+      <div class="program-head">
+        <h2 class="head">מהמופע</h2>
+        <div class="hint">{program.length} קטעים · בחרו קטע מהרשימה</div>
+      </div>
+
+      <div class="program-row" data-program={JSON.stringify(program)}>
+        <ol aria-label="רשימת הקטעים" class="plist">
+          {program.map((p, i) => (
+            <li>
+              <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="head pn">{i + 1}</span>
+                <span class="pt"><span class="ptitle">{p.title}</span><span class="pnote">{p.note}</span></span>
+                <span class="ptime">{p.time}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div class="stage-player">
+          <YouTube id={first.id} title={first.title} />
+          <div class="now">
+            <div class="now-text" aria-live="polite">
+              <div class="now-n">קטע <span data-now-n>1</span> מתוך {program.length}</div>
+              <div class="head now-title" data-now-title>{first.title}</div>
+              <div class="now-note" data-now-note>{first.note}</div>
+            </div>
+            <div class="arrows">
+              <button type="button" data-step="-1" aria-label="הקטע הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+              <button type="button" data-step="1" aria-label="הקטע הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="show2027" class="wrap s2027-wrap">
+    <div class="s2027">
+      <div class="s2027-text">
+        <div class="eyebrow">בקרוב</div>
+        <h2 class="head">מופע הבכורה <span class="accent">2027</span></h2>
+        <p>המופע הבא של להקת המחול ״גוונים״ כבר בעבודה, ושוב בעיבודים ובניהול מוזיקלי של קובי פז. תמונות, סרטונים ופרטים יעלו לכאן בקרוב.</p>
+      </div>
+      <div class="s2027-grid" aria-hidden="true">
+        <div class="tile"></div><div class="tile"></div>
+        <div class="tile tile-video"></div><div class="tile tile-video"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-side">
+      <div class="eyebrow">הדרך שלי עם הלהקה</div>
+      <h2 class="head">מהגיטרה <span class="accent">לניהול המוזיקלי</span></h2>
+    </div>
+    <div class="story-body">
+      <p>את דרכי המוזיקלית עם להקת המחול ״גוונים״ התחלתי כגיטריסט.</p>
+      <p>ניגנתי במופע הבכורה בשנת 2012, ושנה לאחר מכן כבר כתבתי חלק מן העיבודים למופע הבא, שגם בו השתתפתי כגיטריסט. התלוויתי לסיבוב ההופעות של הלהקה בפסטיבל המחולות בברונסום, הולנד.</p>
+      <p>בשנת 2025 מוניתי למנהל המוזיקלי של הלהקה, ומאז אני מלווה את מופעי הבכורה כמעבד, מתזמר ונגן הקלידים של התזמורת המלווה.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <h2 class="head">מעלים מופע מחול או במה?</h2>
+        <p>עיבודים, מחרוזות ופסקול מותאמים לכוריאוגרפיה, וניהול מוזיקלי עד הבכורה.</p>
+      </div>
+      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+    </div>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('stage')}>→ לכל הפקות הבמה</a>
+  </section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero { padding-block: 24px 48px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
+  .hero-main { flex: 1 1 600px; }
+  .hero-main .eyebrow { font-size: 16px; }
+  .hero h1 { margin: 6px 0 0; font-size: clamp(96px, 16vw, 220px); line-height: .86; letter-spacing: -2px; }
+  .hero h1 .pre { display: block; font-size: clamp(40px, 5.5vw, 72px); line-height: 1.1; letter-spacing: 0; }
+  .year { margin-top: 16px; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; }
+  .hero-side { flex: 1 1 360px; padding-bottom: 8px; }
+  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
+  .hero-side .btns { margin-top: 24px; }
+
+  .cover { padding-bottom: 72px; }
+  .cover-img { width: 100%; aspect-ratio: 21 / 9; }
+  .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
+  .credits > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .credits dt { font-size: 15px; color: var(--muted); }
+  .credits dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
+  .credits dd.me { color: var(--link); }
+
+  .program-inner { padding-block: 80px; }
+  .program-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .program-head h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .hint { font-size: 16px; color: var(--on-dark-muted); }
+  .program-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
+  .plist { flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
+  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist button {
+    width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
+    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 56px;
+  }
+  .plist button:hover { background: #1f1f1f; }
+  .pn { font-size: 20px; width: 32px; flex: none; color: var(--accent); }
+  .pt { flex: 1; min-width: 0; }
+  .ptitle { display: block; font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
+  .ptime { font-size: 14px; flex: none; color: var(--on-dark-muted); }
+  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .plist button[aria-pressed='true'] .pn { color: var(--link); }
+  .plist button[aria-pressed='true'] .pnote,
+  .plist button[aria-pressed='true'] .ptime { color: var(--muted); }
+
+  .stage-player { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .stage-player { position: static; order: -1; flex-basis: 100%; } }
+  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
+  .now-text { min-width: 0; }
+  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
+  .now-note { font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button {
+    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .arrows button:hover { background: var(--bg); color: var(--ink); }
+
+  .s2027-wrap { padding-top: 80px; }
+  .s2027 { border: 4px solid var(--ink); padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
+  @media (max-width: 640px) { .s2027 { padding: 32px 20px; } }
+  .s2027-text { flex: 1 1 480px; }
+  .s2027 h2 { margin: 8px 0 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .s2027 p { margin: 16px 0 0; font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 620px; }
+  .s2027-grid { flex: 1 1 300px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { aspect-ratio: 4 / 3; background: #e4dfd4; position: relative; }
+  .tile-video::after {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #b9b3a6;
+  }
+
+  .story { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .story-side { flex: 1 1 320px; }
+  .story h2 { margin: 8px 0 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .story-body { flex: 2 1 560px; display: flex; flex-direction: column; gap: 18px; font-size: 20px; line-height: 1.7; color: var(--muted); }
+  .story-body p { margin: 0; }
+
+  .band { background: var(--accent); color: #fff; }
+  .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
+  .band p { margin: 10px 0 0; font-size: 18px; }
+  .band .btn { color: #fff; font-size: 17px; padding-inline: 30px; }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
+
+<script>
+  type Item = { title: string; note: string; id: string };
+  const row = document.querySelector<HTMLElement>('[data-program]')!;
+  const items: Item[] = JSON.parse(row.dataset.program!);
+  const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
+  const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const nEl = row.querySelector('[data-now-n]')!;
+  const tEl = row.querySelector('[data-now-title]')!;
+  const noteEl = row.querySelector('[data-now-note]')!;
+  let sel = 0;
+
+  function select(i: number, play: boolean) {
+    sel = (i + items.length) % items.length;
+    const it = items[sel];
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
+    nEl.textContent = String(sel + 1);
+    tEl.textContent = it.title;
+    noteEl.textContent = it.note;
+    player.setVideo(it.id, it.title, play);
+    // במסך צר הנגן מעל הרשימה – לגלול אליו
+    if (play && window.matchMedia('(max-width: 960px)').matches) {
+      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
+  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
+  );
+</script>

@@ -1,0 +1,31 @@
+---
+import { url } from '../data/routes';
+import { site } from '../data/site';
+
+interface Props { links?: { label: string; href: string }[]; note?: string }
+const social = [
+  { label: 'יוטיוב', href: site.social.youtube },
+  { label: 'אינסטגרם', href: site.social.instagram },
+  { label: 'פייסבוק', href: site.social.facebook },
+].filter((s) => s.href);
+const { links = social, note } = Astro.props;
+---
+<footer class="site-footer wrap">
+  <div class="links">
+    {links.map((l) => <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
+  </div>
+  <div class="legal">
+    {note && <span>{note} · </span>}
+    <a href={url('accessibility')}>הצהרת נגישות</a> · <a href={url('privacy')}>מדיניות פרטיות</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 2px solid var(--ink); padding-block: 28px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px;
+  }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .legal, .legal a { color: var(--muted-2); }
+  .legal a:hover { color: var(--link); }
+</style>

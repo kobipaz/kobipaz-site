@@ -1,0 +1,67 @@
+---
+import { url } from '../data/routes';
+import Logo from './Logo.astro';
+
+interface Props { active?: string }
+const { active } = Astro.props;
+
+const items = [
+  { id: 'stage', label: 'הפקות במה', href: url('stage') },
+  { id: 'studio', label: 'הפקות אולפן', href: url('sitemap', 'studio') },
+  { id: 'compositions', label: 'יצירה', href: url('compositions') },
+  { id: 'lessons', label: 'שיעורים וקורסים', href: url('sitemap', 'lessons') },
+  { id: 'gallery', label: 'גלריה', href: url('gallery') },
+  { id: 'about', label: 'אודות', href: url('about') },
+  { id: 'more', label: 'עוד ▾', href: url('sitemap') },
+];
+---
+<header class="site-header wrap">
+  <a href={url('home')} aria-label="קובי פז – עמוד הבית" class="logo-link"><Logo /></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+    <span aria-hidden="true">☰</span> תפריט
+  </button>
+  <nav id="main-nav" aria-label="תפריט ראשי" class="main-nav">
+    {items.map((it) => (
+      <a href={it.href} aria-current={active === it.id ? 'page' : undefined}>{it.label}</a>
+    ))}
+  </nav>
+  <div class="header-actions">
+    <a href={url('en')} class="lang" lang="en">EN</a>
+    <a href={url('contact')} class="btn btn-dark contact-btn">צור קשר</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-block: 22px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500;
+  }
+  .logo-link { display: block; }
+  .main-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .main-nav a { color: var(--ink); }
+  .main-nav a:hover { color: var(--link); }
+  .main-nav a[aria-current] { color: var(--link); font-weight: 700; }
+  .header-actions { display: flex; gap: 16px; align-items: center; }
+  .lang { color: var(--muted-2); }
+  .contact-btn { min-height: 0; padding: 10px 20px; font-size: 15px; }
+  .menu-toggle {
+    display: none; background: transparent; border: 2px solid var(--ink);
+    padding: 8px 14px; font-weight: 700; font-size: 15px; min-height: 44px; cursor: pointer;
+  }
+  @media (max-width: 900px) {
+    .menu-toggle { display: inline-flex; gap: 6px; align-items: center; margin-inline-start: auto; }
+    .main-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; gap: 0; border-top: 2px solid var(--ink); }
+    .main-nav.open { display: flex; }
+    .main-nav a { padding: 12px 0; border-bottom: 1px solid #d6d1c5; font-size: 18px; }
+    .header-actions { order: 2; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

@@ -1,0 +1,36 @@
+---
+// עמוד "בעבודה" אחיד לכל כתובת במפת האתר שעוד אין לה עמוד אמיתי.
+import Layout from '../layouts/Layout.astro';
+import { routes, url } from '../data/routes';
+
+export function getStaticPaths() {
+  return Object.values(routes)
+    .filter((r) => r.status !== 'built')
+    .map((r) => ({
+      params: { slug: r.path.replace(/^\/|\/$/g, '') },
+      props: { title: r.title },
+    }));
+}
+const { title } = Astro.props;
+---
+<Layout title={title}>
+  <section class="soon wrap">
+    <div class="eyebrow">בקרוב</div>
+    <h1 class="head">{title}</h1>
+    <p class="status">העמוד בעבודה · <span lang="en" dir="ltr">Coming soon</span></p>
+    <div class="actions">
+      <a href={url('home')} class="btn btn-dark">לעמוד הבית</a>
+      <a href={url('sitemap')} class="btn btn-outline">כל העמודים</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .soon { padding-block: 64px 120px; }
+  .soon h1 {
+    margin: 10px 0 0; font-size: clamp(56px, 10vw, 120px); line-height: .95;
+    border-bottom: 4px solid var(--ink); padding-bottom: 28px;
+  }
+  .status { margin: 28px 0 0; font-family: var(--font-head); font-size: clamp(26px, 3.5vw, 38px); color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+</style>

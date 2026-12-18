@@ -1,16 +1,197 @@
 ---
----
+// עמוד הבית – לפי design/Editorial.dc.html
+import Layout from '../layouts/Layout.astro';
+import { url } from '../data/routes';
+import { site, waLink } from '../data/site';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const artists = [
+  'שלמה גרוניך', 'אילנית', 'שולי נתן', 'רן אלירן', 'גידי קורן', 'ישראל גוריון', 'דני גרנות',
+  'עדנה גורן', 'נתן יונתן', 'עוזי פוקס', 'יאיר קלינגר', 'נעמי פולני', 'נירה רבינוביץ׳', 'אפי נצר',
+  'ליא קניג', 'גבי ברלין', 'שרה׳לה שרון', 'נורית הירש', 'תלמה אליגון רוז', 'עירית דותן',
+  'משי קליינשטיין', 'חני דינור', 'להקת האחים והאחיות', 'מיכה ביטון', 'אבשלום קור', 'קובי אריאלי',
+];
+
+const works = [
+  { n: '01', kind: 'הפקת אולפן', title: 'One more soul', sub: 'אלבום הבכורה של מאיה רוז', href: url('oneMoreSoul'), en: '' },
+  { n: '02', kind: 'הפקת במה', title: 'ערב מחווה לרחל שפירא', sub: 'תזמורת קון מוטו · עיבוד וניצוח', href: url('stage'), en: '' },
+  { n: '03', kind: 'הלחנה לקולנוע', title: 'המדריך ללודג׳', en: 'The Lodz Guide', sub: 'פתח את פסטיבל הקולנוע בירושלים, 2020', href: 'https://youtu.be/3vaK0YP9scM' },
+];
+
+const services = [
+  { label: 'הפקות אולפן', href: url('sitemap', 'studio') },
+  { label: 'הפקות במה', href: url('stage') },
+  { label: 'עיבודים ותזמורים', href: url('arrangements') },
+  { label: 'הלחנה (שירים ויצירות)', href: url('compositions') },
+  { label: 'חבורות זמר והרכבים קוליים', href: url('choirs') },
+  { label: 'הרכבים מוזיקליים', href: url('sitemap', 'ensembles') },
+  { label: 'שיעורים וקורסים', href: url('sitemap', 'lessons') },
+  { label: 'הדרכת הרכבי נוער ומבוגרים', href: url('coaching') },
+  { label: 'פרויקטים מוזיקליים', href: url('projects') },
+];
+---
+<Layout title="קובי פז – מלחין, מעבד, מנצח ומפיק מוזיקלי" bare>
+  <section class="hero wrap">
+    <h1 class="head">קובי פז</h1>
+    <div class="hero-row">
+      <div class="hero-text">
+        <p>מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך.<br />מנהל מוזיקלי ויוצר רב תחומי</p>
+        <div class="btns">
+          <a href="#highlights" class="btn btn-accent">▶ רגעים נבחרים</a>
+          <a href={url('sitemap')} class="btn btn-outline">כל העבודות</a>
+        </div>
+      </div>
+      <!-- סרטון "רגעים נבחרים": ממתין למזהה הסרטון ביוטיוב (ראו IMAGES-TODO.md) -->
+      <div id="highlights" class="hero-video ph ph-dark" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="artists on-dark" aria-label="בין האמנים איתם עבדתי">
+    <div class="wrap head">
+      <span class="artists-title">בין האמנים איתם עבדתי</span>
+      {artists.map((a) => <> · {a}</>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="my-path" class="path wrap">
+    <div class="path-side">
+      <div class="eyebrow">הדרך שלי</div>
+      <h2 id="my-path" class="head">פסיפס של מוזיקה</h2>
+      <p class="quote head">״קודם כל תלמד פסנתר״</p>
+      <p class="quote-note">כשאמרתי לאמא שלי, בגיל 10, שאני רוצה ללמוד גיטרה – זו הייתה התשובה.</p>
+    </div>
+    <div class="path-body">
+      <p>את דרכי המוזיקלית התחלתי בלימודי מוזיקה קלאסית, אך עוד הרבה קודם נחשפתי למוזיקת הפולקלור – שירת הלאדינו מחד ושירי היידיש מאידך.</p>
+      <p>לצד המוזיקה הקלאסית ספגתי גם מוזיקה מברזיל ופולקלור ישראלי, כשהתחלתי ללמוד גיטרה אצל מי שלימים אהפוך לשותפו ב״צמד הפרברים״ – הזמר והגיטריסט אורי הרפז.</p>
+      <p>מהר מאוד נחשפתי למוזיקה של ״החיפושיות״, אלביס פרסלי ומוזיקת הקאנטרי האמריקאית, ובהמשך, כשהתחלתי ללמוד ב״רימון״, גם למוזיקת הסווינג והג׳אז על גווניה השונים.</p>
+      <p>כשהתחלתי ללמוד בוזוקי וגיטרה חשמלית אצל חיים רומנו, המוזיקה היוונית כבר זרמה בעורקיי, והעמקתי בפולקלור עוד ועוד.</p>
+      <p class="head big">פסיפס המוזיקה שספגתי במהלך שנותיי כמוזיקאי צעיר עיצב אותי לאמן שאני כיום.</p>
+      <p>כבר מגיל החטיבה עסקתי בהפקות מוזיקליות שונות (תיאטרון, מחרוזת זמר והפקת אלבומים לאמנים צעירים וותיקים), ומהר מאוד הגעתי גם אל תחום הפקות הבמה, כנגן וכמנהל מוזיקלי.</p>
+      <p>בשנותיי הרבות ברימון ובאקדמיה הלחנתי למחול, לתיאטרון ולקולנוע – ואני עוסק בזה עד היום בתשוקה רבה.</p>
+    </div>
+  </section>
+
+  <section class="works wrap" aria-labelledby="works-title">
+    <h2 id="works-title" class="head sec-title">עבודות נבחרות</h2>
+    <div class="works-grid">
+      {works.map((w) => {
+        const ext = w.href.startsWith('http');
+        return (
+          <a href={w.href} class="work" target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+            <div class="ph work-img" aria-hidden="true"></div>
+            <div class="eyebrow">{w.n} · {w.kind}</div>
+            <div class="head work-title">{w.title} {w.en && <span lang="en" dir="ltr" class="work-en">{w.en}</span>}</div>
+            <div class="work-sub">{w.sub}</div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="services wrap" aria-labelledby="services-title">
+    <h2 id="services-title" class="head sec-title">מה אני עושה</h2>
+    <div class="services-grid">
+      {services.map((s, i) => (
+        <a href={s.href}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="head">{s.label}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="subsites" aria-label="תתי־אתרים">
+    <a href={url('songwriter')} class="sub sub-songwriter">
+      <span class="sub-kicker">תת־אתר</span>
+      <span class="head sub-title">קובי פז, זמר־יוצר</span>
+      <span class="sub-text">השירים שלי · קליפים · הופעות ←</span>
+    </a>
+    <a href={url('guitarStudio')} class="sub sub-guitar">
+      <span class="sub-kicker">תת־אתר</span>
+      <!-- לוגו Guitar Studios: ממתין לתמונה (ראו IMAGES-TODO.md) -->
+      <span class="ph ph-dark sub-logo" aria-hidden="true"></span>
+      <span class="head sub-title sub-title-sm">אולפני גיטר</span>
+      <span class="sub-text">הקלטה · מיקס · שיר וקליפ במתנה ←</span>
+    </a>
+    <a href={url('akordHadash')} class="sub sub-akord">
+      <span class="sub-kicker">תת־אתר</span>
+      <span class="head sub-title">אקורד חדש</span>
+      <span class="head sub-tag">חבורת הזמר · 20 שנה</span>
+      <span class="sub-text">שדות ירוקים · הופעות · הצטרפו אלינו ←</span>
+    </a>
+  </section>
+
+  <section class="cta wrap">
+    <h2 class="head">יש פרויקט?<br />בואו נדבר.</h2>
+    <div class="btns">
+      {site.whatsapp && <a href={waLink(site.whatsapp)} target="_blank" rel="noopener" class="btn btn-dark">וואטסאפ</a>}
+      {site.email && <a href={`mailto:${site.email}`} class="btn btn-outline">מייל</a>}
+      {!site.whatsapp && !site.email && <a href={url('contact')} class="btn btn-dark">צור קשר</a>}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .hero { padding-block: 24px 64px; }
+  .hero h1 { margin: 0; font-size: clamp(76px, 13vw, 168px); line-height: .95; letter-spacing: -2px; }
+  .hero-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 28px; align-items: stretch; }
+  .hero-text {
+    flex: 1 1 340px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    border-top: 4px solid var(--ink); padding-top: 20px;
+  }
+  .hero-text p { margin: 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.45; font-weight: 500; }
+  .hero-video { flex: 2 1 560px; aspect-ratio: 16 / 9; }
+  @media (max-width: 640px) { .hero-video { flex-basis: 100%; } }
+
+  .artists { padding-block: 22px; overflow: hidden; }
+  .artists .wrap { font-size: clamp(19px, 2vw, 24px); line-height: 1.6; }
+  .artists-title { color: #f0a58c; }
+
+  .path { padding-block: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .path-side { flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px; border-top: 4px solid var(--ink); padding-top: 20px; }
+  .path-side .eyebrow { font-size: 14px; }
+  .path-side h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .quote { margin: 12px 0 0; font-size: clamp(28px, 3vw, 34px); line-height: 1.25; color: var(--accent); }
+  .quote-note { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .path-body { flex: 2 1 560px; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.7; }
+  .path-body p { margin: 0; }
+  .path-body .big { font-size: 26px; line-height: 1.4; }
+
+  .sec-title { margin: 0 0 36px; font-size: clamp(40px, 5vw, 56px); }
+  .works { padding-block: 80px; }
+  .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; }
+  .work { display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+  .work:hover { color: var(--ink); }
+  .work:hover .work-title { color: var(--link); }
+  .work .eyebrow { font-size: 14px; }
+  .work-img { aspect-ratio: 1 / 1; }
+  .work-title { font-size: 30px; line-height: 1.1; }
+  .work-en { font-family: var(--font-body); font-size: 18px; font-weight: 500; color: var(--muted); }
+  .work-sub { font-size: 16px; color: var(--muted); }
+
+  .services { padding-block: 0 80px; }
+  .services .sec-title { margin-bottom: 12px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); column-gap: 40px; }
+  .services-grid a { display: flex; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
+  .services-grid a:hover { color: var(--link); }
+  .services-grid .num { font-size: 15px; font-weight: 700; color: var(--link); }
+  .services-grid .head { font-size: 28px; }
+
+  .subsites { display: flex; flex-wrap: wrap; }
+  .sub { flex: 1 1 360px; padding: 64px 48px; display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 640px) { .sub { padding: 48px var(--pad); } }
+  .sub-kicker { font-size: 15px; font-weight: 700; }
+  .sub-title { font-size: clamp(40px, 4.5vw, 52px); line-height: 1; }
+  .sub-title-sm { font-size: 40px; }
+  .sub-text { font-size: 18px; }
+  .sub-songwriter, .sub-songwriter:hover { background: var(--accent); color: #fff; }
+  .sub-guitar, .sub-guitar:hover { background: var(--ink); color: var(--bg); }
+  .sub-guitar .sub-kicker { color: #f0a58c; }
+  .sub-logo { height: 110px; width: 110px; align-self: flex-start; }
+  .sub-akord, .sub-akord:hover { background: #1f3c7a; color: #fff; }
+  .sub-akord .sub-kicker, .sub-tag { color: #f4c430; }
+  .sub-tag { font-size: 26px; line-height: 1.1; }
+  .sub:hover .sub-text { text-decoration: underline; }
+
+  .cta { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }
+  .cta h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .cta .btn { font-size: 17px; padding-inline: 30px; }
+</style>
