@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סדרת הפקה מוזיקלית – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" aria-current="page" style="color: #b8401f; font-weight: 700">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 0">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="SiteMap.dc.html">קורסים ושיעורים</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">סדרת הפקה מוזיקלית</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 660px">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<span style="background: #d2502d; color: #ffffff; font-size: 14px; font-weight: 700; padding: 5px 12px">סדרת סרטונים קצרים</span>
+<span style="font-size: 16px; font-weight: 700; color: #b8401f">8 סרטונים · כדקה כל אחד · צפייה חופשית ביוטיוב</span>
+</div>
+<h1 style="margin: 12px 0 0; font-family: 'Secular One', sans-serif; font-size: 128px; line-height: 0.92; font-weight: 400; letter-spacing: -1px">סדרת הפקה <span style="color: #d2502d">מוזיקלית</span></h1>
+<div lang="en" dir="ltr" style="margin-top: 14px; font-size: 22px; font-weight: 500; color: #4a4a4a; text-align: right">Music Production Series – Cubase</div>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<p style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.3">משיר מוכר – לפלייבק שלם במידי</p>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: #4a4a4a">בסדרה זו אני מדגים ומלמד טכניקות ליצירה והפקה מוזיקלית: לוקחים שיר קיים, ממפים את הטמפו, מקליטים ועורכים מידי, תופים, אקורדים ובס – ובסוף מלבישים עליו את השירה המקורית.</p>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#lessons" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">▶ להתחיל בסרטון 1</a>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE460ulloslbjpLoSlR0qkei1" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">הפלייליסט ביוטיוב</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 8px 32px 64px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; padding-top: 36px">
+<sc-for list="{{facts}}" as="c" hint-placeholder-count="4">
+<div style="border-top: 2px solid #111111; padding-top: 12px">
+<dt style="font-size: 15px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.15; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 64px; line-height: 1; font-weight: 400">פרויקט אחד, שכבה אחרי שכבה</h2>
+<div style="font-size: 17px; color: #4a4a4a; max-width: 420px">כל הסדרה עובדת על אותו שיר. כל סרטון מוסיף ערוץ לפרויקט – עד שיש פלייבק שלם עם השירה.</div>
+</div>
+<div style="margin-top: 32px; background: #1c1c1c; border: 2px solid #111111; color: #f2efe8">
+<div lang="en" dir="ltr" style="display: flex; justify-content: space-between; padding: 10px 16px; font-size: 13px; color: #9a968e; border-bottom: 1px solid #333333"><span>Project – Cubase</span><span>1 · 5 · 9 · 13 · 17 · 21 · 25 · 29</span></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="7">
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid #2e2e2e; min-height: 56px">
+<div style="flex: 0 0 230px; box-sizing: border-box; padding: 10px 16px; border-left: 4px solid {{l.color}}; background: #242424; display: flex; flex-direction: column; justify-content: center">
+<span style="font-size: 16px; font-weight: 700">{{l.name}}</span>
+<span style="font-size: 13px; color: #b5b2aa">סרטון {{l.from}}</span>
+</div>
+<div dir="ltr" style="flex: 1; display: flex; gap: 6px; align-items: center; padding: 10px 14px">
+<sc-for list="{{l.blocks}}" as="b" hint-placeholder-count="4">
+<div style="flex: {{b}} 1 0; height: 32px; background: {{l.color}}; opacity: 0.9"></div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #ffffff; border-top: 2px solid #111111; border-bottom: 2px solid #111111">
+<div style="max-width: 1280px; margin: 0 auto; padding: 72px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">תוכנית הסדרה</h2>
+<div style="font-size: 17px; color: #4a4a4a; max-width: 440px">כל סרטון ממשיך מהקודם – מומלץ לצפות לפי הסדר.</div>
+</div>
+<ol style="list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; border-top: 2px solid #111111">
+<sc-for list="{{syllabus}}" as="s" hint-placeholder-count="8">
+<li style="border-bottom: 1px solid #cfcbc2; border-left: 1px solid #cfcbc2">
+<button onClick="{{s.pick}}" style="width: 100%; height: 100%; min-height: 190px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 26px; border: 0; background: transparent; color: #111111; font-family: inherit; text-align: right; cursor: pointer">
+<span style="display: flex; justify-content: space-between; align-items: baseline; width: 100%">
+<span style="font-family: 'Secular One', sans-serif; font-size: 52px; line-height: 1; color: #d2502d">{{s.num}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #4a4a4a">{{s.step}} · {{s.len}}</span>
+</span>
+<span style="font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.15">{{s.title}}</span>
+<span style="margin-top: auto; font-size: 15px; font-weight: 700; color: #b8401f">לצפייה בסרטון ←</span>
+</button>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="lessons" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">הסרטונים</h2>
+<div style="font-size: 16px; color: #b5b2aa">{{count}} סרטונים קצרים (Shorts) · כדקה כל אחד</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 36px; align-items: flex-start">
+
+<ol aria-label="רשימת הסרטונים" style="flex: 1 1 340px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="8">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 64px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 24px; width: 40px; flex: none; color: {{p.num}}">{{p.num2}}</span>
+<span style="flex: 1; min-width: 0; font-size: 18px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="font-size: 14px; color: {{p.sub}}">{{p.len}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 0 1 320px; min-width: 260px">
+<a href="{{cur.url}}" target="_blank" rel="noopener" aria-label="צפייה בסרטון ביוטיוב" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 9 / 16; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; top: 14px; right: 16px; font-family: 'Secular One', sans-serif; font-size: 96px; line-height: 1; color: #333333">{{cur.num}}</div>
+<div style="width: 84px; height: 84px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center; position: relative"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; bottom: 14px; right: 16px; left: 16px; font-size: 13px; color: #9a968e">[הסרטון מיוטיוב ייטען כאן – לאורך]</div>
+</div>
+</a>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">סרטון {{cur.n}} מתוך {{count}} · {{cur.step}} · {{cur.len}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 44px; line-height: 1.05; margin-top: 4px">{{cur.title}}</div>
+<p style="font-size: 18px; line-height: 1.6; color: #cfcbc2; margin: 12px 0 0">{{cur.desc}}</p>
+<div style="margin-top: 18px; font-size: 14px; font-weight: 700; color: #b5b2aa">בסרטון הזה</div>
+<ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{cur.tags}}" as="t" hint-placeholder-count="3">
+<li style="border: 1px solid #5a5a5a; padding: 6px 12px; font-size: 15px; color: #f2efe8">{{t}}</li>
+</sc-for>
+</ul>
+<div style="margin-top: 22px; border-top: 1px solid #3a3a3a; padding-top: 14px; font-size: 15px; color: #b5b2aa"><span style="font-weight: 700; color: #f2efe8">בסרטון הבא:</span> {{cur.nextTitle}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center">
+<button onClick="{{prev}}" aria-label="הסרטון הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="הסרטון הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="background: #d2502d; color: #ffffff; padding: 13px 22px; font-weight: 700; font-size: 16px">▶ לצפייה ביוטיוב</a>
+</div>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE460ulloslbjpLoSlR0qkei1" target="_blank" rel="noopener" style="display: inline-block; margin-top: 18px; color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לפלייליסט המלא ←</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על המרצה</h2>
+<div style="flex: 2 1 560px">
+<p style="margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">קובי פז – מפיק מוזיקלי, מעבד ואיש סאונד, בעלים של אולפני גיטר ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון, שם הקים את אולפן ההקלטות. בסדרה הוא מראה איך ידע בתורת המוזיקה – זיהוי אקורדים ותפקידים משמיעה – הופך לכלי עבודה בהפקה.</p>
+<a href="About.dc.html" style="display: inline-block; margin-top: 18px; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px; color: #111111">עוד על קובי ←</a>
+</div>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">שיעור פרטי – אונליין או בסטודיו</h2>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.5">סאונד והפקה, עיבוד ותזמור, תאוריה ותיווי מוזיקלי.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">ליצירת קשר</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 0">
+<div style="border-top: 2px solid #111111; padding-top: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 17px; font-weight: 700">עוד קורסים באתר</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
+<a href="CubaseNotation.dc.html" style="font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px; color: #111111">קורס תיווי בקיובייס – 6 שיעורים ←</a>
+<a href="StudioOnePrime.dc.html" style="font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px; color: #111111">קורס הפקה ב־Studio One Prime – 4 שיעורים ←</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 40px auto 0; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+renderVals() {
+const pl = 'PLfwcUB3zQE460ulloslbjpLoSlR0qkei1';
+const yt = (id, i) => 'https://www.youtube.com/watch?v=' + id + '&list=' + pl + '&index=' + i;
+const all = [
+  { title: 'טמפו אוטומטי בקיובייס', step: 'טמפו', len: '0:49', id: 'XpiLg7Git1k',
+    desc: 'לוקחים שיר מוכר ומוצאים את הטמפו שלו באופן אוטומטי בקיובייס.',
+    tags: ['מציאת טמפו אוטומטית', 'שיר קיים', 'Tempo Track'] },
+  { title: 'טמפו ידני בקיובייס', step: 'טמפו', len: '0:59', id: 's3387WTmD-M',
+    desc: 'מוצאים את הטמפו של השיר באופן ידני – טכניקה שמתאימה לשירים שהוקלטו בהופעה חיה, למשל, או לקטעים מורכבים.',
+    tags: ['מיפוי טמפו ידני', 'הקלטות חיות', 'קטעים מורכבים'] },
+  { title: 'הקלטת מידי בקיובייס', step: 'מידי', len: '0:59', id: 'Btqom5_DNdI',
+    desc: 'מזהים תפקידים מוזיקליים בשיר, בוחרים כלים במידי ומקליטים אותם על גבי השיר המקורי – אחרי מיפוי הטמפו.',
+    tags: ['זיהוי תפקידים', 'בחירת כלים', 'הקלטת מידי'] },
+  { title: 'עריכת מידי בקיובייס', step: 'מידי', len: '0:47', id: 'IoJHK1F_MRw',
+    desc: 'טכניקות לעריכת תפקידי המידי שהוקלטו בסרטון הקודם.',
+    tags: ['עריכת מידי', 'תיקון תפקידים'] },
+  { title: 'תכנות תופים במידי', step: 'תופים', len: '0:57', id: '0ujsJwa4fX8',
+    desc: 'מתכנתים תפקיד תופים במידי בקיובייס, על גבי השיר הקיים.',
+    tags: ['תכנות תופים', 'מידי', 'על גבי שיר קיים'] },
+  { title: 'אקורדים בקיובייס', step: 'הרמוניה', len: '1:00', id: 'm5ywz_o_Ezo',
+    desc: 'מזהים אקורדים משמיעה ומתוך תפקיד מידי, ומזינים אותם בחלון הפרויקט של קיובייס.',
+    tags: ['זיהוי אקורדים משמיעה', 'אקורדים מתוך מידי', 'חלון הפרויקט'] },
+  { title: 'נגינת תפקיד בס במידי', step: 'בס', len: '0:58', id: 'p9Cayf6cV-w',
+    desc: 'איך ידע בתולדות המוזיקה ובתורת המוזיקה עוזר בהפקה: מזהים את תפקיד הבס ומנגנים אותו מחדש במידי.',
+    tags: ['תורת המוזיקה בהפקה', 'זיהוי תפקיד בס', 'נגינה במידי'] },
+  { title: 'שימוש באקפלה על פלייבק מידי', step: 'שירה ומיקס', len: '1:00', id: 'T8qFXLbE2N0',
+    desc: 'לוקחים את השירה (אקפלה) שחולצה מהשיר המקורי ומלבישים אותה על הפלייבק שנבנה בסדרה מכלים וירטואליים – ועובדים עם קומפרסור, איקולייזר וריוורב.',
+    tags: ['אקפלה', 'פלייבק במידי', 'קומפרסור · EQ · ריוורב'] }
+];
+const n = all.length;
+const sel = (this.state && typeof this.state.sel === 'number') ? this.state.sel : 0;
+const go = (i) => () => this.setState({ sel: (i + n) % n });
+const pad = (i) => '0' + (i + 1);
+return {
+  count: n,
+  facts: [
+    { role: 'מרצה', name: 'קובי פז', color: '#b8401f' },
+    { role: 'היקף', name: '8 סרטונים · כ־7.5 דקות', color: '#111111' },
+    { role: 'תוכנה', name: 'Cubase', color: '#111111' },
+    { role: 'צפייה', name: 'חופשית ביוטיוב', color: '#111111' }
+  ],
+  lanes: [
+    { name: 'טמפו', from: '01–02', color: '#9a968e', blocks: [1] },
+    { name: 'מידי – כלים', from: '03–04', color: '#4f86c6', blocks: [3, 2, 3, 2] },
+    { name: 'תופים', from: '05', color: '#d2502d', blocks: [2, 2, 2, 2, 2] },
+    { name: 'אקורדים', from: '06', color: '#c9a227', blocks: [1, 1, 1, 1, 1, 1, 1, 1] },
+    { name: 'בס', from: '07', color: '#5fa36b', blocks: [3, 3, 3] },
+    { name: 'שירה (אקפלה)', from: '08', color: '#b36bb3', blocks: [2, 3, 2] },
+    { name: 'מיקס – קומפרסור, EQ, ריוורב', from: '08', color: '#6b6860', blocks: [1] }
+  ],
+  syllabus: all.map((v, i) => ({ num: pad(i), step: v.step, len: v.len, title: v.title, pick: go(i) })),
+  items: all.map((v, i) => ({
+    num2: pad(i), title: v.title, len: v.len, pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    num: i === sel ? '#b8401f' : '#d2502d', sub: i === sel ? '#4a4a4a' : '#b5b2aa'
+  })),
+  cur: Object.assign({ n: sel + 1, num: pad(sel), url: yt(all[sel].id, sel + 1),
+    nextTitle: sel < n - 1 ? all[sel + 1].title : 'זה הסרטון האחרון בסדרה' }, all[sel]),
+  prev: go(sel - 1),
+  next: go(sel + 1)
+};
+}
+}
+</script>
+</body>
+</html>
