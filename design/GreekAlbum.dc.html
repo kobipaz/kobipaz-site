@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>האלבום היווני – קובי פז</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Stage.dc.html" style="color: #111111">הפקות במה</a><a href="SiteMap.dc.html" aria-current="page" style="color: #b8401f; font-weight: 700">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 48px">
+<nav aria-label="פירורי לחם" style="font-size: 15px; color: #555555; display: flex; gap: 8px; flex-wrap: wrap"><a href="SiteMap.dc.html">הפקות אולפן</a><span aria-hidden="true">/</span><span style="color: #111111; font-weight: 700">האלבום היווני</span></nav>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px">
+<div style="flex: 1 1 640px">
+<div style="font-size: 16px; font-weight: 700; color: #b8401f">הפקת אולפן · אלבום</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 150px; line-height: 0.9; font-weight: 400; letter-spacing: -1px">האלבום <span style="color: #d2502d">היווני</span></h1>
+<div style="margin-top: 18px; font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.2; max-width: 720px">שירים יווניים אהובים בגרסאות עבריות מפי המשורר יענק׳לה גלפז</div>
+</div>
+<div style="flex: 1 1 340px; padding-bottom: 8px">
+<div style="border-top: 4px solid #111111; padding-top: 14px">
+<div style="font-size: 15px; font-weight: 700; color: #4a4a4a">התפקיד שלי</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 34px; line-height: 1.1; margin-top: 4px">עיבודים וניהול מוזיקלי</div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+<a href="#songs" style="background: #111111; color: #f2efe8; padding: 14px 24px; font-weight: 700; font-size: 16px">▶ להאזנה לשירים</a>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5" target="_blank" rel="noopener" style="border: 2px solid #111111; color: #111111; padding: 12px 22px; font-weight: 700; font-size: 16px">הפלייליסט ביוטיוב</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #ffffff; border-top: 2px solid #111111; border-bottom: 2px solid #111111">
+<div style="max-width: 1280px; margin: 0 auto">
+<img src="/_blob/6158e3aa39b1ecb57d5891c8191422b8" alt="עטיפת הסינגל ההולך באור מהאלבום היווני: קולאז׳ של פסל יווני עתיק, מסגרת אבן מסולסלת שמתוכה זורם מים אל ים המלח, ורד מוזהב, ענף זית ושמש כחולה, עם הכיתוב יענק׳לה גלפז" style="display: block; width: 100%; aspect-ratio: 1000 / 562; object-fit: contain; background: #ffffff">
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px">
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; padding-top: 28px">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="4">
+<div style="border-top: 2px solid #111111; padding-top: 12px">
+<dt style="font-size: 15px; color: #4a4a4a">{{c.role}}</dt>
+<dd style="margin: 4px 0 0; font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.15; color: {{c.color}}">{{c.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section id="songs" style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 80px 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 72px; line-height: 1; font-weight: 400">השירים</h2>
+<div style="font-size: 16px; color: #b5b2aa">{{count}} שירים · בחרו שיר מהרשימה</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start">
+
+<ol aria-label="רשימת השירים" style="flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid #f2efe8">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="5">
+<li style="border-bottom: 1px solid #3a3a3a">
+<button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px 12px; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; text-align: right; cursor: pointer; min-height: 72px">
+<span style="font-family: 'Secular One', sans-serif; font-size: 22px; width: 32px; flex: none; color: {{p.num}}">{{p.n}}</span>
+<span style="flex: 1; min-width: 0">
+<span style="display: block; font-size: 20px; font-weight: 700; line-height: 1.3">{{p.title}}</span>
+<span style="display: block; font-size: 14px; color: {{p.sub}}; margin-top: 2px"><span lang="el-Latn" dir="ltr">{{p.greek}}</span> · {{p.singers}}</span>
+</span>
+<span style="font-size: 14px; flex: none; color: {{p.sub}}">{{p.time}}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+
+<div style="flex: 2 1 560px; min-width: 0; position: sticky; top: 24px">
+<a href="{{cur.url}}" target="_blank" rel="noopener" style="display: block; color: #f2efe8">
+<div style="aspect-ratio: 16 / 9; background: #262626; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 96px; height: 96px; border-radius: 50%; background: #d2502d; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; bottom: 14px; right: 16px; font-size: 13px; color: #9a968e">[הסרטון מיוטיוב ייטען כאן]</div>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px">
+<div style="min-width: 0">
+<div style="font-size: 15px; font-weight: 700; color: #d2502d">שיר {{cur.n}} מתוך {{count}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 48px; line-height: 1.05; margin-top: 4px">{{cur.title}}</div>
+<div style="font-size: 18px; font-weight: 700; color: #f2efe8; margin-top: 8px">ביצוע: {{cur.singers}}</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button onClick="{{prev}}" aria-label="השיר הקודם" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+<button onClick="{{next}}" aria-label="השיר הבא" style="width: 48px; height: 48px; border: 2px solid #f2efe8; background: transparent; color: #f2efe8; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f2efe8" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+</div>
+</div>
+<dl style="margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 24px; border-top: 1px solid #3a3a3a; padding-top: 16px">
+<div><dt style="font-size: 14px; color: #b5b2aa">השיר המקורי</dt><dd lang="el-Latn" dir="ltr" style="margin: 2px 0 0; font-size: 17px; font-weight: 700; text-align: right">{{cur.greek}}</dd></div>
+<div><dt style="font-size: 14px; color: #b5b2aa">ביצוע מקורי</dt><dd style="margin: 2px 0 0; font-size: 17px; font-weight: 700">{{cur.orig}}</dd></div>
+<div><dt style="font-size: 14px; color: #b5b2aa">מילים ולחן במקור</dt><dd style="margin: 2px 0 0; font-size: 17px; font-weight: 700">{{cur.writers}}</dd></div>
+</dl>
+<a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; color: #f2efe8; font-weight: 700; font-size: 16px; border-bottom: 2px solid #d2502d; padding-bottom: 2px">לפלייליסט המלא ביוטיוב ←</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">על האלבום</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">המשורר יענק׳לה גלפז כתב מילים עבריות לשירים יווניים אהובים, משירי יורגוס דלארס וחאריס אלקסיו ועד הטנגו של נפלי. את כל שירי הפרויקט עיבד והפיק מוזיקלית קובי פז, עם הרכב קבוע של נגנים: פסנתר ואקורדיון, בוזוקי וגיטרות, חליל וסקסופונים, תופים ובס. את השירים שרים יואב יפת, עינת בירון וקובי פז.</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; margin: 0; font-family: 'Secular One', sans-serif; font-size: 56px; line-height: 1; font-weight: 400">העיבודים</h2>
+<p style="flex: 2 1 560px; margin: 0; font-size: 20px; line-height: 1.7; color: #4a4a4a">[כמה מילים של קובי על העבודה: איך ניגשת לעיבוד שיר יווני עם מילים עבריות, מה נשאר מהמקור ומה השתנה, איך נבחרו הזמרים]</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 88px">
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 40px; line-height: 1; font-weight: 400; border-top: 4px solid #111111; padding-top: 18px">קרדיטים</h2>
+<dl style="margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 40px">
+<sc-for list="{{team}}" as="t" hint-placeholder-count="14">
+<div style="display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #c9c4b8; padding: 12px 0">
+<dt style="font-size: 16px; color: #4a4a4a">{{t.role}}</dt>
+<dd style="margin: 0; font-size: 16px; font-weight: 700; text-align: left; color: {{t.color}}">{{t.name}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section style="background: #d2502d; color: #ffffff">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">יש לכם אלבום בראש?</h2>
+<p style="margin: 10px 0 0; font-size: 18px">עיבודים, הפקה מוזיקלית, הקלטות ועריכה, מהשיר הראשון ועד המאסטר.</p>
+</div>
+<a href="#" style="background: #111111; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לפרטים וליצירת קשר</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 56px">
+<a href="#" style="font-weight: 700; font-size: 17px">→ לכל הפקות האולפן</a>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: הפקות אולפן</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
+class Component extends DCLogic {
+renderVals() {
+const yt = (id) => 'https://www.youtube.com/watch?v=' + id + '&list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5';
+const all = [
+  { title: 'ההולך באור', greek: 'Aspro Peristeri', singers: 'יואב יפת ועינת בירון', orig: 'יורגוס דלארס', writers: 'P. Kontelis / G. Hatzinasios', time: '3:26', url: yt('cNeebWfefas') },
+  { title: 'אני אוהב אותך', greek: 'Roz', singers: 'יואב יפת ועינת בירון', orig: 'חאריס אלקסיו, דימיטרה גלאני ויאניס פאריוס', writers: 'Giannis Miliokas', time: '4:55', url: yt('BHfEF5-Zu5w') },
+  { title: 'לא נראה', greek: 'Mia Pista Apo Fosforo', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לינה ניקולקופולו / ת׳אנוס מיקרוטסיקוס', time: '4:50', url: yt('WEzp_N2hbgw') },
+  { title: 'המיקרופון שהתיתם', greek: 'To tango tis Nefelis', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לורנה מקניט / חאריס אלקסיו', time: '4:00', url: yt('MbbMjW62wuQ') },
+  { title: 'אולי היום יפגשו', greek: 'Anathema Se', singers: 'קובי פז', orig: 'פנטליס תלסינוס', writers: 'Pantelis Thalassinos', time: '3:12', url: yt('5_lNz7f8KOw') }
+];
+const n = all.length;
+const sel = (this.state && typeof this.state.sel === 'number') ? this.state.sel : 0;
+const go = (i) => () => this.setState({ sel: (i + n) % n });
+const K = '#b8401f', D = '#111111';
+return {
+  count: n,
+  credits: [
+    { role: 'גרסאות עבריות', name: 'יענק׳לה גלפז', color: D },
+    { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', color: K },
+    { role: 'שירה', name: 'יואב יפת · עינת בירון · קובי פז', color: D },
+    { role: 'יצא לאור', name: '2023', color: D }
+  ],
+  team: [
+    { role: 'גרסה עברית', name: 'יענק׳לה גלפז', color: D },
+    { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', color: K },
+    { role: 'פסנתר ואקורדיון', name: 'גלעד שפירא', color: D },
+    { role: 'גיטרות ובוזוקי', name: 'יוגב כהן', color: D },
+    { role: 'חליל וסקסופונים', name: 'גיא נחמיאס', color: D },
+    { role: 'תופים וכלי הקשה', name: 'יואב פינקלמן', color: D },
+    { role: 'גיטרה בס', name: 'אייל שרף', color: D },
+    { role: 'קולות וכלי הקשה נוספים', name: 'קובי פז', color: K },
+    { role: 'הקלטות', name: 'עופר פרוינד, קובי פז', color: D },
+    { role: 'אולפנים', name: 'אולפני אייסקרים, אולפני גיטר', color: D },
+    { role: 'עריכה דיגיטלית', name: 'קובי פז', color: K },
+    { role: 'מיקס', name: 'עופר פרוינד', color: D },
+    { role: 'מאסטרינג', name: 'רונן הילל', color: D },
+    { role: 'איור ועיצוב גרפי', name: 'עליזה אשכנזי', color: D },
+    { role: 'תודה מיוחדת', name: 'קובי ויטמן', color: D }
+  ],
+  items: all.map((v, i) => ({
+    n: i + 1, title: v.title, greek: v.greek, singers: v.singers, time: v.time, pick: go(i), on: i === sel ? 'true' : 'false',
+    bg: i === sel ? '#f2efe8' : 'transparent', fg: i === sel ? '#111111' : '#f2efe8',
+    num: i === sel ? '#b8401f' : '#d2502d', sub: i === sel ? '#4a4a4a' : '#b5b2aa'
+  })),
+  cur: Object.assign({ n: sel + 1 }, all[sel]),
+  prev: go(sel - 1),
+  next: go(sel + 1)
+};
+}
+}
+</script>
+</body>
+</html>
