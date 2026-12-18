@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>בקצה הבדידות – קובי פז שר רפי וייכרט</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6ece3}
+a{color:#a8381a;text-decoration:none}a:hover{color:#7a2810}
+@keyframes kpFlipFwd{from{transform:rotateY(0deg)}to{transform:rotateY(180deg)}}
+@keyframes kpFlipBack{from{transform:rotateY(0deg)}to{transform:rotateY(-180deg)}}
+.kp-leaf-fwd{animation:kpFlipFwd .8s cubic-bezier(.45,.05,.35,1) forwards}
+.kp-leaf-back{animation:kpFlipBack .8s cubic-bezier(.45,.05,.35,1) forwards}
+.kp-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.kp-turn{background:transparent;border:0;padding:0;margin:0;cursor:pointer}
+.kp-turn:disabled{cursor:default}
+.kp-turn:focus-visible{outline:3px solid #d2502d;outline-offset:-3px}
+.kp-row{background:transparent;border:0;border-bottom:1px solid #d9c8ba;font:inherit;color:inherit;text-align:right;cursor:pointer}
+.kp-row:hover{background:#efe1d4}
+.kp-range{accent-color:#d2502d}
+@media (prefers-reduced-motion: reduce){.kp-leaf-fwd,.kp-leaf-back{animation-duration:.01s}}
+@keyframes kpReel{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.kp-reel{animation:kpReel 170s linear infinite}
+.kp-reel:hover{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.kp-reel{animation:none}}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f6ece3; color: #111111; min-height: 100vh">
+
+<div style="background: #111111; color: #f2efe8; font-size: 14px; padding: 8px 32px; text-align: center"><a href="Editorial.dc.html" style="color: #f2efe8; font-weight: 700">← חזרה לאתר הראשי</a></div>
+
+<section style="background: #d2502d; color: #ffffff">
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<nav aria-label="תפריט הזמר־יוצר" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Songwriter.dc.html" style="color: #ffffff">קובי פז – זמר־יוצר</a><a href="Songwriter.dc.html" style="color: #ffffff; font-weight: 700">שירים</a><a href="Clips.dc.html" style="color: #ffffff">קליפים</a><a href="SongwriterCompositions.dc.html" style="color: #ffffff">שירים שהלחנתי לאחרים</a><a href="LiveShows.dc.html" style="color: #ffffff">הופעות</a><a href="#" style="color: #ffffff">ביוגרפיה</a>
+</nav>
+<a href="#" style="background: #111111; color: #ffffff; padding: 10px 20px; font-weight: 700">להזמנת הופעה</a>
+</header>
+</section>
+
+<section style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 56px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px">
+<div>
+<div style="font-size: 15px; font-weight: 700; color: #e8795a">אלבום · 2016 · 10 שירים</div>
+<h1 style="margin: 6px 0 0; font-family: 'Secular One', sans-serif; font-size: 88px; line-height: 0.95; font-weight: 400">בקצה הבדידות</h1>
+<div style="margin-top: 10px; font-size: 22px">קובי פז שר רפי וייכרט</div>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #c9c5bd">החוברת של האלבום, עם המילים והתווים של כל שיר. מדפדפים – והשיר מתחלף. כששיר נגמר, החוברת עוברת לבד לשיר הבא.</p>
+</div>
+
+<div dir="ltr" style="position: relative; width: 100%; max-width: 1216px; margin: 0 auto; aspect-ratio: 2 / 1; perspective: 2400px">
+<div style="position: absolute; top: 0; left: 0; width: 50%; height: 100%">
+<sc-if value="{{hasL}}" hint-placeholder-val="{{ true }}"><img src="{{srcL}}" alt="{{altL}}" style="width: 100%; height: 100%; display: block; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.5)"></sc-if>
+</div>
+<div style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%">
+<sc-if value="{{hasR}}" hint-placeholder-val="{{ true }}"><img src="{{srcR}}" alt="{{altR}}" style="width: 100%; height: 100%; display: block; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.5)"></sc-if>
+</div>
+<sc-if value="{{showSpine}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 46%; width: 8%; height: 100%; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.32) 50%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0) 100%)"></div>
+</sc-if>
+
+<sc-if value="{{flipFwd}}" hint-placeholder-val="{{ false }}">
+<div class="kp-leaf-fwd" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; transform-origin: right center; transform-style: preserve-3d; z-index: 3">
+<div class="kp-face" style="position: absolute; inset: 0">
+<sc-if value="{{hasLeafFront}}" hint-placeholder-val="{{ true }}"><img src="{{leafFront}}" alt="" style="width: 100%; height: 100%; display: block; object-fit: cover"></sc-if>
+</div>
+<div class="kp-face" style="position: absolute; inset: 0; transform: rotateY(180deg)">
+<sc-if value="{{hasLeafBack}}" hint-placeholder-val="{{ true }}"><img src="{{leafBack}}" alt="" style="width: 100%; height: 100%; display: block; object-fit: cover"></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{flipBack}}" hint-placeholder-val="{{ false }}">
+<div class="kp-leaf-back" aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; z-index: 3">
+<div class="kp-face" style="position: absolute; inset: 0">
+<sc-if value="{{hasLeafFront}}" hint-placeholder-val="{{ true }}"><img src="{{leafFront}}" alt="" style="width: 100%; height: 100%; display: block; object-fit: cover"></sc-if>
+</div>
+<div class="kp-face" style="position: absolute; inset: 0; transform: rotateY(-180deg)">
+<sc-if value="{{hasLeafBack}}" hint-placeholder-val="{{ true }}"><img src="{{leafBack}}" alt="" style="width: 100%; height: 100%; display: block; object-fit: cover"></sc-if>
+</div>
+</div>
+</sc-if>
+
+<button class="kp-turn" onClick="{{next}}" disabled="{{atEnd}}" aria-label="לדף הבא" style="position: absolute; top: 0; left: 0; width: 50%; height: 100%; z-index: 4"></button>
+<button class="kp-turn" onClick="{{prev}}" disabled="{{atStart}}" aria-label="לדף הקודם" style="position: absolute; top: 0; left: 50%; width: 50%; height: 100%; z-index: 4"></button>
+</div>
+
+<div style="max-width: 1216px; margin: 24px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<button onClick="{{prev}}" disabled="{{atStart}}" style="background: transparent; color: #f2efe8; border: 2px solid #f2efe8; padding: 10px 20px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px">→ הדף הקודם</button>
+<div style="font-size: 15px; color: #c9c5bd">{{pageLabel}}</div>
+<button onClick="{{next}}" disabled="{{atEnd}}" style="background: #f2efe8; color: #111111; border: 2px solid #f2efe8; padding: 10px 20px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px">הדף הבא ←</button>
+</div>
+
+<div style="max-width: 1216px; margin: 28px auto 0; background: #1e1e1e; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<button onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 56px; height: 56px; flex-shrink: 0; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{isPlaying}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#ffffff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#ffffff"></rect></svg></sc-if>
+<sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><path d="M12 2 L2 8 L12 14 Z" fill="#ffffff"></path></svg></sc-if>
+</button>
+<div style="flex: 1 1 220px; min-width: 0">
+<div style="font-size: 13px; color: #a9a59d">{{trackLabel}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 26px; line-height: 1.2">{{trackTitle}}</div>
+</div>
+<div style="flex: 2 1 320px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #c9c5bd">
+<span style="width: 44px; text-align: center">{{tNow}}</span>
+<input class="kp-range" type="range" min="0" max="{{dur}}" step="1" value="{{t}}" onChange="{{seek}}" aria-label="מיקום בשיר" style="flex: 1; min-width: 0">
+<span style="width: 44px; text-align: center">{{tDur}}</span>
+</div>
+</div>
+<audio id="kp-bikze-audio" ref="{{setAudio}}" src="{{audioSrc}}" preload="metadata" onTimeUpdate="{{onTime}}" onLoadedMetadata="{{onMeta}}" onEnded="{{onEnded}}" onPlay="{{onPlay}}" onPause="{{onPause}}"></audio>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 460px">
+<h2 style="margin: 0 0 20px; font-family: 'Secular One', sans-serif; font-size: 44px; font-weight: 400">השירים</h2>
+<sc-for list="{{tracks}}" as="tr" hint-placeholder-count="10">
+<button class="kp-row" onClick="{{tr.pick}}" aria-label="{{tr.aria}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 6px; min-height: 52px; background: {{tr.bg}}">
+<span style="font-size: 15px; font-weight: 700; color: #a8381a; width: 26px">{{tr.n}}</span>
+<span style="flex: 1; font-size: 19px; font-weight: 700">{{tr.title}}</span>
+<span style="font-size: 13px; font-weight: 700; color: #a8381a">{{tr.now}}</span>
+<span style="font-size: 15px; color: #555555; width: 44px; text-align: left">{{tr.len}}</span>
+</button>
+</sc-for>
+<p style="margin: 20px 0 0; font-size: 15px; color: #555555">מילים: רפי וייכרט · לחנים: קובי פז</p>
+</div>
+<div style="flex: 1 1 460px">
+<h2 style="margin: 0 0 20px; font-family: 'Secular One', sans-serif; font-size: 44px; font-weight: 400">מקצה הבדידות והלאה</h2>
+<div style="font-size: 18px; line-height: 1.75; color: #2b2b2b; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0">עוד בהיותי נער אהבתי לקרוא שירה ולא חלף זמן רב עד שהתחלתי להלחין שירי משוררים שמצאתי בספרים. בשנת 2010, כשישבתי עם רפי על ערב משירי איציק מאנגר בתרגום נתן יונתן, שרפי פרסם אז ב"קשב לשירה", קיבלתי מידיו ספר משלו. הייתה זו הפעם הראשונה שבה נחשפתי לשיריו. הצצתי בספר והשיר שלכד את עיני היה 'ציפור בין חושך לאור', אותו הלחנתי ראשון.</p>
+<p style="margin: 0">בשנת 2011 כבר היו שלושה שירים מולחנים. לקראת ערב השקה החלטנו לקיים הופעה שבה אבצע את שלושת השירים. כתבתי עיבודים להרכב נגנים, שאיתם למדתי באותה תקופה בבית הספר "רימון", ונכנסו לחזרות. לאט לאט ראינו איך השירים מזנקים מנייר התווים ונעשים מוחשיים. בהמשך החלטנו להקליט את שלושת השירים 'ציפור בין חושך לאור', 'ערב רע' ו'בשכונת הילדוּת' ולהוציאם לרדיו.</p>
+<p style="margin: 0">במהלך ארבע שנים השתעשענו ברעיון של הוצאת דיסק משותף ובתקופה זו נולדו עוד שבעה שירים. שישה מהם בחרתי מספריו השונים של רפי ואחד - 'שוב אנחנו כאן' - כתבנו ביחד מתוך פגישות ושיחות משותפות.</p>
+<p style="margin: 0">הבחירה בפסנתרן והמעבד רמי הראל, ידידנו המשותף, הייתה מבחינתנו טבעית והוכיחה את עצמה. כבר בפגישתנו הראשונה, שבה השמעתי לרמי את השירים, נוצר חיבור עמוק לחומרים ויצאנו לדרך. מקץ חודשים רבים של עבודה, אני שמח לברך על המוגמר ולהתכונן להופעות.</p>
+<p style="margin: 0; font-weight: 700">קובי פז</p>
+</div>
+</div>
+</section>
+
+<section aria-label="תמונות מההקלטות באולפן" style="padding: 0 0 72px; overflow: hidden">
+<div class="kp-reel" style="display: flex; width: max-content">
+<sc-for list="{{reel}}" as="p" hint-placeholder-count="8">
+<img src="{{p.src}}" alt="{{p.alt}}" style="height: 300px; width: {{p.w}}; object-fit: cover; display: block; margin-left: 12px; flex: 0 0 auto">
+</sc-for>
+</div>
+</section>
+
+<section style="background: #ead9ca">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px">
+<h2 style="margin: 0 0 24px; font-family: 'Secular One', sans-serif; font-size: 44px; font-weight: 400">קרדיטים</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 40px; font-size: 16px; line-height: 1.5">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="20">
+<div style="border-bottom: 1px solid #cdb6a3; padding-bottom: 10px"><div style="font-size: 13px; font-weight: 700; color: #a8381a">{{c.role}}</div><div>{{c.who}}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 2px solid #111111; max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<a href="Songwriter.dc.html" style="font-weight: 700">← לכל השירים של קובי פז</a>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div aria-hidden="true" style="display: none">
+<sc-for list="{{preload}}" as="p" hint-placeholder-count="0"><img src="{{p}}" alt=""></sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 0, flip: null, target: 0, track: 1, playing: false, started: false, t: 0, dur: 0 };
+    this.audio = null;
+    this.B = '/_blob/';
+    this.V = [
+      ['8efee8ed5d18b9f8fb1db0fe397cb0cd', ''],
+      ['79ab2c565fd1a1d5e453c0ff0addf5cb', 'da85bae28d250af15c55a3fccba5a475'],
+      ['f937f4f996e46e212169619008ad9cff', 'dba7d0e1ddbd29aeb8e7bb36c6fa78ff'],
+      ['93e43a356c8911f70f53179097cec6b1', '233daf4d2e13466507533e75b3210620'],
+      ['252ad3a51f263f1ea240847dd0b8440b', '3469f55a727d62fb39c39c0af763b9f2'],
+      ['9d4b830e5a4dafa294db3a90c5bee75d', 'b7e88e1894e0e2e814dc94dfc838a96a'],
+      ['316f3e192406fcce16d7bebf4e825537', 'f94c08dd7e1e509dc21b710a5c21b365'],
+      ['86cc2f5559f8731cb56d99511d4a3a19', '99f3248b30d53bd4a17e722abe2eb7d0'],
+      ['ecac904d7fd799ed0a384a5ca33cd490', 'b407a28526c1907e35b6bb4aa581c1b6'],
+      ['afcff07d0c5365a6eda8e6081ef8d028', '37bcc25d7fb72e1158b5f4edb85ab88f'],
+      ['6fba661ec40b20ca87f8ad7125cf2345', 'efcf858889f5bb400022d82ac326c0a3'],
+      ['82567ecd2c32d606b795ed6794b217f4', '6313c0cbee0f529b29d454361839ca90'],
+      ['1d498ae595750a68487a81c22b82f6c0', '74c556d8dd1aec8b279179da4e708b76'],
+      ['e9e837e7b4981cd77a6d8c994e0e9675', 'ab4a187d7518030500da215bc89f739e'],
+      ['48586c2e1ea42113f423f478d6c29709', 'e9498b0abeb55a2b72e041d6a036cf76'],
+      ['260f02ac494d0fcd25f9854b6b1a3571', '0e5252d9632400958c305b677bb41b88'],
+      ['e1b10dd997054196ba31e291b0c45023', '336aa4825a4c46de553907834126ec21'],
+      ['208f49a6759c92e6a750a53dfa752c7a', '34982bc8da8b4a8f531c86eaa9f8fe7f']
+    ];
+    this.T = [
+      ['אהבה על סף תהום', '86c4238a27a7b6f9f0fc4251dd6acf1f', 164, 3],
+      ['בקצה הבדידות', 'cbc423c33ebc1c897a8885811a00e9ec', 177, 5],
+      ['כמו יד של מאמין', '3c3e8350ccb08f1a6f61bafe8f565854', 180, 6],
+      ['מאוחר מדי', '7393356af5998a444bafdcba63a1d73d', 183, 7],
+      ['בשכונת הילדות', '9c4678d329017fac6418095c83556ca4', 276, 8],
+      ['פגישה אחרי שנים', 'fc2d1c6520ba977230913cc7414790cc', 207, 9],
+      ['ערב רע', '10b38517d3867b606e502a8322bc9c1a', 238, 10],
+      ['שוב אנחנו כאן', '859540eadff5f9793e17716936d62c58', 174, 12],
+      ['ציפור בין חושך לאור', 'eb4a44dd1653733ff3e019d99e60af86', 235, 13],
+      ['שחייה', '1fe782c30faeff3779eff46eeb675fab', 214, 14]
+    ];
+    this.viewSong = { 3: 1, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 8, 13: 9, 14: 10 };
+  }
+
+  componentWillUnmount() { clearTimeout(this.flipTimer); }
+
+  getAudio() { return this.audio || document.getElementById('kp-bikze-audio'); }
+
+  fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  go(target) {
+    const { view, flip } = this.state;
+    if (flip || target === view || target < 0 || target >= this.V.length) return;
+    this.setState({ flip: target > view ? 'fwd' : 'back', target: target });
+    clearTimeout(this.flipTimer);
+    this.flipTimer = setTimeout(() => {
+      this.setState({ view: target, flip: null });
+      const s = this.viewSong[target];
+      if (s && s !== this.state.track) {
+        if (this.state.started) this.playTrack(s, false);
+        else this.setState({ track: s, t: 0, dur: this.T[s - 1][2] });
+      }
+    }, 820);
+  }
+
+  playTrack(n, turn) {
+    this.setState({ track: n, started: true, t: 0, dur: this.T[n - 1][2] }, () => {
+      const a = this.getAudio();
+      if (a) { try { a.currentTime = 0; } catch (e) {} const p = a.play(); if (p && p.catch) p.catch(() => {}); }
+    });
+    if (turn) {
+      const first = this.T[n - 1][3];
+      if (this.viewSong[this.state.view] !== n) this.go(first);
+    }
+  }
+
+  renderVals() {
+    const st = this.state;
+    const W = '453px', T = '199px';
+    const shots = [
+      { src: '/_blob/94dba1bb7e31cf47582ac8d155ca8dae', w: W, alt: 'טכנאי ליד שולחן מיקס גדול באולפן' },
+      { src: '/_blob/bad7ee8a92c3faa2207c8ed27d254f03', w: W, alt: 'נגן חליל צד באוזניות, מול מיקרופון' },
+      { src: '/_blob/691246e7f78c8423004491e72d91c7c4', w: W, alt: 'טכנאית ליד הקונסולה בחדר הבקרה' },
+      { src: '/_blob/85628f777a47bd728961efdb7cfa1e7b', w: W, alt: 'נגן מאחורי זכוכית חדר ההקלטה' },
+      { src: '/_blob/461b39e822c439228df0b19977db3cc0', w: W, alt: 'מתופף מנגן במערכת התופים' },
+      { src: '/_blob/c3217e52349e49511164f3307d5655f1', w: T, alt: 'נגן יושב עם גיטרה חשמלית' },
+      { src: '/_blob/87da210262d5a00c58bad7cd6cc6c083', w: W, alt: 'נגן גיטרה בס בחולצה כחולה, באוזניות' },
+      { src: '/_blob/ba14031f3c9493fabbd2976bf684e0c6', w: W, alt: 'פסנתרן מנגן מול דפי תווים' },
+      { src: '/_blob/7be07c3f75f7ba040a32e995a033ac5e', w: W, alt: 'נגן אקורדיון בחדר הקלטה כחול' },
+      { src: '/_blob/51718bfbcaa5147fd751a9a463d4e041', w: W, alt: 'זמרת שרה מול מיקרופון' },
+      { src: '/_blob/f4d45223fc6a81e0a7333645476bc927', w: W, alt: 'מפיק מול מסכי המחשב ושולחן המיקס' },
+      { src: '/_blob/73e63b97e341bfaa3694e0eb704b4e4a', w: W, alt: 'זמר שר מדף מילים מול מיקרופון' },
+      { src: '/_blob/d6165bd1e3adb649e67225158eb889fc', w: W, alt: 'זוג מחייך באולפן, בשחור־לבן' },
+      { src: '/_blob/0e1673d666be494bc930388a8b8724ff', w: T, alt: 'נגן אוחז כלי הקשה קטן באוזניות' },
+      { src: '/_blob/765d584668b91cc074d9dfa9e26dfc6c', w: W, alt: 'קלידן מנגן בקלידים ומחייך' },
+      { src: '/_blob/f9298d4f3645fdc7f7233d967e3797d3', w: W, alt: 'נגן גיטרה אקוסטית באוזניות, ליד עמוד תווים' },
+      { src: '/_blob/2dd9fd50977b93ff4f87523d0d4db467', w: W, alt: 'נגנית מתרכזת באור עמום' },
+      { src: '/_blob/2398487c27ab9609d09d777fa0487391', w: W, alt: 'זמר באוזניות מול מיקרופון, ידיו על האוזניות' },
+      { src: '/_blob/ee87412a85fbb287fb2e2f9f98f5a590', w: W, alt: 'נגן גיטרה חשמלית בשחור־לבן' }
+    ];
+    const B = this.B;
+    const url = (id) => (id ? B + id : '');
+    const cur = this.V[st.view];
+    const tgt = this.V[st.target];
+    let L = cur[0], R = cur[1], front = '', back = '';
+    if (st.flip === 'fwd') { L = tgt[0]; front = cur[0]; back = tgt[1]; }
+    if (st.flip === 'back') { R = tgt[1]; front = cur[1]; back = tgt[0]; }
+    const tr = this.T[st.track - 1];
+    const songOfView = this.viewSong[st.view];
+    const names = ['העטיפה', 'הפתיחה', 'ישר אל הלב – רפי וייכרט'];
+    let pageName = names[st.view] || '';
+    if (songOfView) pageName = this.T[songOfView - 1][0];
+    if (st.view === 15 || st.view === 16) pageName = 'באולפן';
+    if (st.view === 17) pageName = 'מקצה הבדידות והלאה · קרדיטים';
+    return {
+      reel: shots.concat(shots),
+      hasL: !!L, hasR: !!R, srcL: url(L), srcR: url(R),
+      altL: 'עמוד מחוברת האלבום', altR: 'עמוד מחוברת האלבום',
+      showSpine: !!(L && R),
+      flipFwd: st.flip === 'fwd', flipBack: st.flip === 'back',
+      hasLeafFront: !!front, hasLeafBack: !!back, leafFront: url(front), leafBack: url(back),
+      atStart: st.view === 0, atEnd: st.view === this.V.length - 1,
+      next: () => this.go(this.state.view + 1),
+      prev: () => this.go(this.state.view - 1),
+      pageLabel: 'כפולה ' + (st.view + 1) + ' מתוך ' + this.V.length + (pageName ? ' · ' + pageName : ''),
+      isPlaying: st.playing, notPlaying: !st.playing,
+      playLabel: st.playing ? 'השהיה' : 'נגן',
+      toggle: () => {
+        const a = this.getAudio();
+        if (!this.state.started) { this.playTrack(this.state.track, true); return; }
+        if (!a) return;
+        if (a.paused) { const p = a.play(); if (p && p.catch) p.catch(() => {}); } else a.pause();
+      },
+      trackLabel: 'שיר ' + st.track + ' מתוך 10',
+      trackTitle: tr[0],
+      audioSrc: B + tr[1],
+      setAudio: (el) => { this.audio = el; },
+      onTime: (e) => this.setState({ t: e.currentTarget.currentTime }),
+      onMeta: (e) => { const d = e.currentTarget.duration; if (d && isFinite(d)) this.setState({ dur: d }); },
+      onPlay: () => this.setState({ playing: true }),
+      onPause: () => this.setState({ playing: false }),
+      onEnded: () => {
+        const n = this.state.track + 1;
+        if (n <= 10) this.playTrack(n, true);
+        else this.setState({ playing: false, t: 0 });
+      },
+      seek: (e) => { const a = this.getAudio(); const v = Number(e.currentTarget.value); if (a) a.currentTime = v; this.setState({ t: v }); },
+      t: Math.floor(st.t), dur: Math.max(1, Math.round(st.dur || tr[2])),
+      tNow: this.fmt(st.t), tDur: this.fmt(st.dur || tr[2]),
+      tracks: this.T.map((x, i) => {
+        const n = i + 1;
+        const on = n === st.track && st.started;
+        return {
+          n: String(n).padStart(2, '0'), title: x[0], len: this.fmt(x[2]),
+          now: on ? (st.playing ? 'מתנגן עכשיו' : 'בהשהיה') : '',
+          bg: on ? '#efe1d4' : 'transparent',
+          aria: 'נגן את ' + x[0],
+          pick: () => this.playTrack(n, true)
+        };
+      }),
+      credits: [
+        ['מילים', 'רפי וייכרט'], ['לחנים', 'קובי פז'],
+        ['עיבודים וניהול מוסיקלי', 'רמי הראל, קובי פז (שירים 5, 7, 9)'], ['הפקה', "הוצאת 'קשב לשירה'"],
+        ['פסנתר, קלידים', 'רמי הראל, איתי קרן, קובי פז'], ['גיטרה בס', 'יוראי אורון, רן מוסמן'],
+        ['גיטרות חשמליות', 'אבי סינגולדה, אביעד יוגב'], ['גיטרות אקוסטיות', 'קובי פז, אבי סינגולדה'],
+        ['גיטרה קלאסית, מנדולינה', 'אבי סינגולדה'],
+        ['אקורדיון, חליל צד, סקסופון אלט, סקסופון סופרן, חליל ערבי', 'ניצן עין הבר'],
+        ['כלי הקשה, גלוקנשפיל', 'קובי פז'], ['תופים', 'ישראל נחום, מעיין זימרי'],
+        ['קולות', 'חני דינור, יואב חסיס, רמי הראל, איתי קרן, אביעד יוגב, רן מוסמן, מעיין זימרי, קובי פז'],
+        ['טכנאי הקלטה', 'יובל סגל, עופר פרוינד, קובי פז'], ['עוזרי טכנאי', 'יונתן קוסוב, עופרי תמים'],
+        ['עריכה דיגיטלית', 'יובל סגל, עופר פרוינד, קובי פז'], ['מיקס', 'יובל סגל'], ['מאסטרינג', 'יובל סגל, ארז כספי'],
+        ['הוקלט ב', 'Bardo | Guitar Studios'], ['צילומים', 'יונתן חיון, גיא פירסט'],
+        ['עיצוב גרפי', 'עליזה אשכנזי חיון'], ['תיווי', 'קובי פז'],
+        ['מופע השקה', 'בית היוצר של אקו"ם, 15.6.2016'], ['מפיק מופע ההשקה', 'שוקי שצוב']
+      ].map((c) => ({ role: c[0], who: c[1] })),
+      preload: this.V.reduce((acc, v) => acc.concat(v.filter(Boolean).map(url)), [])
+    };
+  }
+}
+</script>
+</body>
+</html>
