@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>קובי פז – הפקות במה</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&amp;family=Heebo:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f2efe8}
+a{color:#b8401f;text-decoration:none}a:hover{color:#8a2e14}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: Heebo, sans-serif; background: #f2efe8; color: #111111; min-height: 100vh">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 500">
+<a href="Editorial.dc.html" aria-label="קובי פז – עמוד הבית"><img src="/_blob/75282e55567746f9d8d673482b38b136" alt="Kobi Paz – Music &amp; Sound Production" style="height: 52px; width: auto; display: block"></a>
+<nav aria-label="תפריט ראשי" style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="#" aria-current="page" style="color: #b8401f; font-weight: 700">הפקות במה</a><a href="SiteMap.dc.html" style="color: #111111">הפקות אולפן</a><a href="Compositions.dc.html" style="color: #111111">יצירה</a><a href="SiteMap.dc.html" style="color: #111111">שיעורים וקורסים</a><a href="About.dc.html" style="color: #111111">אודות</a><a href="SiteMap.dc.html" style="color: #111111">עוד ▾</a>
+</nav>
+<div style="display: flex; gap: 16px; align-items: center"><a href="#" style="color: #555555">EN</a><a href="#" style="background: #111111; color: #f2efe8; padding: 10px 20px; font-weight: 700">צור קשר</a></div>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 48px; border-bottom: 4px solid #111111">
+<div style="font-size: 15px; font-weight: 700; color: #b8401f">קובי פז – מנהל ומפיק מוזיקלי</div>
+<h1 style="margin: 8px 0 16px; font-family: 'Secular One', sans-serif; font-size: 120px; line-height: 0.95; font-weight: 400">הפקות במה</h1>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 760px">מופעי מחווה, ערבי זמר ותזמורות – מהעיבוד הראשון, דרך החזרות ועד הבמה.</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 0; display: flex; flex-wrap: wrap; gap: 10px" aria-label="סינון">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.pick}}" style="font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; border: 2px solid #111111; background: {{f.bg}}; color: {{f.fg}}; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 32px">
+<sc-for list="{{shows}}" as="s" hint-placeholder-count="6">
+<a href="{{s.href}}" style="display: flex; flex-direction: column; gap: 10px; color: #111111">
+<div style="aspect-ratio: 4 / 3; background: #ddd8cc; display: flex; align-items: center; justify-content: center; color: #6b675e; font-size: 14px">[תמונה מהמופע]</div>
+<div style="font-size: 14px; font-weight: 700; color: #b8401f">{{s.kind}}</div>
+<div style="font-family: 'Secular One', sans-serif; font-size: 28px; line-height: 1.1">{{s.name}}</div>
+<div style="font-size: 16px; line-height: 1.5; color: #4a4a4a">{{s.desc}}</div>
+<div style="font-size: 14px; border-top: 1px solid #c9c3b6; padding-top: 8px">התפקיד שלי: {{s.role}}</div>
+</a>
+</sc-for>
+</section>
+
+<section style="background: #111111; color: #f2efe8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div>
+<h2 style="margin: 0; font-family: 'Secular One', sans-serif; font-size: 52px; font-weight: 400; line-height: 1.05">מפיקים מופע משלכם?</h2>
+<p style="margin: 10px 0 0; font-size: 18px; color: #cfcbc2">עיבודים, ניהול מוזיקלי, חזרות וליווי עד הבמה.</p>
+</div>
+<a href="#" style="background: #d2502d; color: #ffffff; padding: 16px 30px; font-weight: 700; font-size: 17px">לפרטים וליצירת קשר</a>
+</div>
+</section>
+
+<footer style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#">יוטיוב</a><a href="#">אינסטגרם</a><a href="#">פייסבוק</a></div>
+<div style="color: #555555">הצהרת נגישות · מדיניות פרטיות</div>
+</footer>
+
+<div style="position: sticky; bottom: 0; background: #111111; color: #f2efe8; padding: 12px 32px; display: flex; align-items: center; gap: 16px">
+<button aria-label="נגן" style="width: 44px; height: 44px; background: #d2502d; border: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#ffffff"></path></svg></button>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 700">[שם השיר]</div><div style="font-size: 13px; color: #b5b2aa">פלייליסט: הפקות במה</div></div>
+<div style="flex: 2; height: 4px; background: #333333"><div style="width: 35%; height: 4px; background: #d2502d"></div></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2950}}'>
+class Component extends DCLogic {
+renderVals() {
+const pick = (this.state && this.state.pick) || 'הכל';
+const shows = [
+  { kind: 'מחול', name: 'להקת המחול ״גוונים״', desc: 'מופע הבכורה 2026, ובקרוב מופע 2027. בניהול אומנותי של אילנה שגב', role: 'עיבודים וניהול מוזיקלי' },
+  { kind: 'מופעי מחווה', name: 'יושבים על הגדר', desc: 'מחווה לשיריו של אריק איינשטיין, עם הסיפורים שמאחורי השירים', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'מופעי מחווה', name: 'אין כמו הסמבה', desc: 'מחווה לאנטוניו קרלוס ג׳ובים ולתוכנית "ארץ טרופית יפה"', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'מופעי מחווה', name: 'מג׳יק דייז', desc: 'מחווה לרוקנרול הבריטי ולקאנטרי של שנות ה-50 וה-60', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'מופעי מחווה', name: 'שלמה בשניים', desc: 'מופע משירי שלמה ארצי – טריו עם ענבר קדם ויואב פינקלמן, והסיפורים שמאחורי השירים', role: 'נגינה ושירה' },
+  { kind: 'מופעי מחווה', name: 'נעמי', desc: 'ערב מחווה לנעמי פולני, דרך השירים שליוו אותה, בהנחיית אסף אשתר', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'מופעי מחווה', name: 'מחווה לארץ טרופית יפה', desc: 'המנצחים של מיל״ה שרים ומנגנים', role: 'גיטרה קלאסית, יוקללה ושירה' },
+  { kind: 'תזמורת', name: 'ערב מחווה לרחל שפירא', desc: 'תזמורת קון מוטו, האקדמיה למוזיקה ולמחול בירושלים', role: 'עיבוד וניצוח' },
+  { kind: 'תזמורת', name: 'מחווה לעמנואל זמיר וחבורת האש', desc: 'אנסמבל נגני וזמרי האקדמיה למוסיקה ולמחול בירושלים', role: 'עיבוד וניצוח' },
+  { kind: 'ערב זמר', name: 'לילות לאדינו', desc: 'רומנסות וסיפורים מבית ההורים, בהנחיית יורם רותם', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'ערב זמר', name: 'אהבה מעבר לים', desc: 'שירים שתורגמו ועשו עלייה לארץ ישראל, בהנחיית יורם רותם', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'ערב זמר', name: 'שולי נתן ורן אלירן', desc: 'מופע לכבוד 50 שנה לשחרור ירושלים', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'ערב זמר', name: 'היא והוא וההיא', desc: 'השירים שבינו לבינה ובינה לבינו, ממיטב הזמר העברי', role: 'עיבוד וניהול מוזיקלי' },
+  { kind: 'ערב זמר', name: 'זוכרים את דולב', desc: 'ערב מוזיקלי לזכרו של סא״ל דולב קיצר', role: 'עיבוד וניהול מוזיקלי' }
+];
+const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת', 'מחול'];
+const pages = { 'להקת המחול ״גוונים״': 'Gvanim.dc.html', 'יושבים על הגדר': 'YoshvimAlHagader.dc.html', 'מחווה לארץ טרופית יפה': 'TropicalTribute.dc.html', 'לילות לאדינו': 'NochesDeLadino.dc.html', 'נעמי': 'Naomi.dc.html', 'שלמה בשניים': 'ShlomoBeShnayim.dc.html', 'אהבה מעבר לים': 'AhavaMeeverLayam.dc.html' };
+return {
+  filters: kinds.map((k) => ({ label: k, bg: k === pick ? '#111111' : 'transparent', fg: k === pick ? '#f2efe8' : '#111111', pick: () => this.setState({ pick: k }) })),
+  shows: shows.filter((s) => pick === 'הכל' || s.kind === pick).map((s) => ({ ...s, href: pages[s.name] || '#' }))
+};
+}
+}
+</script>
+</body>
+</html>
