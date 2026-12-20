@@ -18,7 +18,15 @@ const pages = {
     files: {
       'נוקטורנו לייב ירושלים.png': 'nocturno-jerusalem',
       'שוהם.jpeg': 'shoham',
-      'שרת פתח תקווה.heic': 'sharet-petah-tikva', // HEIC – צריך מפענח HEVC (לא מותקן); דילוג אם נכשל
+      'שרת פתח תקווה.jpeg': 'sharet-petah-tikva', // הומר מ-HEIC על ידי קובי
+    },
+  },
+  // גלריה – "בין האמנים איתם עבדתי": עמודות של כ-400px, גובה לפי התמונה (בלי חיתוך)
+  artists: {
+    dir: 'אומנים איתם עבדתי',
+    widths: [400, 800],
+    files: {
+      'קובי אריאלי.jpeg': 'kobi-arieli', // הומר מ-HEIC על ידי קובי
     },
   },
 };
