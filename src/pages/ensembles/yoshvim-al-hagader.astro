@@ -14,11 +14,17 @@ const contact = {
   email: 'yoshvimalhagader@gmail.com',
 };
 
+// תמונות מהופעות – נוצרות ב-scripts/prepare-images.mjs (public/images/yoshvim/<img>-534/1068.webp).
+// תמונה בלי img מוצגת כמקום שמור עד שתגיע.
 const shots = [
-  { where: 'נוקטורנו לייב, ירושלים' },
-  { where: 'שוהם' },
-  { where: 'בית תרבות שרת, פתח תקווה' },
+  { where: 'נוקטורנו לייב, ירושלים', img: 'nocturno-jerusalem', w: 1920, h: 1080,
+    alt: 'ליאור גל בגיטרה, אור בנימין בתופים וקובי פז בקלידים על במת נוקטורנו, ולצידם מילות השיר על המסך' },
+  { where: 'שוהם', img: 'shoham', w: 2000, h: 1126,
+    alt: 'הופעת ערב באוויר הפתוח בשוהם, קהל גדול יושב מול הבמה ומסך מילים' },
+  { where: 'בית תרבות שרת, פתח תקווה', img: '', w: 16, h: 9,
+    alt: 'הבמה בבית תרבות שרת לפני המופע: הכרזה על המסך הגדול והכלים מוכנים' },
 ];
+const src = (name: string, w: number) => `/images/yoshvim/${name}-${w}.webp`;
 
 const songs = [
   { t: 'קפה טורקי', s: 'blue' },
@@ -81,8 +87,13 @@ const cast = [
     <div class="ribbon-track">
       {[...shots, ...shots].map((p, i) => (
         <figure aria-hidden={i >= shots.length ? 'true' : undefined}>
-          <!-- תמונה מהופעה (ראו IMAGES-TODO.md) -->
-          <div class="ph ribbon-img"></div>
+          {p.img ? (
+            <img class="ribbon-img" src={src(p.img, 534)} srcset={`${src(p.img, 534)} 534w, ${src(p.img, 1068)} 1068w`}
+              sizes="(max-width: 640px) 356px, 534px" width={p.w} height={p.h}
+              alt={i >= shots.length ? '' : p.alt} loading="lazy" decoding="async" />
+          ) : (
+            <div class="ph ribbon-img ribbon-ph"></div>
+          )}
           <figcaption>{p.where}</figcaption>
         </figure>
       ))}
@@ -225,8 +236,10 @@ const cast = [
   @keyframes yag-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
   .ribbon figure { margin: 0 0 0 16px; position: relative; flex: 0 0 auto; }
-  .ribbon-img { height: 300px; width: 534px; background: #2a2a2a; color: #77746d; }
-  @media (max-width: 640px) { .ribbon-img { height: 200px; width: 356px; } }
+  /* גובה קבוע, רוחב לפי התמונה – בלי חיתוך */
+  .ribbon-img { display: block; height: 300px; width: auto; background: #2a2a2a; }
+  .ribbon-ph { width: 534px; color: #77746d; }
+  @media (max-width: 640px) { .ribbon-img { height: 200px; } .ribbon-ph { width: 356px; } }
   .ribbon figcaption { position: absolute; bottom: 12px; right: 12px; background: var(--bg); color: var(--ink); padding: 6px 12px; font-size: 15px; font-weight: 700; }
 
   .about { padding-block: 80px 40px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
