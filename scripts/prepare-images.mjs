@@ -61,6 +61,9 @@ pages['ahava-poster'] = { dir: 'אהבה מעבר לים - כרזה', out: 'ahav
 pages['gs-logo'] = { dir: 'אולפני גיטר', out: 'guitar-studio', heights: [128, 364], files: { 'New Logo GS.png': 'logo' } };
 pages.bikze = ribbon('הקלטות בקצה הבדידות', 'bikze-studio', 300);
 pages.samba = ribbon('גלריה/אין כמו הסמבה', 'samba', 300);
+// חוברת האלבום: 35 דפים, page-01 (עטיפה) עד page-35; כל דף ריבועי, עד 800px (ו-1400px למסך חד)
+pages.booklet = { dir: 'בקצה הבדידות/booklet-pages', out: 'bikze-booklet', widths: [800, 1400],
+  files: Object.fromEntries(Array.from({ length: 35 }, (_, i) => [`page-${String(i + 1).padStart(2, '0')}.jpg`, `page-${String(i + 1).padStart(2, '0')}`])) };
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 

@@ -1,6 +1,6 @@
 ---
 // בקצה הבדידות – לפי design/AlbumBikzeHabdidut.dc.html
-// חוברת האלבום מדפדפת (JS פשוט). דפי החוברת עדיין משטחים שמורים (ראו IMAGES-TODO.md).
+// חוברת האלבום מדפדפת (JS פשוט). 35 הדפים ב-public/images/bikze-booklet (page-01 = העטיפה); נטענות רק הכפולות הקרובות.
 // נגן השמע: 10 קובצי MP3 ב-public/audio/bikze-habdidut (preload="none"). לחיצה על שיר מנגנת אותו ופותחת את הדף שלו בחוברת.
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
@@ -100,13 +100,13 @@ const credits = [
 
       <div class="booklet" data-booklet={JSON.stringify({ spreads, names, viewSong, first: tracks.map((t) => t[2]), audio: tracks.map((t) => `${AUDIO}/${t[3]}.mp3`), titles: tracks.map((t) => t[0]), lens: tracks.map((t) => t[1]) })}>
         <div class="book" dir="ltr" role="group" aria-roledescription="חוברת" aria-label="חוברת האלבום">
-          <!-- דפי החוברת: 35 סריקות (ראו IMAGES-TODO.md) -->
-          <div class="half half-l"><div class="ph page" data-page="l" aria-hidden="true"><span class="pg-n"></span></div></div>
-          <div class="half half-r"><div class="ph page" data-page="r" aria-hidden="true" hidden><span class="pg-n"></span></div></div>
+          <!-- דפי החוברת: 35 דפים; התמונות נטענות בסקריפט, רק לכפולה הנוכחית ולשכנות -->
+          <div class="half half-l"><div class="page" data-page="l" aria-hidden="true"><img class="pg-img" alt="" decoding="async" hidden /></div></div>
+          <div class="half half-r"><div class="page" data-page="r" aria-hidden="true" hidden><img class="pg-img" alt="" decoding="async" hidden /></div></div>
           <div class="spine" aria-hidden="true" hidden></div>
           <div class="leaf" aria-hidden="true" hidden>
-            <div class="face face-front"><div class="ph page" data-face="front"><span class="pg-n"></span></div></div>
-            <div class="face face-back"><div class="ph page" data-face="back"><span class="pg-n"></span></div></div>
+            <div class="face face-front"><div class="page" data-face="front"><img class="pg-img" alt="" decoding="async" hidden /></div></div>
+            <div class="face face-back"><div class="page" data-face="back"><img class="pg-img" alt="" decoding="async" hidden /></div></div>
           </div>
           <button type="button" class="turn turn-next" data-go="1" aria-label="לדף הבא"></button>
           <button type="button" class="turn turn-prev" data-go="-1" aria-label="לדף הקודם" disabled></button>
@@ -206,7 +206,10 @@ const credits = [
   .half-r { left: 50%; }
   .page { width: 100%; height: 100%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .page[hidden] { display: none; }
-  .pg-n { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--placeholder-ink); opacity: .7; }
+  .page { background: #2a2a2a; }
+  /* הדף כולו, בלי חיתוך (הדפים ריבועיים, כמו המסגרת) */
+  .pg-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pg-img[hidden] { display: none; }
   .spine {
     position: absolute; top: 0; left: 46%; width: 8%; height: 100%; pointer-events: none; z-index: 2;
     background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.18) 45%, rgba(0,0,0,.32) 50%, rgba(0,0,0,.18) 55%, rgba(0,0,0,0) 100%);
@@ -304,11 +307,37 @@ const credits = [
   let view = 0;
   let flipping = false;
 
-  // דף ריק (0) מוסתר; אחרת מוצג עם מספר הדף.
-  // כשיגיעו הסריקות: כאן מחליפים את המשטח בתמונה של הדף.
+  // תמונת הדף n (1–35): 800px, ו-1213px למסך חד
+  const PAGES = '/images/bikze-booklet';
+  const SIZES = '(max-width: 760px) 50vw, 600px';
+  const srcsetOf = (n: number) => {
+    const p = `${PAGES}/page-${String(n).padStart(2, '0')}`;
+    return `${p}-800.webp 800w, ${p}-1400.webp 1213w`;
+  };
+  // דף ריק (0) מוסתר; אחרת מוצגת תמונת הדף
   function paint(el: HTMLElement, n: number) {
     el.hidden = !n;
-    el.querySelector('.pg-n')!.textContent = n ? String(n) : '';
+    const img = el.querySelector<HTMLImageElement>('.pg-img')!;
+    if (!n) { img.hidden = true; img.removeAttribute('srcset'); return; }
+    img.sizes = SIZES;
+    img.srcset = srcsetOf(n);
+    img.alt = n === 1 ? 'עטיפת האלבום בקצה הבדידות' : `חוברת האלבום – דף ${n}`;
+    img.hidden = false;
+  }
+  // טעינה מראש של הכפולות הקרובות בלבד (הקודמת ושתי הבאות)
+  const loaded = new Set<number>();
+  function preload() {
+    for (const v of [view - 1, view + 1, view + 2]) {
+      const s = spreads[v];
+      if (!s) continue;
+      for (const n of [s.l, s.r]) {
+        if (!n || loaded.has(n)) continue;
+        loaded.add(n);
+        const im = new Image();
+        im.sizes = SIZES;
+        im.srcset = srcsetOf(n);
+      }
+    }
   }
 
   function render() {
@@ -320,6 +349,7 @@ const credits = [
     prevBtns.forEach((b) => (b.disabled = view === 0));
     label.textContent = `כפולה ${view + 1} מתוך ${spreads.length}` + (names[view] ? ` · ${names[view]}` : '');
     markRows();
+    preload();
   }
   // בשורת השיר: "מתנגן עכשיו"/"בהשהיה" לשיר שבנגן; אחרת "בחוברת עכשיו" לשיר שבדף הפתוח
   function markRows() {
