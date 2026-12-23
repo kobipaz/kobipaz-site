@@ -14,7 +14,9 @@ const items = Array.from({ length: count * 2 }, (_, i) => i);
 // כשכל count התמונות יגיעו – חוזר הבאנר הרץ.
 const real = Object.keys(shots).map(Number).sort((a, b) => a - b).map((k) => shots[k]);
 const partial = real.length < count;
+// בלי אף תמונה – כל האזור (כולל שורת הקרדיט) לא מוצג
 ---
+{(real.length > 0 || !partial) && (
 <section aria-label={label} class="ribbon">
   {partial ? (
   <div class="static">
@@ -37,6 +39,7 @@ const partial = real.length < count;
   )}
   <div class="wrap note"><slot />{!partial && " · העבירו את העכבר על הבאנר כדי לעצור"}</div>
 </section>
+)}
 
 <style>
   .ribbon { background: var(--ink); padding: 20px 0 14px; overflow: hidden; }

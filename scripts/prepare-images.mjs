@@ -52,7 +52,8 @@ const pages = {
 const ribbon = (dir, prefix, h) => ({ dir, heights: [h, h * 2], files: 'auto', prefix });
 pages.ahava = ribbon('אהבה מעבר לים', 'ahava', 380);
 pages.ladino = ribbon('לילות לאדינו', 'ladino', 300);
-// מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה
+// מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה.
+// בהמתנה לאישור בית צבי – הקבצים הוצאו מ-public ולא מוצגים. להחזרה: להריץ את שני הסעיפים האלה
 pages.akord = ribbon('אקורד חדש', 'akord', 300);
 pages.parvarim = ribbon('הפרברים', 'parvarim', 300);
 pages.shlomo = { dir: 'שלמה בשניים', heights: [340, 680], files: { '_78A2021.jpg': 'shlomo-01', '_78A2056.jpg': 'shlomo-02', '_78A2039.jpg': 'shlomo-03', '_MG_1485.jpg': 'shlomo-04' } };
