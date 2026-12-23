@@ -139,7 +139,8 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
         <p>לערבי זמר, אירועי קהילה, מתנ״סים ואירועים פרטיים.</p>
         <div class="agent">
           <div class="agent-label">הפקה והזמנות</div>
-          <div class="head agent-name">קום הפקות</div>
+          <!-- לוגו קום הפקות על מלבן בהיר (האדום של הלוגו לא נראה על הכתום) -->
+          <span class="agent-logo"><img src="/images/parvarim/kum-hafakot-logo.svg" width="180" height="91" alt="קום הפקות" /></span>
           <div class="agent-links">
             <a href={`tel:${booking.phone}`}>טלפון: <span dir="ltr">{booking.phoneLabel}</span></a>
             <a href={`mailto:${booking.email}`}>מייל: <span dir="ltr">{booking.email}</span></a>
@@ -240,7 +241,8 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
   .booking p { margin: 10px 0 20px; font-size: 17px; line-height: 1.5; }
   .agent { border-top: 2px solid #fff; padding-top: 14px; }
   .agent-label { font-size: 15px; font-weight: 700; }
-  .agent-name { font-size: 30px; line-height: 1.1; margin-top: 2px; }
+  .agent-logo { display: inline-block; margin-top: 8px; padding: 12px 16px; background: var(--bg); line-height: 0; }
+  .agent-logo img { display: block; width: 180px; height: auto; }
   .agent-links { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 18px; font-weight: 700; }
   .agent-links a { color: #fff; overflow-wrap: anywhere; }
   .agent-links a:hover { text-decoration: underline; }
