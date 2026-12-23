@@ -126,7 +126,9 @@ const songs = [
   <section aria-label="כרזת המופע" class="poster">
     <div class="wrap poster-inner">
       <!-- תמונה: כרזה – סירת מפרש על גלים -->
-      <div class="ph poster-img" aria-hidden="true"></div>
+      <img class="poster-img" src="/images/ahava/poster-1200.webp" srcset="/images/ahava/poster-1200.webp 1200w, /images/ahava/poster-2400.webp 2400w"
+        sizes="(max-width: 1280px) 100vw, 1200px" width="2400" height="1253"
+        alt="כרזת אהבה מעבר לים: סירת מפרש על גלים, ותמונות של אורלי סאיג, קובי פז ויורם רותם" loading="lazy" />
     </div>
   </section>
 
@@ -184,7 +186,7 @@ const songs = [
 
   .poster { background: #0d4291; }
   .poster-inner { padding-block: 48px; }
-  .poster-img { width: 100%; aspect-ratio: 16 / 9; background: #2a5aa3; color: #c9d6ee; }
+  .poster-img { display: block; width: 100%; height: auto; }
 
   .songs { padding-top: 80px; }
   .song-grid { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 0 32px; }

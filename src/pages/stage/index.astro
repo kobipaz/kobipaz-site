@@ -19,6 +19,13 @@ const shows: { kind: string; name: string; desc: string; role: string; page: Rou
   { kind: 'ערב זמר', name: 'היא והוא וההיא', desc: 'השירים שבינו לבינה ובינה לבינו, ממיטב הזמר העברי', role: 'עיבוד וניהול מוזיקלי', page: 'hiVehuVehahi' },
   { kind: 'ערב זמר', name: 'זוכרים את דולב', desc: 'ערב מוזיקלי לזכרו של סא״ל דולב קיצר', role: 'עיבוד וניהול מוזיקלי', page: 'zochrimEtDolev' },
 ];
+// תמונת כרטיס למופעים שכבר יש להם תמונות (התמונה כולה בתוך המסגרת, בלי חיתוך)
+const cardImg: Record<string, { src: string; srcset: string }> = {
+  'יושבים על הגדר': { src: '/images/yoshvim/nocturno-jerusalem-534.webp', srcset: '/images/yoshvim/nocturno-jerusalem-534.webp 534w, /images/yoshvim/nocturno-jerusalem-1068.webp 1068w' },
+  'שלמה בשניים': { src: '/images/shlomo/shlomo-01-h340.webp', srcset: '/images/shlomo/shlomo-01-h340.webp 647w, /images/shlomo/shlomo-01-h680.webp 1292w' },
+  'לילות לאדינו': { src: '/images/ladino/ladino-09-h300.webp', srcset: '/images/ladino/ladino-09-h300.webp 450w, /images/ladino/ladino-09-h600.webp 900w' },
+  'אהבה מעבר לים': { src: '/images/ahava/ahava-01-h380.webp', srcset: '/images/ahava/ahava-01-h380.webp 784w, /images/ahava/ahava-01-h760.webp 1568w' },
+};
 const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת', 'מחול'];
 ---
 <Layout title="הפקות במה" active="stage"
@@ -40,7 +47,9 @@ const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת
     {shows.map((s) => (
       <a href={url(s.page)} class="card" data-kind={s.kind}>
         <!-- תמונה מהמופע (ראו IMAGES-TODO.md) -->
-        <div class="ph card-img" aria-hidden="true"></div>
+        {cardImg[s.name]
+          ? <img class="card-img card-photo" src={cardImg[s.name].src} srcset={cardImg[s.name].srcset} sizes="(max-width: 700px) 100vw, 380px" alt="" loading="lazy" decoding="async" />
+          : <div class="ph card-img" aria-hidden="true"></div>}
         <div class="kind">{s.kind}</div>
         <div class="head name">{s.name}</div>
         <div class="desc">{s.desc}</div>
@@ -79,6 +88,7 @@ const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת
   .card:hover { color: var(--ink); }
   .card:hover .name { color: var(--link); }
   .card-img { aspect-ratio: 4 / 3; }
+  .card-photo { display: block; width: 100%; height: auto; object-fit: contain; background: var(--ink); }
   .kind { font-size: 14px; font-weight: 700; color: var(--link); }
   .name { font-size: 28px; line-height: 1.1; }
   .desc { font-size: 16px; line-height: 1.5; color: var(--muted); }

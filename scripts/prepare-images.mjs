@@ -55,6 +55,10 @@ pages.ladino = ribbon('לילות לאדינו', 'ladino', 300);
 // מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה
 pages.akord = ribbon('אקורד חדש', 'akord', 300);
 pages.parvarim = ribbon('הפרברים', 'parvarim', 300);
+pages.shlomo = { dir: 'שלמה בשניים', heights: [340, 680], files: { '_78A2021.jpg': 'shlomo-01', '_78A2056.jpg': 'shlomo-02', '_78A2039.jpg': 'shlomo-03', '_MG_1485.jpg': 'shlomo-04' } };
+pages['shlomo-cover'] = { dir: 'שלמה בשניים', out: 'shlomo', widths: [1440, 2563], files: { 'שלמה בשניים - Cover.jpg': 'cover' } };
+pages['ahava-poster'] = { dir: 'אהבה מעבר לים - כרזה', out: 'ahava', widths: [1200, 2400], files: { 'אהבה מעבר לים - קאבר לפייסבוק.jpg': 'poster' } };
+pages['gs-logo'] = { dir: 'אולפני גיטר', out: 'guitar-studio', heights: [128, 364], files: { 'New Logo GS.png': 'logo' } };
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
@@ -108,7 +112,7 @@ for (const [page, cfg] of Object.entries(galleries)) {
 let failed = 0;
 for (const [page, cfg] of Object.entries(pages)) {
   if (only && only !== page) continue;
-  const outDir = path.join(OUT, page);
+  const outDir = path.join(OUT, cfg.out || page);
   await mkdir(outDir, { recursive: true });
   let files = cfg.files;
   if (files === 'auto') {

@@ -11,10 +11,10 @@ import Band from '../../components/stage/Band.astro';
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE478-_HxaENVKJvDiG_jjeD_';
 
 const shots = [
-  { w: 665, alt: 'הטריו על הבמה מול וילון אדום, והקהל סביב שולחנות' },
-  { w: 510, alt: 'זמרת בגיטרה אקוסטית שרה למיקרופון, בשחור־לבן' },
-  { w: 247, alt: 'נגן התופים שר ומנגן במברשות, בשחור־לבן' },
-  { w: 227, alt: 'נגן גיטרה אקוסטית שר בחיוך, בשחור־לבן' },
+  { w: 647, alt: 'הטריו על הבמה מול וילון אדום', src: '/images/shlomo/shlomo-01' },
+  { w: 510, alt: 'זמרת בגיטרה אקוסטית שרה למיקרופון, בשחור־לבן', src: '/images/shlomo/shlomo-02' },
+  { w: 248, alt: 'נגן התופים שר ומנגן במברשות, בשחור־לבן', src: '/images/shlomo/shlomo-03' },
+  { w: 227, alt: 'נגן גיטרה אקוסטית שר בחיוך, בשחור־לבן', src: '/images/shlomo/shlomo-04' },
 ];
 
 const credits = [
@@ -44,7 +44,8 @@ const program = [
 
   <section class="poster">
     <!-- תמונה: שלושת חברי הטריו על רקע שחור -->
-    <div class="ph ph-dark poster-img" aria-hidden="true"></div>
+    <img class="poster-img" src="/images/shlomo/cover-1440.webp" srcset="/images/shlomo/cover-1440.webp 1440w, /images/shlomo/cover-2563.webp 2563w"
+      sizes="(max-width: 1440px) 100vw, 1440px" width="2563" height="975" alt="שלמה בשניים – שלושת חברי הטריו על רקע שחור" />
   </section>
 
   <Ribbon shots={shots} h={340} duration={45} dark />
@@ -68,6 +69,6 @@ const program = [
 
 <style>
   .poster { background: #000; }
-  .poster-img { max-width: 1440px; margin-inline: auto; aspect-ratio: 2563 / 1063; }
+  .poster-img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; }
   .credits-wrap { padding-bottom: 72px; }
 </style>
