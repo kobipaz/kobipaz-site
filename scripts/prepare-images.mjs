@@ -76,7 +76,7 @@ pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [
   'פרח הלילה.pdf.png': 'perach-halaila', 'ואחרי כל זה.jpg': 'veacharei-kol-ze', 'זיכרון מהמלחמה 16x9.jpg': 'zikaron-mehamilchama' } }; // ארבעה שירים בגרסת 16:9
 pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
   'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti',
-  'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'עד קצה העולם 16x9.jpg': 'ad-ktze-haolam', 'כמה שנים 1.jpg': 'kama-shanim' } }; // כמה שנים: נבחרה גרסה 1 (הזוג המתחבק)
+  'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'עד קצה העולם 16x9.jpg': 'ad-ktze-haolam', 'כמה שנים 2.jpg': 'kama-shanim' } }; // כמה שנים: גרסה 2 (לבקשת קובי)
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
