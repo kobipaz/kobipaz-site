@@ -59,7 +59,6 @@ pages.parvarim = ribbon('הפרברים', 'parvarim', 300);
 pages.shlomo = { dir: 'שלמה בשניים', heights: [340, 680], files: { '_78A2021.jpg': 'shlomo-01', '_78A2056.jpg': 'shlomo-02', '_78A2039.jpg': 'shlomo-03', '_MG_1485.jpg': 'shlomo-04' } };
 pages['shlomo-cover'] = { dir: 'שלמה בשניים', out: 'shlomo', widths: [1440, 2563], files: { 'שלמה בשניים - Cover.jpg': 'cover' } };
 pages['ahava-poster'] = { dir: 'אהבה מעבר לים - כרזה', out: 'ahava', widths: [1200, 2400], files: { 'אהבה מעבר לים - קאבר לפייסבוק.jpg': 'poster' } };
-pages['gs-logo'] = { dir: 'אולפני גיטר', out: 'guitar-studio', heights: [128, 364], files: { 'New Logo GS.png': 'logo' } };
 pages.bikze = ribbon('הקלטות בקצה הבדידות', 'bikze-studio', 300);
 pages.samba = ribbon('גלריה/אין כמו הסמבה', 'samba', 300);
 // חוברת האלבום: 35 דפים, page-01 (עטיפה) עד page-35; כל דף ריבועי, עד 800px (ו-1400px למסך חד)

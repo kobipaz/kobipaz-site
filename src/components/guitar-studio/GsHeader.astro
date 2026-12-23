@@ -20,9 +20,8 @@ const items = [
 
 <header class="gs-header wrap">
   <a href={url('guitarStudio')} class="gs-brand">
-    <!-- לוגו Guitar Studios (על רקע שחור) -->
-    <img class="gs-logo" src="/images/guitar-studio/logo-h128.webp" srcset="/images/guitar-studio/logo-h128.webp 1x, /images/guitar-studio/logo-h364.webp 2x" width="120" height="64" alt="" />
-    <span lang="en" dir="ltr" class="visually-hidden">Guitar Studios</span>
+    <!-- לוגו Guitar Studios, לבן על הרקע הכהה -->
+    <img class="gs-logo" src="/images/guitar-studio/guitar-studios-logo-white.svg" width="75" height="80" alt="Guitar Studios" />
     <span class="gs-name">אולפני גיטר</span>
   </a>
   <nav aria-label="תפריט האולפן" class="gs-nav">
@@ -46,7 +45,8 @@ const items = [
     justify-content: space-between; gap: 16px 24px; font-size: 15px; font-weight: 500;
   }
   .gs-brand { display: flex; align-items: center; gap: 12px; color: var(--bg); }
-  .gs-logo { display: block; width: auto; height: 64px; flex: none; }
+  /* הלוגו כמעט ריבועי (413×442): בגובה 80 הכיתוב קריא */
+  .gs-logo { display: block; width: auto; height: 80px; flex: none; }
   .gs-name { font-size: 16px; font-weight: 700; color: var(--on-dark-muted); }
   .gs-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .gs-nav a { color: var(--bg); padding-block: 4px; border-bottom: 2px solid transparent; }
