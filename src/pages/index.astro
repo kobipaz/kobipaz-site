@@ -100,8 +100,8 @@ const services = [
       <span class="sub-text">השירים שלי · קליפים · הופעות ←</span>
     </a>
     <a href={url('guitarStudio')} class="sub sub-guitar">
-      <!-- לוגו Guitar Studios: ממתין לתמונה (ראו IMAGES-TODO.md) -->
-      <span class="ph ph-dark sub-logo" aria-hidden="true"></span>
+      <!-- לוגו Guitar Studios (לבן על רקע שחור) -->
+      <img class="sub-logo" src="/images/guitar-studio/logo-h128.webp" srcset="/images/guitar-studio/logo-h128.webp 1x, /images/guitar-studio/logo-h364.webp 2x" width="120" height="64" alt="" />
       <span class="head sub-title sub-title-sm">אולפני גיטר</span>
       <span class="sub-text">הקלטה · מיקס · קליפ בוטיק ←</span>
     </a>
@@ -178,7 +178,7 @@ const services = [
   .sub-text { font-size: 18px; }
   .sub-songwriter, .sub-songwriter:hover { background: var(--accent); color: #fff; }
   .sub-guitar, .sub-guitar:hover { background: var(--ink); color: var(--bg); }
-  .sub-logo { height: 110px; width: 110px; align-self: flex-start; }
+  .sub-logo { display: block; height: 110px; width: auto; align-self: flex-start; }
   .sub-akord, .sub-akord:hover { background: #1f3c7a; color: #fff; }
   .sub-tag { color: #f4c430; }
   .sub-tag { font-size: 26px; line-height: 1.1; }

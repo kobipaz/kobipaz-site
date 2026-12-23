@@ -78,6 +78,18 @@ button { font-family: inherit; }
 }
 .ph-dark { background: #262626; color: #8a877f; }
 
+/* ===== לפני ההשקה: מקומות ריקים של תמונות מוסתרים =====
+   כל מקום שמור (.ph) מוסתר, והעמוד נראה שלם בלעדיו. כשמגיעה תמונה – מחליפים את ה-.ph ב-<img>, והיא מוצגת.
+   להחזיר את כל המקומות השמורים לתצוגה (למשל לעבודה על העיצוב): למחוק את הבלוק הזה.
+   רשימת המקומות שהוסתרו: IMAGES-TODO.md, בפרק "מקומות ריקים שהוסתרו". */
+.ph { display: none !important; }
+/* עטיפות שבלי התמונה היו נשארות ריקות (רצועה שחורה, מסגרת עם תג) */
+section.poster:not(:has(img)),
+.logo-band:not(:has(img)),
+.cover:has(> .cover-inner > .ph),
+.hero-media:has(> .ph),
+.card-media:has(> .ph) { display: none !important; }
+
 /* פירורי לחם */
 .crumbs { font-size: 15px; color: var(--muted-2); display: flex; gap: 8px; flex-wrap: wrap; }
 .crumbs [aria-current] { color: var(--ink); font-weight: 700; }

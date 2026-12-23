@@ -10,8 +10,20 @@ interface Props {
 }
 const { count, seconds = 90, label, shots = {} } = Astro.props;
 const items = Array.from({ length: count * 2 }, (_, i) => i);
+// כל עוד חסרות תמונות: מציגים רק את התמונות שיש, בשורה קבועה (בלי באנר רץ ובלי מקומות ריקים).
+// כשכל count התמונות יגיעו – חוזר הבאנר הרץ.
+const real = Object.keys(shots).map(Number).sort((a, b) => a - b).map((k) => shots[k]);
+const partial = real.length < count;
 ---
 <section aria-label={label} class="ribbon">
+  {partial ? (
+  <div class="static">
+    {real.map((s) => (
+      <img class="shot-img" src={`${s.src}-h360.webp`} srcset={`${s.src}-h360.webp 1x, ${s.src}-h720.webp 2x`}
+        width={s.w} height={s.h} alt="תמונה מתוך ההצגה" loading="lazy" decoding="async" />
+    ))}
+  </div>
+  ) : (
   <div class="track" style={`--dur:${seconds}s`}>
     <!-- תמונות: סצנות מתוך ההצגה בבית צבי (ראו IMAGES-TODO.md) -->
     {items.map((i) => {
@@ -22,7 +34,8 @@ const items = Array.from({ length: count * 2 }, (_, i) => i);
         : <div class="ph ph-dark shot" aria-hidden="true"></div>;
     })}
   </div>
-  <div class="wrap note"><slot /></div>
+  )}
+  <div class="wrap note"><slot />{!partial && " · העבירו את העכבר על הבאנר כדי לעצור"}</div>
 </section>
 
 <style>
@@ -35,5 +48,8 @@ const items = Array.from({ length: count * 2 }, (_, i) => i);
   /* תמונה אמיתית: גובה קבוע ורוחב טבעי – בלי חיתוך */
   .shot-img { width: auto; display: block; }
   @media (max-width: 640px) { .shot { height: 220px; width: 331px; } .shot-img { width: auto; } }
+  .static { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding-inline: 16px; }
+  .static .shot-img { height: 360px; width: auto; max-width: 100%; object-fit: contain; }
+  @media (max-width: 640px) { .static .shot-img { height: auto; } }
   .note { padding-top: 12px; font-size: 14px; color: var(--on-dark-muted); }
 </style>
