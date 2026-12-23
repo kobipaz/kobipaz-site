@@ -51,14 +51,15 @@ const productions = [
 // שש תמונות מהאולפן (ריבועיות, מקשרות לגלריה)
 // תמונות מתוך הגלריה (public/images/guitar-studio, הגרסה t – עד 640px)
 const g = (n: number) => `/images/guitar-studio/general-${String(n).padStart(2, '0')}`;
+// "האולפן והציוד": רק תמונות של החדרים והציוד (בלי נגנים וזמרים), מתוך הגלריה
 const studioTiles = [
-  { alt: 'נגן סקסופון בחדר ההקלטות', src: g(20) },
   { alt: 'חדר הבקרה – עמדת מיקס ומסכים', src: g(31) },
-  { alt: 'זמרת מול המיקרופון', src: g(12) },
-  { alt: 'סשן תופים באולפן', src: g(30) },
-  { alt: 'נגן אקורדיון באולפן', src: g(26) },
   { alt: 'ידיים על בקר המיקס', src: g(25) },
+  { alt: 'חדר ההקלטות – מערכת תופים ומיקרופונים', src: '/images/guitar-studio/album6-07' },
+  { alt: 'מיקרופון אולפן וציוד הקלטה', src: '/images/guitar-studio/album6-08' },
 ];
+// רשימת הציוד העיקרי – תתווסף כשתגיע רשימה מקובי. כל עוד היא ריקה, היא לא מוצגת.
+const equipment: { group: string; items: string[] }[] = [];
 ---
 <Layout title="אולפני גיטר – Guitar Studios"
   description="אולפני גיטר – הפקה, הקלטה, מיקס ומאסטרינג, הפקות וידאו קליפ ועיצוב גרפי. האולפן של קובי פז.">
@@ -134,6 +135,11 @@ const studioTiles = [
   <section id="studio" class="wrap studio">
     <div class="studio-side">
       <h2 class="head">האולפן והציוד</h2>
+      {equipment.length > 0 && (
+        <dl class="equipment">
+          {equipment.map((e) => (<><dt>{e.group}</dt><dd>{e.items.join(' · ')}</dd></>))}
+        </dl>
+      )}
     </div>
     <div class="studio-main">
       <div class="tiles">
@@ -204,7 +210,10 @@ const studioTiles = [
   .studio-side { flex: 1 1 380px; }
   .studio h2 { margin: 0 0 16px; font-size: clamp(40px, 5vw, 52px); }
   .studio-main { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .equipment { margin: 0; font-size: 17px; line-height: 1.5; }
+  .equipment dt { font-weight: 700; margin-top: 12px; }
+  .equipment dd { margin: 0; color: var(--on-dark-muted); }
   .tile { display: block; aspect-ratio: 1 / 1; }
   .tile { background: #1b1b1b; }
   .tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
