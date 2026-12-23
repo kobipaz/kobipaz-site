@@ -2,7 +2,7 @@
 // (כלי עזר לבדיקה בלבד; הפלט לא נכנס לאתר)
 import sharp from 'sharp';
 const [out, ...files] = process.argv.slice(2);
-const W = 300, H = 300, cols = 4;
+const W = Number(process.env.SIZE || 300), H = W, cols = Math.round(1200 / W);
 const tiles = await Promise.all(files.map((f) => sharp(f).resize(W, H, { fit: 'contain', background: '#222' }).toBuffer()));
 const rows = Math.ceil(tiles.length / cols);
 const comp = [];

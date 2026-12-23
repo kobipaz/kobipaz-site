@@ -3,7 +3,7 @@
 // הרצה: node scripts/prepare-images.mjs [שם-עמוד]
 // הפלט: public/images/<page>/<name>-<width>.webp
 import sharp from 'sharp';
-import { mkdir, access, readdir } from 'node:fs/promises';
+import { mkdir, access, readdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
@@ -52,7 +52,53 @@ const pages = {
 const ribbon = (dir, prefix, h) => ({ dir, heights: [h, h * 2], files: 'auto', prefix });
 pages.ahava = ribbon('אהבה מעבר לים', 'ahava', 380);
 
+// גלריה מתוך תיקיות: הקבצים שבתיקייה הראשית = תמונות כלליות, כל תת־תיקייה = אלבום (שם התיקייה = שם האלבום).
+// הסדר לפי שם הקובץ. שתי גרסאות לכל תמונה: t (משבצת, עד 640px) ו-l (חלון גדול, עד 1600px), בלי חיתוך.
+// בנוסף נכתב קובץ נתונים ב-src/data/gallery/<page>.json עם השם, הרוחב והגובה של כל תמונה.
+const galleries = {
+  'guitar-studio': {
+    dir: 'אולפני גיטר/גלריית תמונות',
+    albums: ['קליפ לפסח', 'שיר ההד', 'הימים שעוד נכונו לנו', 'The Pentatonic Mosquito', 'הקלטות בביתה של ליא קניג', 'Drum & Percussion session in our live room'],
+  },
+};
+const IMG = /\.(jpe?g|png|tiff?)$/i;
+async function buildGallery(page, cfg) {
+  const outDir = path.join(OUT, page);
+  await mkdir(outDir, { recursive: true });
+  const one = async (file, name) => {
+    let out;
+    for (const [tag, box] of [['t', 640], ['l', 1600]]) {
+      out = await sharp(file).rotate()
+        .resize({ width: box, height: box, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: tag === 't' ? 78 : 82 }).toFile(path.join(outDir, `${name}-${tag}.webp`));
+    }
+    return [name, out.width, out.height];
+  };
+  const list = async (dir, prefix) => {
+    const files = (await readdir(dir, { withFileTypes: true })).filter((d) => d.isFile() && IMG.test(d.name)).map((d) => d.name).sort();
+    const res = [];
+    for (const [i, f] of files.entries()) res.push(await one(path.join(dir, f), `${prefix}-${String(i + 1).padStart(2, '0')}`));
+    return res;
+  };
+  const root = path.join(SRC, cfg.dir);
+  const data = { general: await list(root, 'general'), albums: [] };
+  for (const [k, name] of cfg.albums.entries()) {
+    const photos = await list(path.join(root, name), `album${k + 1}`);
+    // שער: התמונה הראשונה לרוחב, ואם אין – הראשונה
+    const cover = Math.max(0, photos.findIndex(([, w, h]) => w > h));
+    data.albums.push({ name, cover, photos });
+  }
+  const dataDir = path.join(import.meta.dirname, '..', 'src', 'data', 'gallery');
+  await mkdir(dataDir, { recursive: true });
+  await writeFile(path.join(dataDir, `${page}.json`), JSON.stringify(data, null, 1) + '\n');
+  console.log(`✓ ${page}: ${data.general.length} כלליות, ` + data.albums.map((a) => `${a.name} ${a.photos.length}`).join(', '));
+}
+
 const only = process.argv[2];
+for (const [page, cfg] of Object.entries(galleries)) {
+  if (only && only !== page) continue;
+  await buildGallery(page, cfg);
+}
 let failed = 0;
 for (const [page, cfg] of Object.entries(pages)) {
   if (only && only !== page) continue;

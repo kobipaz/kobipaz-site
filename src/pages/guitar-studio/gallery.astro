@@ -1,12 +1,13 @@
 ---
 // אולפני גיטר – גלריה. לפי design/StudioGallery.dc.html
 // סקירה: "באולפן" (תמונות כלליות) + כרטיסי אלבומים. כל אלבום נפתח בכתובת #album-N,
-// ולחיצה על תמונה פותחת אותה בגדול (lightbox). בינתיים משבצות במקום התמונות, ביחס של כל תמונה.
+// ולחיצה על תמונה פותחת אותה בגדול (lightbox). כל משבצת ביחס של התמונה שלה – בלי חיתוך.
 import Layout from '../../layouts/Layout.astro';
 import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
-import { general, albums, type Photo } from '../../components/guitar-studio/galleryData';
+import { general, albums, IMG_BASE, type Photo } from '../../components/guitar-studio/galleryData';
+const thumb = (p: Photo) => `${IMG_BASE}/${p[0]}-t.webp`;
 
 const GENERAL_NAME = 'באולפן';
 const FIRST = 12; // כמה תמונות כלליות מוצגות לפני "להצגת כל התמונות"
@@ -18,8 +19,8 @@ const tileStyle = ([, w, h]: Photo) =>
 
 // לחלון התמונה: שם הסט ויחסי התמונות. סט 0 = "באולפן", סט k = אלבום k
 const sets = [
-  { name: GENERAL_NAME, ratios: general.map(([, w, h]) => `${w}/${h}`) },
-  ...albums.map((a) => ({ name: a.name, ratios: a.photos.map(([, w, h]) => `${w}/${h}`) })),
+  { name: GENERAL_NAME, ratios: general.map(([, w, h]) => `${w}/${h}`), files: general.map(([n]) => n) },
+  ...albums.map((a) => ({ name: a.name, ratios: a.photos.map(([, w, h]) => `${w}/${h}`), files: a.photos.map(([n]) => n) })),
 ];
 const label = (setName: string, i: number, n: number) => `פתיחת תמונה ${i + 1} מתוך ${n} – ${setName}`;
 const isLatin = (s: string) => /^[A-Za-z]/.test(s);
@@ -53,7 +54,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
           {general.map((p, i) => (
             <button type="button" class="tile" data-set="0" data-i={i} style={tileStyle(p)}
               aria-label={label(GENERAL_NAME, i, general.length)} hidden={i >= FIRST}>
-              <span class="ph ph-dark" aria-hidden="true"></span>
+              <img src={thumb(p)} width={p[1]} height={p[2]} alt="" loading="lazy" decoding="async" />
             </button>
           ))}
           <div class="filler" aria-hidden="true"></div>
@@ -79,7 +80,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
               <a href={`#album-${k + 1}`} class="card">
                 <!-- תמונות שער של האלבום -->
                 <span class="cover" aria-hidden="true">
-                  {a.covers.map(() => <span class="ph ph-dark"></span>)}
+                  {a.covers.map((c) => <img src={thumb(a.photos[c])} width={a.photos[c][1]} height={a.photos[c][2]} alt="" loading="lazy" decoding="async" />)}
                   <span class="cover-count">{a.photos.length} תמונות</span>
                 </span>
                 <span class="head card-name" lang={isLatin(a.name) ? 'en' : undefined} dir={isLatin(a.name) ? 'ltr' : undefined}>{a.name}</span>
@@ -114,7 +115,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
             {a.photos.map((p, i) => (
               <button type="button" class="tile" data-set={k + 1} data-i={i} style={tileStyle(p)}
                 aria-label={label(a.name, i, a.photos.length)}>
-                <span class="ph ph-dark" aria-hidden="true"></span>
+                <img src={thumb(p)} width={p[1]} height={p[2]} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
             <div class="filler" aria-hidden="true"></div>
@@ -143,7 +144,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
         <!-- התמונה הנבחרת (בגודל מלא, בלי חיתוך) -->
-        <div class="ph ph-dark lb-img" data-lb-img role="img"></div>
+        <img class="lb-img" data-lb-img alt="" data-base={IMG_BASE} />
         <button type="button" class="lb-arrow lb-next" data-lb-step="1" aria-label="התמונה הבאה">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </button>
@@ -179,8 +180,8 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
     display: block; flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar);
     padding: 0; border: 0; background: #262626; cursor: zoom-in;
   }
-  .tile .ph { width: 100%; height: 100%; }
-  .tile:hover .ph { background: #333; }
+  .tile img { display: block; width: 100%; height: 100%; }
+  .tile:hover img { filter: brightness(1.12); }
   .filler { flex: 100000 1 0px; height: 0; }
   @media (max-width: 640px) { .tile { flex-basis: calc(var(--b) * .6); } }
   .more-row { display: flex; justify-content: center; margin-top: 28px; }
@@ -192,8 +193,9 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
   .card { display: flex; flex-direction: column; gap: 12px; color: var(--bg); }
   .card:hover { color: var(--bg); }
   .cover { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #262626; display: flex; gap: 3px; }
-  .cover .ph { flex: 1 1 0px; min-width: 0; height: 100%; }
-  .card:hover .cover .ph { background: #333; }
+  /* שער: התמונה כולה בתוך המסגרת (contain) – בלי חיתוך */
+  .cover img { flex: 1 1 0px; min-width: 0; width: 100%; height: 100%; object-fit: contain; }
+  .card:hover .cover img { filter: brightness(1.12); }
   .cover-count {
     position: absolute; bottom: 12px; right: 12px; background: var(--ink); color: var(--bg);
     font-size: 14px; font-weight: 700; padding: 5px 12px;
@@ -240,7 +242,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
   .lb-close:hover { border-color: var(--bg); }
   .lb-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
   .lb-img {
-    flex: 0 1 auto; min-width: 0; aspect-ratio: var(--ar, 4/3);
+    flex: 0 1 auto; min-width: 0; aspect-ratio: var(--ar, 4/3); height: auto; object-fit: contain; background: #262626;
     width: min(100%, calc((100dvh - 230px) * var(--arn, 1.333)));
   }
   .lb-arrow {
@@ -258,6 +260,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
     flex: 0 0 96px; height: 64px; padding: 0; border: 3px solid transparent; background: #262626;
     opacity: .55; cursor: pointer;
   }
+  .lb-thumbs :global(button img) { display: block; width: 100%; height: 100%; object-fit: contain; }
   .lb-thumbs :global(button[aria-current='true']) { border-color: var(--accent); opacity: 1; }
   .lb-thumbs :global(button:hover) { opacity: .85; }
 </style>
@@ -267,7 +270,7 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
 </style>
 
 <script>
-  type GSet = { name: string; ratios: string[] };
+  type GSet = { name: string; ratios: string[]; files: string[] };
   const root = document.querySelector<HTMLElement>('[data-gallery]')!;
   const sets: GSet[] = JSON.parse(root.dataset.sets!);
 
@@ -300,7 +303,8 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
   const lb = root.querySelector<HTMLDialogElement>('dialog.lb')!;
   const setEl = lb.querySelector('[data-lb-set]')!;
   const counterEl = lb.querySelector('[data-lb-counter]')!;
-  const img = lb.querySelector<HTMLElement>('[data-lb-img]')!;
+  const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const base = img.dataset.base!;
   const thumbsEl = lb.querySelector<HTMLElement>('[data-lb-thumbs]')!;
   let s = 0;
   let i = 0;
@@ -312,6 +316,11 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', `תמונה ${j + 1}`);
+      const t = document.createElement('img');
+      t.src = `${base}/${sets[s].files[j]}-t.webp`;
+      t.alt = '';
+      t.loading = 'lazy';
+      b.append(t);
       b.addEventListener('click', () => show(j));
       thumbsEl.append(b);
       return b;
@@ -324,7 +333,8 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
     const [w, h] = set.ratios[i].split('/').map(Number);
     img.style.setProperty('--ar', `${w}/${h}`);
     img.style.setProperty('--arn', String(w / h));
-    img.setAttribute('aria-label', `${set.name} – תמונה ${i + 1} מתוך ${n}`);
+    img.src = `${base}/${set.files[i]}-l.webp`;
+    img.alt = `${set.name} – תמונה ${i + 1} מתוך ${n}`;
     setEl.textContent = set.name;
     counterEl.textContent = `${i + 1} / ${n}`;
     thumbs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
