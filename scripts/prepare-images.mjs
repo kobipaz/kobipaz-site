@@ -3,7 +3,7 @@
 // הרצה: node scripts/prepare-images.mjs [שם-עמוד]
 // הפלט: public/images/<page>/<name>-<width>.webp
 import sharp from 'sharp';
-import { mkdir, access } from 'node:fs/promises';
+import { mkdir, access, readdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
@@ -47,25 +47,36 @@ const pages = {
   },
 };
 
+// באנרים רצים: גובה קבוע ורוחב לפי התמונה – מקטינים לפי גובה (heights במקום widths).
+// files יכול להיות 'auto': כל התמונות בתיקייה, לפי סדר השם, בשם <prefix>-01, -02...
+const ribbon = (dir, prefix, h) => ({ dir, heights: [h, h * 2], files: 'auto', prefix });
+pages.ahava = ribbon('אהבה מעבר לים', 'ahava', 380);
+
 const only = process.argv[2];
 let failed = 0;
 for (const [page, cfg] of Object.entries(pages)) {
   if (only && only !== page) continue;
   const outDir = path.join(OUT, page);
   await mkdir(outDir, { recursive: true });
-  for (const [file, name] of Object.entries(cfg.files)) {
+  let files = cfg.files;
+  if (files === 'auto') {
+    const all = (await readdir(path.join(SRC, cfg.dir))).filter((f) => /\.(jpe?g|png|tiff?)$/i.test(f)).sort();
+    files = Object.fromEntries(all.map((f, i) => [f, `${cfg.prefix}-${String(i + 1).padStart(2, '0')}`]));
+  }
+  for (const [file, name] of Object.entries(files)) {
     const src = path.join(SRC, cfg.dir, file);
     try {
       await access(src);
       const meta = await sharp(src).metadata();
-      for (const w of cfg.widths) {
-        const dest = path.join(outDir, `${name}-${w}.webp`);
+      const sizes = cfg.heights ? cfg.heights.map((h) => ({ height: h, tag: `h${h}` })) : cfg.widths.map((w) => ({ width: w, tag: w }));
+      for (const { tag, ...size } of sizes) {
+        const dest = path.join(outDir, `${name}-${tag}.webp`);
         const info = await sharp(src)
           .rotate() // לפי כיוון הצילום
-          .resize({ width: w, fit: 'inside', withoutEnlargement: true })
+          .resize({ ...size, fit: 'inside', withoutEnlargement: true })
           .webp({ quality: 80 })
           .toFile(dest);
-        console.log(`✓ ${page}/${name}-${w}.webp  ${info.width}×${info.height}  ${Math.round(info.size / 1024)}KB  (מקור ${meta.width}×${meta.height})`);
+        console.log(`✓ ${page}/${name}-${tag}.webp  ${info.width}×${info.height}  ${Math.round(info.size / 1024)}KB  (מקור ${meta.width}×${meta.height})`);
       }
     } catch (e) {
       failed++;

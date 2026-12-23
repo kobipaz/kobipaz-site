@@ -13,7 +13,11 @@ const promoUrl = `https://www.youtube.com/watch?v=${promoId}`;
 const playlist = 'https://www.youtube.com/playlist?list=PLLZRYvIrRHQua4EVsMTsY3o7bZJbncqEl';
 
 // 19 תמונות מהמופע. בעיצוב: גובה 380, רוחב לפי התמונה (כאן מניחים 3:2 עד שיגיעו)
-const shots = Array.from({ length: 19 }, () => ({ w: 570, alt: 'מתוך המופע ״אהבה מעבר לים״' }));
+// תמונות מהמופע (public/images/ahava/ahava-NN-h380/h760.webp); w = רוחב בגובה 380
+const shotWidths = [784, 724, 653, 556, 690, 588, 690, 774, 686, 666, 738, 706, 651, 653, 789, 744, 698, 679, 684];
+const shots = shotWidths.map((w, i) => ({
+  w, alt: 'מתוך המופע ״אהבה מעבר לים״', src: `/images/ahava/ahava-${String(i + 1).padStart(2, '0')}`,
+}));
 
 const note = 'שירה: אורלי סאיג · עיבודים וניהול מוזיקלי: קובי פז';
 const program = [

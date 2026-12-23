@@ -1,6 +1,8 @@
 ---
-// באנר תמונות רץ (CSS בלבד, נעצר במעבר עכבר). התמונות עוד לא הגיעו – מקומות שמורים בגודל של העיצוב.
-interface Shot { w: number; alt: string }   // w = רוחב בעיצוב (px) בגובה h
+// באנר תמונות רץ (CSS בלבד, נעצר במעבר עכבר).
+// לתמונה עם src מוצגת התמונה (גובה קבוע, רוחב לפי התמונה, בלי חיתוך); בלי src – מקום שמור בגודל של העיצוב.
+// src = נתיב בסיס, למשל '/images/ahava/ahava-01'; הקבצים: <src>-h<h>.webp ו-<src>-h<2h>.webp (scripts/prepare-images.mjs)
+interface Shot { w: number; alt: string; src?: string }   // w = רוחב התמונה (px) בגובה h
 interface Props {
   shots: Shot[];
   h: number;            // גובה בעיצוב (px)
@@ -16,7 +18,12 @@ const { shots, h, gap = 16, duration = 60, dark = false, label = 'תמונות �
     {[...shots, ...shots].map((s, i) => (
       <Fragment>
         {i < shots.length && <Fragment set:html={`<!-- תמונה: ${s.alt} -->`} />}
-        <div class="ph ribbon-img" aria-hidden="true" style={`aspect-ratio:${s.w} / ${h}`}></div>
+        {s.src ? (
+          <img class="ribbon-img" src={`${s.src}-h${h}.webp`} srcset={`${s.src}-h${h}.webp 1x, ${s.src}-h${h * 2}.webp 2x`}
+            width={s.w} height={h} alt={i < shots.length ? s.alt : ''} loading="lazy" decoding="async" />
+        ) : (
+          <div class="ph ribbon-img" aria-hidden="true" style={`aspect-ratio:${s.w} / ${h}`}></div>
+        )}
       </Fragment>
     ))}
   </div>
@@ -31,6 +38,7 @@ const { shots, h, gap = 16, duration = 60, dark = false, label = 'תמונות �
   @keyframes stage-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
   .ribbon-img { height: var(--h); flex: 0 0 auto; margin-left: var(--gap); }
+  img.ribbon-img { display: block; width: auto; }
   .dark .ribbon-img { background: #2a2a2a; color: #77746d; }
   @media (max-width: 640px) { .ribbon-img { height: calc(var(--h) * .6); } }
 </style>
