@@ -69,6 +69,12 @@ pages.gvanim = { dir: 'גוונים', widths: [400, 800, 1440, 2560], files: { '
 pages['magic-days'] = { dir: 'מג׳יק דייז', widths: [400, 800], files: { '20250226_120543.jpg': 'magic-days-card' } };
 pages['parvarim-extra'] = { dir: 'הפרברים - הצמד והזמנה', out: 'parvarim', widths: [460, 920, 1600], files: { 'Profile Photo 1.jpg': 'duo', 'DSC_9875.jpg': 'booking' } };
 pages['shirim-bagiva'] = { dir: 'שרים בגבעה', out: 'choirs', widths: [800, 1600], files: { 'שרים בגבעה Cover.jpg': 'shirim-bagiva' } };
+// גרפיקות לשירים (עמוד הזמר־יוצר): 320 לתמונה הקטנה ברשימה, 1600 לתצוגה בגדול
+pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [320, 1600], files: {
+  'הפלגה.jpg': 'haflaga', 'אהבהברשת.jpg': 'ahava-bareshet', 'אדוארד אדוארד.jpg': 'edward-edward',
+  'הפעמון של העולם.jpg': 'hapaamon-shel-haolam', 'עד קצה העולם.jpg': 'ad-ktze-haolam' } };
+pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
+  'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti' } };
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
