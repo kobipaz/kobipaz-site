@@ -27,6 +27,22 @@ const pages = {
     widths: [400, 800],
     files: {
       'קובי אריאלי.jpeg': 'kobi-arieli', // הומר מ-HEIC על ידי קובי
+      'גבי ברלין.tiff': 'gabi-berlin',
+      'חיים רומנו.tiff': 'haim-romano',
+      'ישראל גוריון.tiff': 'israel-gurion',
+      'נירה רבינוביץ׳.tiff': 'nira-rabinovich',
+      'אפי נצר רן אלירן.tiff': 'efi-netzer-ran-eliran',
+      'רן אלירן שולי נתן 1.tiff': 'ran-eliran-shuli-natan-1',
+      'יאיר קלינגר.tiff': 'yair-klinger',
+      'ליא קניג.png': 'lia-koenig',
+      'תלמה אליגון רוז.tiff': 'talma-aligon-rose',
+      'נעמי פולני.tiff': 'naomi-polani',
+      'עוזי פוקס.tiff': 'uzi-fox',
+      'רן אלירן.tiff': 'ran-eliran',
+      'רן אלירן שולי נתן 2.tiff': 'ran-eliran-shuli-natan-2',
+      'שרה׳לה שרון.tiff': 'sarale-sharon',
+      'אבשלום קור.jpg': 'avshalom-kor',
+      'להקת האחים והאחיות.jpg': 'haachim-vehaachayot',
     },
   },
 };

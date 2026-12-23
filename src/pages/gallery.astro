@@ -10,6 +10,20 @@ interface GAlbum { id: string; name: string; photos: GPhoto[] }
 // אמן בלי תמונה כאן מוצג כמקום שמור.
 const artistImages: Record<string, GPhoto['img']> = {
   'קובי אריאלי': { name: 'kobi-arieli', w: 3982, h: 2986 },
+  'גבי ברלין': { name: 'gabi-berlin', w: 800, h: 600 },
+  'חיים רומנו': { name: 'haim-romano', w: 800, h: 361 },
+  'ישראל גוריון': { name: 'israel-gurion', w: 800, h: 1207 },
+  'נירה רבינוביץ׳': { name: 'nira-rabinovich', w: 800, h: 1199 },
+  'אפי נצר ורן אלירן': { name: 'efi-netzer-ran-eliran', w: 800, h: 1422 },
+  'יאיר קלינגר': { name: 'yair-klinger', w: 800, h: 390 },
+  'ליא קניג': { name: 'lia-koenig', w: 646, h: 719 },
+  'תלמה אליגון רוז': { name: 'talma-aligon-rose', w: 800, h: 1066 },
+  'נעמי פולני': { name: 'naomi-polani', w: 800, h: 450 },
+  'עוזי פוקס': { name: 'uzi-fox', w: 800, h: 453 },
+  'רן אלירן': { name: 'ran-eliran', w: 800, h: 693 },
+  'שרה׳לה שרון': { name: 'sarale-sharon', w: 800, h: 450 },
+  'אבשלום קור': { name: 'avshalom-kor', w: 800, h: 1421 },
+  'להקת האחים והאחיות': { name: 'haachim-vehaachayot', w: 800, h: 600 },
 };
 const artistSrc = (n: string, w: number) => `/images/artists/${n}-${w}.webp`;
 
@@ -18,7 +32,13 @@ const artists = [
   'רן אלירן ושולי נתן', 'יאיר קלינגר', 'ליא קניג', 'תלמה אליגון רוז', 'נעמי פולני',
   'עוזי פוקס', 'רן אלירן', 'רן אלירן ושולי נתן', 'שרה׳לה שרון', 'אבשלום קור',
   'קובי אריאלי', 'להקת האחים והאחיות',
-].map((name) => ({ caption: name, alt: `קובי פז עם ${name}`, img: artistImages[name] }));
+].map((name, i) => ({
+  caption: name, alt: `קובי פז עם ${name}`,
+  // השם "רן אלירן ושולי נתן" מופיע פעמיים – שתי תמונות שונות
+  img: name === 'רן אלירן ושולי נתן'
+    ? { name: i === 5 ? 'ran-eliran-shuli-natan-1' : 'ran-eliran-shuli-natan-2', w: 800, h: i === 5 ? 533 : 450 }
+    : artistImages[name],
+}));
 
 const albums: GAlbum[] = [
   { id: 'artists', name: 'בין האמנים איתם עבדתי', photos: artists },
