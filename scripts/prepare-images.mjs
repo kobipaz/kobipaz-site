@@ -72,9 +72,11 @@ pages['shirim-bagiva'] = { dir: 'שרים בגבעה', out: 'choirs', widths: [8
 // גרפיקות לשירים (עמוד הזמר־יוצר): 320 לתמונה הקטנה ברשימה, 1600 לתצוגה בגדול
 pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [320, 1600], files: {
   'הפלגה.jpg': 'haflaga', 'אהבהברשת.jpg': 'ahava-bareshet', 'אדוארד אדוארד.jpg': 'edward-edward',
-  'הפעמון של העולם.jpg': 'hapaamon-shel-haolam', 'עד קצה העולם.jpg': 'ad-ktze-haolam' } };
+  'הפעמון של העולם.jpg': 'hapaamon-shel-haolam', 'עד קצה העולם.jpg': 'ad-ktze-haolam',
+  'פרח הלילה.pdf.png': 'perach-halaila', 'ואחרי כל זה.jpg': 'veacharei-kol-ze', 'זיכרון מהמלחמה.jpg': 'zikaron-mehamilchama' } };
 pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
-  'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti' } };
+  'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti',
+  'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'כמה שנים 1.jpg': 'kama-shanim' } }; // כמה שנים: נבחרה גרסה 1 (הזוג המתחבק)
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
