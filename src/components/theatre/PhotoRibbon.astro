@@ -1,20 +1,26 @@
 ---
 // באנר תמונות רץ (כמו בעיצובים של מקווה / אחד משלנו).
-// בינתיים כל תמונה היא מקום שמור (ph) – ראו IMAGES-TODO.md.
+// מקום שאין לו עדיין תמונה נשאר מקום שמור (ph) – ראו IMAGES-TODO.md.
+interface Shot { src: string; w: number; h: number } // src בלי הסיומת -h360.webp
 interface Props {
   count: number;      // כמה תמונות בבאנר
+  shots?: Record<number, Shot>; // תמונה לפי מספר המקום (1 = הראשון); w×h = הגודל בגובה 360
   seconds?: number;   // משך סיבוב מלא
   label: string;      // aria-label של האזור
 }
-const { count, seconds = 90, label } = Astro.props;
+const { count, seconds = 90, label, shots = {} } = Astro.props;
 const items = Array.from({ length: count * 2 }, (_, i) => i);
 ---
 <section aria-label={label} class="ribbon">
   <div class="track" style={`--dur:${seconds}s`}>
     <!-- תמונות: סצנות מתוך ההצגה בבית צבי (ראו IMAGES-TODO.md) -->
-    {items.map(() => (
-      <div class="ph ph-dark shot" aria-hidden="true"></div>
-    ))}
+    {items.map((i) => {
+      const s = shots[(i % count) + 1];
+      return s
+        ? <img class="shot shot-img" src={`${s.src}-h360.webp`} srcset={`${s.src}-h360.webp 1x, ${s.src}-h720.webp 2x`}
+            width={s.w} height={s.h} alt={i < count ? 'תמונה מתוך ההצגה' : ''} loading="lazy" decoding="async" />
+        : <div class="ph ph-dark shot" aria-hidden="true"></div>;
+    })}
   </div>
   <div class="wrap note"><slot /></div>
 </section>
@@ -26,6 +32,8 @@ const items = Array.from({ length: count * 2 }, (_, i) => i);
   @keyframes ribbon-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
   .shot { height: 360px; width: 541px; margin-left: 16px; flex: 0 0 auto; }
-  @media (max-width: 640px) { .shot { height: 220px; width: 331px; } }
+  /* תמונה אמיתית: גובה קבוע ורוחב טבעי – בלי חיתוך */
+  .shot-img { width: auto; display: block; }
+  @media (max-width: 640px) { .shot { height: 220px; width: 331px; } .shot-img { width: auto; } }
   .note { padding-top: 12px; font-size: 14px; color: var(--on-dark-muted); }
 </style>

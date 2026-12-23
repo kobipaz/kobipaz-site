@@ -52,6 +52,9 @@ const pages = {
 const ribbon = (dir, prefix, h) => ({ dir, heights: [h, h * 2], files: 'auto', prefix });
 pages.ahava = ribbon('אהבה מעבר לים', 'ahava', 380);
 pages.ladino = ribbon('לילות לאדינו', 'ladino', 300);
+// מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה
+pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
+pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
 // גלריה מתוך תיקיות: הקבצים שבתיקייה הראשית = תמונות כלליות, כל תת־תיקייה = אלבום (שם התיקייה = שם האלבום).
 // הסדר לפי שם הקובץ. שתי גרסאות לכל תמונה: t (משבצת, עד 640px) ו-l (חלון גדול, עד 1600px), בלי חיתוך.
