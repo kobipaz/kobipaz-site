@@ -5,6 +5,7 @@ import YouTube from '../../components/YouTube.astro';
 import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
+import { gsWhatsapp } from '../../components/guitar-studio/contact';
 import { url } from '../../data/routes';
 
 const steps = [
@@ -53,7 +54,7 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
             <li><div class="head step-t">{s.title}</div><div class="step-d">{s.text}</div></li>
           ))}
         </ol>
-        <a href={url('contact')} class="btn btn-dark order">להזמנת קליפ בוטיק</a>
+        <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-dark order">להזמנת קליפ בוטיק בוואטסאפ</a>
       </div>
 
       <div id="gifts" class="gifts" data-gifts>

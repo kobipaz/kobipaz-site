@@ -2,6 +2,7 @@
 // כותרת משותפת לתת־האתר "אולפני גיטר" – לפי GuitarStudio / StudioGallery / BoutiqueClip.dc.html
 // כוללת את פס "חזרה לאתר" וגם את צבעי הרקע הכהה של תת־האתר (style is:global למטה).
 import { url } from '../../data/routes';
+import { gsWhatsapp } from './contact';
 import Search from '../Search.astro';
 
 interface Props { active?: 'gallery' | 'clip' }
@@ -31,7 +32,7 @@ const items = [
   </nav>
   <div class="gs-actions">
     <Search tone="dark" />
-    <a href={url('contact')} class="btn btn-accent gs-cta">לתיאום הקלטה</a>
+    <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-accent gs-cta">לתיאום הקלטה</a>
   </div>
 </header>
 

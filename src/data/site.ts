@@ -8,7 +8,7 @@ export const site = {
   email: '',
   social: {
     spotify: '',
-    youtube: '',
+    youtube: 'https://www.youtube.com/@kobipazmusic',
     instagram: '',
     facebook: '',
   },

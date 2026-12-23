@@ -5,6 +5,7 @@ import YouTube from '../../components/YouTube.astro';
 import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
+import { gsArea } from '../../components/guitar-studio/contact';
 import { url } from '../../data/routes';
 
 const services = [
@@ -69,7 +70,7 @@ const studioTiles = [
         <span lang="en" dir="ltr" class="visually-hidden">Guitar Studios</span>
         <span class="head hero-name">אולפני גיטר</span>
       </h1>
-      <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי</p>
+      <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
     </div>
     <!-- תמונה: חדר הבקרה – עמדת מיקס, מוניטורים, גיטרות וקלידים -->
     <div class="ph ph-dark hero-img" aria-hidden="true"></div>
@@ -204,4 +205,5 @@ const studioTiles = [
   .tile .ph { width: 100%; height: 100%; }
   .tile:hover .ph { background: #333; }
   .more { align-self: flex-start; font-size: 17px; font-weight: 700; }
+  .area { font-size: 18px; color: #b5b2aa; }
 </style>

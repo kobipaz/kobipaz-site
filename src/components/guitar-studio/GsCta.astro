@@ -1,7 +1,7 @@
 ---
 // פס "רוצים להקליט?" בתחתית עמודי אולפני גיטר.
-// בעיצוב: "לטופס יצירת קשר" + "וואטסאפ" בלי מספר. אין טפסים באתר, ובעמוד אין פרטי קשר – לכן כפתור אחד לעמוד צור קשר.
-import { url } from '../../data/routes';
+// בעיצוב: "לטופס יצירת קשר" + "וואטסאפ". אין טפסים באתר בגרסה הזו – לכן כפתור וואטסאפ של האולפן.
+import { gsWhatsapp } from './contact';
 
 interface Props { title: string }
 const { title } = Astro.props;
@@ -9,7 +9,7 @@ const { title } = Astro.props;
 <section class="gs-cta-band">
   <div class="wrap inner">
     <h2 class="head">{title}</h2>
-    <a href={url('contact')} class="btn btn-accent">צור קשר</a>
+    <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-accent">וואטסאפ <span dir="ltr">{gsWhatsapp.label}</span></a>
   </div>
 </section>
 
