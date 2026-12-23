@@ -20,17 +20,17 @@ type Track = { title: string; href?: string; label?: string; external?: boolean 
 // גרפיקה לשיר (public/images/songs/<שם>-320.webp ו-1600.webp): [שם הקובץ, רוחב, גובה של הגרסה הגדולה].
 // שיר בלי גרפיקה – בלי תמונה ובלי מקום ריק. להוספה: קובץ דרך scripts/prepare-images.mjs ושורה כאן.
 const songArt: Record<string, [string, number, number]> = {
-  'הפלגה': ['haflaga', 1600, 1600],
+  'הפלגה': ['haflaga', 1600, 900],
   'אהבה ברשת': ['ahava-bareshet', 1600, 1600],
   'אדוארד אדוארד': ['edward-edward', 1600, 902],
-  'הפעמון של העולם': ['hapaamon-shel-haolam', 1024, 1024],
-  'עד קצה העולם': ['ad-ktze-haolam', 1600, 1600],
+  'הפעמון של העולם': ['hapaamon-shel-haolam', 1600, 900],
+  'עד קצה העולם': ['ad-ktze-haolam', 1600, 900],
   'אספי את כל אהבתי': ['ispi-et-kol-ahavati', 1600, 900],
   'ביני לבין עצמי': ['beini-lvein-atzmi', 1600, 844],
   'כל מה שרציתי': ['kol-ma-sheratziti', 1600, 895],
   'פרח הלילה': ['perach-halaila', 1600, 735],
   'ואחרי כל זה': ['veacharei-kol-ze', 1152, 648],
-  'זיכרון מהמלחמה': ['zikaron-mehamilchama', 1600, 1600],
+  'זיכרון מהמלחמה': ['zikaron-mehamilchama', 1600, 900],
   'חכי לי סלוניקי': ['chaki-li-saloniki', 1600, 900],
   'כמה שנים': ['kama-shanim', 1600, 900], // גרסה 1 מתוך 2 (הזוג המתחבק)
 };
