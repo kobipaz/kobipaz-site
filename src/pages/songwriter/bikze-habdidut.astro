@@ -1,7 +1,7 @@
 ---
 // בקצה הבדידות – לפי design/AlbumBikzeHabdidut.dc.html
 // חוברת האלבום מדפדפת (JS פשוט). דפי החוברת עדיין משטחים שמורים (ראו IMAGES-TODO.md).
-// נגן השמע של העיצוב מוסתר עד שיגיעו קובצי ה-MP3. רשימת השירים נשארת, ולחיצה על שיר פותחת את הדף שלו בחוברת.
+// נגן השמע: 10 קובצי MP3 ב-public/audio/bikze-habdidut (preload="none"). לחיצה על שיר מנגנת אותו ופותחת את הדף שלו בחוברת.
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
 import Footer from '../../components/Footer.astro';
@@ -15,19 +15,20 @@ const spreads = spreadHas.map(([l, r], i) => ({
   r: r ? 2 * i : 0,
 }));
 
-// [שם, אורך בשניות, הכפולה הראשונה של השיר בחוברת]
-const tracks: [string, number, number][] = [
-  ['אהבה על סף תהום', 164, 3],
-  ['בקצה הבדידות', 177, 5],
-  ['כמו יד של מאמין', 180, 6],
-  ['מאוחר מדי', 183, 7],
-  ['בשכונת הילדות', 276, 8],
-  ['פגישה אחרי שנים', 207, 9],
-  ['ערב רע', 238, 10],
-  ['שוב אנחנו כאן', 174, 12],
-  ['ציפור בין חושך לאור', 235, 13],
-  ['שחייה', 214, 14],
+// [שם, אורך בשניות, הכפולה הראשונה של השיר בחוברת, קובץ השמע]
+const tracks: [string, number, number, string][] = [
+  ['אהבה על סף תהום', 164, 3, '01-ahava-al-saf-tehom'],
+  ['בקצה הבדידות', 177, 5, '02-bikze-habdidut'],
+  ['כמו יד של מאמין', 180, 6, '03-kmo-yad-shel-maamin'],
+  ['מאוחר מדי', 183, 7, '04-meuchar-midai'],
+  ['בשכונת הילדות', 276, 8, '05-bishchunat-hayaldut'],
+  ['פגישה אחרי שנים', 207, 9, '06-pgisha-acharei-shanim'],
+  ['ערב רע', 238, 10, '07-erev-ra'],
+  ['שוב אנחנו כאן', 174, 12, '08-shuv-anachnu-kan'],
+  ['ציפור בין חושך לאור', 235, 13, '09-tzipor-bein-choshech-laor'],
+  ['שחייה', 214, 14, '10-schiya'],
 ];
+const AUDIO = '/audio/bikze-habdidut';
 // איזה שיר מופיע בכל כפולה
 const viewSong: Record<number, number> = { 3: 1, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5, 9: 6, 10: 7, 11: 7, 12: 8, 13: 9, 14: 10 };
 const names = spreads.map((_, i) => {
@@ -97,7 +98,7 @@ const credits = [
         <p>החוברת של האלבום, עם המילים והתווים של כל שיר. לוחצים על הדף – והחוברת מדפדפת.</p>
       </div>
 
-      <div class="booklet" data-booklet={JSON.stringify({ spreads, names, viewSong, first: tracks.map((t) => t[2]) })}>
+      <div class="booklet" data-booklet={JSON.stringify({ spreads, names, viewSong, first: tracks.map((t) => t[2]), audio: tracks.map((t) => `${AUDIO}/${t[3]}.mp3`), titles: tracks.map((t) => t[0]), lens: tracks.map((t) => t[1]) })}>
         <div class="book" dir="ltr" role="group" aria-roledescription="חוברת" aria-label="חוברת האלבום">
           <!-- דפי החוברת: 35 סריקות (ראו IMAGES-TODO.md) -->
           <div class="half half-l"><div class="ph page" data-page="l" aria-hidden="true"><span class="pg-n"></span></div></div>
@@ -116,6 +117,24 @@ const credits = [
           <div class="page-label" aria-live="polite" data-label>כפולה 1 מתוך {spreads.length} · {names[0]}</div>
           <button type="button" class="bn bn-next" data-go="1">הדף הבא ←</button>
         </div>
+
+        <!-- נגן השמע (לפי העיצוב) -->
+        <div class="player" data-player>
+          <button type="button" class="pl-toggle" data-toggle aria-label="נגן">
+            <svg class="ic-play" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><path d="M12 2 L2 8 L12 14 Z" fill="#fff"></path></svg>
+            <svg class="ic-pause" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" hidden><rect x="3" y="2" width="3.5" height="12" fill="#fff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"></rect></svg>
+          </button>
+          <div class="pl-info">
+            <div class="pl-label" data-tlabel>שיר 1 מתוך {tracks.length}</div>
+            <div class="head pl-title" data-ttitle>{tracks[0][0]}</div>
+          </div>
+          <div class="pl-bar">
+            <span class="pl-time" data-tnow>0:00</span>
+            <input class="pl-range" type="range" min="0" max={tracks[0][1]} step="1" value="0" aria-label="מיקום בשיר" data-seek />
+            <span class="pl-time" data-tdur>{fmt(tracks[0][1])}</span>
+          </div>
+          <audio preload="none" data-audio></audio>
+        </div>
       </div>
     </div>
   </section>
@@ -126,7 +145,7 @@ const credits = [
       <ol class="tracks" aria-label="השירים באלבום">
         {tracks.map(([t, len, sp], i) => (
           <li>
-            <button type="button" class="row" data-spread={sp} aria-label={`לדף של „${t}” בחוברת`}>
+            <button type="button" class="row" data-spread={sp} aria-label={`נגן את „${t}” ופתח את הדף שלו בחוברת`}>
               <span class="t-n">{String(i + 1).padStart(2, '0')}</span>
               <span class="t-title">{t}</span>
               <span class="t-now" data-now aria-hidden="true"></span>
@@ -223,6 +242,14 @@ const credits = [
   .col { flex: 1 1 460px; min-width: 0; }
   .story h2 { margin: 0 0 20px; font-size: clamp(36px, 4vw, 44px); line-height: 1.1; }
   .tracks { margin: 0; padding: 0; list-style: none; }
+  .player { margin-top: 28px; background: #1e1e1e; color: var(--bg); padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .pl-toggle { width: 56px; height: 56px; flex-shrink: 0; background: var(--accent); border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .pl-info { flex: 1 1 220px; min-width: 0; }
+  .pl-label { font-size: 13px; color: #a9a59d; }
+  .pl-title { font-size: 26px; line-height: 1.2; }
+  .pl-bar { flex: 2 1 320px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #c9c5bd; }
+  .pl-time { width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+  .pl-range { flex: 1; min-width: 0; accent-color: var(--accent); }
   .row {
     width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 6px; min-height: 52px;
     background: transparent; border: 0; border-bottom: 1px solid #d9c8ba; color: inherit; text-align: right; cursor: pointer;
@@ -257,9 +284,9 @@ const credits = [
 </style>
 
 <script>
-  type Data = { spreads: { l: number; r: number }[]; names: string[]; viewSong: Record<string, number>; first: number[] };
+  type Data = { spreads: { l: number; r: number }[]; names: string[]; viewSong: Record<string, number>; first: number[]; audio: string[]; titles: string[]; lens: number[] };
   const root = document.querySelector<HTMLElement>('[data-booklet]')!;
-  const { spreads, names, viewSong }: Data = JSON.parse(root.dataset.booklet!);
+  const { spreads, names, viewSong, first, audio: files, titles, lens }: Data = JSON.parse(root.dataset.booklet!);
   const book = root.querySelector<HTMLElement>('.book')!;
   const pageL = book.querySelector<HTMLElement>('[data-page="l"]')!;
   const pageR = book.querySelector<HTMLElement>('[data-page="r"]')!;
@@ -292,13 +319,83 @@ const credits = [
     nextBtns.forEach((b) => (b.disabled = view === last));
     prevBtns.forEach((b) => (b.disabled = view === 0));
     label.textContent = `כפולה ${view + 1} מתוך ${spreads.length}` + (names[view] ? ` · ${names[view]}` : '');
+    markRows();
+  }
+  // בשורת השיר: "מתנגן עכשיו"/"בהשהיה" לשיר שבנגן; אחרת "בחוברת עכשיו" לשיר שבדף הפתוח
+  function markRows() {
     const song = viewSong[view];
     rows.forEach((r, i) => {
-      const on = song === i + 1;
+      const n = i + 1;
+      const playingRow = started && n === track;
+      const on = playingRow || (!started && song === n);
       if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
-      r.querySelector('[data-now]')!.textContent = on ? 'בחוברת עכשיו' : '';
+      r.querySelector('[data-now]')!.textContent = playingRow ? (audio.paused ? 'בהשהיה' : 'מתנגן עכשיו') : on ? 'בחוברת עכשיו' : '';
     });
   }
+
+  // ---- נגן השמע ----
+  const player = root.querySelector<HTMLElement>('[data-player]')!;
+  const audio = player.querySelector<HTMLAudioElement>('[data-audio]')!;
+  const toggleBtn = player.querySelector<HTMLButtonElement>('[data-toggle]')!;
+  const icPlay = player.querySelector<SVGElement>('.ic-play')!;
+  const icPause = player.querySelector<SVGElement>('.ic-pause')!;
+  const tLabel = player.querySelector<HTMLElement>('[data-tlabel]')!;
+  const tTitle = player.querySelector<HTMLElement>('[data-ttitle]')!;
+  const tNow = player.querySelector<HTMLElement>('[data-tnow]')!;
+  const tDur = player.querySelector<HTMLElement>('[data-tdur]')!;
+  const seek = player.querySelector<HTMLInputElement>('[data-seek]')!;
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  let track = 1;
+  let started = false;
+  let seeking = false;
+
+  function showTrack() {
+    tLabel.textContent = `שיר ${track} מתוך ${files.length}`;
+    tTitle.textContent = titles[track - 1];
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : lens[track - 1];
+    seek.max = String(Math.round(d));
+    tDur.textContent = fmt(d);
+  }
+  function playTrack(n: number, turn: boolean) {
+    track = n;
+    started = true;
+    audio.src = files[n - 1];
+    seek.value = '0';
+    tNow.textContent = '0:00';
+    showTrack();
+    audio.play().catch(() => {});
+    if (turn && viewSong[view] !== n) go(first[n - 1]);
+    markRows();
+  }
+  toggleBtn.addEventListener('click', () => {
+    if (!started) { playTrack(track, true); return; }
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  });
+  const syncPlaying = () => {
+    const p = !audio.paused;
+    icPlay.toggleAttribute('hidden', p);
+    icPause.toggleAttribute('hidden', !p);
+    toggleBtn.setAttribute('aria-label', p ? 'השהיה' : 'נגן');
+    markRows();
+  };
+  audio.addEventListener('play', syncPlaying);
+  audio.addEventListener('pause', syncPlaying);
+  audio.addEventListener('loadedmetadata', showTrack);
+  audio.addEventListener('timeupdate', () => {
+    if (seeking) return;
+    seek.value = String(Math.floor(audio.currentTime));
+    tNow.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener('ended', () => {
+    if (track < files.length) playTrack(track + 1, true);
+    else { started = false; seek.value = '0'; tNow.textContent = '0:00'; syncPlaying(); }
+  });
+  seek.addEventListener('input', () => { seeking = true; tNow.textContent = fmt(Number(seek.value)); });
+  seek.addEventListener('change', () => {
+    seeking = false;
+    if (!started) { playTrack(track, false); }
+    audio.currentTime = Number(seek.value);
+  });
 
   function go(target: number) {
     if (flipping || target === view || target < 0 || target > last) return;
@@ -332,8 +429,8 @@ const credits = [
 
   nextBtns.forEach((b) => b.addEventListener('click', () => go(view + 1)));
   prevBtns.forEach((b) => b.addEventListener('click', () => go(view - 1)));
-  rows.forEach((r) => r.addEventListener('click', () => {
-    go(Number(r.dataset.spread));
+  rows.forEach((r, i) => r.addEventListener('click', () => {
+    playTrack(i + 1, true);
     book.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }));
   // מקלדת: חץ שמאלה = הדף הבא (חוברת בעברית), חץ ימינה = הדף הקודם
