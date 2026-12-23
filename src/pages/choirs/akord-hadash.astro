@@ -17,17 +17,17 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45rOzUxzFPk3F
 
 // הצילומים לרצועה הנעה (גובה 300px, רוחב לפי העיצוב)
 const shots = [
-  { w: 532, alt: 'החבורה על במה מוארת באורות כחולים, בשחור ולבן' },
-  { w: 650, alt: 'החבורה בחולצות שחורות מופיעה ברחבה פתוחה, וקובי פז בקלידים' },
-  { w: 444, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ, קובי פז כורע במרכז' },
-  { w: 533, alt: 'החבורה על במת מועדון, ופסנתר בקדמת הבמה' },
-  { w: 533, alt: 'החבורה בחולצות לבנות מופיעה ברחבה פתוחה מול מיקרופונים' },
-  { w: 650, alt: 'החבורה על במה עם שלט שבת תרבות, וקובי פז בקלידים' },
-  { w: 533, alt: 'קובי פז מדבר אל הקהל מול החבורה באולם' },
-  { w: 533, alt: 'החבורה בשחור ואדום בצילום קבוצתי בערב' },
-  { w: 644, alt: 'החבורה מופיעה ברחבה פתוחה בשעת בין ערביים' },
-  { w: 533, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ' },
-  { w: 533, alt: 'מפגש חגיגי של החבורה סביב שולחן, עם זרי פרחים על הראש' },
+  { w: 533, alt: 'החבורה על במה מוארת באורות כחולים, בשחור ולבן', src: '/images/akord/akord-05' },
+  { w: 650, alt: 'החבורה בחולצות שחורות מופיעה ברחבה פתוחה, וקובי פז בקלידים', src: '/images/akord/akord-03' },
+  { w: 444, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ, קובי פז כורע במרכז', src: '/images/akord/akord-06' },
+  { w: 533, alt: 'החבורה על במת מועדון, ופסנתר בקדמת הבמה', src: '/images/akord/akord-09' },
+  { w: 533, alt: 'החבורה בחולצות לבנות מופיעה ברחבה פתוחה מול מיקרופונים', src: '/images/akord/akord-04' },
+  { w: 650, alt: 'החבורה על במה עם שלט שבת תרבות, וקובי פז בקלידים', src: '/images/akord/akord-01' },
+  { w: 534, alt: 'קובי פז מדבר אל הקהל מול החבורה באולם', src: '/images/akord/akord-10' },
+  { w: 533, alt: 'החבורה בשחור ואדום בצילום קבוצתי בערב', src: '/images/akord/akord-02' },
+  { w: 644, alt: 'החבורה מופיעה ברחבה פתוחה בשעת בין ערביים', src: '/images/akord/akord-08' },
+  { w: 533, alt: 'חברות וחברי החבורה בשחור בצילום קבוצתי בחוץ', src: '/images/akord/akord-07' },
+  { w: 534, alt: 'מפגש חגיגי של החבורה סביב שולחן, עם זרי פרחים על הראש', src: '/images/akord/akord-11' },
 ];
 
 const gfCredits = [
@@ -123,8 +123,9 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
   <section aria-label="תמונות מהחבורה" class="ribbon">
     <!-- 11 תמונות מהחבורה (התיאור של כל אחת ב-alt שבמערך shots) -->
     <div class="ribbon-track">
-      {[...shots, ...shots].map((p) => (
-        <div class="ph ribbon-img" style={`--w:${p.w}`} aria-hidden="true"></div>
+      {[...shots, ...shots].map((p, i) => (
+        <img class="ribbon-img" src={`${p.src}-h300.webp`} srcset={`${p.src}-h300.webp 1x, ${p.src}-h600.webp 2x`}
+          width={p.w} height="300" alt={i < shots.length ? p.alt : ''} loading="lazy" decoding="async" />
       ))}
     </div>
   </section>
@@ -369,8 +370,9 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
   .ribbon-track:hover { animation-play-state: paused; }
   @keyframes ah-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
-  .ribbon-img { height: 300px; width: calc(var(--w) * 1px); margin-left: 16px; flex: 0 0 auto; background: #2d4d8e; color: #9fb0d4; }
-  @media (max-width: 640px) { .ribbon-img { height: 200px; width: calc(var(--w) * 2px / 3); } }
+  /* גובה קבוע ורוחב טבעי – בלי חיתוך */
+  .ribbon-img { display: block; height: 300px; width: auto; margin-left: 16px; flex: 0 0 auto; background: #2d4d8e; }
+  @media (max-width: 640px) { .ribbon-img { height: 200px; } }
 
   /* סרטונים עם פס כיתוב */
   .meet { padding-block: 72px 24px; }
