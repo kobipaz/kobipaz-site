@@ -84,7 +84,9 @@ const clips = [
         <div class="album">
           <div class="al-side">
             <!-- תמונה: עטיפת האלבום, ריבוע -->
-            <div class="ph al-cover" aria-hidden="true"></div>
+            {a.title === 'בקצה הבדידות'
+              ? <img class="al-cover" src="/images/bikze/cover-360.webp" width="180" height="180" alt="עטיפת האלבום בקצה הבדידות" loading="lazy" />
+              : <div class="ph al-cover" aria-hidden="true"></div>}
             <div class="al-kind">אלבום</div>
             <div class="head al-title">{al.title}</div>
             <div class="al-sub">{al.sub}</div>

@@ -45,25 +45,25 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
 // תמונות מההקלטות באולפן (רצועה נעה). r = רוחב/גובה
 const W = 453 / 300, T = 199 / 300;
 const shots = [
-  { r: W, alt: 'טכנאי ליד שולחן מיקס גדול באולפן' },
-  { r: W, alt: 'נגן חליל צד באוזניות, מול מיקרופון' },
-  { r: W, alt: 'טכנאית ליד הקונסולה בחדר הבקרה' },
-  { r: W, alt: 'נגן מאחורי זכוכית חדר ההקלטה' },
-  { r: W, alt: 'מתופף מנגן במערכת התופים' },
-  { r: T, alt: 'נגן יושב עם גיטרה חשמלית' },
-  { r: W, alt: 'נגן גיטרה בס בחולצה כחולה, באוזניות' },
-  { r: W, alt: 'פסנתרן מנגן מול דפי תווים' },
-  { r: W, alt: 'נגן אקורדיון בחדר הקלטה כחול' },
-  { r: W, alt: 'זמרת שרה מול מיקרופון' },
-  { r: W, alt: 'מפיק מול מסכי המחשב ושולחן המיקס' },
-  { r: W, alt: 'זמר שר מדף מילים מול מיקרופון' },
-  { r: W, alt: 'זוג מחייך באולפן, בשחור־לבן' },
-  { r: T, alt: 'נגן אוחז כלי הקשה קטן באוזניות' },
-  { r: W, alt: 'קלידן מנגן בקלידים ומחייך' },
-  { r: W, alt: 'נגן גיטרה אקוסטית באוזניות, ליד עמוד תווים' },
-  { r: W, alt: 'נגנית מתרכזת באור עמום' },
-  { r: W, alt: 'זמר באוזניות מול מיקרופון, ידיו על האוזניות' },
-  { r: W, alt: 'נגן גיטרה חשמלית בשחור־לבן' },
+  { r: W, alt: 'טכנאי ליד שולחן מיקס גדול באולפן', src: '/images/bikze/bikze-studio-09' },
+  { r: W, alt: 'נגן חליל צד באוזניות, מול מיקרופון', src: '/images/bikze/bikze-studio-02' },
+  { r: W, alt: 'טכנאית ליד הקונסולה בחדר הבקרה', src: '/images/bikze/bikze-studio-08' },
+  { r: W, alt: 'נגן מאחורי זכוכית חדר ההקלטה', src: '/images/bikze/bikze-studio-13' },
+  { r: W, alt: 'מתופף מנגן במערכת התופים', src: '/images/bikze/bikze-studio-14' },
+  { r: T, alt: 'נגן יושב עם גיטרה חשמלית', src: '/images/bikze/bikze-studio-05' },
+  { r: W, alt: 'נגן גיטרה בס בחולצה כחולה, באוזניות', src: '/images/bikze/bikze-studio-15' },
+  { r: W, alt: 'פסנתרן מנגן מול דפי תווים', src: '/images/bikze/bikze-studio-16' },
+  { r: W, alt: 'נגן אקורדיון בחדר הקלטה כחול', src: '/images/bikze/bikze-studio-01' },
+  { r: W, alt: 'זמרת שרה מול מיקרופון', src: '/images/bikze/bikze-studio-17' },
+  { r: W, alt: 'מפיק מול מסכי המחשב ושולחן המיקס', src: '/images/bikze/bikze-studio-06' },
+  { r: W, alt: 'זמר שר מדף מילים מול מיקרופון', src: '/images/bikze/bikze-studio-12' },
+  { r: W, alt: 'זוג מחייך באולפן, בשחור־לבן', src: '/images/bikze/bikze-studio-04' },
+  { r: T, alt: 'נגן אוחז כלי הקשה קטן באוזניות', src: '/images/bikze/bikze-studio-07' },
+  { r: W, alt: 'קלידן מנגן בקלידים ומחייך', src: '/images/bikze/bikze-studio-19' },
+  { r: W, alt: 'נגן גיטרה אקוסטית באוזניות, ליד עמוד תווים', src: '/images/bikze/bikze-studio-10' },
+  { r: W, alt: 'נגנית מתרכזת באור עמום', src: '/images/bikze/bikze-studio-03' },
+  { r: W, alt: 'זמר באוזניות מול מיקרופון, ידיו על האוזניות', src: '/images/bikze/bikze-studio-18' },
+  { r: W, alt: 'נגן גיטרה חשמלית בשחור־לבן', src: '/images/bikze/bikze-studio-11' },
 ];
 
 const credits = [
@@ -152,8 +152,8 @@ const credits = [
   <section aria-label="תמונות מההקלטות באולפן" class="reel">
     <!-- 19 תמונות מההקלטות באולפן, פעמיים ברצף (ראו IMAGES-TODO.md) -->
     <div class="reel-track">
-      {[...shots, ...shots].map((s) => (
-        <div class="ph reel-img" style={`--r:${s.r.toFixed(3)}`} aria-hidden="true" data-alt={s.alt}></div>
+      {[...shots, ...shots].map((s, i) => (
+        <img class="reel-img" src={`${s.src}-h300.webp`} srcset={`${s.src}-h300.webp 1x, ${s.src}-h600.webp 2x`} alt={i < shots.length ? s.alt : ''} loading="lazy" decoding="async" />
       ))}
     </div>
   </section>
@@ -245,7 +245,8 @@ const credits = [
   .reel-track:hover { animation-play-state: paused; }
   @keyframes kp-reel { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
-  .reel-img { height: var(--h); width: calc(var(--h) * var(--r)); margin-left: 12px; flex: 0 0 auto; }
+  /* גובה קבוע ורוחב טבעי – בלי חיתוך */
+  .reel-img { display: block; height: var(--h); width: auto; margin-left: 12px; flex: 0 0 auto; }
 
   .credits-sec { background: #ead9ca; }
   .credits-inner { padding-block: 64px; }

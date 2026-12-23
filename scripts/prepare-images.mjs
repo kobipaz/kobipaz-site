@@ -59,6 +59,8 @@ pages.shlomo = { dir: 'שלמה בשניים', heights: [340, 680], files: { '_7
 pages['shlomo-cover'] = { dir: 'שלמה בשניים', out: 'shlomo', widths: [1440, 2563], files: { 'שלמה בשניים - Cover.jpg': 'cover' } };
 pages['ahava-poster'] = { dir: 'אהבה מעבר לים - כרזה', out: 'ahava', widths: [1200, 2400], files: { 'אהבה מעבר לים - קאבר לפייסבוק.jpg': 'poster' } };
 pages['gs-logo'] = { dir: 'אולפני גיטר', out: 'guitar-studio', heights: [128, 364], files: { 'New Logo GS.png': 'logo' } };
+pages.bikze = ribbon('הקלטות בקצה הבדידות', 'bikze-studio', 300);
+pages.samba = ribbon('גלריה/אין כמו הסמבה', 'samba', 300);
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
