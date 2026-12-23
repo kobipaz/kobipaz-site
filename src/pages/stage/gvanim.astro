@@ -53,7 +53,9 @@ const first = program[0];
 
   <section class="wrap cover">
     <!-- תמונה: רקדני "גוונים" בתלבושות לבנות על הבמה, והלהקה מאחוריהם (ראו IMAGES-TODO.md) -->
-    <div class="ph cover-img" aria-hidden="true"></div>
+    <img class="cover-img" src="/images/gvanim/gvanim-cover-1440.webp"
+      srcset="/images/gvanim/gvanim-cover-800.webp 800w, /images/gvanim/gvanim-cover-1440.webp 1440w, /images/gvanim/gvanim-cover-2560.webp 2560w"
+      sizes="(max-width: 1280px) 100vw, 1216px" width="2560" height="1707" alt="רקדני גוונים בתלבושות לבנות על הבמה, והלהקה המנגנת מאחוריהם" />
     <dl class="credits">
       {credits.map((c) => (
         <div>
@@ -161,7 +163,8 @@ const first = program[0];
   .hero-side .btns { margin-top: 24px; }
 
   .cover { padding-bottom: 72px; }
-  .cover-img { width: 100%; aspect-ratio: 21 / 9; }
+  /* התמונה כולה, בלי חיתוך: עד 80% מגובה המסך */
+  .cover-img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: var(--ink); }
   .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
   .credits > div { border-top: 2px solid var(--ink); padding-top: 12px; }
   .credits dt { font-size: 15px; color: var(--muted); }

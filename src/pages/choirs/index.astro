@@ -30,8 +30,9 @@ import { url } from '../../data/routes';
     </a>
 
     <div class="card card-soon">
-      <!-- תמונה: חבורת שרים בגבעה, ראש העין -->
-      <div class="ph card-img" aria-hidden="true"></div>
+      <!-- כרזת שרים בגבעה, כולה בתוך המסגרת -->
+      <img class="card-img card-photo" src="/images/choirs/shirim-bagiva-800.webp" srcset="/images/choirs/shirim-bagiva-800.webp 800w, /images/choirs/shirim-bagiva-1600.webp 1600w"
+        sizes="(max-width: 700px) 100vw, 600px" alt="שרים בגבעה – חבורת הזמר החדשה של ראש העין" loading="lazy" />
       <div class="card-body">
         <div class="card-meta">ראש העין · ניצוח, עיבודים וניהול מוזיקלי</div>
         <h2 class="head card-title">שרים בגבעה</h2>
@@ -71,6 +72,7 @@ import { url } from '../../data/routes';
 
   .card-soon { background: transparent; border: 2px dashed #8a867c; }
   .card-soon .card-img { background: #e6e2d8; }
+  .card-photo { display: block; width: 100%; height: auto; object-fit: contain; }
   .card-soon .card-meta, .card-soon .card-more { color: #6b6860; }
   .card-soon .card-title { color: var(--muted); }
   .card-soon .card-more { margin-top: 0; padding-top: 0; }

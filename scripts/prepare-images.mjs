@@ -64,6 +64,11 @@ pages.samba = ribbon('גלריה/אין כמו הסמבה', 'samba', 300);
 // חוברת האלבום: 35 דפים, page-01 (עטיפה) עד page-35; כל דף ריבועי, עד 800px (ו-1400px למסך חד)
 pages.booklet = { dir: 'בקצה הבדידות/booklet-pages', out: 'bikze-booklet', widths: [800, 1400],
   files: Object.fromEntries(Array.from({ length: 35 }, (_, i) => [`page-${String(i + 1).padStart(2, '0')}.jpg`, `page-${String(i + 1).padStart(2, '0')}`])) };
+pages.tropical = { dir: 'ארץ טרופית', widths: [400, 800, 1200, 1720], files: { 'DSC05446.jpg': 'tropical-cover' } };
+pages.gvanim = { dir: 'גוונים', widths: [400, 800, 1440, 2560], files: { '6A2A3653.jpg': 'gvanim-cover' } };
+pages['magic-days'] = { dir: 'מג׳יק דייז', widths: [400, 800], files: { '20250226_120543.jpg': 'magic-days-card' } };
+pages['parvarim-extra'] = { dir: 'הפרברים - הצמד והזמנה', out: 'parvarim', widths: [460, 920, 1600], files: { 'Profile Photo 1.jpg': 'duo', 'DSC_9875.jpg': 'booking' } };
+pages['shirim-bagiva'] = { dir: 'שרים בגבעה', out: 'choirs', widths: [800, 1600], files: { 'שרים בגבעה Cover.jpg': 'shirim-bagiva' } };
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
