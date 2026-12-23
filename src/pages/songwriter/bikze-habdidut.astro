@@ -121,14 +121,15 @@ const credits = [
         <!-- נגן השמע (לפי העיצוב) -->
         <div class="player" data-player>
           <button type="button" class="pl-toggle" data-toggle aria-label="נגן">
-            <svg class="ic-play" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><path d="M12 2 L2 8 L12 14 Z" fill="#fff"></path></svg>
-            <svg class="ic-pause" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16" hidden><rect x="3" y="2" width="3.5" height="12" fill="#fff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"></rect></svg>
+            <!-- סמל אחד בכל רגע (SVG, לא תלוי בכיווניות): משולש לימין כשעצור, שני פסים כשמתנגן -->
+            <svg class="ic-play" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg>
+            <svg class="ic-pause" aria-hidden="true" width="20" height="20" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#fff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"></rect></svg>
           </button>
           <div class="pl-info">
             <div class="pl-label" data-tlabel>שיר 1 מתוך {tracks.length}</div>
             <div class="head pl-title" data-ttitle>{tracks[0][0]}</div>
           </div>
-          <div class="pl-bar">
+          <div class="pl-bar" dir="ltr">
             <span class="pl-time" data-tnow>0:00</span>
             <input class="pl-range" type="range" min="0" max={tracks[0][1]} step="1" value="0" aria-label="מיקום בשיר" data-seek />
             <span class="pl-time" data-tdur>{fmt(tracks[0][1])}</span>
@@ -246,6 +247,9 @@ const credits = [
   .story h2 { margin: 0 0 20px; font-size: clamp(36px, 4vw, 44px); line-height: 1.1; }
   .tracks { margin: 0; padding: 0; list-style: none; }
   .player { margin-top: 28px; background: #1e1e1e; color: var(--bg); padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+  .pl-toggle svg { display: block; }
+  .pl-toggle .ic-pause, .pl-toggle.is-playing .ic-play { display: none; }
+  .pl-toggle.is-playing .ic-pause { display: block; }
   .pl-toggle { width: 56px; height: 56px; flex-shrink: 0; background: var(--accent); border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .pl-info { flex: 1 1 220px; min-width: 0; }
   .pl-label { font-size: 13px; color: #a9a59d; }
@@ -367,8 +371,6 @@ const credits = [
   const player = root.querySelector<HTMLElement>('[data-player]')!;
   const audio = player.querySelector<HTMLAudioElement>('[data-audio]')!;
   const toggleBtn = player.querySelector<HTMLButtonElement>('[data-toggle]')!;
-  const icPlay = player.querySelector<SVGElement>('.ic-play')!;
-  const icPause = player.querySelector<SVGElement>('.ic-pause')!;
   const tLabel = player.querySelector<HTMLElement>('[data-tlabel]')!;
   const tTitle = player.querySelector<HTMLElement>('[data-ttitle]')!;
   const tNow = player.querySelector<HTMLElement>('[data-tnow]')!;
@@ -403,9 +405,8 @@ const credits = [
   });
   const syncPlaying = () => {
     const p = !audio.paused;
-    icPlay.toggleAttribute('hidden', p);
-    icPause.toggleAttribute('hidden', !p);
-    toggleBtn.setAttribute('aria-label', p ? 'השהיה' : 'נגן');
+    toggleBtn.classList.toggle('is-playing', p);
+    toggleBtn.setAttribute('aria-label', p ? 'השהה' : 'נגן');
     markRows();
   };
   audio.addEventListener('play', syncPlaying);
