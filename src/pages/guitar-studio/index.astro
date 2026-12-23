@@ -49,13 +49,15 @@ const productions = [
 ];
 
 // שש תמונות מהאולפן (ריבועיות, מקשרות לגלריה)
+// תמונות מתוך הגלריה (public/images/guitar-studio, הגרסה t – עד 640px)
+const g = (n: number) => `/images/guitar-studio/general-${String(n).padStart(2, '0')}`;
 const studioTiles = [
-  'נגן סקסופון בחדר ההקלטות',
-  'חדר הבקרה – עמדת מיקס ומסכים',
-  'זמרת מול המיקרופון',
-  'סשן תופים באולפן',
-  'נגן אקורדיון באולפן',
-  'ידיים על בקר המיקס',
+  { alt: 'נגן סקסופון בחדר ההקלטות', src: g(20) },
+  { alt: 'חדר הבקרה – עמדת מיקס ומסכים', src: g(31) },
+  { alt: 'זמרת מול המיקרופון', src: g(12) },
+  { alt: 'סשן תופים באולפן', src: g(30) },
+  { alt: 'נגן אקורדיון באולפן', src: g(26) },
+  { alt: 'ידיים על בקר המיקס', src: g(25) },
 ];
 ---
 <Layout title="אולפני גיטר – Guitar Studios"
@@ -73,7 +75,9 @@ const studioTiles = [
       <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
     </div>
     <!-- תמונה: חדר הבקרה – עמדת מיקס, מוניטורים, גיטרות וקלידים -->
-    <div class="ph ph-dark hero-img" aria-hidden="true"></div>
+    <img class="hero-img" src={`${g(32)}-l.webp`} srcset={`${g(32)}-t.webp 640w, ${g(32)}-l.webp 1600w`}
+      sizes="(max-width: 900px) 100vw, 640px" width="1600" height="1200"
+      alt="חדר הבקרה של אולפני גיטר – עמדת מיקס, מוניטורים וקלידים" />
   </section>
 
   <section id="services" class="wrap services">
@@ -133,10 +137,10 @@ const studioTiles = [
     </div>
     <div class="studio-main">
       <div class="tiles">
-        {studioTiles.map((alt) => (
+        {studioTiles.map(({ alt, src }) => (
           <a href={url('studioGallery')} class="tile" aria-label={`לגלריה: ${alt}`}>
-            <!-- תמונה מהאולפן (ריבוע) -->
-            <span class="ph ph-dark" aria-hidden="true"></span>
+            <!-- תמונה מהאולפן, כולה בתוך הריבוע (בלי חיתוך) -->
+            <img src={`${src}-t.webp`} alt="" loading="lazy" decoding="async" />
           </a>
         ))}
       </div>
@@ -159,7 +163,7 @@ const studioTiles = [
   .hero-logo { display: flex; height: clamp(180px, 40vw, 300px); aspect-ratio: 1 / 1; }
   .hero-name { display: block; font-size: clamp(40px, 5vw, 56px); line-height: 1.1; color: var(--accent); margin-top: 10px; }
   .hero p { margin: 24px 0 0; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; max-width: 600px; }
-  .hero-img { flex: 1 1 440px; min-width: 0; width: 100%; aspect-ratio: 3 / 2; }
+  .hero-img { flex: 1 1 440px; min-width: 0; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1b1b; }
 
   .services { padding-bottom: 80px; }
   .services h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 52px); }
@@ -202,8 +206,9 @@ const studioTiles = [
   .studio-main { flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .tile { display: block; aspect-ratio: 1 / 1; }
-  .tile .ph { width: 100%; height: 100%; }
-  .tile:hover .ph { background: #333; }
+  .tile { background: #1b1b1b; }
+  .tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .tile:hover img { filter: brightness(1.12); }
   .more { align-self: flex-start; font-size: 17px; font-weight: 700; }
   .area { font-size: 18px; color: #b5b2aa; }
 </style>
