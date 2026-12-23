@@ -71,9 +71,9 @@ pages['parvarim-extra'] = { dir: 'הפרברים - הצמד והזמנה', out: 
 pages['shirim-bagiva'] = { dir: 'שרים בגבעה', out: 'choirs', widths: [800, 1600], files: { 'שרים בגבעה Cover.jpg': 'shirim-bagiva' } };
 // גרפיקות לשירים (עמוד הזמר־יוצר): 320 לתמונה הקטנה ברשימה, 1600 לתצוגה בגדול
 pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [320, 1600], files: {
-  'הפלגה 16x9.jpg': 'haflaga', 'אהבהברשת.jpg': 'ahava-bareshet', 'אדוארד אדוארד.jpg': 'edward-edward',
+  'הפלגה 16x9.jpg': 'haflaga', 'אדוארד אדוארד.jpg': 'edward-edward',
   'הפעמון של העולם 16x9.jpg': 'hapaamon-shel-haolam',
-  'פרח הלילה.pdf.png': 'perach-halaila', 'ואחרי כל זה.jpg': 'veacharei-kol-ze', 'זיכרון מהמלחמה 16x9.jpg': 'zikaron-mehamilchama' } }; // ארבעה שירים בגרסת 16:9
+  'אהבה ברשת 16x9.jpg': 'ahava-bareshet', 'פרח הלילה.pdf.png': 'perach-halaila', 'ואחרי כל זה.jpg': 'veacharei-kol-ze', 'זיכרון מהמלחמה 16x9.jpg': 'zikaron-mehamilchama' } }; // ארבעה שירים בגרסת 16:9
 pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
   'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti',
   'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'עד קצה העולם 16x9.jpg': 'ad-ktze-haolam', 'כמה שנים 2.jpg': 'kama-shanim' } }; // כמה שנים: גרסה 2 (לבקשת קובי)

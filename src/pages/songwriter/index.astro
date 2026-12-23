@@ -16,12 +16,12 @@ const youtube = social.youtube || '';
 const PL = '&list=PLfwcUB3zQE46JW-R_Onj8d7zy5h-TZkMi';
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}${PL}`;
 
-type Track = { title: string; href?: string; label?: string; external?: boolean };
+type Track = { title: string; href?: string; label?: string; external?: boolean; audio?: string };
 // גרפיקה לשיר (public/images/songs/<שם>-320.webp ו-1600.webp): [שם הקובץ, רוחב, גובה של הגרסה הגדולה].
 // שיר בלי גרפיקה – בלי תמונה ובלי מקום ריק. להוספה: קובץ דרך scripts/prepare-images.mjs ושורה כאן.
 const songArt: Record<string, [string, number, number]> = {
   'הפלגה': ['haflaga', 1600, 900],
-  'אהבה ברשת': ['ahava-bareshet', 1600, 1600],
+  'אהבה ברשת': ['ahava-bareshet', 1600, 900],
   'אדוארד אדוארד': ['edward-edward', 1600, 902],
   'הפעמון של העולם': ['hapaamon-shel-haolam', 1600, 900],
   'עד קצה העולם': ['ad-ktze-haolam', 1600, 900],
@@ -64,7 +64,9 @@ const albums: { title: string; sub: string; cover: boolean; page?: string; track
       ['אדוארד אדוארד', 'IZ2bIRkCGD4'],
       ['הפעמון של העולם', 'R8IcRw7unN4'],
       ['ואחרי כל זה', ''],
-    ].map(([t, id]) => (id ? { title: t, href: yt(id), label: `להאזנה ל${t} ביוטיוב`, external: true } : { title: t })),
+    ].map(([t, id]) => (id ? { title: t, href: yt(id), label: `להאזנה ל${t} ביוטיוב`, external: true } : { title: t }))
+      // בינתיים MP3 לשיר בלי יוטיוב (בהמשך: קישור יוטיוב)
+      .map((t) => (t.title === 'ואחרי כל זה' ? { ...t, audio: '/audio/shirei-meshorerim/veacharei-kol-ze.mp3' } : t)),
   },
 ];
 
@@ -113,7 +115,12 @@ const clips = [
           <ol class="tracks" aria-label={`השירים באלבום ${al.title}`}>
             {al.tracks.map((t, i) => (
               <li>
-                {t.href
+                {t.audio ? (
+                  <button type="button" class="t-play t-audio" data-audio-src={t.audio} aria-label={`נגן את „${t.title}”`}>
+                    <svg class="ic-play" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg>
+                    <svg class="ic-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#fff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"></rect></svg>
+                  </button>
+                ) : t.href
                   ? <a href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} aria-label={t.label} class="t-play"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg></a>
                   : <span class="t-play t-none" aria-hidden="true"></span>}
                 <span class="t-n">{pad(i)}</span>
@@ -203,6 +210,10 @@ const clips = [
   .t-play { width: 44px; height: 44px; flex-shrink: 0; background: var(--ink); display: flex; align-items: center; justify-content: center; }
   .t-play:hover { background: var(--accent); }
   .t-none { background: #d9c8ba; }
+  .t-audio { border: 0; padding: 0; cursor: pointer; }
+  .t-audio .ic-pause, .t-audio.is-playing .ic-play { display: none; }
+  .t-audio.is-playing .ic-pause { display: block; }
+  .t-audio.is-playing { background: var(--accent); }
   .t-n { font-size: 15px; font-weight: 700; color: var(--link); width: 24px; flex: none; }
   .t-title { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; }
   /* גרפיקה קטנה ליד השיר: גובה קבוע, רוחב לפי התמונה – בלי חיתוך */
@@ -238,6 +249,30 @@ const clips = [
 </style>
 
 <script>
+  // ניגון MP3 ישירות מהרשימה (כרגע: ואחרי כל זה). preload="none" – לא נטען עד הלחיצה
+  const player = new Audio();
+  player.preload = 'none';
+  let currentBtn: HTMLButtonElement | null = null;
+  const sync = () => {
+    document.querySelectorAll<HTMLButtonElement>('.t-audio').forEach((b) => {
+      const on = b === currentBtn && !player.paused;
+      b.classList.toggle('is-playing', on);
+      const title = b.getAttribute('aria-label')!.replace(/^(נגן|השהה) את /, '');
+      b.setAttribute('aria-label', `${on ? 'השהה' : 'נגן'} את ${title}`);
+    });
+  };
+  player.addEventListener('play', sync);
+  player.addEventListener('pause', sync);
+  player.addEventListener('ended', () => { currentBtn = null; sync(); });
+  document.querySelectorAll<HTMLButtonElement>('.t-audio').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (currentBtn === b) { if (player.paused) player.play().catch(() => {}); else player.pause(); return; }
+      currentBtn = b;
+      player.src = b.dataset.audioSrc!;
+      player.play().catch(() => {});
+    }),
+  );
+
   const lb = document.querySelector<HTMLDialogElement>('[data-art-lb]');
   if (lb) {
     const img = lb.querySelector<HTMLImageElement>('[data-art-img]')!;
