@@ -54,6 +54,7 @@ pages.ahava = ribbon('אהבה מעבר לים', 'ahava', 380);
 pages.ladino = ribbon('לילות לאדינו', 'ladino', 300);
 // מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה
 pages.akord = ribbon('אקורד חדש', 'akord', 300);
+pages.parvarim = ribbon('הפרברים', 'parvarim', 300);
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
