@@ -37,7 +37,7 @@ const partial = real.length < count;
     })}
   </div>
   )}
-  <div class="wrap note"><slot />{!partial && " · העבירו את העכבר על הבאנר כדי לעצור"}</div>
+  <div class={partial ? 'wrap note note-center' : 'wrap note'}><slot />{!partial && " · העבירו את העכבר על הבאנר כדי לעצור"}</div>
 </section>
 )}
 
@@ -54,5 +54,6 @@ const partial = real.length < count;
   .static { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding-inline: 16px; }
   .static .shot-img { height: 360px; width: auto; max-width: 100%; object-fit: contain; }
   @media (max-width: 640px) { .static .shot-img { height: auto; } }
+  .note-center { text-align: center; }
   .note { padding-top: 12px; font-size: 14px; color: var(--on-dark-muted); }
 </style>

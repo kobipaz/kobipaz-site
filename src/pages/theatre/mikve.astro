@@ -62,9 +62,8 @@ const cast = [
   </section>
 
   <!-- תמונות: סצנות מתוך "מקווה" בבית צבי (12 תמונות, ראו IMAGES-TODO.md) -->
-  {/* תמונות בית צבי מוסתרות עד שיהיה אישור. להחזרה: shots={{ 1: { src: '/images/mikve/mikve-01', w: 549, h: 360 } }} (ולהריץ node scripts/prepare-images.mjs mikve) */}
-  <PhotoRibbon count={12} seconds={90} label="תמונות מההצגה">
-    צילומים: יוסי צוקר (Yossi Zwecker) · מתוך גלריית ההצגה באתר בית צבי
+  <PhotoRibbon count={12} seconds={90} label="תמונות מההצגה" shots={{ 1: { src: '/images/mikve/mikve-01', w: 549, h: 360 } }}>
+    צילום: <span lang="en" dir="ltr">Yossi Zwecker</span> · מתוך ההצגה בבית צבי
   </PhotoRibbon>
 
   <section id="about" class="wrap about">
