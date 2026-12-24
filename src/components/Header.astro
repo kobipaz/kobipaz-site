@@ -5,6 +5,8 @@ import Search from './Search.astro';
 
 interface Props { active?: string }
 const { active } = Astro.props;
+// בעמוד האנגלי מוצג "עברית" במקום EN, כדי שאפשר יהיה לחזור
+const isEn = Astro.url.pathname.startsWith(url('en'));
 
 const items = [
   { id: 'stage', label: 'הפקות במה', href: url('stage') },
@@ -28,7 +30,9 @@ const items = [
   </nav>
   <div class="header-actions">
     <Search />
-    <a href={url('en')} class="lang" lang="en">EN</a>
+    {isEn
+      ? <a href={url('home')} class="lang" lang="he" data-back-he>עברית</a>
+      : <a href={url('en')} class="lang" lang="en" aria-label="English">EN</a>}
     <a href={url('contact')} class="btn btn-dark contact-btn">צור קשר</a>
   </div>
 </header>
@@ -66,4 +70,11 @@ const items = [
     const open = nav!.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(open));
   });
+
+  // "עברית": חזרה לעמוד שממנו עברו לאנגלית. אם הגיעו ישר לעמוד האנגלי – לעמוד הבית
+  const he = document.querySelector<HTMLAnchorElement>('[data-back-he]');
+  if (he && document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && !from.pathname.startsWith('/en/')) he.href = from.pathname;
+  }
 </script>
