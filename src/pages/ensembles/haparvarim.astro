@@ -228,7 +228,7 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
   .ribbon { overflow: hidden; }
   .ribbon-track { display: flex; width: max-content; animation: prv-run 200s linear infinite; }
-  .ribbon-track:hover { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .ribbon-track:hover { animation-play-state: paused; } }
   @keyframes prv-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
   /* גובה קבוע ורוחב טבעי – בלי חיתוך */

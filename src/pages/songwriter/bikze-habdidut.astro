@@ -276,7 +276,7 @@ const credits = [
   .reel { padding-bottom: 72px; overflow: hidden; --h: 300px; }
   @media (max-width: 640px) { .reel { --h: 200px; } }
   .reel-track { display: flex; width: max-content; animation: kp-reel 170s linear infinite; }
-  .reel-track:hover { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .reel-track:hover { animation-play-state: paused; } }
   @keyframes kp-reel { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
   /* גובה קבוע ורוחב טבעי – בלי חיתוך */

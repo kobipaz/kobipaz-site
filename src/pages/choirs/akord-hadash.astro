@@ -370,7 +370,7 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
   /* רצועת תמונות */
   .ribbon { background: var(--ah-blue); padding-block: 20px; overflow: hidden; }
   .ribbon-track { display: flex; width: max-content; animation: ah-run 70s linear infinite; }
-  .ribbon-track:hover { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .ribbon-track:hover { animation-play-state: paused; } }
   @keyframes ah-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
   /* גובה קבוע ורוחב טבעי – בלי חיתוך */

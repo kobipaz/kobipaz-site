@@ -34,7 +34,7 @@ const { shots, h, gap = 16, duration = 60, dark = false, label = 'תמונות �
   .ribbon { overflow: hidden; }
   .ribbon.dark { background: var(--ink); padding-block: 20px; }
   .ribbon-track { display: flex; width: max-content; animation: stage-run var(--dur) linear infinite; }
-  .ribbon-track:hover { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .ribbon-track:hover { animation-play-state: paused; } }
   @keyframes stage-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ribbon-track { animation: none; } }
   .ribbon-img { height: var(--h); flex: 0 0 auto; margin-left: var(--gap); }
