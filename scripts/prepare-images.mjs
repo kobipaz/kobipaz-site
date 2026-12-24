@@ -55,6 +55,8 @@ pages.ladino = ribbon('לילות לאדינו', 'ladino', 300);
 // מוזיקה לתיאטרון: באנר בגובה 360. בתיקיות יש בינתיים תמונה אחת לכל הצגה.
 // קובי אישר להציג אותן עם קרדיט (23.12.2026)
 pages.akord = ribbon('אקורד חדש', 'akord', 300);
+// אקורד חדש – התמונה הראשית (צילום קבוצתי עם קובי בקלידים, 3:2) לעמוד ולכרטיס בחבורות הזמר
+pages['akord-main'] = { dir: 'אקורד חדש - תמונה ראשית', out: 'akord', widths: [800, 1400, 2576], files: { 'אקורד חדש - קבוצתי עם קובי.jpg': 'akord-main' } };
 pages.parvarim = ribbon('הפרברים', 'parvarim', 300);
 pages.shlomo = { dir: 'שלמה בשניים', heights: [340, 680], files: { '_78A2021.jpg': 'shlomo-01', '_78A2056.jpg': 'shlomo-02', '_78A2039.jpg': 'shlomo-03', '_MG_1485.jpg': 'shlomo-04' } };
 pages['shlomo-cover'] = { dir: 'שלמה בשניים', out: 'shlomo', widths: [1440, 2563], files: { 'שלמה בשניים - Cover.jpg': 'cover' } };

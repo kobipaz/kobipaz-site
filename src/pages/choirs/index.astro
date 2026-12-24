@@ -17,8 +17,10 @@ import { url } from '../../data/routes';
   <section class="wrap cards">
     <a href={url('akordHadash')} class="card">
       <div class="card-media">
-        <!-- תמונה: אקורד חדש בצילום קבוצתי, קובי בקלידים -->
-        <div class="ph card-img" aria-hidden="true"></div>
+        <!-- אקורד חדש בצילום קבוצתי, קובי בקלידים – התמונה כולה (3:2) -->
+        <img class="card-img card-photo akord-img" src="/images/akord/akord-main-800.webp"
+          srcset="/images/akord/akord-main-800.webp 800w, /images/akord/akord-main-1400.webp 1400w"
+          sizes="(max-width: 700px) 100vw, 600px" width="2576" height="1717" alt="" loading="lazy" decoding="async" />
         <div class="badge" aria-hidden="true"><span class="head">20</span><span>שנה</span></div>
       </div>
       <div class="card-body">
@@ -59,7 +61,7 @@ import { url } from '../../data/routes';
   .card-media { position: relative; }
   .card-img { width: 100%; aspect-ratio: 16 / 10; }
   .badge {
-    position: absolute; top: 14px; left: 14px; width: 84px; height: 84px; border-radius: 50%;
+    position: absolute; bottom: 14px; left: 14px; width: 84px; height: 84px; border-radius: 50%;
     background: #f4c430; color: #1f3c7a; display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .badge .head { font-size: 34px; line-height: 1; }
@@ -73,6 +75,7 @@ import { url } from '../../data/routes';
   .card-soon { background: transparent; border: 2px dashed #8a867c; }
   .card-soon .card-img { background: #e6e2d8; }
   .card-photo { display: block; width: 100%; height: auto; object-fit: contain; }
+  .akord-img { aspect-ratio: 2576 / 1717; }
   .card-soon .card-meta, .card-soon .card-more { color: #6b6860; }
   .card-soon .card-title { color: var(--muted); }
   .card-soon .card-more { margin-top: 0; padding-top: 0; }

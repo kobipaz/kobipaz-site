@@ -1,0 +1,48 @@
+// תמונות שיתוף (Open Graph): JPG 1200x630, עד 300KB. התמונה כולה בתוך המסגרת, בלי חיתוך, על רקע בצבע מתאים.
+// אקורד חדש (og/akord-hadash.jpg) וברירת המחדל (og/default.jpg, קובי) הועתקו כמו שהם מ-~/media/kobipaz – כבר 1200x630.
+// הרצה: node scripts/make-og.mjs   → public/og/<name>.jpg
+import sharp from 'sharp';
+import { homedir } from 'node:os';
+import { statSync } from 'node:fs';
+
+const W = 1200, H = 630, MAX = 300 * 1024;
+const M = `${homedir()}/media/kobipaz`;
+const items = [
+  // אולפני גיטר: הלוגו הלבן במרכז, על הרקע הכהה של דף האולפן, עם שוליים נדיבים
+  { name: 'guitar-studio', src: 'public/images/guitar-studio/guitar-studios-logo-white.svg', bg: '#111111', h: 380 },
+  { name: 'naomi', src: `${M}/נעמי/נעמי - כרטיס 4x3.jpg` },
+  { name: 'gvanim', src: 'public/images/gvanim/gvanim-cover-2560.webp' },
+  { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
+  { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
+  { name: 'shlomo-beshnayim', src: 'public/images/shlomo/cover-2563.webp' },
+  { name: 'tropical-tribute', src: 'public/images/tropical/tropical-cover-1720.webp' },
+  { name: 'yoshvim-al-hagader', src: 'public/images/yoshvim/nocturno-jerusalem-1068.webp' },
+  { name: 'haparvarim', src: 'public/images/parvarim/duo-1600.webp', bg: '#1a1a1a' }, // רקע כהה: ממוצע השוליים יצא חום עכור
+  { name: 'bikze-habdidut', src: `${M}/בקצה הבדידות/web/cover-800.jpg` },
+];
+
+// צבע הרקע: ממוצע הפסים בשולי התמונה, כך שהמעבר לרקע רך
+async function edgeColor(buf) {
+  const { data, info } = await sharp(buf).resize(40, 40, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  let r = 0, g = 0, b = 0, n = 0;
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+    if (x > 1 && x < info.width - 2 && y > 1 && y < info.height - 2) continue;
+    const i = (y * info.width + x) * 3; r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+  }
+  return { r: Math.round(r / n), g: Math.round(g / n), b: Math.round(b / n) };
+}
+
+for (const it of items) {
+  const isSvg = it.src.endsWith('.svg');
+  const input = isSvg ? sharp(it.src, { density: 600 }) : sharp(it.src).rotate();
+  const img = await input.resize(W, it.h ?? H, { fit: 'inside', withoutEnlargement: !isSvg }).png().toBuffer();
+  const meta = await sharp(img).metadata();
+  const bg = it.bg ?? (await edgeColor(img));
+  const base = sharp({ create: { width: W, height: H, channels: 3, background: bg } })
+    .composite([{ input: img, left: Math.round((W - meta.width) / 2), top: Math.round((H - meta.height) / 2) }]);
+  const flat = await base.png().toBuffer();
+  let q = 86, out;
+  do { out = await sharp(flat).jpeg({ quality: q, mozjpeg: true, chromaSubsampling: '4:2:0' }).toBuffer(); q -= 6; } while (out.length > MAX && q > 40);
+  await sharp(out).toFile(`public/og/${it.name}.jpg`);
+  console.log(`✓ og/${it.name}.jpg  inner ${meta.width}×${meta.height}  ${Math.round(statSync(`public/og/${it.name}.jpg`).size / 1024)}KB  q${q + 6}`);
+}

@@ -10,9 +10,15 @@ interface Props {
   active?: string;        // איזה פריט בתפריט הראשי מודגש
   bare?: boolean;         // כותרת הלשונית בלי הסיומת
   soon?: boolean;         // עמוד "בעבודה" – לא נכנס לאינדקס החיפוש
+  image?: string;         // תמונת שיתוף (Open Graph), נתיב ב-public, למשל /og/naomi.jpg – תמיד JPG 1200x630 (scripts/make-og.mjs). בלי: ברירת מחדל
 }
 const { title, description = site.description, active, bare = false, soon = false } = Astro.props;
 const fullTitle = bare ? title : `${title} – ${site.name}`;
+// תמונת שיתוף: של העמוד אם יש לו; בכל עמודי אולפני גיטר – הלוגו של האולפן; בכל השאר – ברירת המחדל (קובי)
+const image = Astro.props.image ?? (Astro.url.pathname.startsWith('/guitar-studio/') ? '/og/guitar-studio.jpg' : '/og/default.jpg');
+const siteUrl = Astro.site ?? new URL('https://kobipaz.co.il');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = image ? new URL(image, siteUrl).href : undefined;
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
@@ -24,6 +30,22 @@ const fullTitle = bare ? title : `${title} – ${site.name}`;
     <title>{fullTitle}</title>
     <meta data-pagefind-meta="title" content={title} />
     <meta name="description" content={description} />
+    <!-- שיתוף בוואטסאפ, פייסבוק ועוד (Open Graph) -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="he_IL" />
+    {imageUrl && (
+      <>
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
