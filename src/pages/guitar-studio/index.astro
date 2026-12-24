@@ -19,7 +19,11 @@ const services = [
   { name: 'עיצוב גרפי', desc: '' },
 ];
 
-const productions = [
+type Production = {
+  title: string; titleLang?: string; by: string; words?: string; music?: string; wm?: string; year?: string; id: string;
+  text?: string; textEn?: string; creditsEn?: string; collapse?: boolean; credits: { role: string; name: string }[];
+};
+const productions: Production[] = [
   {
     title: 'הימים שעוד נכונו לנו', by: 'מיקה, גלעד וקובי', words: 'עידית פאנק', music: 'חנן יובל',
     year: 'אולפני גיטר 2025', id: 'OJu33aNtWFg',
@@ -44,6 +48,60 @@ const productions = [
       { role: 'גיטרה בס וכלי הקשה', name: 'קובי פז' },
       { role: 'הקלטה, עריכה, מיקס ומאסטרינג', name: 'קובי פז' },
       { role: 'צילום ועריכת הקליפ', name: 'קובי פז' },
+    ],
+  },
+  // ארבעת הקליפים הבאים: טקסט קצר, והקרדיטים המלאים נפתחים בלחיצה (collapse)
+  {
+    title: 'תפילה לשלום חיילי צה״ל', by: 'עדי צ׳זרה', wm: 'לחן: דב (דובי) זלצר', id: 'TRP-qywUVkk', collapse: true,
+    credits: [
+      { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז' },
+      { role: 'פסנתר, גיטרה אקוסטית, קלידים וקולות', name: 'קובי פז' },
+      { role: 'קולות נוספים', name: 'עדי יונתן' },
+      { role: 'גיטרה חשמלית', name: 'רמי הופמן' },
+      { role: 'גיטרה בס', name: 'גיא עמית' },
+      { role: 'סקסופון אלט', name: 'אריק קיטה' },
+      { role: 'תופים', name: 'אילן פרץ' },
+      { role: 'תודה מיוחדת', name: 'מיכל לבשטיין' },
+    ],
+  },
+  {
+    title: 'Layla – גרסה עברית', by: 'קובי פז', wm: 'מילים ולחן: אריק קלפטון · תרגום לעברית: קובי פז', year: '2020', id: 'LH1MaO0Z99I', collapse: true,
+    text: 'התפרצות נגיף הקורונה בישראל החלה לקראת סוף פברואר 2020. הזמר והיוצר קובי פז תרגם את שירו של אריק קלפטון Layla לשפת הקודש (עברית), ובמהלך הסגר הראשון פנה אל כמה מחבריו המוזיקאים, וכל אחד מהם הקליט את התפקיד שלו בביתו שלו. מזמינים אתכם להאזין לעיבוד חדש לאחת הקלאסיקות הידועות והאהובות – בעברית.',
+    credits: [
+      { role: 'מילים, לחן וביצוע מקורי', name: 'אריק קלפטון' },
+      { role: 'תרגום, הפקה מוזיקלית ושירה', name: 'קובי פז' },
+      { role: 'גיטרה אקוסטית', name: 'יוגב כהן' },
+      { role: 'גיטרה בס', name: 'אייל שרף' },
+      { role: 'אקורדיון', name: 'גלעד שפירא' },
+      { role: 'קונגס, בונגס ומפוחית', name: 'דויד פרידמן' },
+      { role: 'סקסופונים', name: 'גיא נחמיאס' },
+      { role: 'חליל, איווי', name: 'אודי ורזגר' },
+      { role: 'כלי הקשה', name: 'יואב פינקלמן' },
+      { role: 'קולות', name: 'מור בוני' },
+      { role: 'תופים', name: 'דוד יעקובוביץ׳' },
+      { role: 'מיקס ומאסטרינג', name: 'עופר פרוינד' },
+      { role: 'עריכת הקליפ', name: 'קובי פז' },
+    ],
+  },
+  {
+    title: 'Let My People Go – One Man Band', titleLang: 'en', by: 'קובי פז', id: 'znTMnsVpRdk', collapse: true,
+    textEn: '"Go Down Moses" is a spiritual that describes events in the Old Testament of the Bible. Kobi Paz is an Israeli musician who sings and plays all of the instruments in his version of this great song.',
+    creditsEn: 'Performed, arranged, mixed and mastered by Kobi Paz.',
+    credits: [],
+  },
+  {
+    title: 'אבינו מלכנו – אנסמבל ראש העין', by: 'אופיר דליגדיש וקובי פז', wm: 'מילים: מהתפילה · לחן: עממי אשכנזי', year: 'אולפני גיטר 2017', id: '7nuJuhe65c4', collapse: true,
+    text: 'לכבוד יום הכיפורים תשע״ח (2017), ובמסגרת הפרויקט "שיר לכל חג" של המוזיקאי קובי פז, כתב פז עיבוד חדש לשיר המוכר והאהוב "אבינו מלכנו" (מן התפילה), ויחד עם חבריו, קבוצת מוזיקאים מהעיר ראש העין, הקליטו את השיר.',
+    credits: [
+      { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז' },
+      { role: 'שירה', name: 'אופיר דליגדיש, קובי פז' },
+      { role: 'תוף מסגרת (דאף), קולות', name: 'קובי הגואל' },
+      { role: 'שייקר, טמבורין', name: 'קובי פז' },
+      { role: 'סקסופון סופרן, סקסופון אלט', name: 'אריק קיטה' },
+      { role: 'בוזוקי, גיטרה אקוסטית, גיטרה חשמלית, גיטרה בס, פסנתר, קלידים ותכנותים', name: 'קובי פז' },
+      { role: 'מיקס ומאסטרינג', name: 'עופר פרוינד' },
+      { role: 'הוקלט ועוצב', name: 'אולפני גיטר (2017)' },
+      { role: 'צילום ועריכה', name: 'קובי פז' },
     ],
   },
 ];
@@ -105,19 +163,28 @@ const equipment: { group: string; items: string[] }[] = [];
         {productions.map((p) => (
           <article class="prod">
             <YouTube id={p.id} title={`הקליפ ${p.title}`} playSize={84}>
-              <span class="badge">{p.year}</span>
+              {p.year && <span class="badge">{p.year}</span>}
             </YouTube>
-            <h3 class="head">״{p.title}״</h3>
+            <h3 class="head">״<bdi lang={p.titleLang}>{p.title}</bdi>״</h3>
             <div class="by">ביצוע: {p.by}</div>
-            <div class="wm">מילים: {p.words} · לחן: {p.music}</div>
-            <dl class="pcredits">
-              {p.credits.map((c) => (
-                <div>
-                  <dt>{c.role}</dt>
-                  <dd>{c.name}</dd>
-                </div>
-              ))}
-            </dl>
+            {(p.wm || p.words) && <div class="wm">{p.wm ?? `מילים: ${p.words} · לחן: ${p.music}`}</div>}
+            {p.text && <p class="ptext">{p.text}</p>}
+            {p.textEn && <p class="ptext" lang="en" dir="ltr">{p.textEn}</p>}
+            {p.collapse ? (
+              <details class="pmore">
+                <summary>קרדיטים מלאים</summary>
+                {p.credits.length > 0 && (
+                  <dl class="pcredits">
+                    {p.credits.map((c) => (<div><dt>{c.role}</dt><dd>{c.name}</dd></div>))}
+                  </dl>
+                )}
+                {p.creditsEn && <p class="pcredits-en" lang="en" dir="ltr">{p.creditsEn}</p>}
+              </details>
+            ) : (
+              <dl class="pcredits">
+                {p.credits.map((c) => (<div><dt>{c.role}</dt><dd>{c.name}</dd></div>))}
+              </dl>
+            )}
           </article>
         ))}
       </div>
@@ -200,6 +267,19 @@ const equipment: { group: string; items: string[] }[] = [];
   .pcredits dt { flex: 0 0 210px; color: var(--on-dark-muted); }
   .pcredits dd { margin: 0; flex: 1 1 160px; }
   @media (max-width: 520px) { .pcredits dt { flex-basis: 100%; } }
+  .ptext { margin: 0; font-size: 16px; line-height: 1.6; color: var(--on-dark-soft); }
+  .ptext[dir='ltr'], .pcredits-en { text-align: left; }
+  .pmore { border-top: 1px solid #3a3a3a; margin-top: 8px; }
+  .pmore > summary {
+    cursor: pointer; list-style: none; padding: 12px 0; font-size: 16px; font-weight: 700; color: var(--accent);
+    display: flex; align-items: center; gap: 8px; min-height: 44px;
+  }
+  .pmore > summary::-webkit-details-marker { display: none; }
+  .pmore > summary::before { content: '+'; font-size: 20px; line-height: 1; width: 14px; }
+  .pmore[open] > summary::before { content: '−'; }
+  .pmore > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pmore .pcredits { margin-top: 0; }
+  .pcredits-en { margin: 0 0 8px; font-size: 15px; }
 
   .clip-strip { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
   .clip-q { font-size: 18px; color: var(--on-dark-soft); }

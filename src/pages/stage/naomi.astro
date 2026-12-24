@@ -9,10 +9,20 @@ import Band from '../../components/stage/Band.astro';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE46HoJ9s2WL6FmWRsFhuOWzt';
 
+// לפי הכרזה
 const credits = [
-  { role: 'מספר', name: 'אסף אשתר' },
+  { role: 'יוצר ומפיק המופע', name: 'שוקי שצוב' },
   { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
-  { role: 'מפיק המופע', name: 'שוקי שצוב' },
+  { role: 'בימוי', name: 'עופר שפריר' },
+  { role: 'עורך ומספר', name: 'אסף אשתר' },
+  { role: 'שרים', name: 'דלית כהנא, אבי חן, אהר׳לה סייקס' },
+  { role: 'פסנתר', name: 'קובי פז', me: true },
+  { role: 'כלי נשיפה', name: 'גיא נחמיאס' },
+  { role: 'קונטרה בס וגיטרה בס', name: 'אריה וולניץ' },
+  { role: 'אקורדיאון (באיאן)', name: 'גארי לובארוב' },
+  { role: 'תופים וכלי הקשה', name: 'יואב פינקלמן' },
+  { role: 'מולטימדיה', name: 'דודי סרוסי' },
+  { role: 'עיצוב הכרזה', name: 'עליזה אשכנזי חיון' },
   { role: 'צילום', name: 'אילן לווי' },
   { role: 'שנה', name: '2017' },
 ];
@@ -38,8 +48,11 @@ const program = [
   </Hero>
 
   <section class="poster">
-    <!-- תמונה: כרזת המופע – דיוקן נעמי פולני מאויר -->
-    <div class="ph poster-img" aria-hidden="true"></div>
+    <!-- כרזת המופע (רחבה). המקור 828px – מוצג עד הרוחב הזה, בלי הגדלה ובלי חיתוך -->
+    <img class="poster-img" src="/images/naomi/naomi-banner-828.webp"
+      srcset="/images/naomi/naomi-banner-400.webp 400w, /images/naomi/naomi-banner-800.webp 800w, /images/naomi/naomi-banner-828.webp 828w"
+      sizes="(max-width: 828px) 100vw, 828px" width="828" height="315"
+      alt="כרזת המופע: נעמי – השירים המלווים את נעמי פולני, עם דיוקן מאויר" decoding="async" />
   </section>
 
   <section class="wrap credits-wrap">
@@ -57,6 +70,6 @@ const program = [
 
 <style>
   .poster { background: #cb2726; }
-  .poster-img { max-width: 1280px; margin-inline: auto; aspect-ratio: 828 / 315; }
+  .poster-img { display: block; width: 100%; max-width: 828px; height: auto; margin-inline: auto; }
   .credits-wrap { padding-bottom: 72px; }
 </style>

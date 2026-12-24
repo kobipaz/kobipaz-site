@@ -77,6 +77,9 @@ pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [
 pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
   'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti',
   'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'עד קצה העולם 16x9.jpg': 'ad-ktze-haolam', 'כמה שנים 2.jpg': 'kama-shanim' } }; // כמה שנים: גרסה 2 (לבקשת קובי)
+// נעמי: כרטיס בדף הפקות במה (4:3) ורצועת הכרזה (המקור 828px – לא מגדילים)
+pages.naomi = { dir: 'נעמי', widths: [400, 800], files: { 'נעמי - כרטיס 4x3.jpg': 'naomi-card' } };
+pages['naomi-banner'] = { dir: 'נעמי', out: 'naomi', widths: [400, 800, 828], files: { 'נעמי - כרזה רחבה.jpg': 'naomi-banner' } };
 pages.mikve = { dir: 'מקווה', heights: [360, 720], files: { 'mikve-113.jpg': 'mikve-01' } };
 pages['echad-mishelanu'] = { dir: 'אחד משלנו', heights: [360, 720], files: { 'EchadMeshelanu18.jpg': 'echad-18' } };
 
