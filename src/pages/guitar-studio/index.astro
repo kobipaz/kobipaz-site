@@ -26,7 +26,7 @@ type Production = {
 const productions: Production[] = [
   {
     title: 'הימים שעוד נכונו לנו', by: 'מיקה, גלעד וקובי', words: 'עידית פאנק', music: 'חנן יובל',
-    year: 'אולפני גיטר 2025', id: 'OJu33aNtWFg',
+    year: 'אולפני גיטר 2025', id: 'OJu33aNtWFg', collapse: true,
     credits: [
       { role: 'עיבוד', name: 'גלעד שפירא' },
       { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
@@ -39,7 +39,7 @@ const productions: Production[] = [
   },
   {
     title: 'שיר ההד', by: 'מיקה, גלעד וקובי', words: 'יעקב שבתאי', music: 'יוחנן זראי',
-    year: 'אולפני גיטר 2025', id: 'wuOKyayJLj4',
+    year: 'אולפני גיטר 2025', id: 'wuOKyayJLj4', collapse: true,
     credits: [
       { role: 'עיבוד', name: 'גלעד שפירא' },
       { role: 'הפקה מוזיקלית', name: 'קובי פז וגלעד שפירא' },
@@ -50,7 +50,7 @@ const productions: Production[] = [
       { role: 'צילום ועריכת הקליפ', name: 'קובי פז' },
     ],
   },
-  // ארבעת הקליפים הבאים: טקסט קצר, והקרדיטים המלאים נפתחים בלחיצה (collapse)
+  // בכל הקליפים הקרדיטים המלאים נפתחים בלחיצה (collapse)
   {
     title: 'תפילה לשלום חיילי צה״ל', by: 'עדי צ׳זרה', wm: 'לחן: דב (דובי) זלצר', id: 'TRP-qywUVkk', collapse: true,
     credits: [
@@ -157,7 +157,7 @@ const equipment: { group: string; items: string[] }[] = [];
     <div class="wrap productions">
       <div class="sec-head">
         <h2 class="head">הפקות אולפן</h2>
-        <div class="hint">הוקלט, מוקסס וצולם באולפני גיטר</div>
+        <div class="hint">הפקות מוזיקליות וקליפים של אולפני גיטר</div>
       </div>
       <div class="prod-grid">
         {productions.map((p) => (
