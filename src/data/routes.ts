@@ -24,7 +24,7 @@ export const routes = {
   apps: { path: '/apps/', title: 'אפליקציות', status: 'soon' },
   en: { path: '/en/', title: 'English', status: 'soon' },
   accessibility: { path: '/accessibility/', title: 'הצהרת נגישות', status: 'soon' },
-  privacy: { path: '/privacy/', title: 'מדיניות פרטיות', status: 'soon' },
+  privacy: { path: '/privacy/', title: 'מדיניות פרטיות', status: 'built' },
 
   // הפקות במה
   stage: { path: '/stage/', title: 'הפקות במה', status: 'built', design: 'Stage.dc.html' },
