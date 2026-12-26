@@ -306,9 +306,10 @@ const cast = [
   .booking-text p { margin: 16px 0 0; font-size: 19px; line-height: 1.6; }
   .booking-box { flex: 1.4 1 520px; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
   @media (max-width: 640px) { .booking-box { padding: 28px 20px; flex-basis: 100%; } }
-  .box-head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-  .box-title { font-size: 32px; line-height: 1.1; }
-  .agent-logo { display: block; width: 180px; height: auto; }
+  .box-head { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  .box-title { font-size: clamp(24px, 7vw, 32px); line-height: 1.1; }
+  /* ההזזה למטה: האותיות בלוגו יושבות על אותו קו של השם (הרגל של הק׳ יורדת מתחתיו) */
+  .agent-logo { display: block; width: 180px; height: auto; position: relative; top: 11.5px; }
   .c-item { display: flex; align-items: center; gap: 14px; color: var(--ink); padding-top: 18px; border-top: 2px solid var(--ink); }
   .c-item:hover { color: var(--blue); }
   .c-ic { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; }
