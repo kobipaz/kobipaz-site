@@ -392,6 +392,7 @@ const credits = [
     track = n;
     started = true;
     audio.src = files[n - 1];
+    document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון שיר', data: { שיר: titles[n - 1] } } }));
     seek.value = '0';
     tNow.textContent = '0:00';
     showTrack();

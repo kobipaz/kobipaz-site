@@ -1,0 +1,15 @@
+---
+// ניטור האתר (Umami). הנתונים מוצגים רק בחשבון הפרטי של קובי.
+// מזהה האתר נמצא ב-src/data/site.ts. כל עוד הוא ריק – שום דבר לא נטען ולא נמדד.
+import { site } from '../data/site';
+const { websiteId, src, domains } = site.analytics;
+---
+{websiteId && (
+  <script is:inline defer src={src} data-website-id={websiteId} data-domains={domains} data-exclude-search="true"></script>
+)}
+{websiteId && <div id="kp-analytics" hidden></div>}
+
+<script>
+  import { startAnalytics } from '../scripts/analytics';
+  if (document.getElementById('kp-analytics')) startAnalytics();
+</script>

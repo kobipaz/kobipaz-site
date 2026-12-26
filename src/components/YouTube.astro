@@ -54,6 +54,7 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
       this.querySelector('iframe')?.remove();
       this.append(iframe);
       iframe.focus();
+      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title || id } } }));
     }
     /** החלפת סרטון (למשל ברשימת קטעים). חוזר למצב תמונה, או מנגן מיד אם play=true */
     setVideo(id: string, title: string, play = false) {

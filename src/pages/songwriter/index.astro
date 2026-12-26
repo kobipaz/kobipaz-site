@@ -269,6 +269,7 @@ const clips = [
       if (currentBtn === b) { if (player.paused) player.play().catch(() => {}); else player.pause(); return; }
       currentBtn = b;
       player.src = b.dataset.audioSrc!;
+      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון שיר', data: { שיר: b.getAttribute('aria-label')!.replace(/^(נגן|השהה) את /, '') } } }));
       player.play().catch(() => {});
     }),
   );
