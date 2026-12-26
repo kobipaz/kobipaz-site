@@ -1,6 +1,6 @@
 // תמונות שיתוף (Open Graph): JPG 1200x630, עד 300KB. התמונה כולה בתוך המסגרת, בלי חיתוך, על רקע בצבע מתאים.
 // אקורד חדש (og/akord-hadash.jpg) וברירת המחדל (og/default.jpg, קובי) הועתקו כמו שהם מ-~/media/kobipaz – כבר 1200x630.
-// הרצה: node scripts/make-og.mjs   → public/og/<name>.jpg
+// הרצה: node scripts/make-og.mjs [name ...]   → public/og/<name>.jpg
 import sharp from 'sharp';
 import { homedir } from 'node:os';
 import { statSync } from 'node:fs';
@@ -16,7 +16,8 @@ const items = [
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
   { name: 'shlomo-beshnayim', src: 'public/images/shlomo/cover-2563.webp' },
   { name: 'tropical-tribute', src: 'public/images/tropical/tropical-cover-1720.webp' },
-  { name: 'yoshvim-al-hagader', src: 'public/images/yoshvim/nocturno-jerusalem-1068.webp' },
+  // שם קובץ חדש בכל החלפת תמונה, כדי שוואטסאפ ופייסבוק לא יציגו את הישנה מהזיכרון
+  { name: 'yoshvim-al-hagader-2', src: 'public/images/yoshvim/poster-1254.webp', blur: true }, // ריבועית: הצדדים מולאו באותה תמונה, מטושטשת וכהה
   { name: 'haparvarim', src: 'public/images/parvarim/duo-1600.webp', bg: '#1a1a1a' }, // רקע כהה: ממוצע השוליים יצא חום עכור
   { name: 'bikze-habdidut', src: `${M}/בקצה הבדידות/web/cover-800.jpg` },
 ];
@@ -32,13 +33,17 @@ async function edgeColor(buf) {
   return { r: Math.round(r / n), g: Math.round(g / n), b: Math.round(b / n) };
 }
 
-for (const it of items) {
+const only = process.argv.slice(2);
+for (const it of items.filter((i) => !only.length || only.includes(i.name))) {
   const isSvg = it.src.endsWith('.svg');
   const input = isSvg ? sharp(it.src, { density: 600 }) : sharp(it.src).rotate();
   const img = await input.resize(W, it.h ?? H, { fit: 'inside', withoutEnlargement: !isSvg }).png().toBuffer();
   const meta = await sharp(img).metadata();
   const bg = it.bg ?? (await edgeColor(img));
-  const base = sharp({ create: { width: W, height: H, channels: 3, background: bg } })
+  const canvas = it.blur
+    ? sharp(await sharp(it.src).resize(W, H, { fit: 'cover' }).blur(40).modulate({ brightness: 0.55 }).png().toBuffer())
+    : sharp({ create: { width: W, height: H, channels: 3, background: bg } });
+  const base = canvas
     .composite([{ input: img, left: Math.round((W - meta.width) / 2), top: Math.round((H - meta.height) / 2) }]);
   const flat = await base.png().toBuffer();
   let q = 86, out;
