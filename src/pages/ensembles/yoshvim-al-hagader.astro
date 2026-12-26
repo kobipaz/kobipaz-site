@@ -1,6 +1,6 @@
 ---
 // יושבים על הגדר – לפי design/YoshvimAlHagader.dc.html
-// בגרסה הזו: הטפסים (רשימת תפוצה, בירור פרטים) מוסתרים, ובמקומם טלפון, וואטסאפ ומייל.
+// בגרסה הזו: הטפסים (רשימת תפוצה, בירור פרטים) מוסתרים, ובמקומם טלפון ומייל.
 // לוח ההופעות: אין עדיין הופעות אמיתיות, לכן מוצג המצב "אין הופעות פתוחות לקהל".
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
@@ -8,17 +8,19 @@ import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
 
 const contact = {
-  phone: '+972523629508',
-  phoneLabel: '052-3629508',
-  whatsapp: 'https://wa.me/972523629508',
-  email: 'yoshvimalhagader@gmail.com',
+  // הזמנות דרך צפריר, קום הפקות; המייל של ההרכב – מייל נוסף ולעדכונים
+  agent: 'צפריר קום, ״קום הפקות״',
+  phone: '+972522636490',
+  phoneLabel: '052-2636490',
+  email: 'kum.hafakot@gmail.com',
+  bandEmail: 'yoshvimalhagader@gmail.com',
 };
 
 // תמונות מהופעות – נוצרות ב-scripts/prepare-images.mjs (public/images/yoshvim/<img>-534/1068.webp).
 // תמונה בלי img מוצגת כמקום שמור עד שתגיע.
 const shots = [
   { where: 'נוקטורנו לייב, ירושלים', img: 'nocturno-jerusalem', w: 1920, h: 1080,
-    alt: 'ליאור גל בגיטרה, אור בנימין בתופים וקובי פז בקלידים על במת נוקטורנו, ולצידם מילות השיר על המסך' },
+    alt: 'ההרכב על במת נוקטורנו, ולצידו מילות השיר על המסך' },
   { where: 'שוהם', img: 'shoham', w: 2000, h: 1126,
     alt: 'הופעת ערב באוויר הפתוח בשוהם, קהל גדול יושב מול הבמה ומסך מילים' },
   { where: 'בית תרבות שרת, פתח תקווה', img: 'sharet-petah-tikva', w: 5712, h: 3213,
@@ -37,8 +39,8 @@ const songs = [
 ];
 
 const cast = [
-  { name: 'ליאור גל', role: 'שירה וגיטרה' },
-  { name: 'קובי פז', role: 'שירה, קלידים, עיבודים וניהול מוזיקלי' },
+  { name: 'קובי פז', role: 'שירה וגיטרה' },
+  { name: 'גיל קיטה', role: 'שירה וקלידים' },
   { name: 'אור בנימין', role: 'תופים וכלי הקשה' },
 ];
 ---
@@ -142,6 +144,7 @@ const cast = [
           <div><div class="head cast-name">{c.name}</div><div class="cast-role">{c.role}</div></div>
         ))}
       </div>
+      <p class="cast-credit">עיבודים וניהול מוזיקלי: קובי פז</p>
     </div>
   </section>
 
@@ -160,11 +163,10 @@ const cast = [
     <div class="wrap updates-inner">
       <div class="updates-text">
         <h2 class="head">רוצים לדעת מתי ההופעה הבאה?</h2>
-        <p>שלחו לנו הודעה בוואטסאפ או במייל, ונעדכן אתכם על הופעות חדשות.</p>
+        <p>שלחו לנו מייל, ונעדכן אתכם על הופעות חדשות.</p>
       </div>
       <div class="btns">
-        <a href={contact.whatsapp} target="_blank" rel="noopener" class="btn btn-dark">וואטסאפ</a>
-        <a href={`mailto:${contact.email}`} class="btn btn-outline-light">מייל</a>
+        <a href={`mailto:${contact.bandEmail}`} class="btn btn-dark">מייל</a>
       </div>
     </div>
   </section>
@@ -176,18 +178,18 @@ const cast = [
         <p>לערבי תרבות, מתנ״סים, אירועי קהילה, אירועי חברה ואירועים פרטיים. דברו איתנו ישירות:</p>
       </div>
       <div class="booking-box">
-        <div class="head box-title">בירור פרטים והזמנה</div>
+        <div class="head box-title">{contact.agent}</div>
         <a href={`tel:${contact.phone}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
           <span><span class="c-label">טלפון להזמנות</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
         </a>
-        <a href={contact.whatsapp} target="_blank" rel="noopener" class="c-item">
-          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>
-          <span><span class="c-label">וואטסאפ</span><span class="c-mid">שלחו הודעה</span></span>
-        </a>
         <a href={`mailto:${contact.email}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
           <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
+        </a>
+        <a href={`mailto:${contact.bandEmail}`} class="c-item">
+          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
+          <span><span class="c-label">מייל נוסף</span><span dir="ltr" class="c-mid c-email">{contact.bandEmail}</span></span>
         </a>
       </div>
     </div>
@@ -275,6 +277,8 @@ const cast = [
   .cast-name { font-size: 36px; }
   .cast-role { font-size: 17px; color: #c9c6be; margin-top: 2px; }
 
+  .cast-credit { margin: 32px 0 0; font-size: 20px; font-weight: 700; }
+
   .gigs { padding-block: 80px; }
   .gigs h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
   .no-gigs { margin-top: 28px; border: 2px solid var(--ink); padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
@@ -306,5 +310,5 @@ const cast = [
   .c-label { display: block; font-size: 14px; font-weight: 700; }
   .c-big { font-size: 30px; line-height: 1.1; }
   .c-mid { font-size: 20px; font-weight: 700; }
-  .c-email { word-break: break-all; }
+  .c-email { word-break: break-all; font-size: clamp(14px, 4.2vw, 20px); }
 </style>
