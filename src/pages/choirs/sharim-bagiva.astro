@@ -1,0 +1,254 @@
+---
+// חבורת הזמר "שרים בגבעה" – עמוד אחד, עם כותרת משלו (כמו אקורד חדש).
+// החבורה כבר לא פעילה: העמוד הוא לרזומה, בלשון עבר, בלי הצטרפות, הזמנת הופעה או פרטי קשר (קובי, 27.12.2026).
+// המקורות: דף הפייסבוק של החבורה, תיאורי הסרטונים ביוטיוב, הפליירים ותיקיות העיבודים ב-Dropbox.
+// הצבעים והגבעות לקוחים מהכרזה של החבורה.
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import YouTube from '../../components/YouTube.astro';
+import SharimHeader from '../../components/sharim-bagiva/Header.astro';
+import { url } from '../../data/routes';
+
+const facebook = 'https://www.facebook.com/profile.php?id=100057450369266';
+
+const evening = 'מתוך ערב שירי לוחמים, ערב יום הזיכרון 2018, גבעת הסלעים. פסנתר וניהול מוזיקלי: קובי פז · אקורדיון: איתן סלונים · סאונד: עופר פרוינד · צילום ועריכה: אולפני גיטר';
+const videos = [
+  { id: '7hk756AyZyk', title: 'שיירה שלנו', by: 'מילים: נתן יונתן · לחן: יעקב שגיא', time: '2:28', note: evening },
+  { id: 'jrkk_hLWQis', title: 'שירים עד כאן', by: 'מילים: נתן יונתן · לחן: נחום היימן', time: '3:06', note: `בהשתתפות הזמרות רוני ימנר, מור בוני ואופיר דליגדיש. ${evening}` },
+  { id: 'VJ_7nOVOilw', title: 'ערב עירוני', by: 'מילים: נתן אלתרמן · לחן: יוני רכטר', time: '2:57', note: 'ניהול מוזיקלי: קובי פז · 2018' },
+];
+const first = videos[0];
+
+// שלוש שורות; בכל שורה התמונות בגובה אחיד לפי היחס שלהן, בלי חיתוך
+const photos = [
+  [
+    { src: 'first-show', w: 1432, h: 640, cap: 'ההופעה הראשונה, אפריל 2018', alt: 'חברות וחברי החבורה בשחור ולבן שרים עם דפי תווים, בערב שירי לוחמים' },
+    { src: 'show-2019', w: 1317, h: 640, cap: 'מול הקהל, ינואר 2019', alt: 'החבורה שרה מול קהל, מילות השיר על המסך, וקובי פז מנצח מהצד' },
+  ],
+  [
+    { src: 'home-rehearsal', w: 2048, h: 1152, cap: 'שרים בסלון, חנוכה 2019', alt: 'חברות וחברי החבורה יושבים בסלון עם דפי תווים ושרים, וקובי פז מנגן בקלידים' },
+    { src: 'kobi', w: 1961, h: 1960, cap: 'קובי פז, פברואר 2019', alt: 'קובי פז יושב ליד הקלידים ומחייך, מולו עמדת תווים ומיקרופון' },
+    { src: 'men', w: 2048, h: 1536, cap: 'ערב גברים, ינואר 2020', alt: 'קובי פז ושלושה מהגברים בחבורה מחייכים למצלמה' },
+  ],
+  [
+    { src: 'home-2019', w: 1316, h: 640, cap: 'חזרה ביתית, דצמבר 2019', alt: 'שבעה מחברי החבורה יושבים בסלון, ועל עמדת התווים דף תווים' },
+    { src: 'group-keyboard', w: 1080, h: 524, cap: 'סביב הקלידים, ינואר 2020', alt: 'חברות וחברי החבורה בצילום קבוצתי, קובי פז יושב במרכז ליד הקלידים' },
+  ],
+];
+
+const songs = [
+  { name: 'זמר עברי', list: ['שיירה שלנו', 'שירים עד כאן', 'ערב עירוני', 'העיר באפור', 'חלון לים התיכון', 'זמר נוגה', 'ערב מול הגלעד', 'רוח סתיו', 'נתתי לה חיי', 'ערב של שושנים', 'שיעור מולדת', 'דרישת שלום', 'בגלל הרוח', 'באביב את תשובי חזרה', 'לך ירושלים', 'שיר העמק'] },
+  { name: 'מהעולם', list: ['אברהם אבינו (לאדינו)', 'אפילו דקה (ברזיל)', 'הטנגו של נפלי (יוון)', 'הללויה'] },
+  { name: 'מהמקורות', list: ['מי האיש', 'שיר המעלות', 'צור משלו אכלנו'] },
+  { name: 'מחרוזות', list: ['חנוכה', 'ט״ו בשבט', 'גשר הירקון', 'החלונות הגבוהים', 'מחרוזת רוסית'] },
+];
+
+const events = [
+  { d: '17 באפריל 2018', t: 'ערב שירי לוחמים', p: 'ההופעה הראשונה של החבורה, בערב יום הזיכרון. מועדון גבעת הסלעים.' },
+  { d: '15 במאי 2018', t: 'ערב לחג השבועות', p: 'שירה בציבור עם קובי פז וחברים. מועדון גבעת הסלעים.' },
+  { d: '28 ביוני 2018', t: 'ערב שירי קיץ וים', p: 'שירה בציבור לכבוד הקיץ. מועדון גבעת הסלעים.' },
+  { d: 'חנוכה 2018', t: 'שרים לגמלאים', p: 'מועדון הגמלאים בגבעת הסלעים.' },
+  { d: '28 בפברואר 2019', t: 'הופעה בבית הקשת', p: 'שכונת נווה אפק, ראש העין.' },
+];
+---
+<Layout image="/og/sharim-bagiva.jpg" title="חבורת הזמר שרים בגבעה" active="more"
+  description="״שרים בגבעה״, חבורת הזמר החדשה של ראש העין, בניצוחו וניהולו המוזיקלי של קובי פז: סרטונים, תמונות, השירים וההופעות.">
+
+  <SharimHeader slot="header" />
+
+  <section class="hero">
+    <div class="wrap hero-row">
+      <div class="hero-text">
+        <h1 class="head">שרים בגבעה</h1>
+        <p class="head hero-sub">חבורת הזמר החדשה של ראש העין<br />בניצוחו וניהולו המוזיקלי של קובי פז</p>
+        <div class="btns">
+          <a href="#videos" class="btn sb-green">לסרטונים</a>
+          <a href="#photos" class="btn btn-outline">לתמונות</a>
+        </div>
+      </div>
+      <img class="hero-img" src="/images/sharim/group-1400.webp"
+        srcset="/images/sharim/group-800.webp 800w, /images/sharim/group-1400.webp 1400w, /images/sharim/group-2048.webp 2048w"
+        sizes="(max-width: 960px) 100vw, 720px" width="2048" height="1052"
+        alt="חברות וחברי שרים בגבעה בצילום קבוצתי, עם תיקיות תווים בידיים" decoding="async" fetchpriority="high" />
+    </div>
+    <img class="hills" src="/images/sharim/hills-2560.webp" srcset="/images/sharim/hills-1280.webp 1280w, /images/sharim/hills-2560.webp 2560w"
+      sizes="100vw" width="2560" height="698" alt="" decoding="async" />
+  </section>
+
+  <section id="videos" class="green">
+    <div class="wrap videos" data-videos={JSON.stringify(videos)}>
+      <div class="player">
+        <YouTube id={first.id} title={`שרים בגבעה – ${first.title}`} playSize={104} />
+        <p class="v-note" data-note aria-live="polite">{first.note}</p>
+      </div>
+      <div class="v-side">
+        <h2 class="head">לשמוע את החבורה</h2>
+        <ol class="v-list">
+          {videos.map((v, i) => (
+            <li>
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span><span class="head v-title">{v.title}</span><span class="v-by">{v.by}</span></span>
+                <span class="v-time">{v.time}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="about-text">
+      <h2 class="head">על החבורה</h2>
+      <p>״שרים בגבעה״ הייתה חבורת זמר מראש העין. היא עלתה לבמה לראשונה באפריל 2018, בערב שירי לוחמים במועדון גבעת הסלעים, והופיעה בערבי שירה בציבור ובחגים.</p>
+      <p>החבורה שרה בשלושה קולות: סופרן, אלט ובנים. את העיבודים כתב קובי פז במיוחד בשבילה, משירי נתן יונתן ונעמי שמר ועד שיר בלאדינו וסמבה מברזיל.</p>
+    </div>
+    <div class="about-kobi">
+      <div class="k-role">ניצוח, עיבודים וניהול מוזיקלי</div>
+      <div class="head k-name">קובי פז</div>
+      <p>מלחין, מעבד ותושב ראש העין. בוגר בית הספר רימון והאקדמיה למוזיקה ולמחול בירושלים.</p>
+      <a href={url('about')}>עוד על קובי ←</a>
+    </div>
+  </section>
+
+  <section id="photos" class="wrap photos">
+    <h2 class="head">על הבמה ובחזרות</h2>
+    {photos.map((row) => (
+      <div class="p-row">
+        {row.map((p) => (
+          <figure style={`--r:${(p.w / p.h).toFixed(4)}`}>
+            <img src={`/images/sharim/${p.src}-800.webp`} srcset={`/images/sharim/${p.src}-800.webp 800w, /images/sharim/${p.src}-1400.webp ${Math.min(p.w, 1400)}w`}
+              sizes="(max-width: 800px) 100vw, 620px" width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+            <figcaption>{p.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <section id="songs" class="sky">
+    <div class="wrap songs">
+      <h2 class="head">השירים</h2>
+      <p class="songs-lead">מתוך העיבודים שכתב קובי פז לחבורה.</p>
+      {songs.map((g) => (
+        <div class="s-group">
+          <h3>{g.name}</h3>
+          <ul class="head">{g.list.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="events" class="wrap events">
+    <h2 class="head">הופעות שהיו</h2>
+    <ol>
+      {events.map((e) => (
+        <li>
+          <span class="e-date">{e.d}</span>
+          <span class="head e-title">{e.t}</span>
+          <span class="e-place">{e.p}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></section>
+
+  <Footer slot="footer" links={[{ label: 'שרים בגבעה בפייסבוק', href: facebook }]} />
+</Layout>
+
+<style>
+  /* הצבעים מהכרזה של החבורה */
+  :global(:root) { --sb-green: #2f5208; --sb-logo: #44700a; --sb-lime: #d9ee8c; --sb-sky: #dcedf8; }
+  h2 { margin: 0; font-size: clamp(40px, 5vw, 60px); line-height: 1; }
+  .green { background: var(--sb-green); color: #fff; }
+  .sky { background: var(--sb-sky); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .sb-green { background: var(--sb-green); color: #fff; }
+  .sb-green:hover { background: #213b05; color: #fff; }
+
+  /* ראש העמוד: שמיים, צילום קבוצתי, והגבעות מהכרזה */
+  .hero { background: linear-gradient(#c3e0f5, #eef6fb 75%); position: relative; overflow: hidden; }
+  .hero-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; padding-block: 48px 0; }
+  .hero-text { flex: 1 1 400px; min-width: 0; }
+  .hero h1 { margin: 0; font-size: clamp(64px, 8.6vw, 124px); line-height: .9; color: var(--sb-logo); }
+  .hero-sub { margin: 20px 0 0; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.25; max-width: 18em; }
+  .hero-img { flex: 1.35 1 480px; min-width: 0; width: 100%; height: auto; aspect-ratio: 2048 / 1052; display: block; border: 10px solid #fff; }
+  .hills { display: block; width: 100%; min-width: 760px; height: auto; margin-top: clamp(-110px, -6vw, -30px); margin-bottom: -1px; }
+
+  /* סרטונים */
+  .videos { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 36px 48px; align-items: flex-start; }
+  .player { flex: 1.8 1 560px; min-width: 0; }
+  @media (max-width: 640px) { .player { flex-basis: 100%; } }
+  .player :global(lite-youtube) { background: #1e3605; }
+  .v-note { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #e3ecd4; }
+  .v-side { flex: 1 1 320px; min-width: 0; }
+  .v-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--sb-lime); }
+  .v-list li { border-bottom: 1px solid rgba(255,255,255,.3); }
+  .v-list button {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 16px 12px; border: 0; background: transparent; color: #fff; text-align: right; cursor: pointer;
+  }
+  .v-list button:hover { background: rgba(255,255,255,.1); }
+  .v-list button[aria-pressed='true'] { background: var(--sb-lime); color: var(--ink); }
+  .v-list button:focus-visible { outline-color: #fff; }
+  .v-title { display: block; font-size: 26px; line-height: 1.15; }
+  .v-by { display: block; margin-top: 4px; font-size: 15px; }
+  .v-time { font-size: 15px; flex: none; }
+
+  /* על החבורה */
+  .about { padding-block: 80px 64px; display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  .about-text { flex: 1.6 1 480px; min-width: 0; }
+  .about-text p { margin: 20px 0 0; max-width: 38em; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.7; }
+  .about-kobi { flex: 1 1 300px; min-width: 0; align-self: flex-start; background: #fff; border: 2px solid var(--sb-green); padding: 26px; }
+  .k-role { font-size: 15px; font-weight: 700; color: var(--sb-logo); }
+  .k-name { font-size: 42px; line-height: 1.1; margin-top: 4px; }
+  .about-kobi p { margin: 10px 0 16px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .about-kobi a { font-weight: 700; color: var(--sb-logo); }
+  .about-kobi a:hover { text-decoration: underline; }
+
+  /* תמונות: שורה בגובה אחיד לפי יחס התמונה, בלי חיתוך */
+  .photos { padding-block: 0 80px; }
+  .p-row { display: flex; gap: 16px; margin-top: 24px; }
+  .p-row figure { margin: 0; flex: var(--r) 1 0; min-width: 0; }
+  .p-row img { display: block; width: 100%; height: auto; }
+  .p-row figcaption { margin-top: 8px; font-size: 16px; color: var(--muted); }
+  @media (max-width: 800px) { .p-row { flex-direction: column; gap: 24px; } .p-row figure { flex: none; } }
+
+  /* שירים */
+  .songs { padding-block: 72px; }
+  .songs-lead { margin: 12px 0 12px; font-size: 18px; }
+  .s-group { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; padding-block: 22px; border-top: 2px solid var(--sb-logo); }
+  .s-group h3 { margin: 0; padding-top: 6px; font-size: 18px; color: var(--sb-green); }
+  .s-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: clamp(21px, 2.3vw, 29px); line-height: 1.3; }
+  @media (max-width: 640px) { .s-group { grid-template-columns: 1fr; } }
+
+  /* הופעות */
+  .events { padding-block: 80px; }
+  .events ol { list-style: none; margin: 28px 0 0; padding: 0; border-top: 4px solid var(--ink); }
+  .events li { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.3fr); gap: 4px 32px; align-items: baseline; padding-block: 18px; border-bottom: 1px solid #c9c4b8; }
+  .e-date { font-size: 17px; font-weight: 700; color: var(--sb-logo); }
+  .e-title { font-size: 28px; line-height: 1.15; }
+  .e-place { font-size: 17px; color: var(--muted); }
+  @media (max-width: 800px) { .events li { grid-template-columns: 1fr; } }
+
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
+
+<script>
+  // בחירת סרטון מהרשימה
+  const box = document.querySelector<HTMLElement>('[data-videos]')!;
+  const list: { id: string; title: string; note: string }[] = JSON.parse(box.dataset.videos!);
+  const player = box.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
+  const note = box.querySelector('[data-note]')!;
+  const btns = [...box.querySelectorAll<HTMLButtonElement>('.v-list button')];
+  btns.forEach((b, i) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      note.textContent = list[i].note;
+      player.setVideo(list[i].id, `שרים בגבעה – ${list[i].title}`, true);
+      if (window.matchMedia('(max-width: 960px)').matches) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }),
+  );
+</script>

@@ -19,6 +19,7 @@ const items = [
   // שם קובץ חדש בכל החלפת תמונה, כדי שוואטסאפ ופייסבוק לא יציגו את הישנה מהזיכרון
   { name: 'yoshvim-al-hagader-2', src: 'public/images/yoshvim/poster-1254.webp', blur: true }, // ריבועית: הצדדים מולאו באותה תמונה, מטושטשת וכהה
   { name: 'haparvarim', src: 'public/images/parvarim/duo-1600.webp', bg: '#1a1a1a' }, // רקע כהה: ממוצע השוליים יצא חום עכור
+  { name: 'sharim-bagiva', src: 'public/images/choirs/shirim-bagiva-1600.webp', bg: '#dcedf8' },
   { name: 'bikze-habdidut', src: `${M}/בקצה הבדידות/web/cover-800.jpg` },
 ];
 

@@ -1,0 +1,85 @@
+---
+// הכותרת של עמוד "שרים בגבעה": פס בהיר "חזרה לאתר של קובי פז", ומתחתיו פס ירוק עם שם החבורה ותפריט העמוד.
+import { url } from '../../data/routes';
+import Search from '../Search.astro';
+
+const items = [
+  { href: '#videos', label: 'סרטונים' },
+  { href: '#about', label: 'על החבורה' },
+  { href: '#photos', label: 'תמונות' },
+  { href: '#songs', label: 'השירים' },
+  { href: '#events', label: 'הופעות' },
+];
+---
+<div class="sb-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+
+<header class="sb-header">
+  <div class="wrap sb-inner">
+    <a href={url('sharimBagiva')} aria-label="שרים בגבעה – ראש העמוד" class="sb-brand">
+      <span class="sb-name">שרים בגבעה</span>
+      <span class="sb-sub">חבורת זמר · ראש העין</span>
+    </a>
+    <button class="sb-toggle" type="button" aria-expanded="false" aria-controls="sb-nav">
+      <span aria-hidden="true">☰</span> תפריט
+    </button>
+    <nav id="sb-nav" aria-label="תפריט החבורה" class="sb-nav">
+      {items.map((it) => <a href={it.href}>{it.label}</a>)}
+    </nav>
+    <div class="sb-actions">
+      <Search tone="dark" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .sb-back { background: #d9ee8c; font-size: 14px; padding: 8px var(--pad); text-align: center; }
+  .sb-back a { color: var(--ink); font-weight: 700; }
+  .sb-back a:hover { text-decoration: underline; }
+
+  .sb-header { background: #2f5208; color: #fff; }
+  .sb-inner {
+    padding-block: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px 28px; font-size: 15px; font-weight: 700;
+  }
+  .sb-brand { color: #fff; display: flex; flex-direction: column; line-height: 1; }
+  .sb-brand:hover { color: #fff; }
+  .sb-name { font-family: var(--font-head); font-size: 34px; font-weight: 400; }
+  .sb-sub { font-size: 13px; font-weight: 500; color: #d9ee8c; margin-top: 4px; }
+  .sb-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  .sb-nav a { color: #fff; }
+  .sb-nav a:hover { color: #d9ee8c; }
+  .sb-actions { display: flex; gap: 12px; align-items: center; }
+  .sb-toggle {
+    display: none; background: transparent; color: #fff; border: 2px solid #fff;
+    padding: 8px 14px; font-weight: 700; font-size: 15px; min-height: 44px; cursor: pointer;
+  }
+  .sb-toggle:hover { background: rgba(255,255,255,.12); }
+
+  @media (max-width: 1100px) {
+    .sb-toggle { display: inline-flex; gap: 6px; align-items: center; margin-inline-start: auto; }
+    .sb-actions { order: 2; }
+    .sb-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; border-top: 2px solid rgba(255,255,255,.5); }
+    .sb-nav.open { display: flex; }
+    .sb-nav a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2); font-size: 18px; }
+  }
+  @media (max-width: 480px) {
+    .sb-actions { flex-basis: 100%; justify-content: space-between; }
+    .sb-name { font-size: 30px; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.sb-toggle');
+  const nav = document.getElementById('sb-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  // בחירת קישור בתפריט הפתוח סוגרת אותו
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

@@ -56,7 +56,7 @@ export const routes = {
   // חבורות זמר
   choirs: { path: '/choirs/', title: 'חבורות זמר והרכבים קוליים', status: 'built', design: 'Choirs.dc.html' },
   akordHadash: { path: '/choirs/akord-hadash/', title: 'אקורד חדש', status: 'built', design: 'AkordHadash.dc.html' },
-  sharimBagiva: { path: '/choirs/sharim-bagiva/', title: 'שרים בגבעה', status: 'soon' },
+  sharimBagiva: { path: '/choirs/sharim-bagiva/', title: 'שרים בגבעה', status: 'built' },
 
   // פרויקטים
   projects: { path: '/projects/', title: 'פרויקטים מוזיקליים', status: 'built', design: 'Projects.dc.html' },
