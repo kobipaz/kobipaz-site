@@ -9,7 +9,6 @@ import { url } from '../../data/routes';
 
 const contact = {
   // הזמנות דרך צפריר, קום הפקות; המייל של ההרכב – מייל נוסף ולעדכונים
-  agent: 'צפריר קום, ״קום הפקות״',
   phone: '+972522635490',
   phoneLabel: '052-2635490',
   email: 'kum.hafakot@gmail.com',
@@ -179,8 +178,7 @@ const cast = [
       </div>
       <div class="booking-box">
         <div class="box-head">
-          <div class="head box-title">{contact.agent}</div>
-          <img class="agent-logo" src="/images/parvarim/kum-hafakot-logo.svg" width="180" height="91" alt="הלוגו של קום הפקות" loading="lazy" />
+          <img class="agent-logo" src="/images/parvarim/kum-hafakot-logo.svg" width="180" height="91" alt="קום הפקות" loading="lazy" />
         </div>
         <a href={`tel:${contact.phone}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
@@ -306,10 +304,8 @@ const cast = [
   .booking-text p { margin: 16px 0 0; font-size: 19px; line-height: 1.6; }
   .booking-box { flex: 1.4 1 520px; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
   @media (max-width: 640px) { .booking-box { padding: 28px 20px; flex-basis: 100%; } }
-  .box-head { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-  .box-title { font-size: clamp(24px, 7vw, 32px); line-height: 1.1; }
-  /* ההזזה למטה: האותיות בלוגו יושבות על אותו קו של השם (הרגל של הק׳ יורדת מתחתיו) */
-  .agent-logo { display: block; width: 180px; height: auto; position: relative; top: 11.5px; }
+  .box-head { margin-bottom: 18px; }
+  .agent-logo { display: block; width: 180px; height: auto; }
   .c-item { display: flex; align-items: center; gap: 14px; color: var(--ink); padding-top: 18px; border-top: 2px solid var(--ink); }
   .c-item:hover { color: var(--blue); }
   .c-ic { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; }
