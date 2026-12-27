@@ -11,11 +11,15 @@ import { url } from '../../data/routes';
 
 const facebook = 'https://www.facebook.com/profile.php?id=100057450369266';
 
-const evening = 'מתוך ערב שירי לוחמים, ערב יום הזיכרון 2018, גבעת הסלעים. פסנתר וניהול מוזיקלי: קובי פז · אקורדיון: איתן סלונים · סאונד: עופר פרוינד · צילום ועריכה: אולפני גיטר';
+// הסרטונים לפי סדר הפלייליסט ביוטיוב; הפרטים מהכיתוב של כל סרטון (ל"ערב עירוני" אין כיתוב ביוטיוב)
+const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE44eybKy-GD_V5cXPdu8DBXr';
+const evening = 'מתוך ערב שירי לוחמים בהנחייתו של קובי פז, שהתקיים בערב יום הזיכרון 2018 בגבעת הסלעים, בראש העין.';
+const crew = 'פסנתר וניהול מוזיקלי: קובי פז · אקורדיון: איתן סלונים · סאונד: עופר פרוינד · צילום ועריכה: אולפני גיטר';
 const videos = [
-  { id: '7hk756AyZyk', title: 'שיירה שלנו', by: 'מילים: נתן יונתן · לחן: יעקב שגיא', time: '2:28', note: evening },
-  { id: 'jrkk_hLWQis', title: 'שירים עד כאן', by: 'מילים: נתן יונתן · לחן: נחום היימן', time: '3:06', note: `בהשתתפות הזמרות רוני ימנר, מור בוני ואופיר דליגדיש. ${evening}` },
-  { id: 'VJ_7nOVOilw', title: 'ערב עירוני', by: 'מילים: נתן אלתרמן · לחן: יוני רכטר', time: '2:57', note: 'ניהול מוזיקלי: קובי פז · 2018' },
+  { id: 'jUcwb5QsiLM', title: 'ערב מול הגלעד', by: 'מילים: לאה גולדברג · לחן: מיקי גבריאלוב', time: '2:16', note: evening, crew },
+  { id: '7hk756AyZyk', title: 'שיירה שלנו', by: 'מילים: נתן יונתן · לחן: יעקב שגיא', time: '2:28', note: `השיר מוכר גם בשם ״שוב יוצא הזמר אל הדרך״. ${evening}`, crew },
+  { id: 'jrkk_hLWQis', title: 'שירים עד כאן', by: 'מילים: נתן יונתן · לחן: נחום היימן', time: '3:07', note: `בהשתתפות הזמרות רוני ימנר, מור בוני ואופיר דליגדיש. ${evening}`, crew },
+  { id: 'VJ_7nOVOilw', title: 'ערב עירוני', by: 'מילים: נתן אלתרמן · לחן: יוני רכטר', time: '2:58', note: 'ניהול מוזיקלי: קובי פז · 2018', crew: '' },
 ];
 const first = videos[0];
 
@@ -80,7 +84,7 @@ const events = [
     <div class="wrap videos" data-videos={JSON.stringify(videos)}>
       <div class="player">
         <YouTube id={first.id} title={`שרים בגבעה – ${first.title}`} playSize={104} />
-        <p class="v-note" data-note aria-live="polite">{first.note}</p>
+        <div class="v-note" aria-live="polite"><p data-note>{first.note}</p><p data-crew>{first.crew}</p></div>
       </div>
       <div class="v-side">
         <h2 class="head">לשמוע את החבורה</h2>
@@ -94,6 +98,7 @@ const events = [
             </li>
           ))}
         </ol>
+        <a href={playlist} target="_blank" rel="noopener" class="v-all">לפלייליסט ביוטיוב ←</a>
       </div>
     </div>
   </section>
@@ -184,6 +189,9 @@ const events = [
   @media (max-width: 640px) { .player { flex-basis: 100%; } }
   .player :global(lite-youtube) { background: #1e3605; }
   .v-note { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #e3ecd4; }
+  .v-note p { margin: 0; }
+  .v-all { display: inline-block; margin-top: 20px; color: #fff; font-weight: 700; border-bottom: 2px solid var(--sb-lime); }
+  .v-all:hover { color: var(--sb-lime); }
   .v-side { flex: 1 1 320px; min-width: 0; }
   .v-list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid var(--sb-lime); }
   .v-list li { border-bottom: 1px solid rgba(255,255,255,.3); }
@@ -241,14 +249,16 @@ const events = [
 <script>
   // בחירת סרטון מהרשימה
   const box = document.querySelector<HTMLElement>('[data-videos]')!;
-  const list: { id: string; title: string; note: string }[] = JSON.parse(box.dataset.videos!);
+  const list: { id: string; title: string; note: string; crew: string }[] = JSON.parse(box.dataset.videos!);
   const player = box.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
   const note = box.querySelector('[data-note]')!;
+  const crew = box.querySelector('[data-crew]')!;
   const btns = [...box.querySelectorAll<HTMLButtonElement>('.v-list button')];
   btns.forEach((b, i) =>
     b.addEventListener('click', () => {
       btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       note.textContent = list[i].note;
+      crew.textContent = list[i].crew;
       player.setVideo(list[i].id, `שרים בגבעה – ${list[i].title}`, true);
       if (window.matchMedia('(max-width: 960px)').matches) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }),
