@@ -50,7 +50,7 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
             </select>
             <input id="kind-other" type="text" name="סוג האירוע (כתיבה חופשית)" aria-label="סוג האירוע, בכתיבה חופשית" placeholder="איזה אירוע?" hidden disabled />
           </div>
-          <label class="field">תאריך מבוקש<input type="date" name="תאריך מבוקש" dir="ltr" /></label>
+          <label class="field">תאריך מבוקש<input id="date" type="text" name="תאריך מבוקש" dir="ltr" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="DD.MM.YYYY" aria-describedby="date-help" /><span id="date-help" class="help">מקלידים ברצף, למשל 05022027</span></label>
           <label class="field">מקום או עיר<input type="text" name="מקום" /></label>
           <label class="field">כמה אנשים בקהל, בערך<input type="number" name="גודל הקהל" min="1" inputmode="numeric" /></label>
         </fieldset>
@@ -127,8 +127,10 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
     padding: 12px 14px; min-height: 50px; width: 100%; text-align: right;
   }
   .field textarea { resize: vertical; }
-  /* dir=ltr בשדה התאריך: בלעדיו ספארי מציג שנה/חודש/יום */
-  .field input::-webkit-datetime-edit { text-align: right; }
+  /* תאריך: ספרות ברצף, משמאל לימין (יום.חודש.שנה) */
+  #date { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  #date::placeholder { color: #6b675e; opacity: 1; }
+  .help { font-size: 15px; font-weight: 400; color: var(--muted); }
   legend { padding: 0; font-size: 16px; font-weight: 700; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
   .chips label { position: relative; cursor: pointer; }
@@ -211,6 +213,47 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
     $('#done-mail').addEventListener('click', () => track(lastWhat, 'מייל'));
   }
 
+  // תאריך בהקלדה רצופה: 05022027 הופך ל-05.02.2027. בלי לוח שנה, ותמיד יום.חודש.שנה
+  const date = $<HTMLInputElement>('#date');
+  const fmt = (d: string) => [d.slice(0, 2), d.slice(2, 4), d.slice(4, 8)].filter(Boolean).join('.');
+  const digits = (v: string) => {
+    // גם 5.2.2027 או 5/2/27, בהקלדה או בהדבקה: מפריד אחרי ספרה אחת משלים אפס
+    const p = v.split(/[^0-9]+/).filter(Boolean);
+    const closed = /[^0-9]$/.test(v);
+    return p.map((x, i) => (i < 2 && x.length === 1 && (i < p.length - 1 || closed) ? `0${x}` : x)).join('').slice(0, 8);
+  };
+  function checkDate() {
+    const d = digits(date.value);
+    let msg = '';
+    if (d) {
+      const [day, month, year] = [+d.slice(0, 2), +d.slice(2, 4), +d.slice(4)];
+      const t = new Date(year, month - 1, day);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (d.length < 8) msg = 'חסרות ספרות בתאריך. מקלידים יום, חודש ושנה, למשל 05022027';
+      else if (t.getFullYear() !== year || t.getMonth() !== month - 1 || t.getDate() !== day) msg = 'אין תאריך כזה. מקלידים יום, חודש ושנה, למשל 05022027';
+      else if (t < today) msg = 'התאריך הזה כבר עבר';
+    }
+    date.setCustomValidity(msg);
+  }
+  date.addEventListener('input', (e) => {
+    const deleting = (e as InputEvent).inputType?.startsWith('delete');
+    const caret = date.selectionStart ?? date.value.length;
+    const atEnd = caret === date.value.length;
+    if (!deleting) { // בזמן מחיקה לא מסדרים מחדש, כדי שאפשר יהיה לתקן ספרה באמצע
+      const before = digits(date.value.slice(0, caret)).length;
+      date.value = fmt(digits(date.value));
+      if (!atEnd) { const c = before + (before > 4 ? 2 : before > 2 ? 1 : 0); date.setSelectionRange(c, c); }
+    }
+    date.setCustomValidity('');
+  });
+  date.addEventListener('blur', () => {
+    let d = digits(date.value);
+    if (d.length === 6) d = `${d.slice(0, 4)}20${d.slice(4)}`; // שנה בשתי ספרות
+    date.value = fmt(d);
+    checkDate();
+  });
+  checkDate();
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const by = (e.submitter as HTMLButtonElement | null)?.value || 'wa';
@@ -224,8 +267,6 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
     });
     const free = 'סוג האירוע (כתיבה חופשית)';
     if (data.has(free)) { data.set('סוג האירוע', data.get(free)!); data.delete(free); }
-    const date = data.get('תאריך מבוקש');
-    if (date) data.set('תאריך מבוקש', date.split('-').reverse().join('.'));
 
     const what = mode === 'book' ? 'הזמנת מופע' : 'בקשה לקבלת פרטים';
     const text = [`פנייה מהאתר – ${band}: ${what}`, '', ...[...data].map(([k, v]) => `${k}: ${v}`)].join('\n');
