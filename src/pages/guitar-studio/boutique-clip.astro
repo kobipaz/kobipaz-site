@@ -11,7 +11,8 @@ const steps = [
   { title: '1 · שיחה', text: 'מכירים את האירוע ואת מקבל המתנה' },
   { title: '2 · כתיבה', text: 'מילים ולחן או עיבוד' },
   { title: '3 · הקלטה', text: 'באולפן, וצילום הקליפ' },
-  { title: '4 · מסירה', text: 'שיר מוכן, וקליפ ערוך' },
+  { title: '4 · עריכה', text: 'עריכת הקליפ, בשילוב התמונות והסרטונים שלכם' },
+  { title: '5 · מסירה', text: 'שיר מוכן, וקליפ ערוך' },
 ];
 
 const ALL = 'הכול';
@@ -77,7 +78,7 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   .lead { font-size: 20px; line-height: 1.5; }
   .lead p { margin: 0 0 6px; }
   .lead p:last-child { font-weight: 700; }
-  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
   .steps li { border-top: 3px solid var(--ink); padding-top: 10px; }
   .step-t { font-size: 22px; }
   .step-d { font-size: 15px; color: var(--muted); }
