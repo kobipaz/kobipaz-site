@@ -1,6 +1,9 @@
 ---
 // טופס הזמנת מופע וקבלת פרטים, משותף לעמודי ההזמנה של ההרכבים.
-// הטופס מכין הודעה מוכנה לקום הפקות בוואטסאפ או במייל, והפונה לוחץ שם על שליחה. אין שירות חיצוני באמצע.
+// שתי דרכי שליחה, לפי booking.accessKey בקובץ הנתונים של ההרכב:
+// - יש מפתח של Web3Forms: כפתור אחד, הפרטים נשלחים לבד למייל שמוגדר לטופס בחשבון Web3Forms. אחרי השליחה מוצע
+//   לשלוח גם בוואטסאפ. אם השליחה נכשלת, הפונה מקבל הודעה מוכנה לוואטסאפ או למייל.
+// - אין מפתח: הטופס מכין הודעה מוכנה בוואטסאפ או במייל, והפונה לוחץ שם על שליחה.
 // (FormSubmit נוסה ב-27.12.2026 והוסר: השירות לא ענה, ויש לו תקלות חוזרות.)
 // צבע ההרכב (לא חובה): להגדיר --band בעמוד.
 import { url } from '../data/routes';
@@ -8,11 +11,12 @@ import { waLink } from '../data/site';
 
 interface Props {
   band: string; // שם ההרכב, כמו שיופיע בהודעה
-  booking: { phone: string; phoneLabel: string; email: string; whatsapp: string };
+  booking: { phone: string; phoneLabel: string; email: string; whatsapp: string; accessKey?: string };
   kinds: string[];
   topics: string[];
 }
 const { band, booking, kinds, topics } = Astro.props;
+const auto = Boolean(booking.accessKey);
 const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, הגעתי מהאתר ואשמח לקבל פרטים על מופע של ${band}.`)}`;
 ---
 <section id="form" class="wrap contact">
@@ -24,7 +28,14 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
         <button type="button" data-mode="info" aria-pressed="false">אני רוצה לקבל פרטים</button>
       </div>
 
-      <form id="booking-form" action={`mailto:${booking.email}`} method="POST" enctype="text/plain" data-wa={waLink(booking.whatsapp)} data-mail={booking.email} data-band={band}>
+      <form id="booking-form" action={auto ? 'https://api.web3forms.com/submit' : `mailto:${booking.email}`} method="POST" enctype={auto ? undefined : 'text/plain'} data-key={booking.accessKey} data-wa={waLink(booking.whatsapp)} data-mail={booking.email} data-band={band}>
+        {auto && (
+          <>
+            <input type="hidden" name="access_key" value={booking.accessKey} />
+            <input type="hidden" name="subject" value={`${band}: פנייה מהאתר`} />
+            <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </>
+        )}
         <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
         <label class="field">טלפון (חובה)<input type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
         <label class="field">אימייל<input type="email" name="אימייל" autocomplete="email" dir="ltr" /></label>
@@ -55,9 +66,18 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
         <label class="check full"><input type="checkbox" name="עדכונים על הופעות" value="כן" />אשמח לקבל גם עדכונים על הופעות קרובות</label>
 
         <div class="send full">
-          <button type="submit" value="wa" class="btn">שליחה בוואטסאפ</button>
-          <button type="submit" value="mail" class="btn alt">שליחה במייל</button>
-          <span class="fine">הפרטים ייכנסו להודעה מוכנה לקום הפקות, ותוכלו לעבור עליה לפני השליחה. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+          {auto ? (
+            <>
+              <button type="submit" class="btn">שליחת הפנייה</button>
+              <span class="fine">הפרטים יישלחו למייל של קום הפקות. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+            </>
+          ) : (
+            <>
+              <button type="submit" value="wa" class="btn">שליחה בוואטסאפ</button>
+              <button type="submit" value="mail" class="btn alt">שליחה במייל</button>
+              <span class="fine">הפרטים ייכנסו להודעה מוכנה לקום הפקות, ותוכלו לעבור עליה לפני השליחה. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+            </>
+          )}
         </div>
       </form>
     </div>
@@ -66,8 +86,9 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
       <h2 class="head">נשאר רק ללחוץ על שליחה</h2>
       <p></p>
       <div class="send">
-        <a class="btn" target="_blank" rel="noopener">לפתוח שוב את ההודעה</a>
-        <button type="button" class="btn alt">חזרה לטופס</button>
+        <a id="done-main" class="btn" target="_blank" rel="noopener">לפתוח שוב את ההודעה</a>
+        {auto && <a id="done-mail" class="btn alt">שליחה במייל</a>}
+        <button type="button" class:list={auto ? ['back'] : ['btn', 'alt']}>חזרה לטופס</button>
       </div>
     </div>
   </div>
@@ -123,6 +144,9 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
   .send .alt { background: transparent; color: var(--ink); border-color: var(--ink); }
   .send .alt:hover { background: var(--ink); color: var(--bg); }
   .send .fine { flex-basis: 100%; }
+  .send .btn:disabled { opacity: .6; cursor: wait; }
+  .trap { display: none; }
+  .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px var(--font-body); text-decoration: underline; cursor: pointer; }
   .fine { font-size: 15px; color: var(--muted); }
   .fine a { text-decoration: underline; }
 
@@ -165,11 +189,36 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
   showOther(); // הדפדפן זוכר בחירה אחרי רענון
   setMode('book');
 
-  form.addEventListener('submit', (e) => {
+  const main = $<HTMLAnchorElement>('#done-main');
+  const track = (what: string, by: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `${band}: ${what}`, דרך: by } } }));
+
+  // שליחה אוטומטית דרך Web3Forms. מחזיר true רק אם השירות אישר שקיבל
+  async function sendAuto(fields: Record<string, string>) {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields),
+        signal: AbortSignal.timeout(15000),
+      });
+      return res.ok && (await res.json()).success === true;
+    } catch { return false; }
+  }
+  const key = form.dataset.key;
+  let lastWhat = '';
+  if (key) {
+    main.addEventListener('click', () => track(lastWhat, 'וואטסאפ'));
+    $('#done-mail').addEventListener('click', () => track(lastWhat, 'מייל'));
+  }
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const by = (e.submitter as HTMLButtonElement | null)?.value || 'wa';
     const data = new Map<string, string>();
+    let trapped = false;
     new FormData(form).forEach((v, k) => {
+      if (k === 'botcheck') trapped = true;
+      if (['access_key', 'subject', 'botcheck'].includes(k)) return; // שדות של Web3Forms, לא חלק מההודעה
       const val = String(v).trim();
       if (val) data.set(k, data.has(k) ? `${data.get(k)}, ${val}` : val);
     });
@@ -180,20 +229,57 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
 
     const what = mode === 'book' ? 'הזמנת מופע' : 'בקשה לקבלת פרטים';
     const text = [`פנייה מהאתר – ${band}: ${what}`, '', ...[...data].map(([k, v]) => `${k}: ${v}`)].join('\n');
-    const link = by === 'mail'
-      ? `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`${band}: ${what} – ${data.get('שם')}`)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`
-      : `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    const subject = `${band}: ${what} – ${data.get('שם')}`;
+    const mailLink = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    const waLink = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
 
+    if (key) {
+      const button = $<HTMLButtonElement>('#booking-form [type=submit]');
+      if (button.disabled) return;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'שולח…';
+      const { אימייל: email, ...rest } = Object.fromEntries(data);
+      if (rest['רוצים לדעת על']) rest['רוצים לדעת על'] = rest['רוצים לדעת על'].replaceAll(', ', '\n');
+      const sent = await sendAuto({
+        access_key: key, subject, from_name: 'האתר של קובי פז',
+        // שדה נפרד לכל פרט: במייל כל אחד מופיע תחת כותרת משלו, והעברית נקראת נכון
+        'סוג הפנייה': what, ...rest,
+        ...(email && { email }), // מאפשר לצפריר ללחוץ "השב" ולענות לפונה
+        ...(trapped && { botcheck: 'on' }),
+      });
+      button.disabled = false;
+      button.textContent = label;
+
+      lastWhat = what;
+      main.href = waLink;
+      main.textContent = sent ? 'לשלוח גם בוואטסאפ' : 'שליחה בוואטסאפ';
+      const mail = $<HTMLAnchorElement>('#done-mail');
+      mail.href = mailLink;
+      mail.hidden = sent;
+      done.querySelector('button')!.hidden = sent;
+      done.querySelector('h2')!.textContent = sent ? 'תודה, הפנייה נשלחה' : 'השליחה לא הושלמה';
+      done.querySelector('p')!.textContent = sent
+        ? 'הפרטים נשלחו לקום הפקות, ויחזרו אליכם.'
+        : 'הפרטים שלכם לא אבדו. שלחו אותם בוואטסאפ או במייל, ההודעה כבר מוכנה.';
+      area.hidden = true;
+      done.hidden = false;
+      done.focus();
+      done.scrollIntoView({ block: 'center' });
+      if (sent) { track(what, 'טופס'); form.reset(); showOther(); }
+      return;
+    }
+
+    const link = by === 'mail' ? mailLink : waLink;
     done.querySelector('p')!.textContent = by === 'mail'
       ? 'ההודעה מוכנה בתוכנת המייל שלכם. הפנייה תגיע אחרי שתשלחו אותה משם.'
       : 'ההודעה מוכנה בוואטסאפ. הפנייה תגיע אחרי שתשלחו אותה משם.';
-    const again = done.querySelector('a')!;
-    again.href = link;
-    again.target = by === 'mail' ? '' : '_blank';
+    main.href = link;
+    main.target = by === 'mail' ? '' : '_blank';
     area.hidden = true;
     done.hidden = false;
     done.focus();
-    document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `${band}: ${what}`, דרך: by === 'mail' ? 'מייל' : 'וואטסאפ' } } }));
+    track(what, by === 'mail' ? 'מייל' : 'וואטסאפ');
     if (by === 'mail') location.href = link;
     else window.open(link, '_blank', 'noopener');
   });
