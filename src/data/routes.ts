@@ -49,6 +49,7 @@ export const routes = {
 
   // הרכבים מוזיקליים
   haparvarim: { path: '/ensembles/haparvarim/', title: 'הפרברים', status: 'built', design: 'Haparvarim.dc.html' },
+  haparvarimBooking: { path: '/ensembles/haparvarim/booking/', title: 'הפרברים – הזמנת מופע', status: 'built' },
   yoshvim: { path: '/ensembles/yoshvim-al-hagader/', title: 'יושבים על הגדר', status: 'built', design: 'YoshvimAlHagader.dc.html' },
   magicDays: { path: '/ensembles/magic-days/', title: 'מג׳יק דייז', status: 'soon' },
 

@@ -1,0 +1,319 @@
+---
+// הפרברים: הזמנת מופע וקבלת פרטים.
+// הטופס נשלח דרך FormSubmit למייל של קום הפקות (booking.email ב-src/data/haparvarim.ts).
+// כתובת חדשה מחייבת אישור חד־פעמי: בשליחה הראשונה מגיע אליה מייל עם קישור הפעלה.
+import Layout from '../../../layouts/Layout.astro';
+import Footer from '../../../components/Footer.astro';
+import { url } from '../../../data/routes';
+import { waLink } from '../../../data/site';
+import { booking, facebook, gigs } from '../../../data/haparvarim';
+
+const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent('שלום, הגעתי מהאתר ואשמח לקבל פרטים על מופע של הפרברים.')}`;
+const kinds = ['ערב זמר', 'מתנ״ס או היכל תרבות', 'אירוע קהילה', 'אירוע פרטי'];
+const topics = ['מחיר', 'תאריכים פנויים', 'תוכן המופע', 'דרישות טכניות', 'חומרי פרסום'];
+const videos = [
+  { title: 'פעם היו שם פרחים', where: 'בית היוצר, נמל תל אביב, 2026', id: 'jqni_N532T0' },
+  { title: 'אשה על החוף', where: 'עם הסינפונייטה באר שבע, 2024', id: 'SZvwNUaYWVU' },
+  { title: 'זו אותה המנגינה', where: 'תיאטרון גבעתיים, 2024', id: 'Rjr7dok_h9Q' },
+  { title: 'מתוק התפוח', where: 'זאפה חיפה, 2024', id: 'x9EhX-EAV-g' },
+];
+---
+<Layout image="/og/haparvarim.jpg" title="הזמנת מופע – הפרברים" bare active="more"
+  description="להזמין מופע של הפרברים, אורי הרפז וקובי פז, או לקבל פרטים: טופס, טלפון, וואטסאפ ומייל.">
+
+  <div class="wrap top">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('sitemap', 'ensembles')}>הרכבים מוזיקליים</a><span aria-hidden="true">/</span><a href={url('haparvarim')}>הפרברים</a><span aria-hidden="true">/</span><span aria-current="page">הזמנת מופע</span>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="head">מזמינים<br />את הפרברים</h1>
+      <p>אורי הרפז וקובי פז, שתי גיטרות ושני קולות, עם השירים שכולם מכירים. לערבי זמר, אירועי קהילה, מתנ״סים ואירועים פרטיים.</p>
+      <div class="btns">
+        <a href="#form" data-go="book" class="btn btn-accent">להזמנת מופע</a>
+        <a href="#form" data-go="info" class="btn btn-outline-light">לקבלת פרטים</a>
+      </div>
+    </div>
+    <img src="/images/parvarim/booking-920.webp" srcset="/images/parvarim/booking-460.webp 460w, /images/parvarim/booking-920.webp 920w, /images/parvarim/booking-1600.webp 1600w"
+      sizes="(max-width: 1000px) 100vw, 57vw" width="1600" height="1097" alt="אורי הרפז וקובי פז שרים ומנגנים בגיטרות בהופעה חיה מול קהל" />
+  </section>
+
+  <section id="form" class="wrap contact">
+    <div class="form-col">
+      <div id="form-area">
+        <h2 class="head">במה נוכל לעזור?</h2>
+        <div role="group" aria-label="סוג הפנייה" class="modes">
+          <button type="button" data-mode="book" aria-pressed="true">אני רוצה להזמין מופע</button>
+          <button type="button" data-mode="info" aria-pressed="false">אני רוצה לקבל פרטים</button>
+        </div>
+
+        <form id="booking-form" action={`https://formsubmit.co/${booking.email}`} method="POST" data-endpoint={`https://formsubmit.co/ajax/${booking.email}`}>
+          <input type="hidden" name="_subject" value="פנייה מהאתר: הפרברים" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
+          <label class="field">טלפון (חובה)<input type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
+          <label class="field">אימייל<input type="email" name="email" autocomplete="email" dir="ltr" /></label>
+
+          <fieldset data-for="book">
+            <legend class="visually-hidden">פרטי האירוע</legend>
+            <div class="field">
+              <label for="kind">סוג האירוע</label>
+              <select id="kind" name="סוג האירוע">
+                {kinds.map((k) => <option>{k}</option>)}
+                <option value="אחר">אחר (כתיבה חופשית)</option>
+              </select>
+              <input id="kind-other" type="text" name="סוג האירוע (כתיבה חופשית)" aria-label="סוג האירוע, בכתיבה חופשית" placeholder="איזה אירוע?" hidden disabled />
+            </div>
+            <label class="field">תאריך מבוקש<input type="date" name="תאריך מבוקש" /></label>
+            <label class="field">מקום או עיר<input type="text" name="מקום" /></label>
+            <label class="field">כמה אנשים בקהל, בערך<input type="number" name="גודל הקהל" min="1" inputmode="numeric" /></label>
+          </fieldset>
+
+          <fieldset data-for="info" class="topics" hidden disabled>
+            <legend>מה תרצו לדעת? אפשר לבחור כמה</legend>
+            <div class="chips">
+              {topics.map((t) => <label><input type="checkbox" name="רוצים לדעת על" value={t} /><span>{t}</span></label>)}
+            </div>
+          </fieldset>
+
+          <label class="field full">ספרו לנו עוד<textarea name="הודעה" rows="4"></textarea></label>
+          <label class="check full"><input type="checkbox" name="עדכונים על הופעות" value="כן" />אשמח לקבל גם עדכונים על הופעות קרובות</label>
+
+          <div class="send full">
+            <button type="submit" class="btn">שליחת בקשה להזמנה</button>
+            <span class="fine">הפרטים נשלחים לקום הפקות, כדי לענות לכם. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+          </div>
+          <p id="form-error" class="error full" role="alert" hidden>
+            הפנייה לא נשלחה. אפשר לנסות שוב, או לפנות ישירות: <a href={`tel:${booking.phone}`} dir="ltr">{booking.phoneLabel}</a>, <a href={wa} target="_blank" rel="noopener">וואטסאפ</a>, <a href={`mailto:${booking.email}`} dir="ltr">{booking.email}</a>
+          </p>
+        </form>
+      </div>
+
+      <div id="form-done" class="done" role="status" tabindex="-1" hidden>
+        <h2 class="head">תודה, הפנייה נשלחה</h2>
+        <p></p>
+        <button type="button" class="btn btn-outline">לשליחת פנייה נוספת</button>
+      </div>
+    </div>
+
+    <aside class="talk">
+      <h2 class="head">מעדיפים לדבר?</h2>
+      <p>ההזמנות של הפרברים מטופלות בקום הפקות.</p>
+      <a href={`tel:${booking.phone}`} class="talk-btn solid big"><span class="visually-hidden">טלפון: </span><span dir="ltr">{booking.phoneLabel}</span></a>
+      <a href={wa} target="_blank" rel="noopener" class="talk-btn solid">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"></path><path d="M8.5 10.5h7M8.5 13.8h4.5"></path></svg>
+        הודעה בוואטסאפ<span class="visually-hidden"> – נפתח בלשונית חדשה</span></a>
+      <a href={`mailto:${booking.email}`} class="talk-btn"><span class="visually-hidden">מייל: </span><span dir="ltr">{booking.email}</span></a>
+      <img src="/images/parvarim/kum-hafakot-logo-white.svg" width="150" height="76" alt="קום הפקות" />
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <div class="evening">
+      <img src="/images/parvarim/parvarim-24-h600.webp" width="873" height="600" alt="קובי פז ואורי הרפז מחייכים עם הגיטרות מול מיקרופונים" loading="lazy" />
+      <div class="evening-text">
+        <h2 class="head">מה מקבלים בערב</h2>
+        <p>קלאסיקות ישראליות משיריהם של גדולי היוצרים, לצד פנינים מן המוזיקה הברזילאית והדרום־אמריקאית בגרסאותיהן העבריות.</p>
+        <dl>
+          <div><dt>אורי הרפז</dt><dd>רקינטו ושירה</dd></div>
+          <div><dt>קובי פז</dt><dd>גיטרה ושירה</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap proof">
+      <div>
+        <h2 class="head">לשמוע לפני שמזמינים</h2>
+        <ul>
+          {videos.map((v) => (
+            <li><a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" class="video">
+              <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d2502d"></circle><path d="M16 12 L28 20 L16 28 Z" fill="#fff"></path></svg>
+              <span><span class="head v-title">{v.title}</span><span class="v-where">{v.where}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="head">או לבוא לראות בהופעה</h2>
+        <ul>
+          {gigs.map((g) => (
+            <li class="gig">
+              <span dir="ltr" class="head g-date">{g.date}</span>
+              <span class="g-place">{g.place}{g.time && `, ${g.time}`}</span>
+              <a href={g.url} target="_blank" rel="noopener">כרטיסים<span class="visually-hidden"> – {g.place}, {g.date}</span></a>
+            </li>
+          ))}
+        </ul>
+        <img src="/images/parvarim/parvarim-13-h600.webp" width="800" height="600" alt="הפרברים ומתופף על הבמה מול קהל, ועטיפת תקליט ישן של ההרכב על המסך" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" links={[{ label: 'לעמוד של הפרברים', href: url('haparvarim') }, { label: 'הפרברים בפייסבוק', href: facebook }]} />
+</Layout>
+
+<style>
+  .top { padding-block: 8px 20px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btns .btn { min-height: 54px; padding-inline: 28px; font-size: 19px; }
+
+  .hero { background: var(--ink); color: var(--bg); display: flex; flex-wrap: wrap; align-items: center; }
+  .hero-text { flex: 1 1 440px; min-width: 0; padding: clamp(40px, 5vw, 72px) clamp(20px, 6vw, 80px); }
+  .hero h1 { margin: 0; font-size: clamp(50px, 5.2vw, 76px); line-height: 1; }
+  .hero p { margin: 24px 0 0; max-width: 480px; font-size: clamp(18px, 1.6vw, 22px); }
+  .hero img { flex: 1.3 1 560px; min-width: 0; width: 100%; height: auto; display: block; }
+
+  .contact { padding-block: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; scroll-margin-top: 0; }
+  .form-col { flex: 999 1 560px; min-width: 0; }
+  h2 { margin: 0; font-size: clamp(38px, 4.5vw, 56px); line-height: 1.05; }
+  @media (max-width: 640px) { .form-col, .talk { flex-basis: 100%; } }
+
+  .modes { display: flex; margin-top: 24px; border: 2px solid var(--ink); }
+  .modes button { flex: 1 1 0; min-height: 60px; border: 0; background: transparent; color: var(--ink); font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; cursor: pointer; }
+  .modes button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+  form, fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  form { margin-top: 28px; }
+  fieldset { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .topics { display: block; }
+  .full { grid-column: 1 / -1; }
+  [hidden] { display: none !important; }
+  .trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 16px; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font: 400 17px var(--font-body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0;
+    padding: 12px 14px; min-height: 50px; width: 100%; text-align: right;
+  }
+  .field textarea { resize: vertical; }
+  legend { padding: 0; font-size: 16px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ink); background: #fff; font-size: 17px; font-weight: 500; }
+  .chips input:checked + span { background: var(--ink); color: var(--bg); }
+  .chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 17px; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--link); }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .send .btn { background: var(--link); color: #fff; min-height: 56px; padding-inline: 36px; font-size: 19px; }
+  .send .btn:hover { background: var(--link-hover); }
+  .send .btn:disabled { opacity: .7; cursor: progress; }
+  .fine { font-size: 15px; color: var(--muted); }
+  .fine a, .error a { text-decoration: underline; }
+  .error { margin: 0; padding: 16px 18px; border: 2px solid var(--link); background: #fff; font-size: 17px; }
+
+  .done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
+  .done p { margin: 16px 0 28px; font-size: 20px; }
+
+  .talk { flex: 1 1 320px; min-width: 0; background: var(--link); color: #fff; padding: 36px 32px; }
+  .talk h2 { font-size: 34px; }
+  .talk p { margin: 12px 0 24px; font-size: 18px; }
+  .talk-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 12px; border: 2px solid #fff; color: #fff; font-size: 17px; font-weight: 700; }
+  .talk-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .talk-btn.solid { background: #fff; color: var(--ink); font-size: 19px; }
+  .talk-btn.solid:hover { background: var(--bg); color: var(--ink); }
+  .talk-btn.big { font-size: 22px; }
+  .talk :focus-visible { outline-color: #fff; }
+  .talk img { display: block; margin-top: 32px; width: 150px; height: auto; }
+
+  .evening { border-top: 2px solid var(--ink); padding-block: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; }
+  .evening img { flex: 1 1 400px; min-width: 0; width: 100%; max-width: 560px; height: auto; display: block; }
+  .evening-text { flex: 1 1 440px; min-width: 0; }
+  @media (max-width: 640px) { .evening img, .evening-text { flex-basis: 100%; } }
+  .evening p { margin: 18px 0 24px; font-size: 19px; line-height: 1.65; }
+  dl { margin: 0; font-size: 18px; border-bottom: 1px solid #a8a296; }
+  dl div { display: flex; gap: 28px; padding-block: 12px; border-top: 1px solid #a8a296; }
+  dt { flex: 0 0 90px; font-weight: 700; }
+  dd { margin: 0; }
+
+  .proof { padding-block: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 56px 80px; }
+  .proof > div { flex: 1 1 min(440px, 100%); min-width: 0; }
+  .proof h2 { margin-bottom: 20px; font-size: clamp(34px, 3.6vw, 46px); }
+  .proof ul { list-style: none; margin: 0; padding: 0; }
+  .proof li { border-top: 1px solid #55524c; }
+  .video { display: flex; align-items: center; gap: 18px; padding-block: 14px; }
+  .video svg { flex: none; }
+  .video:hover .v-title { text-decoration: underline; text-decoration-thickness: 2px; }
+  .v-title, .v-where { display: block; }
+  .v-title { font-size: 25px; line-height: 1.2; }
+  .v-where { font-size: 16px; color: var(--on-dark-soft); }
+  .gig { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 16px; }
+  .g-date { flex: 0 0 110px; font-size: 28px; text-align: right; }
+  .g-place { flex: 1 1 180px; font-size: 18px; }
+  .gig a { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .proof img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 48%; margin-top: 20px; }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#booking-form');
+  const area = $<HTMLElement>('#form-area');
+  const done = $<HTMLElement>('#form-done');
+  const error = $<HTMLElement>('#form-error');
+  const submit = $<HTMLButtonElement>('#booking-form [type=submit]');
+  const kind = $<HTMLSelectElement>('#kind');
+  const other = $<HTMLInputElement>('#kind-other');
+  let mode = 'book';
+  const label = () => (mode === 'book' ? 'שליחת בקשה להזמנה' : 'שלחו לי פרטים');
+
+  function setMode(m: string) {
+    mode = m;
+    document.querySelectorAll<HTMLElement>('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    form.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach((f) => { f.hidden = f.disabled = f.dataset.for !== m; });
+    submit.textContent = label();
+    error.hidden = true;
+  }
+  function showOther() { other.hidden = other.disabled = kind.value !== 'אחר'; }
+  function reopen() { done.hidden = true; area.hidden = false; }
+
+  document.querySelectorAll<HTMLElement>('.modes button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode!)));
+  document.querySelectorAll<HTMLElement>('[data-go]').forEach((a) => a.addEventListener('click', () => { reopen(); setMode(a.dataset.go!); }));
+  kind.addEventListener('change', () => { showOther(); if (!other.hidden) other.focus(); });
+  showOther(); // הדפדפן זוכר בחירה אחרי רענון
+  setMode('book');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data: Record<string, string> = {};
+    new FormData(form).forEach((v, k) => {
+      const val = String(v).trim();
+      if (val) data[k] = data[k] ? `${data[k]}, ${val}` : val;
+    });
+    const what = mode === 'book' ? 'הזמנת מופע' : 'בקשה לקבלת פרטים';
+    data['סוג הפנייה'] = what;
+    data._subject = `הפרברים: ${what} – ${data['שם']}`;
+    submit.disabled = true;
+    submit.textContent = 'שולח…';
+    error.hidden = true;
+    try {
+      const res = await fetch(form.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json();
+      // השירות מחזיר success כמחרוזת, ו-"false" גם כשהכתובת עוד לא אושרה
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `הפרברים: ${what}` } } }));
+      done.querySelector('p')!.textContent = mode === 'book' ? 'נחזור אליכם לתיאום התאריך והפרטים.' : 'נחזור אליכם עם הפרטים שביקשתם.';
+      form.reset();
+      showOther();
+      area.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      console.warn('booking form:', err);
+      error.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = label();
+    }
+  });
+  done.querySelector('button')!.addEventListener('click', reopen);
+</script>

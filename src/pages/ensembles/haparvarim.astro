@@ -6,9 +6,8 @@ import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { booking, facebook, gigs } from '../../data/haparvarim';
 
-const facebook = 'https://www.facebook.com/TheParvarim';
-const booking = { phone: '+972522635490', phoneLabel: '052-2635490', email: 'kum.hafakot@gmail.com' };
 
 // הצילומים לרצועה הנעה (גובה 300px, רוחב לפי העיצוב)
 const shots = [
@@ -41,11 +40,6 @@ const shots = [
   { w: 534, alt: 'כרטיס VIP ותמונה עם חברים אחרי הופעה', src: '/images/parvarim/parvarim-09' },
 ];
 
-const gigs: { date: string; place: string; time?: string; url: string }[] = [
-  { date: '5.1.27', place: 'תיאטרון גבעתיים', time: '20:00', url: 'https://t-g.smarticket.co.il/%D7%94%D7%A4%D7%A8%D7%91%D7%A8%D7%99%D7%9D_-_%D7%90%D7%95%D7%A8%D7%99_%D7%94%D7%A8%D7%A4%D7%96_%D7%95%D7%A7%D7%95%D7%91%D7%99_%D7%A4%D7%96?id=13374' },
-  { date: '14.1.27', place: 'מרכז תרבות סביון', time: '20:00', url: 'https://savyon.smarticket.co.il/%D7%94%D7%A4%D7%A8%D7%91%D7%A8%D7%99%D7%9D_-_%D7%90%D7%95%D7%A8%D7%99_%D7%94%D7%A8%D7%A4%D7%96_%D7%95%D7%A7%D7%95%D7%91%D7%99_%D7%A4%D7%96_' },
-  { date: '20.1.27', place: 'מועדון ״הגולה״, פתח תקווה', time: '20:45', url: 'https://tic.li/OX6EJrg' },
-];
 
 const videos = [
   { g: 'בית היוצר 2026', title: 'פעם היו שם פרחים', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'jqni_N532T0' },
@@ -86,7 +80,7 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
         <p>צמד הפרברים, שהוקם בשנות ה־60 ופועל ברציפות עד היום, נמנה עם ההרכבים האהובים, המצליחים והמשפיעים בתולדות הזמר העברי.</p>
         <div class="btns">
           <a href="#videos" class="btn btn-dark">▶︎ לצפייה בהופעות</a>
-          <a href="#booking" class="btn btn-outline">להזמנת הופעה</a>
+          <a href={url('haparvarimBooking')} class="btn btn-outline">להזמנת הופעה</a>
         </div>
       </div>
     </div>
@@ -142,6 +136,7 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
           <!-- לוגו קום הפקות בלבן על הכתום (המקור בצבעים: kum-hafakot-logo.svg) -->
           <img class="agent-logo" src="/images/parvarim/kum-hafakot-logo-white.svg" width="130" height="66" alt="קום הפקות" />
           <div class="agent-links">
+            <a href={url('haparvarimBooking')}>לטופס הזמנה וקבלת פרטים ←</a>
             <a href={`tel:${booking.phone}`}>טלפון: <span dir="ltr">{booking.phoneLabel}</span></a>
             <a href={`mailto:${booking.email}`}>מייל: <span dir="ltr">{booking.email}</span></a>
             <a href={facebook} target="_blank" rel="noopener">הפרברים בפייסבוק ←</a>
@@ -194,7 +189,8 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
         <h2 id="book-end-title" class="head">להזמנת הופעה של הפרברים</h2>
         <p>לערבי זמר, אירועי קהילה, מתנ״סים ואירועים פרטיים.</p>
         <div class="btns">
-          <a href={`tel:${booking.phone}`} class="btn btn-light">טלפון: <span dir="ltr">{booking.phoneLabel}</span></a>
+          <a href={url('haparvarimBooking')} class="btn btn-light">לטופס הזמנה וקבלת פרטים</a>
+          <a href={`tel:${booking.phone}`} class="btn btn-outline-light">טלפון: <span dir="ltr">{booking.phoneLabel}</span></a>
           <a href={`mailto:${booking.email}`} class="btn btn-outline-light">מייל: <span dir="ltr">{booking.email}</span></a>
         </div>
       </div>
