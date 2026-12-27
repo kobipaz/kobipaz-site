@@ -111,8 +111,8 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
       <p>אורי הרפז, וירטואוז הגיטרה ומאבני היסוד של הצמד במשך עשרות שנים, וקובי פז ממשיכים להביא אל הבמה את מיטב שירי הפרברים, ברוח הביצועים המקוריים, בהרמוניות הקוליות ובעיבודי הגיטרות שהפכו לסימן ההיכר של ההרכב.</p>
       <p>במופע משולבות קלאסיקות ישראליות משיריהם של גדולי היוצרים בישראל, לצד פנינים מן המוזיקה הברזילאית והדרום־אמריקאית בגרסאותיהן העבריות, שהפכו לחלק בלתי נפרד מעולמם המוזיקלי של הפרברים.</p>
       <div class="members">
-        <div><div class="head m-name">אורי הרפז</div><div class="m-role">רקינטו ושירה</div></div>
-        <div><div class="head m-name">קובי פז</div><div class="m-role">גיטרה ושירה</div></div>
+        <div><a href="https://www.oriharpaz.co.il" target="_blank" rel="noopener" class="head m-name">אורי הרפז<span class="visually-hidden"> – לאתר של אורי הרפז, נפתח בלשונית חדשה</span></a><div class="m-role">רקינטו ושירה</div></div>
+        <div><a href={url('songwriter')} class="head m-name">קובי פז<span class="visually-hidden"> – לאתר הזמר־יוצר</span></a><div class="m-role">גיטרה ושירה</div></div>
       </div>
     </div>
   </section>
@@ -243,8 +243,9 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
   .duo-text p + p { margin-top: 16px; }
   .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px 32px; margin-top: 32px; }
   .members > div { border-top: 4px solid var(--ink); padding-top: 12px; }
-  .m-name { font-size: 30px; }
-  .m-role { font-size: 16px; color: var(--muted); margin-top: 2px; }
+  .m-name { display: inline-block; font-size: 30px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .m-name:hover { color: var(--link); }
+  .m-role { font-size: 16px; color: var(--muted); margin-top: 8px; }
 
   .gigs-row { padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
   .gigs { flex: 1 1 560px; min-width: 0; }
