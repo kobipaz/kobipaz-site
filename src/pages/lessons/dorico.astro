@@ -1,7 +1,7 @@
 ---
 // קורס תיווי ממוחשב בדוריקו – לפי design/DoricoCourse.dc.html
 // סרטון ההיכרות: נגן יוטיוב "קל" (במקום הקישור ליוטיוב שבעיצוב).
-// אין בעיצוב פרטי קשר, לכן הקריאה לפעולה מובילה לעמוד "צור קשר".
+// כפתורי ההזמנה מובילים לעמוד הזמנת הקורס: dorico/booking.astro
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import MiniStaff from '../../components/music/MiniStaff.astro';
@@ -59,7 +59,7 @@ const introId = 'aoRULEeb_SI';
           <p class="side-text">שישה שיעורים אישיים עם קובי פז, בתוכנת התווים המתקדמת והקלה ביותר שקיימת היום.</p>
         </div>
         <div class="btns">
-          <a href="#contact" class="btn btn-accent">לתיאום הקורס</a>
+          <a href={url('doricoBooking')} class="btn btn-accent">להזמנת הקורס</a>
           <a href="#intro" class="btn btn-outline">▶︎ סרטון היכרות</a>
         </div>
       </div>
@@ -174,8 +174,8 @@ const introId = 'aoRULEeb_SI';
   </section>
 
   <section id="contact" class="cta">
-    <a href={url('contact')} class="wrap cta-inner">
-      <h2 class="head">לפרטים נוספים ולתיאום הקורס</h2>
+    <a href={url('doricoBooking')} class="wrap cta-inner">
+      <h2 class="head">להזמנת הקורס</h2>
       <span aria-hidden="true" class="cta-arrow"><svg width="30" height="30" viewBox="0 0 16 16" fill="none" stroke="#ffffff" stroke-width="2"><path d="M14 8 H2"></path><path d="M7 3 L2 8 L7 13"></path></svg></span>
     </a>
   </section>

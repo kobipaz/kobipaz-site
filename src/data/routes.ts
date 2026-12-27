@@ -71,6 +71,7 @@ export const routes = {
   studioOnePrime: { path: '/lessons/studio-one-prime/', title: 'קורס הפקה ב־Studio One Prime', status: 'built', design: 'StudioOnePrime.dc.html' },
   musicProduction: { path: '/lessons/music-production/', title: 'סדרת הפקה מוזיקלית', status: 'built', design: 'MusicProductionSeries.dc.html' },
   dorico: { path: '/lessons/dorico/', title: 'קורס תיווי ממוחשב בדוריקו', status: 'built', design: 'DoricoCourse.dc.html' },
+  doricoBooking: { path: '/lessons/dorico/booking/', title: 'קורס תיווי אישי בדוריקו – הזמנה', status: 'built' },
   musicTheory: { path: '/lessons/music-theory/', title: 'תאוריה מוזיקלית', status: 'built', design: 'MusicTheory.dc.html' },
   theoryOnTheBar: { path: '/lessons/theory-on-the-bar/', title: 'תאוריה על הבר', status: 'built', design: 'TheoryOnTheBar.dc.html' },
   coaching: { path: '/lessons/ensemble-coaching/', title: 'הדרכת הרכבי נוער ומבוגרים', status: 'soon' },
