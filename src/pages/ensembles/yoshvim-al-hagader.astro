@@ -1,19 +1,12 @@
 ---
 // יושבים על הגדר – לפי design/YoshvimAlHagader.dc.html
-// בגרסה הזו: הטפסים (רשימת תפוצה, בירור פרטים) מוסתרים, ובמקומם טלפון ומייל.
+// טופס ההזמנה בעמוד נפרד: yoshvim-al-hagader/booking.astro. טופס רשימת התפוצה מוסתר בינתיים, ובמקומו מייל.
 // לוח ההופעות: אין עדיין הופעות אמיתיות, לכן מוצג המצב "אין הופעות פתוחות לקהל".
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
-
-const contact = {
-  // הזמנות דרך צפריר, קום הפקות; המייל של ההרכב – מייל נוסף ולעדכונים
-  phone: '+972522635490',
-  phoneLabel: '052-2635490',
-  email: 'kum.hafakot@gmail.com',
-  bandEmail: 'yoshvimalhagader@gmail.com',
-};
+import { bandEmail, booking, cast, songs } from '../../data/yoshvim';
 
 // תמונות מהופעות – נוצרות ב-scripts/prepare-images.mjs (public/images/yoshvim/<img>-534/1068.webp).
 // תמונה בלי img מוצגת כמקום שמור עד שתגיע.
@@ -27,21 +20,7 @@ const shots = [
 ];
 const src = (name: string, w: number) => `/images/yoshvim/${name}-${w}.webp`;
 
-const songs = [
-  { t: 'קפה טורקי', s: 'blue' },
-  { t: 'קח לך אשה', s: 'line' },
-  { t: 'יש בי אהבה', s: 'accent' },
-  { t: 'אוהב להיות בבית', s: 'line' },
-  { t: 'שיר השיירה', s: 'dark' },
-  { t: 'אמא אדמה', s: 'line' },
-  { t: 'עוף גוזל', s: 'blue' },
-];
-
-const cast = [
-  { name: 'קובי פז', role: 'שירה וגיטרה' },
-  { name: 'גיל קיטה', role: 'שירה וקלידים' },
-  { name: 'אור בנימין', role: 'תופים וכלי הקשה' },
-];
+const songStyles = ['blue', 'line', 'accent', 'line', 'dark', 'line', 'blue'];
 ---
 <Layout image="/og/yoshvim-al-hagader-2.jpg" title="יושבים על הגדר – מופע מחווה לאריק איינשטיין" bare active="more"
   description="יושבים על הגדר – מופע מחווה לשיריו של אריק איינשטיין: ביצועים חיים, מילים על המסך לשירה משותפת, והסיפורים שמאחורי השירים.">
@@ -54,7 +33,7 @@ const cast = [
       <a href="#songs">השירים</a>
       <a href="#gigs">לוח הופעות</a>
       <a href="#updates">עדכונים</a>
-      <a href="#booking" class="show-cta">להזמנת המופע</a>
+      <a href={url('yoshvimBooking')} class="show-cta">להזמנת המופע</a>
     </nav>
   </div>
 
@@ -71,7 +50,7 @@ const cast = [
       <div class="hero-side">
         <p>ביצועים חיים, מילים על המסך לשירה משותפת, והסיפורים שמאחורי השירים שכולנו גדלנו עליהם.</p>
         <div class="btns">
-          <a href="#booking" class="btn btn-dark">להזמנת המופע</a>
+          <a href={url('yoshvimBooking')} class="btn btn-dark">להזמנת המופע</a>
           <a href="#promo" class="btn btn-outline">▶︎ לצפייה בקליפ</a>
         </div>
       </div>
@@ -130,7 +109,7 @@ const cast = [
   <section id="songs" class="wrap songs">
     <h2 class="head">בין שירי המופע</h2>
     <div class="song-list">
-      {songs.map((s) => <span class={`head song song-${s.s}`}>{s.t}</span>)}
+      {songs.map((s, i) => <span class={`head song song-${songStyles[i % songStyles.length]}`}>{s}</span>)}
       <span class="more">ועוד רבים משיריו האהובים</span>
     </div>
   </section>
@@ -165,7 +144,7 @@ const cast = [
         <p>שלחו לנו מייל, ונעדכן אתכם על הופעות חדשות.</p>
       </div>
       <div class="btns">
-        <a href={`mailto:${contact.bandEmail}`} class="btn btn-dark">מייל</a>
+        <a href={`mailto:${bandEmail}`} class="btn btn-dark">מייל</a>
       </div>
     </div>
   </section>
@@ -174,23 +153,24 @@ const cast = [
     <div class="wrap booking-inner">
       <div class="booking-text">
         <h2 class="head">להזמנת המופע ולפרטים</h2>
-        <p>לערבי תרבות, מתנ״סים, אירועי קהילה, אירועי חברה ואירועים פרטיים. דברו איתנו ישירות:</p>
+        <p>לערבי תרבות, מתנ״סים, אירועי קהילה, אירועי חברה ואירועים פרטיים. אפשר למלא טופס קצר, או לדבר איתנו ישירות.</p>
+        <a href={url('yoshvimBooking')} class="btn btn-light form-link">לטופס הזמנה וקבלת פרטים</a>
       </div>
       <div class="booking-box">
         <div class="box-head">
           <img class="agent-logo" src="/images/parvarim/kum-hafakot-logo.svg" width="180" height="91" alt="קום הפקות" loading="lazy" />
         </div>
-        <a href={`tel:${contact.phone}`} class="c-item">
+        <a href={`tel:${booking.phone}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg></span>
-          <span><span class="c-label">טלפון להזמנות</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
+          <span><span class="c-label">טלפון להזמנות</span><span dir="ltr" class="head c-big">{booking.phoneLabel}</span></span>
         </a>
-        <a href={`mailto:${contact.email}`} class="c-item">
+        <a href={`mailto:${booking.email}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
-          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
+          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{booking.email}</span></span>
         </a>
-        <a href={`mailto:${contact.bandEmail}`} class="c-item">
+        <a href={`mailto:${bandEmail}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
-          <span><span class="c-label">מייל נוסף</span><span dir="ltr" class="c-mid c-email">{contact.bandEmail}</span></span>
+          <span><span class="c-label">מייל נוסף</span><span dir="ltr" class="c-mid c-email">{bandEmail}</span></span>
         </a>
       </div>
     </div>
@@ -302,6 +282,7 @@ const cast = [
   .booking-text { flex: 1 1 360px; }
   .booking h2 { margin: 0; font-size: clamp(44px, 5.5vw, 64px); line-height: 1; }
   .booking-text p { margin: 16px 0 0; font-size: 19px; line-height: 1.6; }
+  .booking-text .form-link { margin-top: 28px; min-height: 54px; font-size: 18px; }
   .booking-box { flex: 1.4 1 520px; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
   @media (max-width: 640px) { .booking-box { padding: 28px 20px; flex-basis: 100%; } }
   .box-head { margin-bottom: 18px; }

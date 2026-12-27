@@ -51,6 +51,7 @@ export const routes = {
   haparvarim: { path: '/ensembles/haparvarim/', title: 'הפרברים', status: 'built', design: 'Haparvarim.dc.html' },
   haparvarimBooking: { path: '/ensembles/haparvarim/booking/', title: 'הפרברים – הזמנת מופע', status: 'built' },
   yoshvim: { path: '/ensembles/yoshvim-al-hagader/', title: 'יושבים על הגדר', status: 'built', design: 'YoshvimAlHagader.dc.html' },
+  yoshvimBooking: { path: '/ensembles/yoshvim-al-hagader/booking/', title: 'יושבים על הגדר – הזמנת מופע', status: 'built' },
   magicDays: { path: '/ensembles/magic-days/', title: 'מג׳יק דייז', status: 'soon' },
 
   // חבורות זמר
