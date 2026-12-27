@@ -10,8 +10,8 @@ import { boutiqueText, boutiqueOrder, gifts } from '../../components/guitar-stud
 const steps = [
   { title: '1 · שיחה', text: 'מכירים את האירוע ואת מקבל המתנה' },
   { title: '2 · כתיבה', text: 'מילים ולחן או עיבוד' },
-  { title: '3 · הקלטה', text: 'באולפן, וצילום הקליפ' },
-  { title: '4 · עריכה', text: 'עריכת הקליפ, בשילוב התמונות והסרטונים שלכם' },
+  { title: '3 · הקלטה וצילום', text: 'באולפן, וצילום הקליפ' },
+  { title: '4 · עריכה', text: 'מתקנים זיופים, עורכים סאונד, מחברים את קטעי הווידאו והתמונות לקליפ מרגש' },
   { title: '5 · מסירה', text: 'שיר מוכן, וקליפ ערוך' },
 ];
 
@@ -74,8 +74,8 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   .light { background: var(--bg); color: var(--ink); --link: #b8401f; --link-hover: #8a2e14; }
   .intro { padding-block: 72px; }
   h1 { margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
-  .intro-body { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
-  .lead { font-size: 20px; line-height: 1.5; }
+  .intro-body { max-width: 1160px; display: flex; flex-direction: column; gap: 14px; }
+  .lead { max-width: 860px; font-size: 20px; line-height: 1.5; }
   .lead p { margin: 0 0 6px; }
   .lead p:last-child { font-weight: 700; }
   .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
