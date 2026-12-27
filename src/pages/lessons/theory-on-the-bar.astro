@@ -6,6 +6,11 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { clef, head } from '../../components/music/notation';
+
+// הפרטיטורה: כל כרטיס הוא תיבה של 4/4 עם תו שלם, במפתח סול, והתיבות מתקדמות משמאל לימין.
+// התווים עולים מהקו התחתון (מי) עד הקו העליון (פה) – תשעת המקומות בחמשה.
+const four = (y: number) => `<text x="44" y="${y}" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="28" fill="currentColor">4</text>`;
 
 const topicName = { scales: 'סולמות ומודוסים', chords: 'אקורדים והרמוניה', notes: 'צלילים ומרווחים' } as const;
 type Topic = keyof typeof topicName;
@@ -58,6 +63,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
         <svg aria-hidden="true" width="100%" height="150" preserveAspectRatio="none" viewBox="0 0 1000 150" class="staff-bg">
           <g stroke="#f2efe8" stroke-width="1.2"><line x1="0" y1="15" x2="1000" y2="15"></line><line x1="0" y1="45" x2="1000" y2="45"></line><line x1="0" y1="75" x2="1000" y2="75"></line><line x1="0" y1="105" x2="1000" y2="105"></line><line x1="0" y1="135" x2="1000" y2="135"></line><line x1="333" y1="15" x2="333" y2="135"></line><line x1="666" y1="15" x2="666" y2="135"></line></g>
         </svg>
+        <svg aria-hidden="true" dir="ltr" width="100" height="210" viewBox="0 -34 100 210" class="staff-clef"><Fragment set:html={clef('treble', 4, 135, 30, '#f2efe8')} /></svg>
         <div class="kicker">סדרת טיפים · תאוריה לכל מוזיקאי</div>
         <h1 class="head">תאוריה <span class="accent">על הבר</span></h1>
       </div>
@@ -87,23 +93,24 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
     </div>
 
     <div class="score-row">
-      <ol aria-label="תיבות הסדרה" class="bars">
+      <ol aria-label="תיבות הסדרה" class="bars" dir="ltr">
         {bars.map((b, i) => (
-          <li data-topic={b.topic} class:list={['bar', { final: i === n - 1 }]} style={`--nt: ${-15 - i * 5}px`}>
+          <li dir="rtl" data-topic={b.topic} class:list={['bar', { final: i === n - 1 }]}>
             <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`תיבה ${i + 1}: ${b.title}, ${b.time}`}>
               <span class="bar-top">
                 <span class="head bar-num">{pad(i)}</span>
                 <span class="bar-badge">{b.badge}</span>
               </span>
-              <svg aria-hidden="true" width="100%" height="56" viewBox="0 0 200 56" preserveAspectRatio="none" class="bar-staff">
-                <g stroke="currentColor" stroke-width="1"><line x1="0" y1="8" x2="200" y2="8"></line><line x1="0" y1="18" x2="200" y2="18"></line><line x1="0" y1="28" x2="200" y2="28"></line><line x1="0" y1="38" x2="200" y2="38"></line><line x1="0" y1="48" x2="200" y2="48"></line></g>
+              <svg aria-hidden="true" dir="ltr" width="100%" height="84" class="bar-staff">
+                <g class="lines" stroke-width="1">{[22, 32, 42, 52, 62].map((y) => <line x1="0" y1={y} x2="100%" y2={y} />)}</g>
+                <Fragment set:html={clef('treble', 5, 62, 10, 'currentColor') + (i === 0 ? four(41.4) + four(61.4) : '')} />
+                <svg x="58%" overflow="visible" class="note"><Fragment set:html={head(i, 'whole', 0, 62, 10, 'currentColor')} /></svg>
               </svg>
-              <span class="note-anchor" aria-hidden="true"><span class="note"></span></span>
               <span class="bar-body">
                 <span class="bar-topic">{topicName[b.topic]}</span>
                 <span class="head bar-title">{b.title}</span>
                 <span class="bar-q">{b.q}</span>
-                <span class="bar-time">▶ {b.time}</span>
+                <span class="bar-time">▶︎ {b.time}</span>
               </span>
             </button>
           </li>
@@ -125,7 +132,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
         </div>
         <div class="phone-nav">
           <button type="button" data-step="-1" aria-label="לתיבה הקודמת" class="pn-prev">→ הקודמת</button>
-          <a href={playlist} target="_blank" rel="noopener" class="pn-all">לכל הסדרה ביוטיוב ↗</a>
+          <a href={playlist} target="_blank" rel="noopener" class="pn-all">לכל הסדרה ביוטיוב ↗︎</a>
           <button type="button" data-step="1" aria-label="לתיבה הבאה" class="pn-next">הבאה ←</button>
         </div>
       </aside>
@@ -179,6 +186,8 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   .top .crumbs [aria-current] { color: var(--bg); }
   .title-box { margin-top: 26px; position: relative; }
   .staff-bg { position: absolute; top: 34px; left: 0; right: 0; opacity: .22; }
+  .staff-clef { position: absolute; top: 0; left: 0; opacity: .22; }
+  @media (max-width: 700px) { .staff-clef { display: none; } }
   .kicker { position: relative; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 2px; }
   .top h1 { position: relative; margin: 8px 0 0; font-size: clamp(64px, 14vw, 200px); line-height: .9; letter-spacing: -2px; }
   .top-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; margin-top: 36px; }
@@ -205,10 +214,10 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   .bars {
     flex: 1 1 640px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-    border-top: 3px solid var(--ink); border-right: 3px solid var(--ink);
+    border-top: 3px solid var(--ink); border-left: 3px solid var(--ink);
   }
-  .bar { border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); background: var(--bg); color: var(--ink); }
-  .bar.final { border-left-width: 8px; }
+  .bar { border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); background: var(--bg); color: var(--ink); }
+  .bar.final { border-right-width: 8px; }
   .bar[hidden] { display: none; }
   .bar:has([aria-pressed='true']) { background: var(--ink); color: var(--bg); }
   .bar button {
@@ -220,14 +229,10 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   .bar-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 0; font-size: 14px; font-weight: 700; }
   .bar-num { font-size: 22px; color: var(--accent); }
   .bar-badge { opacity: .75; }
-  .bar-staff { display: block; margin-top: 6px; color: #9a968e; }
-  .bar button[aria-pressed='true'] .bar-staff { color: #6b6860; }
-  .note-anchor { position: relative; display: block; height: 0; }
-  .note {
-    position: absolute; top: var(--nt); left: 50%; width: 22px; height: 15px; margin-left: -11px;
-    border-radius: 50%; background: var(--ink); transform: rotate(-20deg);
-  }
-  .bar button[aria-pressed='true'] .note { background: var(--accent); }
+  .bar-staff { display: block; margin-top: 2px; direction: ltr; }
+  .bar-staff .lines { stroke: #9a968e; }
+  .bar button[aria-pressed='true'] .lines { stroke: #6b6860; }
+  .bar button[aria-pressed='true'] .note { color: var(--accent); }
   .bar-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; flex: 1; }
   .bar-topic { font-size: 13px; font-weight: 700; color: var(--link); }
   .bar button[aria-pressed='true'] .bar-topic { color: #e9a48c; }

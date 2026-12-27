@@ -1,0 +1,11 @@
+---
+// איור תווים קטן לכרטיס: תיבה אחת נכונה, עם המפתח המתאים לכלי. נשמר יחס הגובה-רוחב (בלי מתיחה).
+import { score, MINI, type MiniName } from './notation';
+interface Props { name: MiniName }
+const { name } = Astro.props;
+const { svg } = score(MINI[name]);
+---
+<svg aria-hidden="true" dir="ltr" class="mini" viewBox="-2 0 184 90"><Fragment set:html={svg} />{name === 'playback' && <path d="M121 14 h10 l-5 7 z M125.2 18 h1.6 v50 h-1.6 z" fill="#d2502d" />}</svg>
+<style>
+  .mini { display: block; width: 100%; max-width: 230px; height: auto; direction: ltr; }
+</style>

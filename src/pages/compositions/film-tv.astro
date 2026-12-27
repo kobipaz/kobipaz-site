@@ -1,6 +1,7 @@
 ---
 // הלחנה לקולנוע וטלוויזיה – לפי design/FilmTV.dc.html
 // התיאור של כל סרט קיים בעברית ובאנגלית; כפתורי השפה מחליפים ביניהם.
+import { clef, head } from '../../components/music/notation';
 import Layout from '../../layouts/Layout.astro';
 import MediaList from '../../components/compositions/MediaList.astro';
 import NameBand from '../../components/compositions/NameBand.astro';
@@ -107,6 +108,17 @@ const langs = [
   { key: 'he', label: 'עברית', about: 'על הסרט', scoreLabel: 'המוזיקה' },
   { key: 'en', label: 'English', about: 'About the film', scoreLabel: 'The score' },
 ] as const;
+
+// התווים מתחת לסרט: 2/4, והתו הראשון של תיבה 2 ושל תיבה 3 נופל בדיוק על החיתוך בין התמונות
+const SP = 12, Y0 = 316;
+const n = (step: number, x: number, kind: 'black' | 'half', c = '#111111') => {
+  const y = Y0 - step * 6, up = step < 4, sx = x + (up ? 6.5 : -6.5);
+  return head(step, kind, x, Y0, SP, c) + `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${y + (up ? -42 : 42)}" stroke="${c}" stroke-width="1.7"/>`;
+};
+const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'black') + n(5, 142, 'black', '#d2502d') + n(4, 200, 'black') + n(7, 258, 'half', '#d2502d')
+  + [128, 244].map((x) => `<line x1="${x}" y1="268" x2="${x}" y2="316" stroke="#111111" stroke-width="1.5"/>`).join('')
+  + ['2', '4'].map((t, k) => `<text x="65" y="${291.3 + k * 24}" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="34" fill="#111111">${t}</text>`).join('')
+  + '<line x1="370" y1="268" x2="370" y2="316" stroke="#111111" stroke-width="1.5"/><rect x="374" y="267.3" width="6" height="49.4" fill="#111111"/>';
 ---
 <Layout title="הלחנה לקולנוע וטלוויזיה" active="compositions"
   description="פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה. The Lodz Guide, Second Class Mail, Tom and Jerry.">
@@ -125,7 +137,7 @@ const langs = [
           <p lang="en" dir="ltr" class="en-r">New scores for existing films – music written to picture, timed to every cut, glance and movement.</p>
         </div>
         <div class="btns">
-          <a href="#screen" class="btn btn-dark">▶ לצפייה בסרטים</a>
+          <a href="#screen" class="btn btn-dark">▶︎ לצפייה בסרטים</a>
           <a href={url('compositions')} class="btn btn-outline">לשירים שהלחנתי</a>
         </div>
       </div>
@@ -144,16 +156,9 @@ const langs = [
 <line x1="20" y1="268" x2="380" y2="268"></line><line x1="20" y1="280" x2="380" y2="280"></line><line x1="20" y1="292" x2="380" y2="292"></line><line x1="20" y1="304" x2="380" y2="304"></line><line x1="20" y1="316" x2="380" y2="316"></line>
 </g>
 <g stroke="#d2502d" stroke-width="2" stroke-dasharray="4 5">
-<line x1="84" y1="204" x2="84" y2="330"></line><line x1="200" y1="204" x2="200" y2="330"></line><line x1="316" y1="204" x2="316" y2="330"></line>
+<line x1="142" y1="204" x2="142" y2="340"></line><line x1="258" y1="204" x2="258" y2="340"></line>
 </g>
-<g fill="#111111">
-<ellipse cx="60" cy="298" rx="8" ry="6"></ellipse><rect x="66" y="262" width="2.5" height="36"></rect>
-<ellipse cx="100" cy="286" rx="8" ry="6"></ellipse><rect x="106" y="250" width="2.5" height="36"></rect>
-<ellipse cx="150" cy="310" rx="8" ry="6"></ellipse><rect x="156" y="274" width="2.5" height="36"></rect>
-<ellipse cx="232" cy="274" rx="8" ry="6"></ellipse><rect x="238" y="238" width="2.5" height="36"></rect>
-<ellipse cx="272" cy="292" rx="8" ry="6"></ellipse><rect x="278" y="256" width="2.5" height="36"></rect>
-<ellipse cx="346" cy="280" rx="8" ry="6"></ellipse><rect x="352" y="244" width="2.5" height="36"></rect>
-</g>
+<Fragment set:html={filmNotes} />
 <text x="200" y="362" text-anchor="middle" font-family="Heebo, sans-serif" font-size="15" font-weight="700" fill="#b8401f">00:01:12:08</text>
 </svg>
         <figcaption><span>כל חיתוך – נקודת סנכרון</span><span lang="en" dir="ltr" class="cap-b">hit point</span></figcaption>

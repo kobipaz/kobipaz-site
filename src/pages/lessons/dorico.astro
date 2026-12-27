@@ -4,6 +4,7 @@
 // אין בעיצוב פרטי קשר, לכן הקריאה לפעולה מובילה לעמוד "צור קשר".
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
+import MiniStaff from '../../components/music/MiniStaff.astro';
 import { url } from '../../data/routes';
 
 const facts = [
@@ -16,13 +17,13 @@ const facts = [
 const audience = ['מלחינים', 'מעבדים', 'מתזמרים', 'נגנים', 'כותבי שירים', 'מורים למוזיקה'];
 
 const skills = [
-  { num: '01', title: 'צ׳ארט מוזיקלי', en: 'Lead Sheet' },
-  { num: '02', title: 'כתיבה למקהלה', en: 'Choir' },
-  { num: '03', title: 'רביעיית מיתרים', en: 'String Quartet' },
-  { num: '04', title: 'כתיבה לתזמורת', en: 'Orchestra' },
-  { num: '05', title: 'כלי קצב', en: 'Percussion' },
-  { num: '06', title: 'יצירת פלייבק', en: 'Playback' },
-];
+  { num: '01', title: 'צ׳ארט מוזיקלי', en: 'Lead Sheet', icon: 'chart' },
+  { num: '02', title: 'כתיבה למקהלה', en: 'Choir', icon: 'choir' },
+  { num: '03', title: 'רביעיית מיתרים', en: 'String Quartet', icon: 'quartet' },
+  { num: '04', title: 'כתיבה לתזמורת', en: 'Orchestra', icon: 'orchestra' },
+  { num: '05', title: 'כלי קצב', en: 'Percussion', icon: 'drums' },
+  { num: '06', title: 'יצירת פלייבק', en: 'Playback', icon: 'playback' },
+] as const;
 
 const how = [
   { big: '6', title: 'שיעורים', sub: 'קורס שלם, מהצ׳ארט הראשון ועד התזמורת והפלייבק.' },
@@ -59,7 +60,7 @@ const introId = 'aoRULEeb_SI';
         </div>
         <div class="btns">
           <a href="#contact" class="btn btn-accent">לתיאום הקורס</a>
-          <a href="#intro" class="btn btn-outline">▶ סרטון היכרות</a>
+          <a href="#intro" class="btn btn-outline">▶︎ סרטון היכרות</a>
         </div>
       </div>
     </div>
@@ -81,6 +82,7 @@ const introId = 'aoRULEeb_SI';
           <text x="104" y="169" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">3</text>
           <text x="104" y="189" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="25">4</text>
           <ellipse cx="175" cy="95" rx="6.2" ry="4.4" transform="rotate(-22 175 95)"></ellipse><line x1="180.6" y1="95" x2="180.6" y2="61" stroke="#111111" stroke-width="1.3"></line><ellipse cx="260" cy="85" rx="6.2" ry="4.4" transform="rotate(-22 260 85)"></ellipse><line x1="265.6" y1="85" x2="265.6" y2="51" stroke="#111111" stroke-width="1.3"></line><ellipse cx="345" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 345 70)"></ellipse><line x1="339.4" y1="70" x2="339.4" y2="104" stroke="#111111" stroke-width="1.3"></line><ellipse cx="175" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 175 170)"></ellipse><line x1="169.4" y1="170" x2="169.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="260" cy="150" rx="6.2" ry="4.4" transform="rotate(-22 260 150)"></ellipse><ellipse cx="260" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 260 160)"></ellipse><line x1="254.4" y1="150" x2="254.4" y2="194" stroke="#111111" stroke-width="1.3"></line><ellipse cx="345" cy="150" rx="6.2" ry="4.4" transform="rotate(-22 345 150)"></ellipse><ellipse cx="345" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 345 160)"></ellipse><line x1="339.4" y1="150" x2="339.4" y2="194" stroke="#111111" stroke-width="1.3"></line><ellipse cx="444" cy="65" rx="6" ry="4.3" transform="rotate(-22 444 65)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="438.4" y1="65" x2="438.4" y2="99" stroke="#111111" stroke-width="1.3"></line><ellipse cx="614" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 614 70)"></ellipse><line x1="608.4" y1="70" x2="608.4" y2="104" stroke="#111111" stroke-width="1.3"></line><ellipse cx="444" cy="185" rx="6.2" ry="4.4" transform="rotate(-22 444 185)"></ellipse><line x1="449.6" y1="185" x2="449.6" y2="151" stroke="#111111" stroke-width="1.3"></line><ellipse cx="529" cy="155" rx="6.2" ry="4.4" transform="rotate(-22 529 155)"></ellipse><ellipse cx="529" cy="165" rx="6.2" ry="4.4" transform="rotate(-22 529 165)"></ellipse><line x1="523.4" y1="155" x2="523.4" y2="199" stroke="#111111" stroke-width="1.3"></line><ellipse cx="614" cy="155" rx="6.2" ry="4.4" transform="rotate(-22 614 155)"></ellipse><ellipse cx="614" cy="165" rx="6.2" ry="4.4" transform="rotate(-22 614 165)"></ellipse><line x1="608.4" y1="155" x2="608.4" y2="199" stroke="#111111" stroke-width="1.3"></line><ellipse cx="713" cy="75" rx="6.2" ry="4.4" transform="rotate(-22 713 75)"></ellipse><line x1="707.4" y1="75" x2="707.4" y2="109.0" stroke="#111111" stroke-width="1.3"></line><ellipse cx="755" cy="70" rx="6.2" ry="4.4" transform="rotate(-22 755 70)"></ellipse><line x1="749.4" y1="70" x2="749.4" y2="105.0" stroke="#111111" stroke-width="1.3"></line><ellipse cx="798" cy="65" rx="6.2" ry="4.4" transform="rotate(-22 798 65)"></ellipse><line x1="792.4" y1="65" x2="792.4" y2="100.9" stroke="#111111" stroke-width="1.3"></line><ellipse cx="840" cy="60" rx="6.2" ry="4.4" transform="rotate(-22 840 60)"></ellipse><line x1="834.4" y1="60" x2="834.4" y2="97.0" stroke="#111111" stroke-width="1.3"></line><polygon points="707.4,109 834.4,97 834.4,102.5 707.4,114.5"></polygon><ellipse cx="883" cy="55" rx="6.2" ry="4.4" transform="rotate(-22 883 55)"></ellipse><line x1="877.4" y1="55" x2="877.4" y2="89" stroke="#111111" stroke-width="1.3"></line><ellipse cx="713" cy="180" rx="6.2" ry="4.4" transform="rotate(-22 713 180)"></ellipse><line x1="718.6" y1="180" x2="718.6" y2="146" stroke="#111111" stroke-width="1.3"></line><ellipse cx="798" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 798 160)"></ellipse><ellipse cx="798" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 798 170)"></ellipse><line x1="792.4" y1="160" x2="792.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="883" cy="160" rx="6.2" ry="4.4" transform="rotate(-22 883 160)"></ellipse><ellipse cx="883" cy="170" rx="6.2" ry="4.4" transform="rotate(-22 883 170)"></ellipse><line x1="877.4" y1="160" x2="877.4" y2="204" stroke="#111111" stroke-width="1.3"></line><ellipse cx="982" cy="60" rx="6" ry="4.3" transform="rotate(-22 982 60)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="976.4" y1="60" x2="976.4" y2="94" stroke="#111111" stroke-width="1.3"></line><circle cx="996" cy="55" r="2"></circle><ellipse cx="982" cy="150" rx="6" ry="4.3" transform="rotate(-22 982 150)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><ellipse cx="982" cy="170" rx="6" ry="4.3" transform="rotate(-22 982 170)" fill="none" stroke="#111111" stroke-width="1.8"></ellipse><line x1="976.4" y1="150" x2="976.4" y2="204" stroke="#111111" stroke-width="1.3"></line><circle cx="996" cy="145" r="2"></circle><circle cx="996" cy="165" r="2"></circle><text x="967" y="72.6" font-family="Noto Music" font-size="41">&#x1D110;</text>
+          <path transform="translate(968.5 208) scale(10)" d="M0.135 0Q0.148 0.221 0.254 0.408Q0.361 0.595 0.533 0.736Q0.705 0.877 0.918 0.955Q1.132 1.033 1.353 1.033Q1.57 1.033 1.779 0.953Q1.989 0.873 2.161 0.732Q2.333 0.59 2.437 0.404Q2.542 0.217 2.554 0H2.698Q2.673 0.295 2.565 0.558Q2.456 0.82 2.28 1.021Q2.103 1.222 1.87 1.337Q1.636 1.451 1.353 1.451Q0.996 1.451 0.703 1.263Q0.41 1.074 0.223 0.746Q0.037 0.418 0 0ZM1.345 0Q1.456 0 1.517 0.062Q1.579 0.123 1.579 0.209Q1.579 0.291 1.513 0.351Q1.447 0.41 1.345 0.41Q1.259 0.41 1.193 0.351Q1.127 0.291 1.127 0.209Q1.127 0.123 1.189 0.062Q1.25 0 1.345 0Z"></path>
           <path d="M178 46 Q396 2 616 58 Q396 9 178 46 Z"></path>
           <path d="M708 62 Q845 20 976 44 Q845 26 708 62 Z"></path>
           <text x="130" y="26" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="17">Andante</text>
@@ -131,7 +133,7 @@ const introId = 'aoRULEeb_SI';
             <span class="head skill-num">{s.num}</span>
             <span lang="en" dir="ltr" class="skill-en">{s.en}</span>
           </span>
-          <svg aria-hidden="true" viewBox="0 0 120 54" width="100%" height="44" preserveAspectRatio="none"><g stroke="#9a968e" stroke-width="1"><line x1="0" y1="6" x2="120" y2="6"></line><line x1="0" y1="16" x2="120" y2="16"></line><line x1="0" y1="26" x2="120" y2="26"></line><line x1="0" y1="36" x2="120" y2="36"></line><line x1="0" y1="46" x2="120" y2="46"></line></g><g fill="#111111"><ellipse cx="22" cy="36" rx="5" ry="3.6"></ellipse><ellipse cx="52" cy="26" rx="5" ry="3.6"></ellipse><ellipse cx="82" cy="31" rx="5" ry="3.6"></ellipse><ellipse cx="106" cy="16" rx="5" ry="3.6"></ellipse></g></svg>
+          <MiniStaff name={s.icon} />
           <span class="head skill-title">{s.title}</span>
         </li>
       ))}

@@ -1,0 +1,16 @@
+---
+// פס תווים לרוחב העמוד. במסך צר מוצגת גרסה קצרה וגדולה יותר, במקום לכווץ או למתוח.
+import { score, type Score } from './notation';
+interface Props { wide: Score; narrow: Score }
+const { wide, narrow } = Astro.props;
+const w = score(wide), n = score(narrow);
+---
+<div aria-hidden="true" class="band">
+  <svg dir="ltr" class="wide" viewBox={`0 0 ${wide.width} ${w.height}`}><Fragment set:html={w.svg} /></svg>
+  <svg dir="ltr" class="narrow" viewBox={`0 0 ${narrow.width} ${n.height}`}><Fragment set:html={n.svg} /></svg>
+</div>
+<style>
+  .band svg { display: block; width: 100%; height: auto; direction: ltr; }
+  .band .narrow { display: none; }
+  @media (max-width: 700px) { .band .wide { display: none; } .band .narrow { display: block; } }
+</style>

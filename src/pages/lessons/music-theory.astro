@@ -5,6 +5,27 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { clef, head, staffLines } from '../../components/music/notation';
+
+// סולם דו מז׳ור על החמשה: משמאל לימין, מפתח סול, דו אמצעי (קו עזר) עד דו שמעליו
+const names = ['דו', 'רה', 'מי', 'פה', 'סול', 'לה', 'סי', 'דו'];
+function scaleSvg(W: number, sp: number, first: number, nameSize: number, numSize: number) {
+  const y = sp * 5.5; // הקו התחתון
+  const step = (W - first - sp * 3.4) / 7;
+  let s = staffLines(0, W, y, sp, '#111111', Math.max(1, sp * 0.075)) + clef('treble', sp * 0.5, y, sp);
+  names.forEach((name, i) => {
+    const x = first + i * step;
+    const tonic = i === 0 || i === 7;
+    s += head(i - 2, 'whole', x, y, sp, tonic ? '#d2502d' : '#111111');
+    s += `<text x="${x}" y="${y + sp * 2 + nameSize}" text-anchor="middle" font-family="Secular One, sans-serif" font-size="${nameSize}" fill="${tonic ? '#b8401f' : '#111111'}">${name}</text>`;
+    s += `<text x="${x}" y="${y + sp * 2 + nameSize + numSize * 1.5}" text-anchor="middle" font-family="Heebo, sans-serif" font-weight="700" font-size="${numSize}" fill="#4a4a4a">${i + 1}</text>`;
+  });
+  s += `<line x1="${W - sp * 0.95}" y1="${y - 4 * sp}" x2="${W - sp * 0.95}" y2="${y}" stroke="#111111" stroke-width="${sp * 0.1}"/><line x1="${W - sp * 0.25}" y1="${y - 4 * sp}" x2="${W - sp * 0.25}" y2="${y}" stroke="#111111" stroke-width="${sp * 0.5}"/>`;
+  return { s, box: `0 0 ${W} ${y + sp * 2 + nameSize + numSize * 1.5 + 6}` };
+}
+const scaleWide = scaleSvg(1216, 20, 150, 30, 17);
+const scaleNarrow = scaleSvg(360, 11, 58, 17, 12);
+const scaleLabel = 'סולם דו מז׳ור עולה על החמשה, במפתח סול: דו, רה, מי, פה, סול, לה, סי, דו';
 
 const EAR = 'פיתוח שמיעה';
 const HAR = 'הרמוניה';
@@ -87,7 +108,7 @@ const more = [
           <p class="side-text">שיעורים של קובי פז בפיתוח שמיעה ובהרמוניה: שירת סולמות, הכתבה בעל פה, ודרגות הרמוניות על צלילי הסולם המז׳ורי.</p>
         </div>
         <div class="btns">
-          <a href="#lessons" class="btn btn-dark">▶ לשיעורים</a>
+          <a href="#lessons" class="btn btn-dark">▶︎ לשיעורים</a>
           <a href="#degrees" class="btn btn-outline">דרגות הסולם</a>
         </div>
       </div>
@@ -95,31 +116,8 @@ const more = [
   </section>
 
   <section class="wrap scale-wrap">
-    <svg role="img" aria-label="סולם דו מז׳ור על החמשה: דו, רה, מי, פה, סול, לה, סי, דו" viewBox="0 0 1216 210" width="100%" preserveAspectRatio="xMidYMid meet" class="scale">
-      <g stroke="#111111" stroke-width="1.5">
-        <line x1="0" y1="30" x2="1216" y2="30"></line><line x1="0" y1="50" x2="1216" y2="50"></line><line x1="0" y1="70" x2="1216" y2="70"></line><line x1="0" y1="90" x2="1216" y2="90"></line><line x1="0" y1="110" x2="1216" y2="110"></line>
-        <line x1="1214" y1="30" x2="1214" y2="110" stroke-width="5"></line><line x1="1204" y1="30" x2="1204" y2="110"></line>
-        <line x1="1066" y1="130" x2="1114" y2="130" stroke-width="2"></line>
-      </g>
-      <g fill="#d2502d">
-        <ellipse cx="1090" cy="130" rx="15" ry="10.5" transform="rotate(-20 1090 130)"></ellipse>
-        <ellipse cx="130" cy="60" rx="15" ry="10.5" transform="rotate(-20 130 60)"></ellipse>
-      </g>
-      <g fill="#111111">
-        <ellipse cx="960" cy="120" rx="15" ry="10.5" transform="rotate(-20 960 120)"></ellipse>
-        <ellipse cx="830" cy="110" rx="15" ry="10.5" transform="rotate(-20 830 110)"></ellipse>
-        <ellipse cx="700" cy="100" rx="15" ry="10.5" transform="rotate(-20 700 100)"></ellipse>
-        <ellipse cx="570" cy="90" rx="15" ry="10.5" transform="rotate(-20 570 90)"></ellipse>
-        <ellipse cx="440" cy="80" rx="15" ry="10.5" transform="rotate(-20 440 80)"></ellipse>
-        <ellipse cx="310" cy="70" rx="15" ry="10.5" transform="rotate(-20 310 70)"></ellipse>
-      </g>
-      <g font-family="Secular One, sans-serif" font-size="30" text-anchor="middle" fill="#111111">
-        <text x="1090" y="182" fill="#b8401f">דו</text><text x="960" y="182">רה</text><text x="830" y="182">מי</text><text x="700" y="182">פה</text><text x="570" y="182">סול</text><text x="440" y="182">לה</text><text x="310" y="182">סי</text><text x="130" y="182" fill="#b8401f">דו</text>
-      </g>
-      <g font-family="Heebo, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#4a4a4a">
-        <text x="1090" y="206">1</text><text x="960" y="206">2</text><text x="830" y="206">3</text><text x="700" y="206">4</text><text x="570" y="206">5</text><text x="440" y="206">6</text><text x="310" y="206">7</text><text x="130" y="206">8</text>
-      </g>
-    </svg>
+    <svg role="img" aria-label={scaleLabel} dir="ltr" viewBox={scaleWide.box} class="scale scale-w"><Fragment set:html={scaleWide.s} /></svg>
+    <svg role="img" aria-label={scaleLabel} dir="ltr" viewBox={scaleNarrow.box} class="scale scale-n"><Fragment set:html={scaleNarrow.s} /></svg>
   </section>
 
   <section class="wrap facts-wrap">
@@ -173,7 +171,7 @@ const more = [
               <button type="button" data-step="1" aria-label="השיעור הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
             </div>
           </div>
-          <a href={yt(first.id)} target="_blank" rel="noopener" class="btn btn-accent yt-out" data-now-link>▶ לצפייה ביוטיוב</a>
+          <a href={yt(first.id)} target="_blank" rel="noopener" class="btn btn-accent yt-out" data-now-link>▶︎ לצפייה ביוטיוב</a>
         </div>
       </div>
     </div>
@@ -211,9 +209,9 @@ const more = [
         </div>
         <div class="deg-intro">על כל צליל בסולם בונים אקורד משלושה צלילים, בדילוג של צליל אחד. כך נראות הדרגות ההרמוניות בדו מז׳ור:</div>
       </div>
-      <ol class="deg-list">
+      <ol class="deg-list" dir="ltr">
         {degrees.map((d) => (
-          <li class={`deg deg-${d.t}`}>
+          <li dir="rtl" class={`deg deg-${d.t}`}>
             <span lang="en" dir="ltr" class="head deg-roman">{d.roman}</span>
             <span class="deg-n">{d.deg}</span>
             <span class="head deg-chord">{d.chord}</span>
@@ -278,7 +276,9 @@ const more = [
   .hero-side .btns { margin-top: 24px; }
 
   .scale-wrap { padding-top: 36px; }
-  .scale { display: block; height: auto; max-height: 210px; }
+  .scale { display: block; width: 100%; height: auto; direction: ltr; }
+  .scale-n { display: none; }
+  @media (max-width: 700px) { .scale-w { display: none; } .scale-n { display: block; } }
 
   .facts-wrap { padding-block: 8px 72px; }
   .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
