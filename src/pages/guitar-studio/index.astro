@@ -10,15 +10,18 @@ import ribbonShots from '../../data/studioRibbon.json';
 import { gsArea } from '../../components/guitar-studio/contact';
 import { url } from '../../data/routes';
 
-const services = [
-  { name: 'שעת הקלטה', desc: 'הקלטה באולפן' },
-  { name: 'שעת הקלטה עם נגינה', desc: 'הקלטה שבה קובי גם מנגן' },
-  { name: 'הפקה מוזיקלית לסינגל + קליפ אולפן', desc: 'השיר מוקלט ומופק, והקליפ מצולם באולפן' },
-  { name: 'פלייבק', desc: 'ליווי מוזיקלי מוקלט – נגינה בלבד' },
-  { name: 'שעת עריכת סאונד', desc: 'עריכת אודיו' },
-  { name: 'שעת עריכת וידאו', desc: 'עריכת סרטונים וקליפים' },
-  { name: 'מיקס ומאסטרינג', desc: 'גם להקלטות שנעשו במקום אחר' },
-  { name: 'עיצוב גרפי', desc: '' },
+// הטקסטים של קובי (27.12.2026). כל שורה ב-lines מוצגת בשורה חדשה.
+// href (לא חובה): כשיתווסף, כל הכרטיס יהפוך לקישור – לקליפ או לדף אחר.
+const services: { name: string; lines: string[]; href?: string }[] = [
+  { name: 'שעת הקלטה', lines: ['הקלטה באולפן לפי שעת עבודה.', 'לרשותכם ארסנל מיקרופונים וציוד הקלטה מתקדם למקסימום סאונד.'] },
+  { name: 'שעת הקלטה עם נגינה', lines: ['עבודה עם קובי פז לפי שעות, בה מעבדים את השיר וקובי מנגן במגוון רחב של כלי נגינה.'] },
+  { name: 'שעת עריכת סאונד', lines: ['עריכה דיגיטלית של חומר שהוקלט אצלנו באולפן או אצלכם באולפן הביתי, הכוללת: תיקון זיופים, טיימינג, ניקוי רעשים, התאמת עוצמות הנגינה/השירה ועוד.'] },
+  { name: 'שעת עריכת וידאו', lines: ['בין אם קליפ מוזיקלי או בין אם חומר שצילמתם אצלכם בנייד, אנחנו עורכים לכם ממנו סרטון או קליפ מקצועי הכולל: תיקוני בהירות וצבע, אפקטים ועוד.'] },
+  { name: 'הפקה מוזיקלית לסינגל', lines: ['עיבוד, תזמור ונגינה והקלטת שירה לשיר שלכם.'] },
+  { name: 'הפקה מוזיקלית לסינגל + קליפ אולפן', lines: ['החבילה המושלמת לשיר שלכם, הכוללת עיבוד, תזמור, נגינה והקלטת שירה, יחד עם קליפ אולפן מרשים המתעד את העבודה וההקלטה באולפן.'] },
+  { name: 'פלייבק לשיר מוכר', lines: ['בוחרים שיר וסולם ומקבלים פלייבק המנוגן ומופק במיוחד עבורכם.'] },
+  { name: 'מיקס ומאסטרינג', lines: ['השיר שלכם, המחויבות שלנו להשלים את המשימה ולגרום לו להישמע בצורה המרגשת והמדויקת ביותר.', 'לרדיו ולמדיה הדיגיטלית.'] },
+  { name: 'עיצוב גרפי', lines: ['עיצוב למדיות הדיגיטליות השונות, עיצובים להדפסה למוזיקה שלכם ולכל מה שחשוב לכם להעביר לעולם.'] },
 ];
 
 type Production = {
@@ -140,15 +143,15 @@ const equipment: { group: string; items: string[] }[] = [];
   <section id="services" class="wrap services">
     <h2 class="head">שירותי האולפן</h2>
     <div class="svc-grid">
-      {services.map((s) => (
-        <a href={url('studioServices')} class="svc">
-          <span>
-            <span class="svc-name">{s.name}</span>
-            {s.desc && <span class="svc-desc">{s.desc}</span>}
-          </span>
-          <span class="svc-more">לפרטים ←</span>
-        </a>
-      ))}
+      {services.map((s) => {
+        const Tag = s.href ? 'a' : 'div';
+        return (
+          <Tag href={s.href} class="svc">
+            <h3>{s.name}</h3>
+            {s.lines.map((l) => <p>{l}</p>)}
+          </Tag>
+        );
+      })}
     </div>
   </section>
 
@@ -238,16 +241,12 @@ const equipment: { group: string; items: string[] }[] = [];
 
   .services { padding-bottom: 80px; }
   .services h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 52px); }
-  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 48px; }
-  .svc {
-    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
-    padding: 20px 0; border-bottom: 1px solid #3a3a3a; color: var(--bg);
-  }
-  .svc:hover { color: var(--bg); }
-  .svc:hover .svc-more { color: var(--link-hover); }
-  .svc-name { display: block; font-size: 21px; font-weight: 700; }
-  .svc-desc { display: block; font-size: 15px; color: var(--on-dark-muted); margin-top: 4px; }
-  .svc-more { font-size: 15px; font-weight: 700; color: var(--link); white-space: nowrap; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 48px; margin-top: 28px; }
+  .svc { display: block; border-top: 2px solid var(--accent); padding-top: 18px; color: var(--bg); }
+  .svc h3 { margin: 0 0 10px; font-size: 23px; line-height: 1.25; font-weight: 700; }
+  .svc p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--on-dark-soft); }
+  a.svc:hover { color: var(--bg); }
+  a.svc:hover h3 { color: var(--link-hover); }
 
   .productions { padding-block: 72px 80px; }
   .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
