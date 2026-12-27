@@ -198,7 +198,11 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום קו
     button.disabled = true;
     button.textContent = 'שולח…';
     const sent = await send({
-      access_key: get('access_key'), subject, from_name: 'האתר של קובי פז', message: body,
+      access_key: get('access_key'), subject, from_name: 'האתר של קובי פז',
+      // שדה נפרד לכל פרט: במייל כל אחד מופיע תחת כותרת משלו, והעברית נקראת נכון
+      'שם': get('שם'), 'טלפון': get('טלפון'),
+      ...(topics.length && { 'במה להתמקד בקורס': topics.join('\n') }),
+      ...(get('הודעה') && { 'הודעה': get('הודעה') }),
       ...(email && { email }), // מאפשר לקובי ללחוץ "השב" ולענות לפונה
       ...(data.has('botcheck') && { botcheck: 'on' }),
     });
