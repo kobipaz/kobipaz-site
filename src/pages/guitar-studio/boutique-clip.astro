@@ -5,8 +5,7 @@ import YouTube from '../../components/YouTube.astro';
 import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
-import { gsWhatsapp } from '../../components/guitar-studio/contact';
-import { url } from '../../data/routes';
+import { boutiqueText, boutiqueOrder, gifts } from '../../components/guitar-studio/boutique';
 
 const steps = [
   { title: '1 · שיחה', text: 'מכירים את האירוע ואת מקבל המתנה' },
@@ -15,32 +14,12 @@ const steps = [
   { title: '4 · מסירה', text: 'שיר מוכן, וקליפ ערוך' },
 ];
 
-// [שם השיר, לכבוד, סוג אירוע, מזהה יוטיוב]
-const gifts = [
-  ['אין כמו נירה רבינוביץ׳', 'לכבוד יום הולדתה ה־70 של נירה', 'יום הולדת', 'GHiH934nYbs'],
-  ['גיטרה וכינור', 'לכבוד החתונה של נעמה וגיא', 'חתונה', 'MkbA9EaNvTs'],
-  ['מכאן הדרך', 'לכבוד בר המצווה של דרור', 'בר / בת מצווה', 'tvjfEPGYcaU'],
-  ['חללית', 'לכבוד החתונה של נועם וגילי', 'חתונה', 'sXUrQdVQhWE'],
-  ['שבט אחים ואחיות', 'לכבוד יום הולדתה של נועה', 'יום הולדת', '1-9LkzDfhFs'],
-  ['שיר נבואה קוסמי עליז', 'לכבוד בר המצווה של גלעד', 'בר / בת מצווה', 'nN-4ZzAfa48'],
-  ['משהו חדש מתחיל', 'לכבוד בר המצווה של ירון', 'בר / בת מצווה', 'ql8cnpY0JT0'],
-  ['ישנן בנות', 'לכבוד החתונה של רעות ומיכאל', 'חתונה', 'lb4_7vGZpBg'],
-  ['אמרו לו', 'לכבוד החתונה של שי וליטל', 'חתונה', 'F9-SrC7OhZw'],
-  ['מתוקה מהחיים', 'לכבוד בת המצווה של עלמה אור', 'בר / בת מצווה', '52V_1Qp1ZJU'],
-  ['המשפחה שלי', 'לכבוד בת המצווה של יעל', 'בר / בת מצווה', 'cm4O4saTgYU'],
-  ['אמא שלי', 'לכבוד יום הנישואין של ההורים של רעות, גל ונוי', 'יום נישואין', 'tvYZPnC0ZJ8'],
-  ['רוזה', 'לכבוד החתונה של צביקי ואביגיל', 'חתונה', 'Hz4o0Ev02ck'],
-  ['מתוקים מהחיים', 'לכבוד החתונה של ירון ויעל', 'חתונה', 'sXgiXwb7INA'],
-  ['אהבה בסוף הקיץ', 'לכבוד החתונה של יעל וניב', 'חתונה', '7C7qKrw7Knw'],
-  ['הללויה', 'לכבוד בת המצווה של יעל', 'בר / בת מצווה', 'oRUXGMsSIGw'],
-].map(([title, occasion, kind, id]) => ({ title, occasion, kind, id }));
-
 const ALL = 'הכול';
 const kinds = [ALL, 'חתונה', 'בר / בת מצווה', 'יום הולדת', 'יום נישואין'];
 const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.kind === k).length);
 ---
 <Layout title="קליפ בוטיק – אולפני גיטר"
-  description="קליפ בוטיק מאולפני גיטר: שיר שנכתב ומוקלט במיוחד ליום הולדת, לבר או בת מצווה ולחתונה, וקליפ שמצולם באולפן.">
+  description="קליפ בוטיק מאולפני גיטר: שיר מוכר או שיר שנכתב ומוקלט במיוחד לאירוע שלכם, יחד עם וידאו קליפ מרגש. המתנה המושלמת לכל אירוע.">
   <GsHeader slot="header" active="clip" />
 
   <section class="light">
@@ -48,13 +27,13 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
       <div class="eyebrow">אולפני גיטר · שיר וקליפ במתנה</div>
       <h1 class="head">קליפ בוטיק</h1>
       <div class="intro-body">
-        <p>שיר שנכתב ומוקלט במיוחד – ליום הולדת, לבר או בת מצווה, לחתונה. ובקליפ במתנה: גם וידאו שמצולם באולפן.</p>
+        <div class="lead">{boutiqueText.map((t) => <p>{t}</p>)}</div>
         <ol class="steps">
           {steps.map((s) => (
             <li><div class="head step-t">{s.title}</div><div class="step-d">{s.text}</div></li>
           ))}
         </ol>
-        <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-dark order">להזמנת קליפ בוטיק בוואטסאפ</a>
+        <a href={boutiqueOrder.href} target="_blank" rel="noopener" class="btn btn-dark order">{boutiqueOrder.label}</a>
       </div>
 
       <div id="gifts" class="gifts" data-gifts>
@@ -95,7 +74,9 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   .intro { padding-block: 72px; }
   h1 { margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
   .intro-body { max-width: 860px; display: flex; flex-direction: column; gap: 14px; }
-  .intro-body p { margin: 0; font-size: 20px; line-height: 1.5; }
+  .lead { font-size: 20px; line-height: 1.5; }
+  .lead p { margin: 0 0 6px; }
+  .lead p:last-child { font-weight: 700; }
   .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
   .steps li { border-top: 3px solid var(--ink); padding-top: 10px; }
   .step-t { font-size: 22px; }
