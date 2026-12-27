@@ -40,7 +40,7 @@ const shots = [
 
 
 const videos = [
-  { g: 'בית היוצר 2026', title: 'פעם היו שם פרחים', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'jqni_N532T0' },
+  { g: 'הסינפונייטה באר שבע', title: 'החולמים אחר השמש', where: 'קונצרט הפרברים עם הסינפונייטה באר שבע, 2024', id: 'STd1hUZ_-m4' },
   { g: 'בית היוצר 2026', title: 'בשקט, כמעט בסוד', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'fqrHeexnJlU' },
   { g: 'הופעות', title: 'Avre tu puerta cerrada', where: 'אולם קיוב, אלמא, זכרון יעקב, 2025', id: '7E5odnSXDIU', lang: 'es' },
   { g: 'הופעות', title: 'ערב של שושנים', where: 'אולם קיוב, אלמא, זכרון יעקב, 2025', id: 'c6jiax9kX8k' },
@@ -50,7 +50,7 @@ const videos = [
   { g: 'כאן 11', title: 'ריח תפוח, אודם שני', where: 'כאן 11, שבועות 2024', id: 'HdZS54kZCgY' },
   { g: 'כאן 11', title: 'תלבשי לבן', where: 'כאן 11, שבועות 2024', id: 'ZNYoI7Y364k' },
   { g: 'הסינפונייטה באר שבע', title: 'אשה על החוף', where: 'קונצרט הפרברים עם הסינפונייטה באר שבע, 2024', id: 'SZvwNUaYWVU' },
-  { g: 'הסינפונייטה באר שבע', title: 'החולמים אחר השמש', where: 'קונצרט הפרברים עם הסינפונייטה באר שבע, 2024', id: 'STd1hUZ_-m4' },
+  { g: 'בית היוצר 2026', title: 'פעם היו שם פרחים', where: 'בוקר מחווה לפזמונאית והמשוררת תלמה אליגון רוז · בית היוצר, נמל תל אביב, 2026', id: 'jqni_N532T0' },
   { g: 'הופעות', title: 'מתוק התפוח', where: 'הופעה בזאפה חיפה, 2024', id: 'x9EhX-EAV-g' },
   { g: 'הופעות', title: 'יש לי אהבה פשוטה', where: 'הופעה בזאפה חיפה, 2024', id: 'Nf4AIC9Yb-M' },
 ];
@@ -137,7 +137,7 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
       <div class="featured">
         <YouTube id={featured.id} title={featured.title} class="featured-video" />
         <div class="featured-text">
-          <div class="featured-label">החדש ביותר</div>
+          <div class="featured-label">סרטון נבחר</div>
           <div class="head featured-title">{featured.title}</div>
           <div class="featured-where">{featured.where}</div>
         </div>
