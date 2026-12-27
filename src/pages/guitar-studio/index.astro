@@ -167,6 +167,7 @@ const equipment: { group: string; items: string[] }[] = [];
             </YouTube>
             <h3 class="head">״<bdi lang={p.titleLang}>{p.title}</bdi>״</h3>
             <div class="by">ביצוע: {p.by}</div>
+            {p.year && <div class="wm">{p.year}</div>}
             {(p.wm || p.words) && <div class="wm">{p.wm ?? `מילים: ${p.words} · לחן: ${p.music}`}</div>}
             {p.text && <p class="ptext">{p.text}</p>}
             {p.textEn && <p class="ptext" lang="en" dir="ltr">{p.textEn}</p>}

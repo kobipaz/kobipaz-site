@@ -4,6 +4,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import Footer from '../../../components/Footer.astro';
 import BookingForm from '../../../components/BookingForm.astro';
+import YouTube from '../../../components/YouTube.astro';
 import { url } from '../../../data/routes';
 import { booking, cast, songs } from '../../../data/yoshvim';
 
@@ -52,9 +53,7 @@ const topics = ['מחיר', 'תאריכים פנויים', 'תוכן המופע'
     <div class="wrap proof">
       <div class="clip">
         <h2 class="head">לשמוע לפני שמזמינים</h2>
-        <!-- הנגן של יוטיוב ישירות, בלי תמונה לפניו: בספארי הנגן הקל דרש שתי לחיצות (קובי, 27.12.2026) -->
-        <iframe src="https://www.youtube-nocookie.com/embed/UIzPDQLG1WU?rel=0" title="קליפ הפרומו של יושבים על הגדר" loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <YouTube id="UIzPDQLG1WU" title="קליפ הפרומו של יושבים על הגדר" />
       </div>
       <div>
         <h2 class="head">בין שירי המופע</h2>
@@ -98,7 +97,6 @@ const topics = ['מחיר', 'תאריכים פנויים', 'תוכן המופע'
   .proof { padding-block: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 56px 80px; }
   .proof > div { flex: 1 1 min(320px, 100%); min-width: 0; }
   .proof > .clip { flex: 1.8 1 min(520px, 100%); }
-  .clip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #262626; }
   .proof h2 { margin-bottom: 20px; font-size: clamp(34px, 3.6vw, 46px); }
   .proof ul { list-style: none; margin: 0; padding: 0; }
   .proof li { border-top: 1px solid #55524c; padding-block: 9px; font-size: 23px; line-height: 1.3; }

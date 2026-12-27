@@ -1,6 +1,7 @@
 ---
-// נגן יוטיוב "קל": מציג את התמונה הממוזערת האמיתית של הסרטון,
-// והנגן של יוטיוב (iframe) נטען רק אחרי לחיצה.
+// נגן יוטיוב. עד שהסרטון מתקרב למסך מוצגת רק התמונה שלו; אז נכנס במקומה הנגן של יוטיוב עצמו, מוכן ללחיצה.
+// למה לא לטעון את הנגן רק בלחיצה: ספארי חוסם ניגון אוטומטי עם קול, ואז צריך ללחוץ פעמיים (קובי, 27.12.2026).
+// נגן שיצא מהמסך בלי שניגנו בו חוזר לתמונה, כדי שעמודים עם הרבה סרטונים יישארו קלים.
 interface Props {
   id: string;           // מזהה הסרטון ביוטיוב
   title: string;        // לנגישות ולכותרת ה-iframe
@@ -35,37 +36,68 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
   .lyt-play svg { width: 36%; height: 36%; }
   .lyt-btn:hover .lyt-play { transform: translate(-50%, -50%) scale(1.06); }
   lite-youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* כיתובים שהונחו על התמונה לא מסתירים את הנגן */
+  lite-youtube:has(iframe) > :not(iframe) { display: none !important; }
   @media (max-width: 640px) { lite-youtube.lyt { --play: 72px !important; } }
 </style>
 
 <script>
+  const ORIGIN = 'https://www.youtube-nocookie.com';
+
   class LiteYouTube extends HTMLElement {
+    private near = false;
+    private started = false; // ניגנו את הסרטון הנוכחי
+
     connectedCallback() {
       this.querySelector('.lyt-btn')?.addEventListener('click', () => this.play());
+      new IntersectionObserver(([e]) => {
+        this.near = e.isIntersecting;
+        if (this.near && !this.frame) this.mount(false);
+        else if (!this.near && !this.started) this.unmount();
+      }, { rootMargin: '300px 0px' }).observe(this);
+      window.addEventListener('message', (e) => this.onMessage(e));
     }
-    play() {
-      const id = this.dataset.id!;
+    get frame() { return this.querySelector('iframe'); }
+
+    unmount() {
+      this.frame?.remove();
+      this.querySelector('.lyt-btn')?.removeAttribute('hidden');
+    }
+    mount(autoplay: boolean) {
+      this.frame?.remove();
+      this.started = false;
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      const q = new URLSearchParams({ rel: '0', enablejsapi: '1', origin: location.origin, ...(autoplay && { autoplay: '1' }) });
+      iframe.src = `${ORIGIN}/embed/${encodeURIComponent(this.dataset.id!)}?${q}`;
       iframe.title = this.dataset.title || 'YouTube';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
+      // מבקשים מהנגן לדווח על תחילת ניגון (בשביל הספירה, ובשביל לא להסיר נגן פעיל)
+      iframe.addEventListener('load', () => iframe.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), ORIGIN));
       this.querySelector('.lyt-btn')?.setAttribute('hidden', '');
-      this.querySelector('iframe')?.remove();
       this.append(iframe);
-      iframe.focus();
-      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title || id } } }));
+      return iframe;
     }
-    /** החלפת סרטון (למשל ברשימת קטעים). חוזר למצב תמונה, או מנגן מיד אם play=true */
+    onMessage(e: MessageEvent) {
+      if (this.started || e.origin !== ORIGIN || !this.frame || e.source !== this.frame.contentWindow) return;
+      let m: { event?: string; info?: unknown };
+      try { m = JSON.parse(e.data); } catch { return; }
+      const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+      if (state !== 1 && state !== 3) return; // 1 מנגן, 3 נטען לניגון
+      this.started = true;
+      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title || this.dataset.id! } } }));
+    }
+    play() { this.mount(true).focus(); }
+
+    /** החלפת סרטון (למשל ברשימת קטעים). play=true מנסה לנגן מיד; אם הדפדפן חוסם, הנגן מוכן ללחיצה */
     setVideo(id: string, title: string, play = false) {
       this.dataset.id = id;
       this.dataset.title = title;
-      this.querySelector('iframe')?.remove();
-      const btn = this.querySelector<HTMLElement>('.lyt-btn')!;
-      btn.removeAttribute('hidden');
-      btn.setAttribute('aria-label', `ניגון הסרטון: ${title}`);
+      this.querySelector<HTMLElement>('.lyt-btn')!.setAttribute('aria-label', `ניגון הסרטון: ${title}`);
       this.querySelector<HTMLImageElement>('.lyt-thumb')!.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
       if (play) this.play();
+      else if (this.near) this.mount(false);
+      else { this.started = false; this.unmount(); }
     }
   }
   if (!customElements.get('lite-youtube')) customElements.define('lite-youtube', LiteYouTube);
