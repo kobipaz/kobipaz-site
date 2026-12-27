@@ -6,12 +6,14 @@ interface Props {
   title: string;        // לנגישות ולכותרת ה-iframe
   playSize?: number;    // קוטר כפתור הניגון
   class?: string;
+  poster?: string;      // תמונת פתיחה אחרת, במקום זו של יוטיוב
+  posterSet?: string;   // srcset לתמונה הזו
 }
-const { id, title, playSize = 96, class: cls } = Astro.props;
+const { id, title, playSize = 96, class: cls, poster, posterSet } = Astro.props;
 ---
 <lite-youtube class:list={['lyt', cls]} data-id={id} data-title={title} style={`--play:${playSize}px`}>
   <button type="button" class="lyt-btn" aria-label={`ניגון הסרטון: ${title}`}>
-    <img class="lyt-thumb" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+    <img class="lyt-thumb" src={poster ?? `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} srcset={posterSet} sizes={posterSet && '(max-width: 800px) 100vw, 800px'} alt="" loading="lazy" decoding="async" />
     <span class="lyt-play" aria-hidden="true">
       <svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#fff"></path></svg>
     </span>
