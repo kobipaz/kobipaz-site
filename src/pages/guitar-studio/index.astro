@@ -5,6 +5,8 @@ import YouTube from '../../components/YouTube.astro';
 import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import ribbonShots from '../../data/studioRibbon.json';
 import { gsArea } from '../../components/guitar-studio/contact';
 import { url } from '../../data/routes';
 
@@ -124,19 +126,16 @@ const equipment: { group: string; items: string[] }[] = [];
   <GsHeader slot="header" />
 
   <section class="wrap hero">
-    <div class="hero-main">
-      <h1>
-        <!-- לוגו Guitar Studios גדול (על רקע שחור) -->
-        <img class="hero-logo" src="/images/guitar-studio/guitar-studios-logo-white.svg" width="413" height="442" alt="Guitar Studios" />
-        <span class="head hero-name">אולפני גיטר</span>
-      </h1>
-      <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
-    </div>
-    <!-- תמונה: חדר הבקרה – עמדת מיקס, מוניטורים, גיטרות וקלידים -->
-    <img class="hero-img" src={`${g(32)}-l.webp`} srcset={`${g(32)}-t.webp 640w, ${g(32)}-l.webp 1600w`}
-      sizes="(max-width: 900px) 100vw, 640px" width="1600" height="1200"
-      alt="חדר הבקרה של אולפני גיטר – עמדת מיקס, מוניטורים וקלידים" />
+    <h1>
+      <!-- לוגו Guitar Studios (על רקע שחור) -->
+      <img class="hero-logo" src="/images/guitar-studio/guitar-studios-logo-white.svg" width="413" height="442" alt="Guitar Studios" />
+      <span class="head hero-name">אולפני גיטר</span>
+    </h1>
+    <p>הפקה, הקלטה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
   </section>
+
+  <!-- באנר רץ: 25 תמונות נבחרות מהגלריה (scripts/make-studio-ribbon.py) -->
+  <div class="hero-ribbon"><Ribbon shots={ribbonShots} h={400} gap={12} duration={200} label="תמונות מהאולפן" /></div>
 
   <section id="services" class="wrap services">
     <h2 class="head">שירותי האולפן</h2>
@@ -230,13 +229,12 @@ const equipment: { group: string; items: string[] }[] = [];
   .rule { border-top: 1px solid #3a3a3a; }
   .hint { font-size: 16px; color: var(--on-dark-muted); }
 
-  .hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
-  .hero-main { flex: 1 1 520px; min-width: 0; }
-  .hero h1 { margin: 0; font-weight: 400; }
-  .hero-logo { display: block; width: auto; max-width: 100%; height: clamp(180px, 30vw, 300px); }
-  .hero-name { display: block; font-size: clamp(40px, 5vw, 56px); line-height: 1.1; color: var(--accent); margin-top: 10px; }
-  .hero p { margin: 24px 0 0; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; max-width: 600px; }
-  .hero-img { flex: 1 1 440px; min-width: 0; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #1b1b1b; }
+  .hero { padding-block: 32px 40px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; }
+  .hero h1 { margin: 0; font-weight: 400; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 32px; }
+  .hero-logo { display: block; width: auto; max-width: 100%; height: clamp(170px, 20vw, 230px); }
+  .hero-name { display: block; font-size: clamp(44px, 6vw, 76px); line-height: 1; color: var(--accent); }
+  .hero p { margin: 0; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; }
+  .hero-ribbon { margin-bottom: 72px; }
 
   .services { padding-bottom: 80px; }
   .services h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 52px); }
