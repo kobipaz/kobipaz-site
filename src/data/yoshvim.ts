@@ -8,7 +8,7 @@ export const bandEmail = 'yoshvimalhagader@gmail.com';
 export const songs = ['קפה טורקי', 'קח לך אשה', 'יש בי אהבה', 'אוהב להיות בבית', 'שיר השיירה', 'אמא אדמה', 'עוף גוזל'];
 
 export const cast = [
-  { name: 'קובי פז', role: 'שירה וגיטרה' },
-  { name: 'גיל קיטה', role: 'שירה וקלידים' },
-  { name: 'אור בנימין', role: 'תופים וכלי הקשה' },
-];
+  { name: 'קובי פז', role: 'שירה וגיטרה', instrument: 'guitar' },
+  { name: 'גיל קיטה', role: 'שירה וקלידים', instrument: 'keys' },
+  { name: 'אור בנימין', role: 'תופים וכלי הקשה', instrument: 'drums' },
+] as const;

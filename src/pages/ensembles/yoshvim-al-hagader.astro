@@ -6,6 +6,7 @@ import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import Instrument from '../../components/Instrument.astro';
 import { bandEmail, booking, cast, songs } from '../../data/yoshvim';
 
 // תמונות מהופעות – נוצרות ב-scripts/prepare-images.mjs (public/images/yoshvim/<img>-534/1068.webp).
@@ -119,7 +120,10 @@ const songStyles = ['blue', 'line', 'accent', 'line', 'dark', 'line', 'blue'];
       <h2 class="head">על הבמה</h2>
       <div class="cast-grid">
         {cast.map((c) => (
-          <div><div class="head cast-name">{c.name}</div><div class="cast-role">{c.role}</div></div>
+          <div>
+            <div><div class="head cast-name">{c.name}</div><div class="cast-role">{c.role}</div></div>
+            <Instrument name={c.instrument} class="cast-art" />
+          </div>
         ))}
       </div>
       <p class="cast-credit">עיבודים וניהול מוזיקלי: קובי פז</p>
@@ -254,9 +258,10 @@ const songStyles = ['blue', 'line', 'accent', 'line', 'dark', 'line', 'blue'];
   .cast { padding-block: 72px; }
   .cast h2 { margin-bottom: 32px; }
   .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px; }
-  .cast-grid > div { border-top: 4px solid var(--accent); padding-top: 14px; }
-  .cast-name { font-size: 36px; }
-  .cast-role { font-size: 17px; color: #c9c6be; margin-top: 2px; }
+  .cast-grid > div { border-top: 4px solid var(--accent); padding-top: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .cast-grid :global(.cast-art) { flex: 0 1 170px; width: 170px; min-width: 0; height: auto; margin-top: 6px; }
+  .cast-name { font-size: 36px; line-height: 1.2; white-space: nowrap; }
+  .cast-role { white-space: nowrap; font-size: 17px; color: #c9c6be; margin-top: 2px; }
 
   .cast-credit { margin: 32px 0 0; font-size: 20px; font-weight: 700; }
 
