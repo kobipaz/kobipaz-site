@@ -3,6 +3,8 @@
 // הרשימה נבנית מ-src/data/routes.ts: עמוד שהסטטוס שלו 'soon' מוצג באפור "· בקרוב" (בלי קישור).
 // עמודים שאינם בעיצוב נוספו לקטגוריה המתאימה, וכל כתובת חדשה שתתווסף ל-routes.ts
 // ולא שובצה כאן – משובצת אוטומטית לפי תחילת הכתובת שלה.
+// כלל: דף הזמנה (כתובת של עמוד + booking/) לא מקבל שורה משלו ולא נרשם ב-sections.
+// הוא מוצג אוטומטית כשורה קטנה ומוזחת מתחת לעמוד שהוא שייך אליו.
 import Layout from '../layouts/Layout.astro';
 import { routes, url, type RouteKey } from '../data/routes';
 
@@ -36,7 +38,7 @@ const sections: Section[] = [
   },
   {
     id: 'ensembles', title: 'הרכבים מוזיקליים',
-    items: [{ key: 'haparvarim' }, { key: 'haparvarimBooking' }, { key: 'yoshvim' }, { key: 'yoshvimBooking' }, { key: 'magicDays' }],
+    items: [{ key: 'haparvarim' }, { key: 'yoshvim' }, { key: 'magicDays' }],
   },
   {
     id: 'choirs', title: 'חבורות זמר והרכבים קוליים', all: { key: 'choirs', label: 'כל החבורות ←' },
@@ -53,7 +55,6 @@ const sections: Section[] = [
       { key: 'studioOnePrime' },
       { key: 'musicProduction' },
       { key: 'dorico', label: 'קורס תיווי ממוחשב בדוריקו (אישי, בזום)' },
-      { key: 'doricoBooking', label: 'הזמנת קורס תיווי אישי בדוריקו' },
       { key: 'musicTheory' },
       { key: 'theoryOnTheBar' },
       { key: 'recitals' },
@@ -117,8 +118,13 @@ const prefixes: [RegExp, () => Item[]][] = [
   [/^\/songwriter\//, () => bySite('songwriter').subs],
   [/^\/guitar-studio\//, () => bySite('guitarStudio').subs],
 ];
-for (const key of Object.keys(routes) as RouteKey[]) {
-  if (placed.has(key)) continue;
+const allKeys = Object.keys(routes) as RouteKey[];
+const bookingOf = (key: RouteKey) => allKeys.find((k) => routes[k].path === routes[key].path + 'booking/');
+const bookingLabel = (key: RouteKey) => (routes[key].path.startsWith('/lessons/') ? 'הזמנת הקורס' : 'הזמנת מופע');
+const isBooking = (key: RouteKey) => /^\/(stage|ensembles|choirs|lessons)\/.+\/booking\/$/.test(routes[key].path)
+  && allKeys.some((k) => bookingOf(k) === key);
+for (const key of allKeys) {
+  if (placed.has(key) || isBooking(key)) continue;
   const path = routes[key].path;
   const list = prefixes.find(([re]) => re.test(path))?.[1]() ?? bySection('about').items;
   list.push({ key });
@@ -169,9 +175,19 @@ const label = (i: Item) => i.label ?? routes[i.key].title;
       <div id={s.id} class="cat">
         <h2 class="head">{s.title}</h2>
         {s.all && <a href={url(s.all.key)} class="all">{s.all.label}</a>}
-        {s.items.map((i) => isSoon(i.key)
-          ? <span class="item soon">{label(i)} · בקרוב</span>
-          : <a href={url(i.key)} class="item">{label(i)}</a>)}
+        {s.items.map((i) => {
+          const booking = bookingOf(i.key);
+          return (
+            <div class="entry">
+              {isSoon(i.key)
+                ? <span class="item soon">{label(i)} · בקרוב</span>
+                : <a href={url(i.key)} class="item">{label(i)}</a>}
+              {booking && !isSoon(booking) && (
+                <a href={url(booking)} class="sub" aria-label={`${bookingLabel(booking)} – ${label(i)}`}>{bookingLabel(booking)}</a>
+              )}
+            </div>
+          );
+        })}
       </div>
     ))}
   </section>
@@ -211,6 +227,9 @@ const label = (i: Item) => i.label ?? routes[i.key].title;
   }
   .all { font-size: 20px; font-weight: 700; }
   .item { font-size: 18px; }
+  .entry { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .sub { font-size: 15px; color: #6b6860; margin-inline-start: 20px; padding-block: 4px; }
+  .sub:hover { color: var(--link); }
   a.item { color: var(--ink); }
   a.item:hover { color: var(--link); }
   .soon { color: #6b6860; }

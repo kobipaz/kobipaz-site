@@ -20,3 +20,8 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## כללי האתר
+
+- **דפי הזמנה במפת האתר (החלטת קובי, 28.12.2026):** דף הזמנה לא מופיע כשורה נפרדת לצד העמוד שהוא שייך אליו, אלא כשורה קטנה ומוזחת מתחתיו ("הזמנת מופע" או "הזמנת הקורס").
+  - זה קורה אוטומטית ב-`src/pages/sitemap.astro`: מוסיפים ל-`src/data/routes.ts` כתובת שהיא כתובת העמוד ועוד `booking/`, ולא מוסיפים כלום ל-`sections`.
