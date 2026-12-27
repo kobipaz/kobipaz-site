@@ -1,7 +1,7 @@
 ---
 // הפרברים: הזמנת מופע וקבלת פרטים.
-// הטופס נשלח דרך FormSubmit למייל של קום הפקות (booking.email ב-src/data/haparvarim.ts).
-// כתובת חדשה מחייבת אישור חד־פעמי: בשליחה הראשונה מגיע אליה מייל עם קישור הפעלה.
+// הטופס מכין הודעה מוכנה לקום הפקות בוואטסאפ או במייל, והפונה לוחץ שם על שליחה. אין שירות חיצוני באמצע.
+// (FormSubmit נוסה ב-27.12.2026 והוסר: השירות לא ענה, ויש לו תקלות חוזרות.)
 import Layout from '../../../layouts/Layout.astro';
 import Footer from '../../../components/Footer.astro';
 import { url } from '../../../data/routes';
@@ -49,14 +49,10 @@ const videos = [
           <button type="button" data-mode="info" aria-pressed="false">אני רוצה לקבל פרטים</button>
         </div>
 
-        <form id="booking-form" action={`https://formsubmit.co/${booking.email}`} method="POST" data-endpoint={`https://formsubmit.co/ajax/${booking.email}`}>
-          <input type="hidden" name="_subject" value="פנייה מהאתר: הפרברים" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
+        <form id="booking-form" action={`mailto:${booking.email}`} method="POST" enctype="text/plain" data-wa={waLink(booking.whatsapp)} data-mail={booking.email}>
           <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
           <label class="field">טלפון (חובה)<input type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
-          <label class="field">אימייל<input type="email" name="email" autocomplete="email" dir="ltr" /></label>
+          <label class="field">אימייל<input type="email" name="אימייל" autocomplete="email" dir="ltr" /></label>
 
           <fieldset data-for="book">
             <legend class="visually-hidden">פרטי האירוע</legend>
@@ -84,19 +80,20 @@ const videos = [
           <label class="check full"><input type="checkbox" name="עדכונים על הופעות" value="כן" />אשמח לקבל גם עדכונים על הופעות קרובות</label>
 
           <div class="send full">
-            <button type="submit" class="btn">שליחת בקשה להזמנה</button>
-            <span class="fine">הפרטים נשלחים לקום הפקות, כדי לענות לכם. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+            <button type="submit" value="wa" class="btn">שליחה בוואטסאפ</button>
+            <button type="submit" value="mail" class="btn alt">שליחה במייל</button>
+            <span class="fine">הפרטים ייכנסו להודעה מוכנה לקום הפקות, ותוכלו לעבור עליה לפני השליחה. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
           </div>
-          <p id="form-error" class="error full" role="alert" hidden>
-            הפנייה לא נשלחה. אפשר לנסות שוב, או לפנות ישירות: <a href={`tel:${booking.phone}`} dir="ltr">{booking.phoneLabel}</a>, <a href={wa} target="_blank" rel="noopener">וואטסאפ</a>, <a href={`mailto:${booking.email}`} dir="ltr">{booking.email}</a>
-          </p>
         </form>
       </div>
 
       <div id="form-done" class="done" role="status" tabindex="-1" hidden>
-        <h2 class="head">תודה, הפנייה נשלחה</h2>
+        <h2 class="head">נשאר רק ללחוץ על שליחה</h2>
         <p></p>
-        <button type="button" class="btn btn-outline">לשליחת פנייה נוספת</button>
+        <div class="send">
+          <a class="btn" target="_blank" rel="noopener">לפתוח שוב את ההודעה</a>
+          <button type="button" class="btn alt">חזרה לטופס</button>
+        </div>
       </div>
     </div>
 
@@ -184,7 +181,6 @@ const videos = [
   .topics { display: block; }
   .full { grid-column: 1 / -1; }
   [hidden] { display: none !important; }
-  .trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 16px; font-weight: 700; }
   .field input, .field select, .field textarea {
     font: 400 17px var(--font-body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0;
@@ -203,10 +199,11 @@ const videos = [
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
   .send .btn { background: var(--link); color: #fff; min-height: 56px; padding-inline: 36px; font-size: 19px; }
   .send .btn:hover { background: var(--link-hover); }
-  .send .btn:disabled { opacity: .7; cursor: progress; }
+  .send .alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .send .alt:hover { background: var(--ink); color: var(--bg); }
+  .send .fine { flex-basis: 100%; }
   .fine { font-size: 15px; color: var(--muted); }
-  .fine a, .error a { text-decoration: underline; }
-  .error { margin: 0; padding: 16px 18px; border: 2px solid var(--link); background: #fff; font-size: 17px; }
+  .fine a { text-decoration: underline; }
 
   .done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
   .done p { margin: 16px 0 28px; font-size: 20px; }
@@ -255,19 +252,14 @@ const videos = [
   const form = $<HTMLFormElement>('#booking-form');
   const area = $<HTMLElement>('#form-area');
   const done = $<HTMLElement>('#form-done');
-  const error = $<HTMLElement>('#form-error');
-  const submit = $<HTMLButtonElement>('#booking-form [type=submit]');
   const kind = $<HTMLSelectElement>('#kind');
   const other = $<HTMLInputElement>('#kind-other');
   let mode = 'book';
-  const label = () => (mode === 'book' ? 'שליחת בקשה להזמנה' : 'שלחו לי פרטים');
 
   function setMode(m: string) {
     mode = m;
     document.querySelectorAll<HTMLElement>('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     form.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach((f) => { f.hidden = f.disabled = f.dataset.for !== m; });
-    submit.textContent = label();
-    error.hidden = true;
   }
   function showOther() { other.hidden = other.disabled = kind.value !== 'אחר'; }
   function reopen() { done.hidden = true; area.hidden = false; }
@@ -278,42 +270,37 @@ const videos = [
   showOther(); // הדפדפן זוכר בחירה אחרי רענון
   setMode('book');
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data: Record<string, string> = {};
+    const by = (e.submitter as HTMLButtonElement | null)?.value || 'wa';
+    const data = new Map<string, string>();
     new FormData(form).forEach((v, k) => {
       const val = String(v).trim();
-      if (val) data[k] = data[k] ? `${data[k]}, ${val}` : val;
+      if (val) data.set(k, data.has(k) ? `${data.get(k)}, ${val}` : val);
     });
+    const free = 'סוג האירוע (כתיבה חופשית)';
+    if (data.has(free)) { data.set('סוג האירוע', data.get(free)!); data.delete(free); }
+    const date = data.get('תאריך מבוקש');
+    if (date) data.set('תאריך מבוקש', date.split('-').reverse().join('.'));
+
     const what = mode === 'book' ? 'הזמנת מופע' : 'בקשה לקבלת פרטים';
-    data['סוג הפנייה'] = what;
-    data._subject = `הפרברים: ${what} – ${data['שם']}`;
-    submit.disabled = true;
-    submit.textContent = 'שולח…';
-    error.hidden = true;
-    try {
-      const res = await fetch(form.dataset.endpoint!, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const out = await res.json();
-      // השירות מחזיר success כמחרוזת, ו-"false" גם כשהכתובת עוד לא אושרה
-      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
-      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `הפרברים: ${what}` } } }));
-      done.querySelector('p')!.textContent = mode === 'book' ? 'נחזור אליכם לתיאום התאריך והפרטים.' : 'נחזור אליכם עם הפרטים שביקשתם.';
-      form.reset();
-      showOther();
-      area.hidden = true;
-      done.hidden = false;
-      done.focus();
-    } catch (err) {
-      console.warn('booking form:', err);
-      error.hidden = false;
-    } finally {
-      submit.disabled = false;
-      submit.textContent = label();
-    }
+    const text = [`פנייה מהאתר – הפרברים: ${what}`, '', ...[...data].map(([k, v]) => `${k}: ${v}`)].join('\n');
+    const link = by === 'mail'
+      ? `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`הפרברים: ${what} – ${data.get('שם')}`)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`
+      : `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+
+    done.querySelector('p')!.textContent = by === 'mail'
+      ? 'ההודעה מוכנה בתוכנת המייל שלכם. הפנייה תגיע אחרי שתשלחו אותה משם.'
+      : 'ההודעה מוכנה בוואטסאפ. הפנייה תגיע אחרי שתשלחו אותה משם.';
+    const again = done.querySelector('a')!;
+    again.href = link;
+    again.target = by === 'mail' ? '' : '_blank';
+    area.hidden = true;
+    done.hidden = false;
+    done.focus();
+    document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `הפרברים: ${what}`, דרך: by === 'mail' ? 'מייל' : 'וואטסאפ' } } }));
+    if (by === 'mail') location.href = link;
+    else window.open(link, '_blank', 'noopener');
   });
   done.querySelector('button')!.addEventListener('click', reopen);
 </script>
