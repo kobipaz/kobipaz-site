@@ -35,6 +35,11 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
   }
   .lyt-play svg { width: 36%; height: 36%; }
   .lyt-btn:hover .lyt-play { transform: translate(-50%, -50%) scale(1.06); }
+  /* סרטון שחסום להטמעה: תמונה וכיתוב, והלחיצה פותחת את יוטיוב */
+  lite-youtube[data-blocked]::after {
+    content: 'לצפייה ביוטיוב ←'; position: absolute; bottom: 14px; right: 14px; pointer-events: none;
+    background: #111; color: #fff; font-size: 16px; font-weight: 700; padding: 6px 14px;
+  }
   lite-youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   /* כיתובים שהונחו על התמונה לא מסתירים את הנגן */
   lite-youtube:has(iframe) > :not(iframe) { display: none !important; }
@@ -44,19 +49,26 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
 <script>
   const ORIGIN = 'https://www.youtube-nocookie.com';
 
+  // סרטונים שיוטיוב לא מאפשר לנגן באתרים אחרים (נבדק 28.12.2026).
+  // ברגע שההטמעה נפתחת ביוטיוב – למחוק מכאן את המזהה, והסרטון יתנגן בתוך העמוד.
+  const NO_EMBED = new Set(['cNeebWfefas', 'WEzp_N2hbgw']); // ההולך באור, לא נראה
+
   class LiteYouTube extends HTMLElement {
     private near = false;
     private started = false; // ניגנו את הסרטון הנוכחי
 
     connectedCallback() {
+      this.markBlocked();
       this.querySelector('.lyt-btn')?.addEventListener('click', () => this.play());
       new IntersectionObserver(([e]) => {
         this.near = e.isIntersecting;
-        if (this.near && !this.frame) this.mount(false);
+        if (this.near && !this.frame && !this.blocked) this.mount(false);
         else if (!this.near && !this.started) this.unmount();
       }, { rootMargin: '300px 0px' }).observe(this);
       window.addEventListener('message', (e) => this.onMessage(e));
     }
+    get blocked() { return NO_EMBED.has(this.dataset.id!); }
+    markBlocked() { this.toggleAttribute('data-blocked', this.blocked); }
     get frame() { return this.querySelector('iframe'); }
 
     unmount() {
@@ -87,15 +99,20 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
       this.started = true;
       document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title || this.dataset.id! } } }));
     }
-    play() { this.mount(true).focus(); }
+    play() {
+      if (this.blocked) window.open(`https://www.youtube.com/watch?v=${this.dataset.id}`, '_blank', 'noopener');
+      else this.mount(true).focus();
+    }
 
     /** החלפת סרטון (למשל ברשימת קטעים). play=true מנסה לנגן מיד; אם הדפדפן חוסם, הנגן מוכן ללחיצה */
     setVideo(id: string, title: string, play = false) {
       this.dataset.id = id;
       this.dataset.title = title;
+      this.markBlocked();
       this.querySelector<HTMLElement>('.lyt-btn')!.setAttribute('aria-label', `ניגון הסרטון: ${title}`);
       this.querySelector<HTMLImageElement>('.lyt-thumb')!.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-      if (play) this.play();
+      if (this.blocked) { this.started = false; this.unmount(); }
+      else if (play) this.play();
       else if (this.near) this.mount(false);
       else { this.started = false; this.unmount(); }
     }
