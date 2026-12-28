@@ -1,0 +1,74 @@
+---
+// התבהרות חלקית – ערב מחווה לרחל שפירא. הטקסט והפרטים מקובי ומהכרזה (28.12.2026), קרדיטי השירים מיוטיוב.
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Program from '../../components/stage/Program.astro';
+import Prose from '../../components/stage/Prose.astro';
+import Band from '../../components/stage/Band.astro';
+import { url } from '../../data/routes';
+
+const credits = [
+  { role: 'מנצח', name: 'קובי פז', me: true },
+  { role: 'תזמורת', name: 'קון מוטו' },
+  { role: 'שירה', name: 'זמרי סדנת זמר עברי' },
+  { role: 'הדרכת הסדנה', name: 'פרופ׳ מיכאל וולפה' },
+  { role: 'בהשתתפות', name: 'סולני האקדמיה למוסיקה ולמחול בירושלים' },
+  { role: 'עיבודים', name: 'המחלקה ליצירה רב־תחומית' },
+  { role: 'עיבוד ״דרישת שלום״ ו״מה אברך״', name: 'קובי פז', me: true },
+  { role: 'הקלטה ומיקס, ״דרישת שלום״', name: 'אבי אלבז' },
+  { role: 'מאסטרינג ועריכת וידאו, ״דרישת שלום״', name: 'אולפני גיטר' },
+  { role: 'צילום רחל שפירא בכרזה', name: 'דרור נחום' },
+  { role: 'מתי', name: '20 בנובמבר 2019' },
+  { role: 'איפה', name: 'קמפוס גבעת רם, ירושלים' },
+];
+
+const program = [
+  { title: 'דרישת שלום', note: 'עינת בירון עם תזמורת קון מוטו · מילים: רחל שפירא · לחן: יאיר קלינגר · עיבוד וניצוח: קובי פז · השיר שחתם את הערב', time: '4:37', id: 'BlZsSAhXsnU' },
+  { title: 'מה אברך', note: 'נועם טביב ועינת בירון עם תזמורת קון מוטו · מילים: רחל שפירא · לחן: יאיר רוזנבלום · עיבוד וניצוח: קובי פז', time: '4:12', id: 'j1pteA9l-fU' },
+];
+
+const songs = ['חלומות של אתמול', 'מה אברך', 'שיר של יום חולין', 'עוד יהיה לי', 'לאחד החיילים', 'דרישת שלום', 'שיר תשרי', 'למדני את השיר הפשוט'];
+---
+<Layout image="/og/rachel-shapira.jpg" title="התבהרות חלקית – ערב מחווה לרחל שפירא" active="stage"
+  description="התבהרות חלקית – ערב מחווה לפזמונאית והמשוררת רחל שפירא, עם תזמורת קון מוטו בניצוחו של קובי פז. האקדמיה למוסיקה ולמחול בירושלים, 2019.">
+
+  <Hero current="ערב מחווה לרחל שפירא" eyebrow="הפקת במה · תזמורת · 2019" role="עיבוד וניצוח" h1Max={132}>
+    <Fragment slot="title">התבהרות <span class="accent">חלקית</span></Fragment>
+    <div class="h-sub">ערב מחווה לפזמונאית והמשוררת <span class="accent">רחל שפירא</span></div>
+    <div class="h-line">תזמורת קון מוטו בניצוחו של קובי פז</div>
+    <Fragment slot="buttons">
+      <a href="#program" class="btn btn-dark">▶︎ לצפייה בשירים מהערב</a>
+      <a href={url('conductor')} class="btn btn-outline">קובי פז, מנצח</a>
+    </Fragment>
+  </Hero>
+
+  <section class="poster">
+    <img class="poster-img" src="/images/rachel-shapira/poster-1600.webp"
+      srcset="/images/rachel-shapira/poster-400.webp 400w, /images/rachel-shapira/poster-800.webp 800w, /images/rachel-shapira/poster-1600.webp 1600w, /images/rachel-shapira/poster-2048.webp 2048w"
+      sizes="(max-width: 1280px) 100vw, 1280px" width="2048" height="1069"
+      alt="כרזת הערב: התבהרות חלקית, ערב מחווה לפזמונאית והמשוררת רחל שפירא. תזמורת קון מוטו בניצוחו של קובי פז, 20.11.2019, קמפוס גבעת רם, ירושלים" decoding="async" />
+  </section>
+
+  <section class="wrap credits-wrap">
+    <Credits credits={credits} />
+  </section>
+
+  <Program items={program} heading="מהערב" hint={`${program.length} סרטונים · בחרו שיר מהרשימה`} listNotes={false} />
+
+  <Prose title="על הערב" first>
+    <p>ערב מחווה לרחל שפירא, מהיוצרות החשובות בארץ, בהשתתפות תזמורת קון מוטו וסולני האקדמיה למוסיקה ולמחול, בביצועם של זמרי סדנת זמר עברי בהדרכתו של פרופ׳ מיכאל וולפה, ובעיבודיה של המחלקה ליצירה רב־תחומית.</p>
+  </Prose>
+
+  <Prose title="בין שירי המופע">
+    <p>{songs.join(' · ')} ועוד</p>
+  </Prose>
+
+  <Band title="מפיקים מופע עם תזמורת?" text="עיבודים, ניצוח וניהול מוזיקלי, מהתווים הראשונים ועד ערב ההופעה." />
+</Layout>
+
+<style>
+  .poster { background: #000; }
+  .poster-img { display: block; width: 100%; max-width: 1280px; height: auto; margin-inline: auto; }
+  .credits-wrap { padding-bottom: 72px; }
+</style>
