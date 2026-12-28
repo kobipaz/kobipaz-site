@@ -1,0 +1,89 @@
+---
+// כפתור שיתוף בכל עמודי האתר (קובי, 28.12.2026). נטען מ-Layout.astro, צף בפינה השמאלית התחתונה.
+// בטלפון ובטאבלט: חלון השיתוף של המכשיר. במחשב: תפריט קטן – וואטסאפ, פייסבוק, מייל והעתקת קישור.
+// משתפים את הכתובת הנקייה של העמוד; התמונה והכותרת מגיעות מתגיות ה-Open Graph שב-Layout.
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+---
+<div class="share" data-share data-url={url} data-title={title} data-pagefind-ignore>
+  <div class="share-menu" id="share-menu" role="group" aria-label="שיתוף העמוד" hidden>
+    <button type="button" data-via="וואטסאפ">וואטסאפ</button>
+    <button type="button" data-via="פייסבוק">פייסבוק</button>
+    <button type="button" data-via="מייל">מייל</button>
+    <button type="button" data-via="העתקת קישור">העתקת קישור</button>
+  </div>
+  <button type="button" class="share-btn" aria-expanded="false" aria-controls="share-menu">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"></path></svg>
+    <span data-label>שיתוף</span>
+  </button>
+  <span class="visually-hidden" role="status" data-status></span>
+</div>
+
+<style>
+  .share {
+    position: fixed; z-index: 40; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .share-btn, .share-menu button { font-size: 16px; font-weight: 700; cursor: pointer; min-height: 48px; color: #fff; }
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+    background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3);
+  }
+  .share-btn:hover, .share-btn[aria-expanded='true'] { background: #b8401f; }
+  .share-menu { display: flex; flex-direction: column; min-width: 180px; background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+  .share-menu[hidden] { display: none; }
+  .share-menu button { background: transparent; border: 0; border-bottom: 1px solid #3a3a3a; padding: 10px 18px; text-align: right; }
+  .share-menu button:last-child { border-bottom: 0; }
+  .share-menu button:hover { background: #333; }
+  @media (max-width: 640px) { .share-btn { padding: 10px 12px; font-size: 15px; } }
+  /* מקום פנוי בתחתית, כדי שהכפתור לא יכסה את הקישורים שבסוף העמוד */
+  :global(body > footer) { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  @media print { .share { display: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-share]');
+  if (root) {
+    const btn = root.querySelector<HTMLButtonElement>('.share-btn')!;
+    const menu = root.querySelector<HTMLElement>('.share-menu')!;
+    const label = root.querySelector<HTMLElement>('[data-label]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const url = root.dataset.url!;
+    const title = root.dataset.title!;
+    const track = (via: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שיתוף עמוד', data: { דרך: via } } }));
+    const toggle = (open: boolean) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+
+    let timer = 0;
+    const say = (msg: string) => {
+      label.textContent = msg; status.textContent = msg;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { label.textContent = 'שיתוף'; status.textContent = ''; }, 2500);
+    };
+    async function copy() {
+      try { await navigator.clipboard.writeText(url); say('הקישור הועתק'); }
+      catch { window.prompt('העתיקו את הקישור:', url); }
+    }
+
+    btn.addEventListener('click', async () => {
+      if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title, url }); track('חלון השיתוף של המכשיר'); return; }
+        catch (e) { if ((e as DOMException).name === 'AbortError') return; } // ביטול. כל שגיאה אחרת – פותחים את התפריט
+      }
+      toggle(menu.hidden);
+    });
+    menu.addEventListener('click', (e) => {
+      const via = (e.target as Element).closest<HTMLElement>('[data-via]')?.dataset.via;
+      if (!via) return;
+      const u = encodeURIComponent(url), t = encodeURIComponent(title);
+      if (via === 'וואטסאפ') window.open(`https://wa.me/?text=${t}%0A${u}`, '_blank', 'noopener');
+      else if (via === 'פייסבוק') window.open(`https://www.facebook.com/sharer/sharer.php?u=${u}`, '_blank', 'noopener');
+      else if (via === 'מייל') location.href = `mailto:?subject=${t}&body=${u}`;
+      else copy();
+      track(via);
+      toggle(false);
+      btn.focus();
+    });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !root.contains(e.target as Node)) toggle(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { toggle(false); btn.focus(); } });
+  }
+</script>
