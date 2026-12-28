@@ -3,6 +3,19 @@
 import Layout from '../../layouts/Layout.astro';
 import { url, type RouteKey } from '../../data/routes';
 
+// מקבץ תמונות מהשירים של כל פרויקט (קובי, 28.12.2026): מזהי סרטונים ביוטיוב, נבחרו תמונות עם אנשים.
+// layout: nine = 3×3 · four = 2×2 · big = תמונה גדולה ו־5 קטנות · three = 3 תמונות ומשבצת עם מספר השירים
+type Shape = 'nine' | 'four' | 'big' | 'three';
+const collage: Partial<Record<RouteKey, { layout: Shape; ids: string[] }>> = {
+  shirLeCholChag: { layout: 'nine', ids: ['EmwnlHMdct4', 'rhGbmN74ewU', 'dUrUP3H6pUk', '06MHVozLi3c', '_vNNEEZqwKU', 'znTMnsVpRdk', '6PDZMqjLGxQ', 'S0J0vs-bhwE', 'ztLCtJ-F5kQ'] },
+  livingRoomSongs: { layout: 'nine', ids: ['jIygQIXoKHA', 'fzcFt5dF5bc', '667y45a6C6c', 'mZVwZXqvzjo', 'ZfY_qbhyfnI', 'qG7tin0gkHw', 'z0bMRMiIboU', 'fZkgs-5RfrE', 'P7x9-y7E9ks'] },
+  balcony: { layout: 'four', ids: ['M45xn6PfpTo', '3cVz1viR9K4', 'ry2IwSFAjnQ', '9zJ-uI9_hgE'] },
+  duets: { layout: 'big', ids: ['7_Df3QlIKLM', '4eTLAVdXG2E', 'O_WL7HdAUiA', 'UxXSWX-mUKM', 'zbu__vnxFUo', 'Vc1sGIh6Upk'] },
+  rabinovichSisters: { layout: 'three', ids: ['mZIKdyxQq_4', 'oeRZDCNbNBI', 'rj779bThBVI'] },
+};
+// תמונה קטנה: mqdefault (320×180). תמונה גדולה יותר: hqdefault, נחתכים ממנה רק הפסים השחורים
+const thumb = (id: string, small: boolean) => `https://i.ytimg.com/vi/${id}/${small ? 'mq' : 'hq'}default.jpg`;
+
 const projects: { key: RouteKey; name: string; kicker: string; count: string; desc: string; tone: string }[] = [
   { key: 'shirLeCholChag', name: 'שיר לכל חג', kicker: 'פרויקט מתמשך · מאז 2012', count: '27', desc: 'ביצועים חדשים לחגים ומועדים שונים לשירים מוכרים ואהובים.', tone: 'accent' },
   { key: 'livingRoomSongs', name: 'שירים בסלון', kicker: 'Living Room Songs · מאז 2018', count: '15', desc: 'קובי פז מארח בסלון ביתו אמנים צעירים לדואטים לשירים מוכרים ואהובים.', tone: 'dark' },
@@ -21,11 +34,18 @@ const projects: { key: RouteKey; name: string; kicker: string; count: string; de
   </section>
 
   <section class="wrap list">
-    {projects.map((p) => (
+    {projects.map((p) => {
+      const c = collage[p.key]!;
+      return (
       <a href={url(p.key)} class="card">
-        <div class={`num tone-${p.tone}`}>
-          <span class="head num-n">{p.count}</span>
-          <span class="num-l">שירים</span>
+        <div class:list={['pics', `tone-${p.tone}`]}>
+          <div class:list={['collage', c.layout]}>
+            {c.ids.map((id, i) => (
+              <img src={thumb(id, c.layout === 'nine' || (c.layout === 'big' && i > 0))} width="320" height="180" alt="" loading="lazy" decoding="async" />
+            ))}
+            {c.layout === 'three' && <span class="tile"><span class="head tile-n">{p.count}</span> שירים</span>}
+          </div>
+          {c.layout !== 'three' && <span class="num"><span class="head num-n">{p.count}</span> שירים</span>}
         </div>
         <div class="body">
           <span class="kicker">{p.kicker}</span>
@@ -34,7 +54,8 @@ const projects: { key: RouteKey; name: string; kicker: string; count: string; de
           <span class="go">לעמוד הפרויקט ←</span>
         </div>
       </a>
-    ))}
+      );
+    })}
   </section>
 </Layout>
 
@@ -49,20 +70,26 @@ const projects: { key: RouteKey; name: string; kicker: string; count: string; de
   .card { display: flex; flex-wrap: wrap; color: var(--ink); border: 2px solid var(--ink); background: #fff; }
   .card:hover { color: var(--ink); }
   .card:hover .go { text-decoration: underline; }
-  .num { flex: 1 1 420px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; padding: 32px 36px; gap: 6px; }
+  .pics { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; }
+  .collage { flex: none; min-height: 0; overflow: hidden; display: grid; gap: 3px; aspect-ratio: 16 / 9; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+  .collage.four, .collage.three { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .collage.big img:first-child { grid-area: span 2 / span 2; }
+  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; background: #262626; }
+  .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; }
+  .tile-n { font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .num { margin-top: auto; display: flex; align-items: baseline; gap: 8px; padding: 10px 20px; font-size: 17px; font-weight: 700; }
   .tone-accent { background: var(--accent); color: #fff; }
   .tone-dark { background: var(--ink); color: var(--bg); }
   .tone-blue { background: #1d4f91; color: #fff; }
   .tone-rust { background: #8a2e14; color: #fff; }
-  .num-n { font-size: 96px; line-height: .85; }
-  .num-l { font-size: 17px; font-weight: 700; }
-  .body { flex: 2 1 520px; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
+  .num-n { font-size: 34px; line-height: 1; }
+  .body { flex: 1 1 520px; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; }
   .kicker { font-size: 15px; font-weight: 700; color: var(--link); }
   .name { font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .desc { font-size: 19px; line-height: 1.6; color: var(--muted); }
   .go { margin-top: auto; padding-top: 12px; font-size: 17px; font-weight: 700; color: var(--link); }
   @media (max-width: 640px) {
-    .num { min-height: 180px; padding: 24px 20px; flex-basis: 100%; }
+    .pics { flex-basis: 100%; }
     .body { padding: 24px 20px; flex-basis: 100%; }
   }
 </style>
