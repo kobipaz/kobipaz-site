@@ -6,6 +6,7 @@ export interface Production {
   title: string;
   lang?: string;     // שפת הכותרת כשאינה עברית
   by: string;        // מבצעים
+  byLabel?: string;  // במקום "ביצוע", למשל כשהשורה מציינת עבור מי ההפקה
   year: string;
   key?: string;      // לסינון ברשימה
   note?: string;
@@ -140,6 +141,13 @@ export const studio: Production[] = [
       c('צילום עטיפה', 'אילן בשור'),
       c('עיצוב עטיפה', 'עליזה אשכנזי חיון'),
       c('ניהול מדיה', 'אולפני גיטר'),
+    ],
+  },
+  {
+    // המבצעים והקרדיטים לא מופיעים ביוטיוב – להשלים מקובי
+    id: '0FGGJGl80Cc', title: 'שבט אחים ואחיות', by: 'תגלית – Taglit Birthright', byLabel: 'פרויקט', year: '2019',
+    credits: [
+      c('הפקה מוזיקלית', KP),
     ],
   },
 ];

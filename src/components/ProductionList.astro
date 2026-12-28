@@ -29,19 +29,21 @@ const media = items.map((p) => ({ id: p.id, title: p.title, sub: p.by, len: p.ye
         <div>
           <div class="d-k">{p.year}</div>
           <div class="head d-title"><bdi lang={p.lang}>{p.title}</bdi></div>
-          <div class="d-heb">ביצוע: {p.by}</div>
+          <div class="d-heb">{p.byLabel ?? 'ביצוע'}: {p.by}</div>
         </div>
         <div class="full">
           {p.note && <p class="d-note">{p.note}</p>}
           <dl class="pl-credits">
             {p.credits.slice(0, top(p)).map((r) => (<div><dt>{r.role}</dt><dd>{r.name}</dd></div>))}
           </dl>
-          <details class="pl-more">
-            <summary>קרדיטים מלאים</summary>
-            <dl class="pl-credits">
-              {p.credits.slice(top(p)).map((r) => (<div><dt>{r.role}</dt><dd>{r.name}</dd></div>))}
-            </dl>
-          </details>
+          {p.credits.length > top(p) && (
+            <details class="pl-more">
+              <summary>קרדיטים מלאים</summary>
+              <dl class="pl-credits">
+                {p.credits.slice(top(p)).map((r) => (<div><dt>{r.role}</dt><dd>{r.name}</dd></div>))}
+              </dl>
+            </details>
+          )}
         </div>
       </>
     );
