@@ -36,11 +36,12 @@ export const routes = {
   ahavaMeeverLayam: { path: '/stage/ahava-meever-layam/', title: 'אהבה מעבר לים', status: 'built', design: 'AhavaMeeverLayam.dc.html' },
 
   // הפקות אולפן
+  studio: { path: '/studio/', title: 'הפקות אולפן', status: 'built' },
   greekAlbum: { path: '/studio/greek-album/', title: 'האלבום היווני', status: 'built', design: 'GreekAlbum.dc.html' },
   oneMoreSoul: { path: '/studio/one-more-soul/', title: 'One more soul – מאיה רוז', status: 'soon' },
 
   // יצירה
-  compositions: { path: '/compositions/', title: 'הלחנה (שירים ויצירות)', status: 'built', design: 'Compositions.dc.html' },
+  compositions: { path: '/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'Compositions.dc.html' },
   filmTv: { path: '/compositions/film-tv/', title: 'הלחנה לקולנוע וטלוויזיה', status: 'built', design: 'FilmTV.dc.html' },
   arrangements: { path: '/arrangements/', title: 'עיבודים ותזמורים', status: 'built', design: 'Arrangements.dc.html' },
   conductor: { path: '/conductor/', title: 'מנצח', status: 'built', design: 'Conductor.dc.html' },
@@ -64,6 +65,7 @@ export const routes = {
   shirLeCholChag: { path: '/projects/shir-lechol-chag/', title: 'שיר לכל חג', status: 'built', design: 'ShirLeCholChag.dc.html' },
   livingRoomSongs: { path: '/projects/living-room-songs/', title: 'שירים בסלון – Living Room Songs', status: 'built', design: 'LivingRoomSongs.dc.html' },
   balcony: { path: '/projects/balcony/', title: 'שירים במרפסת', status: 'built', design: 'Balcony.dc.html' },
+  duets: { path: '/projects/duets/', title: 'דואטים מוזיקליים', status: 'built' },
   rabinovichSisters: { path: '/projects/rabinovich-sisters/', title: 'האחיות רבינוביץ׳', status: 'built', design: 'RabinovichSisters.dc.html' },
 
   // שיעורים וקורסים
@@ -76,7 +78,7 @@ export const routes = {
   theoryOnTheBar: { path: '/lessons/theory-on-the-bar/', title: 'תאוריה על הבר', status: 'built', design: 'TheoryOnTheBar.dc.html' },
   coaching: { path: '/lessons/ensemble-coaching/', title: 'הדרכת הרכבי נוער ומבוגרים', status: 'soon' },
   recitals: { path: '/lessons/recitals/', title: 'רסיטלים – הגשת הרכבי נגינה לבגרות', status: 'built', design: 'Recitals.dc.html' },
-  graduates: { path: '/lessons/graduates/', title: 'בוגרים', status: 'soon' },
+  graduates: { path: '/lessons/graduates/', title: 'תלמידים ובוגרים', status: 'built' },
 
   // תת־אתר: זמר־יוצר
   songwriter: { path: '/songwriter/', title: 'קובי פז, זמר־יוצר', status: 'built', design: 'Songwriter.dc.html' },

@@ -5,15 +5,16 @@ import { url } from '../../data/routes';
 
 interface Props {
   crumb: string;        // שם העמוד בפירורי הלחם
+  parent?: { label: string; href: string }; // הרמה שמעל; ברירת מחדל: פרויקטים מוזיקליים
   eyebrow: string;
   size?: number;        // גודל הכותרת במסך רחב (px)
   rule?: boolean;       // קו תחתון עבה בסוף הפתיח
 }
-const { crumb, eyebrow, size = 150, rule = false } = Astro.props;
+const { crumb, parent = { label: 'פרויקטים מוזיקליים', href: url('projects') }, eyebrow, size = 150, rule = false } = Astro.props;
 ---
 <section class:list={['wrap', 'hero', { rule }]} style={`--h1:${size}px`}>
   <nav aria-label="פירורי לחם" class="crumbs">
-    <a href={url('projects')}>פרויקטים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
+    <a href={parent.href}>{parent.label}</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span>
   </nav>
   <div class="hero-row">
     <div class="hero-main">

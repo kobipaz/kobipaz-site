@@ -24,17 +24,24 @@ const sections: Section[] = [
     ],
   },
   {
-    id: 'studio', title: 'הפקות אולפן והלחנה',
+    id: 'studio', title: 'הפקות אולפן', all: { key: 'studio', label: 'כל הפקות האולפן ←' },
+    items: [{ key: 'greekAlbum' }, { key: 'oneMoreSoul' }],
+  },
+  {
+    id: 'songs', title: 'שירים שהלחנתי לאחרים', all: { key: 'compositions', label: 'לכל השירים ←' },
+    items: [],
+  },
+  {
+    id: 'media', title: 'יצירות והלחנה למדיה',
     items: [
-      { key: 'greekAlbum' },
-      { key: 'oneMoreSoul' },
-      { key: 'compositions' },
-      { key: 'arrangements' },
-      { key: 'conductor' },
       { key: 'mikve', label: 'מוזיקה לתיאטרון: ״מקווה״' },
       { key: 'echadMishelanu', label: 'מוזיקה לתיאטרון: ״אחד משלנו״' },
       { key: 'filmTv' },
     ],
+  },
+  {
+    id: 'arranging', title: 'עיבודים וניצוח',
+    items: [{ key: 'arrangements' }, { key: 'conductor' }],
   },
   {
     id: 'ensembles', title: 'הרכבים מוזיקליים',
@@ -46,7 +53,7 @@ const sections: Section[] = [
   },
   {
     id: 'projects', title: 'פרויקטים מוזיקליים', all: { key: 'projects', label: 'כל הפרויקטים ←' },
-    items: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs' }, { key: 'balcony' }, { key: 'rabinovichSisters' }],
+    items: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs' }, { key: 'balcony' }, { key: 'duets' }, { key: 'rabinovichSisters' }],
   },
   {
     id: 'lessons', title: 'קורסים ושיעורים',
@@ -110,7 +117,9 @@ const bySection = (id: string) => sections.find((s) => s.id === id)!;
 const bySite = (key: RouteKey) => sites.find((s) => s.key === key)!;
 const prefixes: [RegExp, () => Item[]][] = [
   [/^\/stage\//, () => bySection('stage').items],
-  [/^\/(studio|compositions|arrangements|conductor|theatre)\//, () => bySection('studio').items],
+  [/^\/studio\//, () => bySection('studio').items],
+  [/^\/(compositions|theatre)\//, () => bySection('media').items],
+  [/^\/(arrangements|conductor)\//, () => bySection('arranging').items],
   [/^\/ensembles\//, () => bySection('ensembles').items],
   [/^\/choirs\//, () => bySection('choirs').items],
   [/^\/projects\//, () => bySection('projects').items],
@@ -134,7 +143,7 @@ const isSoon = (key: RouteKey) => (routes[key].status as string) === 'soon';
 const label = (i: Item) => i.label ?? routes[i.key].title;
 ---
 <Layout title="כל העמודים" active="more"
-  description="מפת האתר של קובי פז – כל העמודים לפי קטגוריות: הפקות במה, הפקות אולפן והלחנה, הרכבים, חבורות זמר, פרויקטים, קורסים ושיעורים.">
+  description="מפת האתר של קובי פז – כל העמודים לפי קטגוריות: הפקות במה, הפקות אולפן, שירים שהלחנתי לאחרים, יצירות והלחנה למדיה, הרכבים, חבורות זמר, פרויקטים, קורסים ושיעורים.">
 
   <section aria-label="אתרים נוספים" class="on-dark sites">
     <div class="wrap sites-inner">

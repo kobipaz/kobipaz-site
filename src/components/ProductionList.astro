@@ -1,0 +1,60 @@
+---
+// רשימת שירים + נגן + קרדיטים מלאים, מתוך src/data/productions.ts
+import MediaList from './compositions/MediaList.astro';
+import type { Production } from '../data/productions';
+
+interface Props {
+  id: string;
+  heading: string;
+  sub?: string;
+  items: Production[];
+  filters?: { key: string; label: string }[];
+  filterLabel?: string;
+}
+const { id, heading, sub, items, filters, filterLabel } = Astro.props;
+// תמיד גלויים: כותבי השיר והעיבוד. השאר נפתח בלחיצה, כדי שבטלפון הרשימה לא תידחק למטה
+const top = (p: Production) => p.credits.findIndex((r) => /עיבוד/.test(r.role)) + 1 || 2;
+const media = items.map((p) => ({ id: p.id, title: p.title, sub: p.by, len: p.year, key: p.key, lang: p.lang }));
+---
+<MediaList id={id} items={media} filters={filters} filterLabel={filterLabel}
+  listLabel={`רשימת השירים – ${heading}`} prevLabel="השיר הקודם" nextLabel="השיר הבא" rowHeight={72}>
+  <div slot="head">
+    <h2 class="head pl-h">{heading}</h2>
+    {sub && <div class="pl-sub">{sub}</div>}
+  </div>
+  {(_: unknown, i: number) => {
+    const p = items[i];
+    return (
+      <>
+        <div>
+          <div class="d-k">{p.year}</div>
+          <div class="head d-title"><bdi lang={p.lang}>{p.title}</bdi></div>
+          <div class="d-heb">ביצוע: {p.by}</div>
+        </div>
+        <div class="full">
+          {p.note && <p class="d-note">{p.note}</p>}
+          <dl class="pl-credits">
+            {p.credits.slice(0, top(p)).map((r) => (<div><dt>{r.role}</dt><dd>{r.name}</dd></div>))}
+          </dl>
+          <details class="pl-more">
+            <summary>קרדיטים מלאים</summary>
+            <dl class="pl-credits">
+              {p.credits.slice(top(p)).map((r) => (<div><dt>{r.role}</dt><dd>{r.name}</dd></div>))}
+            </dl>
+          </details>
+        </div>
+      </>
+    );
+  }}
+</MediaList>
+
+<style is:global>
+  .pl-h { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .pl-sub { margin-top: 10px; font-size: 17px; color: var(--on-dark-soft); }
+  .pl-credits { margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 32px; }
+  .pl-more summary { cursor: pointer; padding: 12px 0; font-size: 16px; font-weight: 700; border-top: 1px solid #3a3a3a; }
+  .pl-more .pl-credits { margin-top: 0; }
+  .pl-credits > div { border-top: 1px solid #3a3a3a; padding: 10px 0; }
+  .pl-credits dt { font-size: 14px; color: var(--on-dark-muted); }
+  .pl-credits dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+</style>

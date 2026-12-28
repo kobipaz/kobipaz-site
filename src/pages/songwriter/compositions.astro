@@ -7,7 +7,7 @@ import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
 
 const FULL = 'לחן, עיבוד והפקה מוזיקלית';
-type Song = { title: string; singer: string; lyrics: string; role: string; id: string; arr?: string; cond?: string; ens?: string };
+type Song = { title: string; singer: string; lyrics: string; role: string; id: string; arr?: string; cond?: string; ens?: string; prem?: string };
 const songs: Song[] = [
   { title: 'פרידה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'a2P_5DvV4q8' },
   { title: 'אש באשה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'BXUJBbRfSPs' },
@@ -24,8 +24,9 @@ const songs: Song[] = [
   { title: 'זיכרון אחד של אהבה', singer: 'מאיה רוז', lyrics: 'קובי פז', role: FULL, id: '_M4G9VsPHk0' },
   { title: 'לובן הכותנה', singer: 'מאי כהן', lyrics: 'ברכה גולדשמיט', role: FULL, id: '4Sj7EMfogGI' },
   { title: 'השיר של פנינה', singer: 'קובי פז', lyrics: 'עמוס אטינגר', role: FULL, id: 'd7_-I2GtEGI' },
+  { title: 'שיר על הדרך', singer: 'מקהלת לי-רון', lyrics: 'קובי פז', role: 'לחן ועיבוד', cond: 'רונית שפירא', prem: 'הקונצרט ״קולות שבלב״, ימק״א ירושלים, מאי 2018', id: 'UsT6-ADON74' },
 ];
-const singers = ['אלונה אלכסנדר', 'מאור משי גרינר', 'יהורם גאון', 'חני דינור', 'יואב יפת', 'עינת בירון', 'מור בוני', 'מאיה רוז', 'מאי כהן'];
+const singers = ['אלונה אלכסנדר', 'מאור משי גרינר', 'יהורם גאון', 'חני דינור', 'יואב יפת', 'עינת בירון', 'מור בוני', 'מאיה רוז', 'מאי כהן', 'מקהלת לי-רון'];
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47RFxxX-atf0JxTjiJJoDy1';
 const first = songs[0];
 ---
@@ -93,6 +94,7 @@ const first = songs[0];
                   {s.arr && <Fragment><dt>עיבוד</dt><dd>{s.arr}</dd></Fragment>}
                   {s.cond && <Fragment><dt>ניצוח</dt><dd>{s.cond}</dd></Fragment>}
                   {s.ens && <Fragment><dt>תזמורת</dt><dd>{s.ens}</dd></Fragment>}
+                  {s.prem && <Fragment><dt>ביצוע בכורה</dt><dd>{s.prem}</dd></Fragment>}
                 </dl>
               </div>
               <div class="arrows">

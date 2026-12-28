@@ -1,0 +1,42 @@
+---
+// דואטים מוזיקליים – קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם
+import Layout from '../../layouts/Layout.astro';
+import ProjectHero from '../../components/projects/ProjectHero.astro';
+import CtaBand from '../../components/projects/CtaBand.astro';
+import MoreProjects from '../../components/projects/MoreProjects.astro';
+import ProductionList from '../../components/ProductionList.astro';
+import { duets } from '../../data/productions';
+
+const filters = [
+  { key: 'all', label: 'הכול' },
+  { key: 'nirit', label: 'נירית מיליס' },
+  { key: 'adi', label: 'עדי אברהמי' },
+  { key: 'chen', label: 'חן בר' },
+  { key: 'gila', label: 'גילה חסיד' },
+  { key: 'inbar', label: 'ענבר קדם' },
+];
+---
+<Layout title="דואטים מוזיקליים" active="more"
+  description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם.">
+
+  <ProjectHero crumb="דואטים מוזיקליים" eyebrow={`${duets.length} שירים · 2013–2018`}>
+    <Fragment slot="title">דואטים <span class="accent">מוזיקליים</span></Fragment>
+    <p slot="lead" class="head lead-big">קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם</p>
+    <a slot="actions" href="#songs" class="btn btn-dark">▶︎ להאזנה לדואטים</a>
+  </ProjectHero>
+
+  <ProductionList id="songs" heading="הדואטים" items={duets} filters={filters} filterLabel="סינון לפי אמנית" />
+
+  <MoreProjects links={[
+    { key: 'livingRoomSongs', label: 'שירים בסלון' },
+    { key: 'balcony', label: 'שירים במרפסת' },
+    { key: 'shirLeCholChag', label: 'שיר לכל חג' },
+  ]} />
+
+  <CtaBand title="רוצים להקליט דואט?" text="זמרות וזמרים שרוצים לעבוד יחד על שיר מוזמנים לכתוב לי." />
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .lead-big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+</style>
