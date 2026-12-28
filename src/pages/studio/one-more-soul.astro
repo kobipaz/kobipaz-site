@@ -1,0 +1,40 @@
+---
+// One more soul – אלבום הבכורה של מאיה רוז. הפרטים מתיאורי הסרטונים ביוטיוב.
+import Layout from '../../layouts/Layout.astro';
+import ProjectHero from '../../components/projects/ProjectHero.astro';
+import CtaBand from '../../components/projects/CtaBand.astro';
+import ProductionList from '../../components/ProductionList.astro';
+import { maya } from '../../data/productions';
+import { url } from '../../data/routes';
+---
+<Layout title="One more soul – מאיה רוז" active="studio"
+  description="One more soul, אלבום הבכורה של הזמרת והיוצרת מאיה רוז, בעיבוד ובהפקה מוזיקלית של קובי פז.">
+
+  <ProjectHero crumb="One more soul" parent={{ label: 'הפקות אולפן', href: url('studio') }} eyebrow="הפקת אולפן · אלבום">
+    <span slot="title" lang="en" dir="ltr">One more <span class="accent">soul</span></span>
+    <p slot="under" class="head sub">אלבום הבכורה של מאיה רוז</p>
+    <p slot="lead" class="head lead-big">עיבוד והפקה מוזיקלית: קובי פז</p>
+    <a slot="actions" href="#songs" class="btn btn-dark">▶︎ להאזנה לשירים</a>
+  </ProjectHero>
+
+  <ProductionList id="songs" heading="מהאלבום" items={maya} />
+
+  <section class="wrap about">
+    <h2 class="head">על האלבום</h2>
+    <p>באלבום שירים מקוריים שמאיה רוז כתבה באנגלית, שיר שקובי פז כתב והלחין עבורה, ״זיכרון אחד של אהבה״, ומחווה לעפרה חזה עם השיר ״נעמה״. השירים שכאן הוקלטו באולפני גיטר ב־2016.</p>
+  </section>
+
+  <CtaBand title="יש לכם אלבום בראש?" text="עיבודים, הפקה מוזיקלית, הקלטות ועריכה, מהשיר הראשון ועד המאסטר." />
+  <section class="wrap back"><a href={url('studio')}>→ לכל הפקות האולפן</a></section>
+</Layout>
+
+<style>
+  .accent { color: var(--accent); }
+  .sub { margin: 18px 0 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; }
+  .lead-big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+  .about { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .about h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .about p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
+  .back { padding-block: 40px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
