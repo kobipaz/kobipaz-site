@@ -50,6 +50,15 @@ const services = [
     </div>
   </section>
 
+  <section class="services wrap" aria-labelledby="services-title">
+    <h2 id="services-title" class="head sec-title">מה אני עושה</h2>
+    <div class="services-grid">
+      {services.map((s, i) => (
+        <a href={s.href}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="head">{s.label}</span></a>
+      ))}
+    </div>
+  </section>
+
   <section aria-labelledby="my-path" class="path wrap">
     <div class="path-side">
       <div class="eyebrow">הדרך שלי</div>
@@ -82,15 +91,6 @@ const services = [
           </a>
         );
       })}
-    </div>
-  </section>
-
-  <section class="services wrap" aria-labelledby="services-title">
-    <h2 id="services-title" class="head sec-title">מה אני עושה</h2>
-    <div class="services-grid">
-      {services.map((s, i) => (
-        <a href={s.href}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="head">{s.label}</span></a>
-      ))}
     </div>
   </section>
 
@@ -162,7 +162,7 @@ const services = [
   .work-en { font-family: var(--font-body); font-size: 18px; font-weight: 500; color: var(--muted); }
   .work-sub { font-size: 16px; color: var(--muted); }
 
-  .services { padding-block: 0 80px; }
+  .services { padding-block: 88px 0; }
   .services .sec-title { margin-bottom: 12px; }
   .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); column-gap: 40px; }
   .services-grid a { display: flex; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
