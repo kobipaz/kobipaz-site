@@ -42,6 +42,7 @@ export const routes = {
 
   // יצירה
   compositions: { path: '/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'Compositions.dc.html' },
+  media: { path: '/media/', title: 'יצירות והלחנה למדיה', status: 'built' },
   filmTv: { path: '/compositions/film-tv/', title: 'הלחנה לקולנוע וטלוויזיה', status: 'built', design: 'FilmTV.dc.html' },
   arrangements: { path: '/arrangements/', title: 'עיבודים ותזמורים', status: 'built', design: 'Arrangements.dc.html' },
   conductor: { path: '/conductor/', title: 'מנצח', status: 'built', design: 'Conductor.dc.html' },

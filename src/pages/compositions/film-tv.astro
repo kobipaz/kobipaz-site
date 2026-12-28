@@ -99,7 +99,7 @@ const steps = [
 ];
 const links = [
   { name: 'שירים שהלחנתי', href: url('compositions'), desc: 'לחנים לשירים של אמנים שונים' },
-  { name: 'מוזיקה לתיאטרון', href: url('mikve'), desc: 'מקווה, אחד משלנו – מוזיקה להצגות' },
+  { name: 'מוזיקה לתיאטרון', href: url('media', 'theatre'), desc: 'מקווה, אחד משלנו – מוזיקה להצגות' },
   { name: 'עיבודים לתזמורת', href: url('arrangements'), desc: 'עיבוד ותזמור לכל סוגי התזמורות וההרכבים' },
 ];
 
@@ -125,7 +125,7 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
 
   <section class="wrap hero">
     <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('sitemap', 'media')}>יצירות והלחנה למדיה</a><span aria-hidden="true">/</span><span aria-current="page">קולנוע וטלוויזיה</span>
+      <a href={url('media')}>יצירות והלחנה למדיה</a><span aria-hidden="true">/</span><span aria-current="page">קולנוע וטלוויזיה</span>
     </nav>
     <div class="hero-row">
       <div class="hero-main">
