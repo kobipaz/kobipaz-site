@@ -1,6 +1,7 @@
 ---
 // קורס תיווי בקיובייס – לפי design/CubaseNotation.dc.html
 import Layout from '../../layouts/Layout.astro';
+import { url } from '../../data/routes';
 import CourseHero from '../../components/lessons/CourseHero.astro';
 import CourseFacts from '../../components/lessons/CourseFacts.astro';
 import CourseSyllabus from '../../components/lessons/CourseSyllabus.astro';
@@ -113,6 +114,7 @@ const outcomes = [
     bio="קובי פז – מעבד, מנהל מוזיקלי ומפיק, ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון, שם הקים את אולפן ההקלטות. כותב עיבודים לתזמורות ולמקהלות ומנצח על המקהלות ״שרים בגבעה״ ו״אקורד חדש״ – כך שהתווים בקורס הם הכלי שהוא עובד איתו כל יום."
     ctaTitle="רוצים ללמוד תיווי באופן אישי?"
     ctaText="שיעורים פרטיים באולפן או אונליין – בקיובייס, ב־Dorico ובהפקה מוזיקלית, לפי הקצב והחומרים שלכם."
+    ctaHref={url('doricoBooking')}
   />
 </Layout>
 

@@ -5,6 +5,7 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import MiniStaff from '../../components/music/MiniStaff.astro';
+import MiniRoll from '../../components/music/MiniRoll.astro';
 import { url } from '../../data/routes';
 
 const facts = [
@@ -39,7 +40,7 @@ const introId = 'aoRULEeb_SI';
 
   <section class="wrap hero">
     <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('sitemap', 'lessons')}>קורסים ושיעורים</a><span aria-hidden="true">/</span><span aria-current="page">קורס תיווי ממוחשב</span>
+      <a href={url('lessons')}>קורסים ושיעורים</a><span aria-hidden="true">/</span><span aria-current="page">קורס תיווי ממוחשב</span>
     </nav>
     <div class="hero-row">
       <div class="hero-main">
@@ -107,6 +108,19 @@ const introId = 'aoRULEeb_SI';
     </dl>
   </section>
 
+  <section id="intro" class="on-dark">
+    <div class="wrap intro">
+      <div class="intro-text">
+        <div class="eyebrow intro-eyebrow">סרטון היכרות</div>
+        <h2 class="head">הכירו את הקורס</h2>
+        <a href={`https://www.youtube.com/watch?v=${introId}`} target="_blank" rel="noopener" class="intro-link">לצפייה ביוטיוב ←</a>
+      </div>
+      <div class="intro-video">
+        <YouTube id={introId} title="סרטון ההיכרות של קורס התיווי בדוריקו" />
+      </div>
+    </div>
+  </section>
+
   <section class="audience">
     <div class="wrap audience-inner">
       <div class="sec-head">
@@ -134,23 +148,11 @@ const introId = 'aoRULEeb_SI';
             <span lang="en" dir="ltr" class="skill-en">{s.en}</span>
           </span>
           <MiniStaff name={s.icon} />
+          {s.icon === 'playback' && <MiniRoll />}
           <span class="head skill-title">{s.title}</span>
         </li>
       ))}
     </ol>
-  </section>
-
-  <section id="intro" class="on-dark">
-    <div class="wrap intro">
-      <div class="intro-text">
-        <div class="eyebrow intro-eyebrow">סרטון היכרות</div>
-        <h2 class="head">הכירו את הקורס</h2>
-        <a href={`https://www.youtube.com/watch?v=${introId}`} target="_blank" rel="noopener" class="intro-link">לצפייה ביוטיוב ←</a>
-      </div>
-      <div class="intro-video">
-        <YouTube id={introId} title="סרטון ההיכרות של קורס התיווי בדוריקו" />
-      </div>
-    </div>
   </section>
 
   <section class="wrap how">
@@ -224,12 +226,14 @@ const introId = 'aoRULEeb_SI';
   .aud-name { font-size: 30px; line-height: 1.1; }
 
   .skills { padding-block: 88px 80px; }
-  .skill-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 20px; }
+  .skill-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+  .skill-list :global(.mini), .skill-list :global(.roll) { max-width: none; }
+  .skill-list :global(.mini) { margin-block: auto; }
   .skill-list li { background: #fff; border: 2px solid var(--ink); padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 250px; }
   .skill-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .skill-num { font-size: 44px; line-height: 1; color: var(--accent); }
   .skill-en { font-size: 13px; font-weight: 700; color: var(--muted); }
-  .skill-title { font-size: 28px; line-height: 1.15; }
+  .skill-title { font-size: 32px; line-height: 1.15; margin-top: auto; }
 
   .intro { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; }
   .intro-text { flex: 1 1 340px; }

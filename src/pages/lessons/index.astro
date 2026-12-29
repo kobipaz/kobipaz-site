@@ -1,0 +1,444 @@
+---
+// שיעורים וקורסים – עמוד הפתיחה של הקטגוריה.
+// האווירה: חלון פרויקט של תוכנת הקלטה (רקע שחור, ערוצים צבעוניים), ולידה נייר תווים.
+// מכונת הקצב מנגנת בדפדפן (Web Audio), בלי קובצי שמע. הסקריפט בתחתית.
+import Layout from '../../layouts/Layout.astro';
+import { url, routes, type RouteKey } from '../../data/routes';
+import { waLink } from '../../data/site';
+import { score, QUARTET } from '../../components/music/notation';
+
+const wa = waLink('972549765098') + '?text=' + encodeURIComponent('היי קובי, הגעתי מהאתר ואשמח לשמוע על שיעור פרטי');
+
+const tracks = [
+  { id: 'hat', name: 'היי־האט', color: '#c9a227' },
+  { id: 'snare', name: 'סנר', color: '#d2502d' },
+  { id: 'kick', name: 'בס דראם', color: '#b36bb3' },
+  { id: 'bass', name: 'גיטרה בס', color: '#5fa36b' },
+  { id: 'keys', name: 'קלידים', color: '#4f86c6' },
+];
+const beats = ['1', '&', '2', '&', '3', '&', '4', '&'];
+const start: Record<string, number[]> = { hat: [0, 1, 2, 3, 4, 5, 6, 7], snare: [2, 6], kick: [0, 3, 4], bass: [0, 3, 4, 6], keys: [0, 3] };
+const chords = ['C', 'G', 'Am', 'F'];
+
+const people = [
+  { who: 'צעירים', line: 'סרטונים של דקה: חידות בתאוריה, ואיך בונים פלייבק לשיר שאתם אוהבים.', links: [['theoryOnTheBar', 'תאוריה על הבר'], ['musicProduction', 'סדרת הפקה מוזיקלית']] },
+  { who: 'מבוגרים', line: 'תמיד רציתם ללמוד? מתחילים מהסולם הראשון, ומתקדמים בקצב שלכם.', links: [['musicTheory', 'תאוריה מוזיקלית'], ['studioOnePrime', 'הפקה בתוכנה חינמית']] },
+  { who: 'מוזיקאים', line: 'לכתוב את מה שאתם שומעים, כך שכל נגן יוכל לשים את זה על הכן ולנגן.', links: [['dorico', 'תיווי בדוריקו'], ['cubaseNotation', 'תיווי בקיובייס']] },
+  { who: 'חולי אולפן', line: 'הקלטה, עריכה, מיקס וציוד. מהמיקרופון הראשון ועד קובץ מוגמר.', links: [['studioOnePrime', 'מהקלטה ועד מיקס'], ['private', 'שיעור פרטי באולפן']] },
+] as const;
+
+const lanes = [
+  ['#9a968e', [1]], ['#4f86c6', [3, 2, 3, 2]], ['#d2502d', [2, 2, 2, 2, 2]],
+  ['#c9a227', [1, 1, 1, 1, 1, 1, 1, 1]], ['#5fa36b', [3, 3, 3]], ['#b36bb3', [2, 3, 2]],
+] as const;
+
+// תווים: רק דרך notation.ts. ארבע תיבות עם תו שלם; הרביעייה של דוריקו: דו מז׳ור
+const barScore = score({ width: 420, sp: 13, line: '#111111', staves: [{ clef: 'treble', bars: [0, 2, 4, 6].map((s) => [[{ s, d: 1 as const }]]) }] });
+const quartet = score({ width: 760, sp: 9, top: 46, time: [4, 4], gap: 6.2, group: 'bracket', tempo: 'Allegretto', widths: [1, 1, 0.42], staves: QUARTET });
+const degrees = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'];
+const topics = ['הפקה מוזיקלית', 'Cubase', 'תיווי', 'עריכה דיגיטלית', 'מיקס', 'הפקת שיר באולפן', 'הקלטת גיטרות', 'פודקאסט'];
+const img = '/images/guitar-studio/';
+
+// הקורסים ברצף אחד: כל קורס מקבל אזור מלא, ומשם נכנסים לעמוד שלו. העוגן = החלק האחרון בכתובת
+const courses: { key: RouteKey; look: string; title: string; en?: string; line: string; meta: string; items: string[]; cta: string }[] = [
+  { key: 'cubaseNotation', look: 'photo', title: 'תיווי בקיובייס', line: 'מהתו הראשון ועד דף מודפס שכל נגן יכול לשים על הכן.', meta: '6 שיעורי וידאו, צפייה חופשית',
+    items: ['הכנסת תווים', 'צ׳ארט לשיר', 'פסנתר', 'תופים', 'גיטרה בס', 'קול ומקהלה'], cta: 'לקורס' },
+  { key: 'studioOnePrime', look: 'green', title: 'הפקה ב־Studio One Prime', en: '(Fender Studio)', line: 'מפרויקט ריק ועד שיר מוקלט, ממוקסס ומוכן, בגרסה החינמית של התוכנה.', meta: '4 שיעורי וידאו, צפייה חופשית',
+    items: ['היכרות ופרויקט ראשון', 'הקלטה, עריכה ולופים', 'מידי וכלים וירטואליים', 'מיקס וייצוא'], cta: 'לקורס' },
+  { key: 'musicProduction', look: 'project', title: 'סדרת הפקה מוזיקלית', line: 'לוקחים שיר מוכר ובונים לו פלייבק שלם בקיובייס, ערוץ אחרי ערוץ.', meta: '8 סרטונים של דקה, צפייה חופשית',
+    items: ['טמפו', 'מידי', 'תופים', 'אקורדים', 'בס', 'שירה ומיקס'], cta: 'לסדרה' },
+  { key: 'dorico', look: 'paper', title: 'תיווי ממוחשב בדוריקו', line: 'קורס אישי עם קובי, אחד על אחד בזום. לכתוב לכל הרכב, ולשמוע את זה מתנגן.', meta: '6 שיעורים פרטיים',
+    items: ['צ׳ארט מוזיקלי', 'מקהלה', 'רביעיית מיתרים', 'תזמורת', 'כלי קצב', 'פלייבק'], cta: 'לפרטים על הקורס' },
+  { key: 'musicTheory', look: 'blue', title: 'תאוריה מוזיקלית', line: 'שרים, מקשיבים, ומבינים מה קורה בתוך השירים שאתם אוהבים.', meta: '3 שיעורי וידאו, צפייה חופשית',
+    items: ['סולם דו מז׳ור', 'סולם לה מינור', 'הסולם המז׳ורי והדרגות ההרמוניות'], cta: 'לשיעורים' },
+  { key: 'theoryOnTheBar', look: 'yellow', title: 'תאוריה על הבר', line: 'חידה מוזיקלית בכל סרטון. עוצרים, עונים, ורק אז בודקים.', meta: '9 סרטונים של פחות מדקה, צפייה חופשית',
+    items: ['מודוסים', 'מז׳ור ומינור', 'מהלכים הרמוניים', 'מרווחים', 'אקורדים של גיטריסטים'], cta: 'לחידות' },
+];
+const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
+---
+<Layout title="שיעורים וקורסים" active="lessons"
+  description="שיעורים וקורסים של קובי פז: הפקה מוזיקלית, תיווי, תאוריה, הקלטה ואולפן. קורסי וידאו לצפייה חופשית ושיעורים אחד על אחד, לצעירים, למבוגרים ולמוזיקאים.">
+<div class="lx">
+
+  <section class="hero">
+    <img src={`${img}album4-27-l.webp`} width="1600" height="901" alt="" fetchpriority="high" />
+    <div class="wrap hero-in">
+      <p class="kick">שיעורים וקורסים עם קובי פז</p>
+      <h1 class="head">בואו לעשות מוזיקה</h1>
+      <p class="lead">הפקה, תווים, תאוריה, הקלטות ואולפן. למי שרק מתחיל, למי שמנגן כבר שנים, ולכל מי שתמיד רצה להבין איך זה עובד.</p>
+      <div class="btns">
+        <a href="#courses" class="btn btn-accent">לכל הקורסים</a>
+        <a href="#beat" class="btn btn-outline-light">קודם לנגן משהו</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="beat" class="beat">
+    <div class="wrap">
+      <div class="beat-top">
+        <h2 class="head">הנה אולפן. תלחצו על ניגון.</h2>
+        <p>הדליקו וכבו ריבועים בזמן שזה מנגן. כל שורה היא כלי, וכל ריבוע הוא חצי פעימה. אי אפשר לקלקל.</p>
+      </div>
+      <div class="daw" data-start={JSON.stringify(start)}>
+        <div class="bar">
+          <button type="button" class="play" data-play aria-pressed="false"><i aria-hidden="true"></i><span>ניגון</span></button>
+          <div class="styles" role="group" aria-label="סגנון">
+            <button type="button" data-style="pop" aria-pressed="true">פופ</button>
+            <button type="button" data-style="rock" aria-pressed="false">רוק</button>
+            <button type="button" data-style="disco" aria-pressed="false">דיסקו</button>
+            <button type="button" data-style="clear" aria-pressed="false">דף ריק</button>
+          </div>
+          <label class="tempo">מהירות <input type="range" min="70" max="150" value="104" data-tempo /><output data-bpm>104</output></label>
+          <div class="chords" dir="ltr" aria-label="מהלך האקורדים">{chords.map((c) => <b data-chord>{c}</b>)}</div>
+        </div>
+        <div class="grid" dir="ltr">
+          <span></span>
+          <div class="cells nums" aria-hidden="true">{beats.map((b) => <span>{b}</span>)}</div>
+          {tracks.map((t) => (
+            <>
+              <span class="tname" dir="rtl" style={`--c:${t.color}`}>{t.name}</span>
+              <div class="cells" style={`--c:${t.color}`}>
+                {beats.map((b, i) => (
+                  <button type="button" data-t={t.id} data-i={i} aria-pressed={start[t.id].includes(i) ? 'true' : 'false'} aria-label={`${t.name}, ${b === '&' ? `אחרי פעימה ${(i + 1) / 2}` : `פעימה ${b}`}`}></button>
+                ))}
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+      <p class="after">אהבתם? ב<a href={url('musicProduction')}>סדרת ההפקה</a> בונים ככה פלייבק שלם בקיובייס, ערוץ אחרי ערוץ.</p>
+    </div>
+  </section>
+
+  <section class="people">
+    <div class="wrap">
+      <h2 class="head">מאיפה מתחילים?</h2>
+      <div class="p-grid">
+        {people.map((p) => (
+          <div>
+            <h3 class="head">{p.who}</h3>
+            <p>{p.line}</p>
+            {p.links.map(([k, l]) => <a href={k === 'private' ? '#private' : '#' + routes[k].path.split('/')[2]}>{l} ←</a>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div id="courses">
+    {courses.map((c) => (
+      <section id={anchor(c.key)} class:list={['course', c.look]}>
+        {c.look === 'photo' && <img class="bg" src={`${img}album2-12-l.webp`} width="1600" height="900" alt="" loading="lazy" />}
+        <div class="wrap c-in">
+          <div class="c-txt">
+            <h2 class="head">{c.title}{c.en && <span lang="en" dir="ltr">{c.en}</span>}</h2>
+            <p class="lead">{c.line}</p>
+            <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+            <div class="go"><a href={url(c.key)} class="btn" aria-label={`${c.cta}: ${c.title}`}>{c.cta} ←</a><span>{c.meta}</span></div>
+          </div>
+          <div class="c-art" aria-hidden="true">
+            {c.look === 'green' && <img src={`${img}album4-25-l.webp`} width="1600" height="901" alt="" loading="lazy" />}
+            {c.look === 'project' && <div class="lanes" dir="ltr">{lanes.map(([col, bl]) => <div style={`--c:${col}`}>{bl.map((x) => <i style={`flex:${x}`}></i>)}</div>)}<u></u></div>}
+            {c.look === 'paper' && <svg dir="ltr" viewBox={`-6 4 772 ${quartet.height + 6}`}><Fragment set:html={quartet.svg} /></svg>}
+            {c.look === 'blue' && <div class="deg" dir="ltr" lang="en">{degrees.map((d) => <b>{d}</b>)}</div>}
+            {c.look === 'yellow' && <svg dir="ltr" viewBox={`0 14 420 ${barScore.height - 20}`}><Fragment set:html={barScore.svg} /></svg>}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="pair">
+      <a href={url('recitals')}>
+        <img src={`${img}album4-08-l.webp`} width="1600" height="901" alt="" loading="lazy" />
+        <h2 class="head">רסיטלים</h2><p>הגשת הרכבי נגינה לבגרות: עשרה ביצועים לצפייה ←</p>
+      </a>
+      <a href={url('graduates')}>
+        <img src={`${img}general-13-l.webp`} width="1600" height="1066" alt="" loading="lazy" />
+        <h2 class="head">תלמידים ובוגרים</h2><p>מהכיתה לאולפן: השירים שהקלטנו יחד ←</p>
+      </a>
+    </section>
+    <p class="wrap soon"><b class="head">הדרכת הרכבי נוער ומבוגרים</b> בקרוב</p>
+  </div>
+
+  <section id="private" class="private">
+    <img src="/images/kobi/studio-lesson-2000.webp" width="2000" height="1386" alt="קובי פז יושב באולפן ליד בחורה, ושניהם מחייכים מול המסך" loading="lazy" />
+    <div class="wrap">
+      <div class="pv">
+        <h2 class="head">רק אתם וקובי</h2>
+        <p class="lead">שיעור פרטי באולפן או אונליין, על מה שמעניין אתכם:</p>
+        <ul>{topics.map((t) => <li>{t}</li>)}</ul>
+        <div class="btns"><a href={wa} target="_blank" rel="noopener" class="btn btn-accent">לתיאום שיעור בוואטסאפ</a></div>
+        <p class="gear">רוצים להקים אולפן בבית? קובי עוזר גם בתכנון, ברכישת הציוד ובחיווט. <a href={url('services')}>לשירותים</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+</Layout>
+
+<style>
+  .lx { background: #0c0c0d; color: var(--bg); }
+  .lx a { color: inherit; }
+  .lx h2 { font-size: clamp(38px, 5.4vw, 72px); line-height: 1; margin: 0; text-wrap: balance; }
+  .lx p { margin: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .lx .btn-accent { color: #fff; background: var(--link); }
+  .lx .btn-accent:hover { background: var(--accent); }
+
+  .hero { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #0c0c0d 2%, rgba(12,12,13,.72) 42%, rgba(12,12,13,.12) 100%); }
+  .hero-in { width: 100%; padding-block: 160px 56px; }
+  .kick { font-weight: 700; font-size: 18px; }
+  .hero h1 { font-size: clamp(60px, 12.4vw, 178px); line-height: .9; margin: 12px 0 24px; }
+  .lead { font-size: clamp(19px, 2vw, 24px); max-width: 34em; line-height: 1.5; }
+
+  .beat { padding-block: 72px 88px; }
+  .beat-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px 48px; align-items: end; margin-bottom: 32px; }
+  .beat-top p { font-size: 18px; color: var(--on-dark-soft); }
+  .daw { background: #1a1b1e; padding: 20px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-bottom: 18px; }
+  .bar button { color: inherit; background: #2b2d32; border: 0; min-height: 46px; padding: 0 18px; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .bar button:hover { background: #3a3d44; }
+  .styles { display: flex; flex-wrap: wrap; gap: 4px; }
+  .styles [aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .bar .play { background: var(--link); display: inline-flex; align-items: center; gap: 12px; min-width: 128px; min-height: 56px; font-size: 19px; justify-content: center; }
+  .bar .play:hover { background: var(--accent); }
+  .play i { width: 0; height: 0; border-block: 9px solid transparent; border-left: 15px solid #fff; }
+  .play[aria-pressed='true'] i { width: 15px; height: 15px; border: 0; background: #fff; }
+  .tempo { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+  .tempo input { accent-color: var(--accent); width: 130px; height: 44px; direction: ltr; }
+  .tempo output { min-width: 2em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chords { display: flex; gap: 4px; margin-inline-start: auto; }
+  .chords b { width: 52px; line-height: 44px; text-align: center; background: #26282c; color: #a9a69e; font-size: 18px; }
+  .chords b.on { background: #4f86c6; color: #0c0c0d; }
+  .grid { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 6px 10px; align-items: stretch; }
+  .tname { display: flex; align-items: center; font-weight: 700; font-size: 16px; padding-inline: 12px; background: #26282c; border-left: 6px solid var(--c); }
+  .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .nums span { text-align: center; font-size: 14px; color: #a9a69e; }
+  .cells button { height: 62px; padding: 0; border: 0; cursor: pointer; background: #2f3237; transition: background .1s, transform .1s; }
+  .cells button:nth-child(4n+1), .cells button:nth-child(4n+2) { background: #393c42; }
+  .cells button:hover { background: #50545c; }
+  .cells button[aria-pressed='true'] { background: var(--c); }
+  .cells button.now { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+  .cells button.now[aria-pressed='true'] { background: #fff; transform: scale(.94); }
+  .after { margin-top: 22px !important; font-size: 18px; }
+  .after a, .gear a { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+
+  .people { background: var(--link); color: #fff; padding-block: 72px 80px; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin-top: 44px; }
+  .p-grid > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .p-grid h3 { font-size: clamp(32px, 3.3vw, 44px); line-height: 1; margin: 0 0 12px; }
+  .p-grid p { font-size: 18px; font-weight: 500; margin-bottom: 16px; }
+  .p-grid h3 + p { flex: 1; }
+  .p-grid a { font-weight: 700; font-size: 18px; padding-block: 9px; border-top: 2px solid rgba(255,255,255,.75); width: 100%; }
+  .p-grid a:hover { background: #fff; color: var(--link-hover); padding-inline: 10px; }
+
+  .course { position: relative; overflow: hidden; isolation: isolate; }
+  .c-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; min-height: min(78vh, 700px); padding-block: 80px; }
+  .course h2 { font-size: clamp(44px, 6vw, 84px); line-height: .98; text-wrap: balance; }
+  .course h2 span { display: block; font-size: .56em; margin-top: 10px; text-align: right; }
+  .course .lead { margin-top: 18px; }
+  .course ul { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .course li { border: 2px solid currentColor; padding: 5px 13px; font-weight: 700; font-size: 16px; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; font-weight: 700; font-size: 17px; }
+  .lx .go .btn { background: #0c0c0d; color: #fff; font-size: 19px; min-height: 56px; padding-inline: 30px; }
+  .lx .go .btn:hover { background: #33353a; }
+  .lx .photo .btn, .lx .project .btn { background: var(--link); }
+  .lx .photo .btn:hover, .lx .project .btn:hover { background: var(--accent); }
+  .lx .blue .btn { background: #fff; color: #111; }
+  .lx .blue .btn:hover { background: #ffd75e; }
+  .c-art > svg { direction: ltr; display: block; width: 100%; height: auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(8,8,9,.93) 30%, rgba(8,8,9,.55) 60%, rgba(8,8,9,0)); }
+  .green { background: #6fb37b; color: #0c0c0d; }
+  .green .c-art img { position: absolute; left: 0; top: 0; width: 47%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+  .project { background: #1a1b1e; }
+  .paper { background: #fbfaf6; color: #111; }
+  .paper .c-in, .project .c-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .blue { background: #2f5f9e; color: #fff; }
+  .yellow { background: #e0b93a; color: #111; }
+  .lanes { position: relative; display: grid; gap: 7px; }
+  .lanes div { display: flex; gap: 5px; height: clamp(36px, 5vw, 62px); }
+  .lanes i { background: var(--c); }
+  .lanes u { position: absolute; top: -14px; bottom: -14px; left: 0; width: 3px; background: #fff; animation: head 9s linear infinite; }
+  @keyframes head { to { left: calc(100% - 3px); } }
+  .deg { display: flex; flex-wrap: wrap; gap: 0 34px; font-family: 'Times New Roman', Georgia, serif; font-size: clamp(66px, 9vw, 134px); line-height: 1.06; }
+  .deg b { font-weight: 400; }
+  .deg b:nth-child(1), .deg b:nth-child(4), .deg b:nth-child(5) { font-weight: 700; color: #ffd75e; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .pair a { position: relative; overflow: hidden; isolation: isolate; min-height: 440px; display: flex; flex-direction: column; justify-content: flex-end; padding: 36px max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))) 40px; }
+  .pair a + a { padding-right: 40px; }
+  .pair img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s; }
+  .pair a:hover img { transform: scale(1.04); }
+  .pair a::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,8,9,.94) 6%, rgba(8,8,9,.6) 38%, rgba(8,8,9,0) 80%); }
+  .pair h2 { font-size: clamp(38px, 4.4vw, 60px); }
+  .pair p { font-size: 18px; font-weight: 700; margin-top: 10px; }
+  .lx .soon { margin-inline: auto; font-size: 18px; padding-block: 34px; color: var(--on-dark-muted); }
+  .soon b { font-size: 26px; color: var(--bg); font-weight: 400; margin-left: 12px; }
+
+  .private { position: relative; overflow: hidden; background: #141619; isolation: isolate; }
+  .private img { position: absolute; z-index: -1; right: 0; top: 0; width: 72%; height: 100%; object-fit: cover; object-position: 100% 25%;
+    -webkit-mask: linear-gradient(270deg, #000 56%, transparent); mask: linear-gradient(270deg, #000 56%, transparent); }
+  .pv { width: 40%; margin-inline-start: auto; padding-block: 120px; }
+  .private h2 { margin-bottom: 18px; }
+  .pv ul { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--font-head); font-size: clamp(22px, 2.3vw, 30px); }
+  .gear { margin-top: 30px !important; font-size: 17px; color: var(--on-dark-soft); }
+
+  @media (max-width: 900px) {
+    .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c-in, .paper .c-in, .project .c-in { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 60px; }
+    .c-art { order: -1; } .photo .c-art { min-height: 190px; }
+    .photo::after { background: linear-gradient(0deg, rgba(8,8,9,.95) 45%, rgba(8,8,9,.1)); }
+    .green .c-in { padding-top: 0; }
+    .green .c-art { margin-inline: calc(var(--pad) * -1); }
+    .green .c-art img { position: static; display: block; width: 100%; height: 260px; }
+    .beat-top { grid-template-columns: 1fr; }
+    .chords { margin-inline-start: 0; }
+    .private img { position: static; width: 100%; height: auto; aspect-ratio: 1.2; object-position: 82% 20%; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); display: block; }
+    .pv { width: 100%; padding-block: 8px 72px; }
+  }
+  @media (max-width: 560px) {
+    .p-grid, .pair { grid-template-columns: 1fr; }
+    .pair a, .pair a + a { min-height: 300px; padding: 28px var(--pad); }
+    .hero { min-height: 78vh; }
+    .hero h1 { font-size: 21vw; }
+    .hero img { object-position: 60% 50%; }
+    .daw { margin-inline: calc(var(--pad) * -1); padding: 16px 12px; }
+    .grid { grid-template-columns: 1fr; gap: 3px; }
+    .grid > span:first-child { display: none; }
+    .tname { background: none; border: 0; padding: 5px 0 0; font-size: 15px; color: var(--on-dark-soft); }
+    .cells { gap: 4px; } .cells button { height: 46px; }
+    .chords b { width: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lanes u { animation: none; left: 40%; }
+    .pair img, .cells button { transition: none; }
+  }
+</style>
+
+<script>
+  // מכונת קצב: תיבה של שמונה שמיניות, והאקורד מתחלף בכל תיבה: C, G, Am, F
+  const daw = document.querySelector<HTMLElement>('.daw')!;
+  const cells = [...daw.querySelectorAll<HTMLButtonElement>('[data-t]')];
+  const play = daw.querySelector<HTMLButtonElement>('[data-play]')!;
+  const tempo = daw.querySelector<HTMLInputElement>('[data-tempo]')!;
+  const bpm = daw.querySelector<HTMLOutputElement>('[data-bpm]')!;
+  const chordEls = [...daw.querySelectorAll('[data-chord]')];
+  const styleBtns = [...daw.querySelectorAll<HTMLButtonElement>('[data-style]')];
+  type Pattern = Record<string, number[]>;
+  const all = [0, 1, 2, 3, 4, 5, 6, 7];
+  const styles: Record<string, Pattern> = {
+    pop: JSON.parse(daw.dataset.start!),
+    rock: { hat: all, snare: [2, 6], kick: [0, 4, 5], bass: all, keys: [0] },
+    disco: { hat: [1, 3, 5, 7], snare: [2, 6], kick: [0, 2, 4, 6], bass: all, keys: [1, 3, 6] },
+    clear: {},
+  };
+  const speed: Record<string, number> = { pop: 104, rock: 126, disco: 118 };
+  const CHORDS = [[60, 64, 67], [59, 62, 67], [60, 64, 69], [60, 65, 69]];
+  const ROOTS = [36, 43, 45, 41];
+  const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
+
+  let ctx: AudioContext | undefined, out: AudioNode, noise: AudioBuffer;
+  let timer = 0, step = 0, next = 0, run = 0;
+
+  function init() {
+    ctx = new AudioContext();
+    const comp = ctx.createDynamicsCompressor();
+    const vol = ctx.createGain();
+    vol.gain.value = 0.7;
+    comp.connect(vol).connect(ctx.destination);
+    out = comp;
+    noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function env(t: number, peak: number, len: number) {
+    const g = ctx!.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    g.connect(out);
+    return g;
+  }
+  function tone(type: OscillatorType, f: number, t: number, len: number, to: AudioNode, drop?: number) {
+    const o = ctx!.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t);
+    if (drop) o.frequency.exponentialRampToValueAtTime(drop, t + 0.11);
+    o.connect(to);
+    o.start(t);
+    o.stop(t + len + 0.02);
+  }
+  function hiss(t: number, len: number, cut: number, peak: number) {
+    const s = ctx!.createBufferSource(), f = ctx!.createBiquadFilter();
+    s.buffer = noise;
+    f.type = 'highpass';
+    f.frequency.value = cut;
+    s.connect(f).connect(env(t, peak, len));
+    s.start(t);
+    s.stop(t + len);
+  }
+  const sound: Record<string, (t: number, bar: number, eighth: number) => void> = {
+    hat: (t) => hiss(t, 0.06, 7500, 0.22),
+    snare: (t) => { hiss(t, 0.2, 1500, 0.5); tone('triangle', 190, t, 0.12, env(t, 0.4, 0.12)); },
+    kick: (t) => tone('sine', 150, t, 0.32, env(t, 1, 0.32), 46),
+    bass: (t, bar, e) => {
+      const f = ctx!.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = 620;
+      f.connect(env(t, 0.55, e * 1.1));
+      tone('sawtooth', hz(ROOTS[bar]), t, e * 1.1, f);
+    },
+    keys: (t, bar) => CHORDS[bar].forEach((m) => {
+      tone('triangle', hz(m), t, 0.9, env(t, 0.17, 0.9));
+      tone('sine', hz(m + 12), t, 0.4, env(t, 0.06, 0.4));
+    }),
+  };
+
+  const isOn = (c: HTMLButtonElement) => c.getAttribute('aria-pressed') === 'true';
+  function paint(i: number, bar: number) {
+    cells.forEach((c) => c.classList.toggle('now', Number(c.dataset.i) === i));
+    chordEls.forEach((c, k) => c.classList.toggle('on', k === bar));
+  }
+  function tick() {
+    const e = 30 / Number(tempo.value); // שמינית, בשניות
+    while (next < ctx!.currentTime + 0.12) {
+      const i = step % 8, bar = Math.floor(step / 8) % 4, id = run;
+      cells.filter((c) => Number(c.dataset.i) === i && isOn(c)).forEach((c) => sound[c.dataset.t!](next, bar, e));
+      setTimeout(() => { if (id === run) paint(i, bar); }, Math.max(0, (next - ctx!.currentTime) * 1000));
+      next += e;
+      step++;
+    }
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+    run++;
+    paint(-1, -1);
+    play.setAttribute('aria-pressed', 'false');
+    play.querySelector('span')!.textContent = 'ניגון';
+  }
+  async function go() {
+    if (!ctx) init();
+    await ctx!.resume();
+    step = 0;
+    next = ctx!.currentTime + 0.06;
+    timer = window.setInterval(tick, 25);
+    play.setAttribute('aria-pressed', 'true');
+    play.querySelector('span')!.textContent = 'עצירה';
+    document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון מכונת הקצב', data: { עמוד: 'שיעורים וקורסים' } } }));
+  }
+  const mark = (s?: string) => styleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === s)));
+
+  play.addEventListener('click', () => (timer ? stop() : go()));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && timer) stop(); });
+  tempo.addEventListener('input', () => (bpm.value = tempo.value));
+  cells.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(!isOn(c))); mark(); }));
+  styleBtns.forEach((b) => b.addEventListener('click', () => {
+    const s = b.dataset.style!;
+    cells.forEach((c) => c.setAttribute('aria-pressed', String((styles[s][c.dataset.t!] ?? []).includes(Number(c.dataset.i)))));
+    if (speed[s]) bpm.value = tempo.value = String(speed[s]);
+    mark(s);
+  }));
+</script>

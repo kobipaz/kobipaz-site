@@ -6,8 +6,9 @@ interface Props {
   bio: string;
   ctaTitle: string;
   ctaText: string;
+  ctaHref?: string; // לאן מוביל "ליצירת קשר". בלי: עמוד צור קשר
 }
-const { bio, ctaTitle, ctaText } = Astro.props;
+const { bio, ctaTitle, ctaText, ctaHref = url('contact') } = Astro.props;
 ---
 <section class="wrap teacher">
   <h2 class="head">על המרצה</h2>
@@ -23,7 +24,7 @@ const { bio, ctaTitle, ctaText } = Astro.props;
       <h2 class="head">{ctaTitle}</h2>
       <p>{ctaText}</p>
     </div>
-    <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+    <a href={ctaHref} class="btn btn-dark">ליצירת קשר</a>
   </div>
 </section>
 

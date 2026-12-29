@@ -1,0 +1,33 @@
+---
+// חלון מידי (Piano Roll) קטן מתחת לחמשה של "יצירת פלייבק": אותה מנגינה כמו MINI.playback (מי, סול, דו, סי),
+// מיושרת לתווים שמעליה, עם ליווי של פסנתר ובס באקורד דו מז׳ור. הגובה = חצאי טונים, מסי 2 (47) עד רה 5 (74).
+const LOW = 47, HIGH = 74, ROW = 3;
+const H = (HIGH - LOW + 1) * ROW;
+const y = (m: number) => (HIGH - m) * ROW;
+const x = (beat: number) => 50.2 + beat * 29.9;
+const rows = Array.from({ length: HIGH - LOW + 1 }, (_, i) => LOW + i);
+const black = (m: number) => [1, 3, 6, 8, 10].includes(m % 12);
+const parts = [
+  { name: 'כינור', color: '#d2502d', notes: [[64, 0, 1], [67, 1, 1], [72, 2, 1], [71, 3, 1]] },
+  { name: 'פסנתר', color: '#4f86c6', notes: [[52, 0, 2], [55, 0, 2], [60, 0, 2], [52, 2, 2], [55, 2, 2], [60, 2, 2]] },
+  { name: 'בס', color: '#4c9159', notes: [[48, 0, 4]] },
+];
+---
+<div class="roll">
+  <svg aria-hidden="true" dir="ltr" viewBox={`-2 0 184 ${H}`}>
+    <rect x="0" y="0" width="180" height={H} fill="#1a1b1e" />
+    {rows.map((m) => <rect x="0" y={y(m)} width="24" height={ROW - 0.4} fill={black(m) ? '#1a1b1e' : '#f2efe8'} />)}
+    {rows.filter(black).map((m) => <rect x="24" y={y(m)} width="156" height={ROW} fill="#25272b" />)}
+    {[0, 1, 2, 3].map((b) => <rect x={x(b) - 0.8} y="0" width="0.6" height={H} fill="#4a4d54" />)}
+    {parts.flatMap((p) => p.notes.map(([m, b, len]) => <rect x={x(b)} y={y(m)} width={len * 29.9 - 1.6} height={ROW} fill={p.color} />))}
+    <rect x="125.2" y="0" width="1.6" height={H} fill="#fff" />
+  </svg>
+  <ul>{parts.map((p) => <li><i style={`background:${p.color}`}></i>{p.name}</li>)}</ul>
+</div>
+<style>
+  .roll { width: 100%; max-width: 230px; }
+  svg { display: block; width: 100%; height: auto; }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; font-weight: 700; }
+  li { display: flex; align-items: center; gap: 6px; }
+  i { width: 11px; height: 11px; }
+</style>

@@ -71,8 +71,9 @@ export const routes = {
   rabinovichSisters: { path: '/projects/rabinovich-sisters/', title: 'האחיות רבינוביץ׳', status: 'built', design: 'RabinovichSisters.dc.html' },
 
   // שיעורים וקורסים
+  lessons: { path: '/lessons/', title: 'שיעורים וקורסים', status: 'built' },
   cubaseNotation: { path: '/lessons/cubase-notation/', title: 'קורס תיווי בקיובייס', status: 'built', design: 'CubaseNotation.dc.html' },
-  studioOnePrime: { path: '/lessons/studio-one-prime/', title: 'קורס הפקה ב־Studio One Prime', status: 'built', design: 'StudioOnePrime.dc.html' },
+  studioOnePrime: { path: '/lessons/studio-one-prime/', title: 'קורס הפקה ב־Studio One Prime (Fender Studio)', status: 'built', design: 'StudioOnePrime.dc.html' },
   musicProduction: { path: '/lessons/music-production/', title: 'סדרת הפקה מוזיקלית', status: 'built', design: 'MusicProductionSeries.dc.html' },
   dorico: { path: '/lessons/dorico/', title: 'קורס תיווי ממוחשב בדוריקו', status: 'built', design: 'DoricoCourse.dc.html' },
   doricoBooking: { path: '/lessons/dorico/booking/', title: 'קורס תיווי אישי בדוריקו – הזמנה', status: 'built' },

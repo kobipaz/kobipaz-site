@@ -31,6 +31,17 @@ export interface Note {
   /** טקסט מעל החמשה (סימון אקורד) / מתחת (מילים) */
   above?: string;
   below?: string;
+  /** ארטיקולציה, בצד ראש התו: סטקטו, טנוטו, אקצנט */
+  art?: 'stacc' | 'ten' | 'accent';
+  /** דינמיקה מתחת לחמשה: p, mf, f; ומילת הבעה נטויה אחריה (dolce) */
+  dyn?: string;
+  expr?: string;
+  /** הוראת נגינה מעל החמשה (pizz., arco) */
+  tech?: string;
+  /** קשת לגאטו מעל התווים: תחילה וסוף. לתווים שהקנה שלהם למטה */
+  slur?: 'start' | 'end';
+  /** קרשנדו: מתחיל כאן ונסגר בתו שמסומן end */
+  cresc?: 'start' | 'end';
 }
 /** פריט = תו בודד, או קבוצת שמיניות עם קורה משותפת */
 export type Item = Note | Note[];
@@ -51,6 +62,10 @@ export interface Score {
   /** סוגר בתחילת המערכת */
   group?: 'brace' | 'bracket';
   final?: boolean;
+  /** רוחב יחסי לכל תיבה (ברירת מחדל: שווה) */
+  widths?: number[];
+  /** מפעם, מעל תחילת המערכת */
+  tempo?: string;
   ink?: string;
   line?: string;
 }
@@ -122,11 +137,16 @@ export function score(o: Score): { svg: string; height: number } {
     x += sp * 2.2;
   }
 
+  const serif = "direction=\"ltr\" font-family=\"'Times New Roman', Georgia, serif\"";
+  if (o.tempo) out += `<text x="${r(x0 + sp * 3.8)}" y="${r(top - sp * 2.4)}" ${serif} font-weight="700" font-size="${r(sp * 1.9)}" fill="${ink}">${o.tempo}</text>`;
+  const open = staves.map(() => ({ slur: null as null | [number, number], hair: 0 }));
   const n = staves[0].bars.length;
-  const barW = (right - (final ? sp * 0.9 : 0) - x) / n;
+  const w = o.widths ?? staves[0].bars.map(() => 1);
+  const unit = (right - (final ? sp * 0.9 : 0) - x) / w.reduce((a, b) => a + b, 0);
   const beats = time ? time[0] / time[1] : 1;
   for (let b = 0; b < n; b++) {
-    const bx = x + b * barW;
+    const barW = unit * w[b];
+    const bx = x + unit * w.slice(0, b).reduce((a, c) => a + c, 0);
     const pad = sp * 1.7;
     // ריווח כמו בהוצאה לאור: תו קצר מקבל יותר מחלקו היחסי, וכל הקולות והחמשות מיושרים זה לזה
     const on = new Set([0, beats]);
@@ -163,6 +183,33 @@ export function score(o: Score): { svg: string; height: number } {
             const kind = nt.x ? 'x' : nt.d === 1 ? 'whole' : nt.d === 2 ? 'half' : 'black';
             steps(nt).forEach((s) => (out += head(s, kind, xs[k], y, sp, c)));
             if (nt.d !== 1) out += `<line x1="${r(stemX(k))}" y1="${r(near[k])}" x2="${r(stemX(k))}" y2="${r(ends[k])}" stroke="${c}" stroke-width="${r(sp * 0.13)}"/>`;
+            const hi = Math.max(...steps(nt)), lo = Math.min(...steps(nt));
+            if (nt.art) {
+              // סטקטו וטנוטו נכנסים לרווח הקרוב; אקצנט תמיד מעל החמשה
+              let a = up ? lo - 2 : hi + 2;
+              if (a % 2 === 0 && a >= 0 && a <= 8) a += up ? -1 : 1;
+              if (nt.art === 'accent') a = Math.max(hi + 2.4, 10);
+              const ay = y - (a * sp) / 2;
+              out += nt.art === 'stacc' ? `<circle cx="${r(xs[k])}" cy="${r(ay)}" r="${r(sp * 0.2)}" fill="${c}"/>`
+                : nt.art === 'ten' ? `<line x1="${r(xs[k] - sp * 0.55)}" y1="${r(ay)}" x2="${r(xs[k] + sp * 0.55)}" y2="${r(ay)}" stroke="${c}" stroke-width="${r(sp * 0.18)}"/>`
+                : `<path d="M${r(xs[k] - sp * 0.7)} ${r(ay - sp * 0.42)} L${r(xs[k] + sp * 0.7)} ${r(ay)} L${r(xs[k] - sp * 0.7)} ${r(ay + sp * 0.42)}" fill="none" stroke="${c}" stroke-width="${r(sp * 0.17)}"/>`;
+            }
+            if (nt.slur) {
+              const sy = y - (hi * sp) / 2 - sp * 0.95, from = open[i].slur;
+              if (nt.slur === 'start') open[i].slur = [xs[k], sy];
+              else if (from) {
+                const m = (from[0] + xs[k]) / 2, h = Math.min(from[1], sy) - sp * 2.5;
+                out += `<path d="M${r(from[0])} ${r(from[1])} Q${r(m)} ${r(h)} ${r(xs[k])} ${r(sy)} Q${r(m)} ${r(h + sp * 0.5)} ${r(from[0])} ${r(from[1])} Z" fill="${ink}" stroke="${ink}" stroke-width="${r(sp * 0.08)}"/>`;
+              }
+            }
+            if (nt.cresc === 'start') open[i].hair = xs[k] - sp * 0.3;
+            if (nt.cresc === 'end') {
+              const a = open[i].hair, b2 = xs[k] - sp * 1.5, hy = y + sp * 2.75;
+              out += `<path d="M${r(b2)} ${r(hy - sp * 0.65)} L${r(a)} ${r(hy)} L${r(b2)} ${r(hy + sp * 0.65)}" fill="none" stroke="${ink}" stroke-width="${r(Math.max(sp * 0.13, 0.5))}"/>`;
+            }
+            if (nt.dyn) out += `<text x="${r(xs[k])}" y="${r(y + sp * 3.3)}" text-anchor="middle" ${serif} font-style="italic" font-weight="700" font-size="${r(sp * 2.4)}" fill="${ink}">${nt.dyn}</text>`;
+            if (nt.expr) out += `<text x="${r(xs[k] + sp * 1.3)}" y="${r(y + sp * 3.2)}" ${serif} font-style="italic" font-size="${r(sp * 1.8)}" fill="${ink}">${nt.expr}</text>`;
+            if (nt.tech) out += `<text x="${r(xs[k] + sp * 1.3)}" y="${r(y - sp * 4.9)}" ${serif} font-style="italic" font-size="${r(sp * 1.8)}" fill="${ink}">${nt.tech}</text>`;
             if (nt.above) out += `<text x="${r(xs[k] - sp * 0.6)}" y="${r(y - 6.1 * sp)}" font-family="Heebo, sans-serif" font-weight="700" font-size="${r(sp * 2)}" fill="${ink}">${nt.above}</text>`;
             if (nt.below) out += `<text x="${r(xs[k])}" y="${r(y + 3.4 * sp)}" text-anchor="middle" font-family="Heebo, sans-serif" font-size="${r(sp * 1.9)}" fill="${ink}">${nt.below}</text>`;
           });
@@ -176,6 +223,26 @@ export function score(o: Score): { svg: string; height: number } {
   return { svg: out, height: yBot + 3 * sp };
 }
 
+// ---- רביעיית מיתרים: דו מז׳ור, סול 7, דו מז׳ור. מ-p דרך קרשנדו אל f ----
+const pulse = (s: number, first: Partial<Note>): Item[] =>
+  [0, 1].map((g) => [0, 1, 2, 3].map((k) => ({ s, d: 8, art: 'stacc', ...(g + k === 0 ? first : {}) }) as Note));
+const last = (s: number, more: Partial<Note> = {}): Item[][] => [[{ s, d: 1, art: 'accent', dyn: 'f', cresc: 'end', ...more }]];
+export const QUARTET: Staff[] = [
+  { clef: 'treble', bars: [
+    [[{ s: 7, d: 4, slur: 'start', dyn: 'p', expr: 'dolce' }, [{ s: 8, d: 8 }, { s: 9, d: 8 }], { s: 7, d: 4, slur: 'end' }, { s: 5, d: 4, art: 'stacc' }]],
+    [[[{ s: 6, d: 8, art: 'stacc', cresc: 'start' }, { s: 6, d: 8, art: 'stacc' }, { s: 8, d: 8, art: 'stacc' }, { s: 8, d: 8, art: 'stacc' }], { s: 6, d: 4, art: 'ten' }, { s: 4, d: 4, art: 'ten' }]],
+    last(5)] },
+  { clef: 'treble', bars: [[pulse(2, { dyn: 'p' })], [pulse(1, { cresc: 'start' })], last(0)] },
+  { clef: 'alto', bars: [
+    [[{ s: 4, d: 2, slur: 'start', dyn: 'p' }, { s: 6, d: 2, slur: 'end' }]],
+    [[{ s: 3, d: 2, art: 'ten', cresc: 'start' }, { s: 5, d: 2, art: 'ten' }]],
+    last(4)] },
+  { clef: 'bass', bars: [
+    [[{ s: 3, d: 4, dyn: 'p', tech: 'pizz.' }, { s: 7, d: 4 }, { s: 3, d: 4 }, { s: 7, d: 4 }]],
+    [[{ s: 0, d: 4, cresc: 'start' }, { s: 4, d: 4 }, { s: 0, d: 4 }, { s: 0, d: 4 }]],
+    last(3, { tech: 'arco' })] },
+];
+
 // ---- איורים קטנים לכרטיסי הקורסים ----
 const q = (...s: number[]): Item[] => s.map((v) => ({ s: v, d: 4 }));
 const wh = (s: number): Item[][][] => [[[{ s, d: 1 }]]];
@@ -187,7 +254,10 @@ const base = { width: 180, time: [4, 4] as [number, number], line: '#8a867e' };
 export const MINI = {
   /** צ׳ארט: מנגינה עם סימוני אקורדים, C ואז G */
   chart: { ...base, sp: 7, top: 30, staves: [{ clef: 'treble', bars: [[[{ s: 0, d: 4, above: 'C' }, { s: 2, d: 4 }, { s: 4, d: 4, above: 'G' }, { s: 6, d: 4 }]]] }] },
-  piano: { ...base, sp: 5, top: 14, gap: 4.5, group: 'brace', staves: [{ clef: 'treble', bars: [[q(0, 2, 5, 2)]] }, { clef: 'bass', bars: wh(3) }] },
+/** ימין: אקורדים. שמאל: ליווי שבור בשמיניות. דו מז׳ור (דו-מי-סול), ואז סול מז׳ור (סול-סי-רה) */
+  piano: { ...base, sp: 5, top: 14, gap: 4.5, group: 'brace', staves: [
+    { clef: 'treble', bars: [[[{ s: [0, 2, 5], d: 2 }, { s: [-1, 2, 4], d: 4 }, { s: [-1, 2, 4], d: 4 }]]] },
+    { clef: 'bass', bars: [[[[3, 7, 5, 7], [0, 4, 2, 4]].map((g) => g.map((s) => ({ s, d: 8 }) as Note))]] }] },
   drums: { ...base, sp: 7, top: 30, staves: [{ clef: 'perc', bars: [groove] }] },
   bass: { ...base, sp: 7, top: 30, staves: [{ clef: 'bass', bars: [[q(3, 3, 0, 1)]] }] },
   voice: { ...base, sp: 7, top: 30, staves: [{ clef: 'treble', bars: [[[{ s: 2, d: 4, below: 'la' }, { s: 3, d: 4, below: 'la' }, { s: 2, d: 2, below: 'la' }]]] }] },
@@ -196,8 +266,7 @@ export const MINI = {
     { clef: 'treble', bars: [[[{ s: 5, d: 2, stem: 'up' }, { s: 4, d: 2, stem: 'up' }], [{ s: 0, d: 2, stem: 'down' }, { s: -1, d: 2, stem: 'down' }]]] },
     { clef: 'bass', bars: [[[{ s: 7, d: 2, stem: 'up' }, { s: 7, d: 2, stem: 'up' }], [{ s: 3, d: 2, stem: 'down' }, { s: 0, d: 2, stem: 'down' }]]] }] },
   /** שני כינורות, ויולה (מפתח אלט), צ׳לו */
-  quartet: { ...base, sp: 2.9, top: 6, gap: 3.6, group: 'bracket', staves: [
-    { clef: 'treble', bars: wh(9) }, { clef: 'treble', bars: wh(5) }, { clef: 'alto', bars: wh(6) }, { clef: 'bass', bars: wh(3) }] },
+  quartet: { ...base, sp: 2.35, top: 7, gap: 5.2, group: 'bracket', widths: [1, 0.36], staves: QUARTET.map((st, i) => ({ ...st, bars: [st.bars[1], st.bars[2].map((v) => v.map((n) => ({ ...(n as Note), tech: undefined, ...(i ? { art: undefined } : {}) })))] })) },
   orchestra: { ...base, sp: 2.3, top: 7, gap: 3.4, group: 'bracket', staves: [
     { clef: 'treble', bars: [[q(9, 7, 5, 7)]] }, { clef: 'treble', bars: wh(7) }, { clef: 'treble', bars: wh(5) },
     { clef: 'alto', bars: wh(6) }, { clef: 'bass', bars: [[q(3, 3, 3, 3)]] }] },
