@@ -43,13 +43,13 @@ const blocks = [
 <Layout title="אודות" active="about"
   description="קובי פז – מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך. מנהל מוזיקלי ויוצר רב תחומי: השכלה, תפקידים, מורים ופרויקטים.">
 
-  <section class="wrap hero">
-    <div class="hero-text">
+  <section class="hero">
+    <img class="hero-photo" src="/images/kobi/headstock-2000.webp" width="2000" height="1333" alt="קובי פז, פורטרט עם צוואר הגיטרה" fetchpriority="high" />
+    <div class="wrap"><div class="hero-text">
       <h1 class="head">אודות</h1>
       <p class="lead">מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך.<br />מנהל מוזיקלי ויוצר רב תחומי.</p>
     </div>
-    <!-- פורטרט של קובי פז -->
-    <div class="ph portrait" aria-hidden="true"></div>
+    </div>
   </section>
 
   <section class="on-dark">
@@ -123,4 +123,15 @@ const blocks = [
   .cta h2 { margin: 0; font-size: clamp(40px, 5vw, 52px); line-height: 1; }
   .btns { display: flex; gap: 12px; flex-wrap: wrap; }
   .btns .btn { font-size: 17px; padding-inline: 30px; }
+
+  .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(41.7vw, 640px); padding: 0; background: linear-gradient(#e3dfdc, #e5e0dd); }
+  .hero > .wrap { position: relative; width: 100%; padding-block: 24px; }
+  .hero-text { width: min(520px, 42vw); margin-right: auto; }
+  .hero-photo { position: absolute; right: 0; top: 0; height: 100%; width: 64%; object-fit: cover; object-position: 100% 25%; -webkit-mask-image: linear-gradient(to left, #000 75%, transparent); mask-image: linear-gradient(to left, #000 75%, transparent); }
+  @media (max-width: 900px) {
+    .hero { display: block; min-height: 0; }
+    .hero > .wrap { padding-block: 20px 40px; }
+    .hero-text { width: auto; }
+    .hero-photo { position: static; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  }
 </style>

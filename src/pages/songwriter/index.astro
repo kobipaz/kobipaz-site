@@ -93,9 +93,8 @@ const clips = [
           {youtube && <a href={youtube} target="_blank" rel="noopener" class="btn btn-line">יוטיוב</a>}
         </div>
       </div>
-      <!-- תמונה: קובי פז עם גיטרה -->
-      <div class="ph hero-img" aria-hidden="true"></div>
     </div>
+    <img class="hero-photo" src="/images/kobi/guitar-shoulder-2000.webp" width="2000" height="1125" alt="קובי פז עם גיטרה על הכתפיים, על רקע קיר אפור בהיר" fetchpriority="high" />
   </section>
 
   <section id="songs" class="wrap songs">
@@ -249,6 +248,21 @@ const clips = [
   .no-shows .head { font-size: 24px; }
   .no-shows a { font-weight: 700; font-size: 15px; }
   .me { flex: 1 1 380px; }
+
+  .hero { position: relative; overflow: hidden; background: linear-gradient(#cacaca, #bebebe 30%, #b8b8b8 70%, #a9a9a8); color: var(--ink); min-height: min(41.7vw, 760px); display: flex; align-items: center; }
+  .hero-row { position: relative; z-index: 1; width: 100%; padding-block: 24px; }
+  .hero-main { flex: 0 0 auto; width: 23vw; }
+  .hero h1 { font-size: clamp(80px, 11vw, 165px); }
+  .hero-eyebrow { color: var(--link); font-size: 22px; }
+  .hero .btn-white { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hero .btn-line { border-color: var(--ink); color: var(--ink); }
+  .hero-photo { position: absolute; left: max(-4vw, -72px); bottom: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(to right, #000 95%, transparent); mask-image: linear-gradient(to right, #000 95%, transparent); }
+  @media (max-width: 900px) {
+    .hero { display: block; min-height: 0; background: #d6d6d5; }
+    .hero-row { padding-block: 28px 4px; }
+    .hero-main { flex: 1 1 100%; width: auto; }
+    .hero-photo { position: static; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  }
 </style>
 
 <script>
