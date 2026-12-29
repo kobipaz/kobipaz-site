@@ -11,10 +11,10 @@ const items = [
   // אולפני גיטר: הלוגו הלבן במרכז, על הרקע הכהה של דף האולפן, עם שוליים נדיבים
   { name: 'guitar-studio', src: 'public/images/guitar-studio/guitar-studios-logo-white.svg', bg: '#111111', h: 380 },
   { name: 'naomi', src: `${M}/נעמי/נעמי - כרטיס 4x3.jpg` },
-  // top: ממלא את כל המסגרת לרוחב, וחותך רק למעלה ולמטה, החל מהגובה הזה (px, אחרי הקטנה ל-1200)
-  { name: 'gvanim-2', src: 'public/images/gvanim/gvanim-cover-2560.webp', top: 90 },
-  { name: 'rabinovich-sisters', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
-  { name: 'greek-album', src: 'public/images/greek-album/collage-2-still.webp', top: 0 },
+  // JPG רגיל ולא progressive, כמו שאר תמונות השיתוף (וואטסאפ). top: ממלא את כל המסגרת לרוחב, וחותך רק למעלה ולמטה, החל מהגובה הזה (px, אחרי הקטנה ל-1200)
+  { name: 'gvanim-3', src: 'public/images/gvanim/gvanim-cover-2560.webp', top: 90 },
+  { name: 'rabinovich-sisters-2', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
+  { name: 'greek-album-2', src: 'public/images/greek-album/collage-2-still.webp', top: 0 },
   // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
   { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
@@ -44,7 +44,7 @@ for (const it of items.filter((i) => !only.length || only.includes(i.name))) {
   const input = isSvg ? sharp(it.src, { density: 600 }) : sharp(it.src).rotate();
   if (it.top !== undefined) {
     const wide = await sharp(it.src).resize(W).png().toBuffer();
-    await sharp(wide).extract({ left: 0, top: it.top, width: W, height: H }).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/og/${it.name}.jpg`);
+    await sharp(wide).extract({ left: 0, top: it.top, width: W, height: H }).jpeg({ quality: 84 }).toFile(`public/og/${it.name}.jpg`);
     console.log(`✓ og/${it.name}.jpg  ${Math.round(statSync(`public/og/${it.name}.jpg`).size / 1024)}KB`);
     continue;
   }
