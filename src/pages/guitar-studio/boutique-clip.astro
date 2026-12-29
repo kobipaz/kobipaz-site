@@ -84,8 +84,8 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   h1 { color: var(--gs-slate); margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
   .intro-body { max-width: 1160px; display: flex; flex-direction: column; gap: 14px; }
   .lead { max-width: 860px; font-size: 20px; line-height: 1.5; }
-  .lead p { margin: 0 0 6px; }
-  .lead p:last-child { font-weight: 700; }
+  .lead p { margin: 0 0 12px; }
+  .lead p:first-child, .lead p:last-child { font-weight: 700; }
   .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
   .steps li { border-top: 3px solid var(--ink); padding-top: 10px; }
   .step-t { font-size: 22px; }
