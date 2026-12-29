@@ -129,9 +129,9 @@ const prefixes: [RegExp, () => Item[]][] = [
   [/^\/guitar-studio\//, () => bySite('guitarStudio').subs],
 ];
 const allKeys = Object.keys(routes) as RouteKey[];
-const bookingOf = (key: RouteKey) => allKeys.find((k) => routes[k].path === routes[key].path + 'booking/');
-const bookingLabel = (key: RouteKey) => (routes[key].path.startsWith('/lessons/') ? 'הזמנת הקורס' : 'הזמנת מופע');
-const isBooking = (key: RouteKey) => /^\/(stage|ensembles|choirs|lessons)\/.+\/booking\/$/.test(routes[key].path)
+const bookingOf = (key: RouteKey) => allKeys.find((k) => [routes[key].path + 'booking/', routes[key].path + 'join/'].includes(routes[k].path));
+const bookingLabel = (key: RouteKey) => (routes[key].path.endsWith('/join/') ? 'הצטרפות ותיאום חזרת ניסיון' : routes[key].path.startsWith('/lessons/') ? 'הזמנת הקורס' : 'הזמנת מופע');
+const isBooking = (key: RouteKey) => /^\/(stage|ensembles|choirs|lessons)\/.+\/(booking|join)\/$/.test(routes[key].path)
   && allKeys.some((k) => bookingOf(k) === key);
 for (const key of allKeys) {
   if (placed.has(key) || isBooking(key)) continue;

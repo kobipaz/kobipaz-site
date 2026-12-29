@@ -59,6 +59,7 @@ export const routes = {
   // חבורות זמר
   choirs: { path: '/choirs/', title: 'חבורות זמר והרכבים קוליים', status: 'built', design: 'Choirs.dc.html' },
   akordHadash: { path: '/choirs/akord-hadash/', title: 'אקורד חדש', status: 'built', design: 'AkordHadash.dc.html' },
+  akordJoin: { path: '/choirs/akord-hadash/join/', title: 'אקורד חדש – הצטרפות ותיאום חזרת ניסיון', status: 'built' },
   sharimBagiva: { path: '/choirs/sharim-bagiva/', title: 'שרים בגבעה', status: 'built' },
 
   // פרויקטים

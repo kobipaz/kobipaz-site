@@ -1,0 +1,210 @@
+---
+// אקורד חדש: פרטים נוספים, הצטרפות ותיאום חזרת ניסיון (קובי, 29.12.2026). באותו מבנה כמו דפי ההזמנה.
+// accessKey: מפתח ציבורי של Web3Forms. כל עוד הוא ריק, הטופס פותח הודעת מייל מוכנה, והפונה שולח אותה.
+import Layout from '../../../layouts/Layout.astro';
+import Footer from '../../../components/Footer.astro';
+import AkordHeader from '../../../components/akord-hadash/Header.astro';
+import { url } from '../../../data/routes';
+
+const contact = { phone: '+972503780380', phoneLabel: '050-3780380', email: 'accordhadash.choir@gmail.com' };
+const accessKey = '';
+const auto = Boolean(accessKey);
+const wants = ['לתאם חזרת ניסיון', 'לקבל פרטים נוספים'];
+const voices = ['סופרן', 'אלט', 'טנור', 'בס', 'עוד לא יודעים'];
+const experience = ['כן, שרתי בחבורה בעבר', 'אוהב/ת ויודע/ת לשיר, אך לא שרתי בהרכב כלשהו'];
+---
+<Layout title="הצטרפות ותיאום חזרת ניסיון – אקורד חדש" bare image="/og/akord-hadash.jpg"
+  description="רוצים לשיר בחבורת הזמר ״אקורד חדש״ מיהוד מונוסון? ממלאים פרטים, ונחזור אליכם עם פרטים נוספים ולתיאום חזרת ניסיון.">
+  <AkordHeader slot="header" base={url('akordHadash')} />
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="head">בואו לשיר איתנו</h1>
+      <p>לפרטים נוספים, להצטרפות ולתיאום חזרת ניסיון: מלאו את הפרטים, ונחזור אליכם.</p>
+      <p class="when">חזרה שבועית בימי שני בערב · יהוד מונוסון והסביבה</p>
+    </div>
+    <img src="/images/akord/akord-main-1400.webp" alt="חברי אקורד חדש בצילום קבוצתי בערב, וקובי פז בקלידים בשורה הראשונה" />
+  </section>
+
+  <section id="form" class="wrap contact">
+    <div class="form-col">
+      <form id="join-form" action={auto ? 'https://api.web3forms.com/submit' : `mailto:${contact.email}`} method="POST" enctype={auto ? undefined : 'text/plain'} data-key={accessKey} data-mail={contact.email}>
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <fieldset>
+          <legend class="head">מה תרצו?</legend>
+          <div class="chips">
+            {wants.map((w, i) => <label><input type="radio" name="מה תרצו" value={w} checked={i === 0} /><span>{w}</span></label>)}
+          </div>
+        </fieldset>
+
+        <fieldset class="details">
+          <legend class="head">הפרטים שלכם</legend>
+          <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
+          <label class="field">טלפון (חובה)<input type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
+          <label class="field">אימייל<input type="email" name="אימייל" autocomplete="email" dir="ltr" /></label>
+        </fieldset>
+
+        <fieldset class="sing">
+          <legend class="head">קצת על השירה שלכם</legend>
+          <div role="group" aria-labelledby="q-voice"><p id="q-voice">מה הקול שלכם?</p>
+            <div class="chips">{voices.map((v) => <label><input type="radio" name="הקול שלי" value={v} /><span>{v}</span></label>)}</div>
+          </div>
+          <div role="group" aria-labelledby="q-exp"><p id="q-exp">האם יש לך ניסיון בשירה משותפת?</p>
+            <div class="chips">{experience.map((v) => <label><input type="radio" name="ניסיון בשירה משותפת" value={v} /><span>{v}</span></label>)}</div>
+          </div>
+          <label class="field">רוצים להוסיף משהו?<textarea name="הודעה" rows="4"></textarea></label>
+        </fieldset>
+
+        <div class="send">
+          <button type="submit" class="btn">שליחת הפרטים</button>
+          <span class="fine">{auto ? 'הפרטים יישלחו למייל של אקורד חדש.' : 'הפרטים ייכנסו להודעת מייל מוכנה לאקורד חדש, ותוכלו לעבור עליה לפני השליחה.'} <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+        </div>
+      </form>
+
+      <div id="join-done" class="done" role="status" tabindex="-1" hidden>
+        <h2 class="head"></h2>
+        <p></p>
+        <div class="send">
+          <a id="to-mail" class="btn">שליחה במייל</a>
+          <button type="button" class="back">חזרה לטופס</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="talk">
+      <h2 class="head">מעדיפים לדבר?</h2>
+      <p>חגי ישמח לענות על כל שאלה.</p>
+      <a href={`tel:${contact.phone}`} class="talk-btn solid"><span class="visually-hidden">טלפון: </span><span dir="ltr">{contact.phoneLabel}</span></a>
+      <a href={url('akordHadash')} class="more">לעמוד של אקורד חדש ←</a>
+    </aside>
+  </section>
+
+  <Footer slot="footer" links={[{ label: 'לעמוד של אקורד חדש', href: url('akordHadash') }]} />
+</Layout>
+
+<style>
+  :global(:root) { --ah-blue: #1f3c7a; --ah-yellow: #f4c430; }
+  .hero { background: var(--ah-yellow); color: var(--ink); display: flex; flex-wrap: wrap; align-items: stretch; }
+  .hero-text { flex: 1 1 440px; min-width: 0; align-self: center; padding: clamp(36px, 5vw, 72px) clamp(20px, 6vw, 80px); }
+  .hero h1 { margin: 0; font-size: clamp(46px, 6vw, 84px); line-height: 1; color: var(--ah-blue); text-wrap: balance; }
+  .hero p { margin: 20px 0 0; max-width: 520px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; }
+  .hero .when { font-size: 17px; font-weight: 700; }
+  .hero img { flex: 1.2 1 520px; min-width: 0; width: 100%; height: auto; max-height: 520px; display: block; object-fit: cover; }
+  @media (max-width: 640px) { .hero-text, .hero img { flex-basis: 100%; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; min-height: 50px; padding: 8px 20px; border: 2px solid var(--ink); background: #fff; font-size: 17px; font-weight: 500; }
+  .chips input:checked + span { background: var(--ah-blue); color: #fff; }
+  .chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sing { margin-top: 52px; }
+  .sing p { margin: 20px 0 0; font-size: 18px; font-weight: 700; }
+  .sing .field { margin-top: 28px; }
+
+  .contact { padding-block: clamp(36px, 4vw, 56px) clamp(56px, 7vw, 96px); display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+  .form-col { flex: 999 1 560px; min-width: 0; }
+  .talk { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 640px) { .form-col, .talk { flex-basis: 100%; } }
+  [hidden] { display: none !important; }
+
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; }
+  .topics p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+  .list { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 32px; border-top: 2px solid var(--ink); }
+  .list label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 4px; border-bottom: 1px solid #a8a296; font-size: 19px; font-weight: 700; cursor: pointer; }
+  .list label:hover { color: var(--ah-blue); }
+  .list small { font-size: 17px; font-weight: 400; }
+  .list input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ah-blue); cursor: pointer; }
+  .topics .field { margin-top: 20px; }
+
+  .details { margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .details legend { margin-bottom: 20px; }
+  .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 16px; font-weight: 700; }
+  .field input, .field textarea {
+    font: 400 17px var(--font-body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0;
+    padding: 12px 14px; min-height: 50px; width: 100%; text-align: right;
+  }
+  .field textarea { resize: vertical; }
+
+  .send { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .send .btn { background: var(--ah-blue); color: #fff; min-height: 56px; padding-inline: 32px; font-size: 19px; }
+  .send .btn:hover { background: #16305f; }
+  .send .alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .send .alt:hover { background: var(--ink); color: var(--bg); }
+  .send .btn:disabled { opacity: .6; cursor: wait; }
+  .trap { display: none; }
+  .fine { flex-basis: 100%; font-size: 15px; color: var(--muted); }
+  .fine a { text-decoration: underline; }
+  .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px var(--font-body); text-decoration: underline; cursor: pointer; }
+
+  .done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
+  .done h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); line-height: 1.05; }
+  .done p { margin: 16px 0 0; font-size: 20px; line-height: 1.55; }
+
+  .talk { background: var(--ah-blue); color: #fff; padding: 36px 32px; }
+  .talk h2 { margin: 0; font-size: 32px; line-height: 1.15; }
+  .talk p { margin: 12px 0 24px; font-size: 18px; }
+  .talk-btn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; min-height: 54px; margin-top: 12px; border: 2px solid #fff; color: #fff; font-size: 17px; font-weight: 700; }
+  .talk-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .talk-btn.solid { background: #fff; color: var(--ink); font-size: 19px; }
+  .talk-btn.solid:hover { background: var(--bg); color: var(--ink); }
+  .talk .more { display: inline-block; margin-top: 24px; padding-block: 8px; color: #fff; font-size: 17px; font-weight: 700; text-decoration: underline; }
+  .talk :focus-visible { outline-color: #fff; }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#join-form');
+  const done = $<HTMLElement>('#join-done');
+  const button = $<HTMLButtonElement>('#join-form button[type=submit]');
+  const toMail = $<HTMLAnchorElement>('#to-mail');
+  const key = form.dataset.key;
+  const track = (by: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: 'אקורד חדש: הצטרפות', דרך: by } } }));
+
+  // מחזיר true רק אם השירות אישר שקיבל
+  async function send(fields: Record<string, string>) {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields), signal: AbortSignal.timeout(15000),
+      });
+      return res.ok && (await res.json()).success === true;
+    } catch { return false; }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    const trapped = data.has('botcheck');
+    data.delete('botcheck');
+    const fields = Object.fromEntries([...data].map(([k, v]) => [k, String(v).trim()]).filter(([, v]) => v)) as Record<string, string>;
+    const subject = `אקורד חדש: ${fields['מה תרצו']} – ${fields['שם']}`;
+    const text = ['פנייה מהאתר – אקורד חדש', '', ...Object.entries(fields).map(([k, v]) => `${k}: ${v}`)].join('\r\n');
+    toMail.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+
+    let sent = false;
+    if (key) {
+      button.disabled = true;
+      button.textContent = 'שולח…';
+      const { אימייל: email, ...rest } = fields;
+      sent = await send({ access_key: key, subject, from_name: 'האתר של אקורד חדש', ...rest, ...(email && { email }), ...(trapped && { botcheck: 'on' }) });
+      button.disabled = false;
+      button.textContent = 'שליחת הפרטים';
+    }
+    toMail.hidden = sent;
+    $<HTMLElement>('.back').hidden = sent;
+    done.querySelector('h2')!.textContent = sent ? 'תודה, הפרטים נשלחו' : key ? 'השליחה לא הושלמה' : 'נשאר רק ללחוץ על שליחה';
+    done.querySelector('p')!.textContent = sent ? 'הפרטים הגיעו לאקורד חדש, ונחזור אליכם.'
+      : key ? 'הפרטים שלכם לא אבדו. שלחו אותם במייל, ההודעה כבר מוכנה.' : 'ההודעה מוכנה בתוכנת המייל שלכם. היא תגיע אלינו אחרי שתשלחו אותה משם.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'center' });
+    if (sent) { track('טופס'); form.reset(); }
+    else if (!key) { track('מייל'); location.href = toMail.href; }
+  });
+  toMail.addEventListener('click', () => track('מייל'));
+  $('.back').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
+</script>

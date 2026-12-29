@@ -336,14 +336,10 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
       </div>
       <div class="box">
         <div class="head box-title">רוצים לשיר איתנו?</div>
-        <p class="box-hint">התקשרו לחגי או כתבו לנו, וספרו קצת על עצמכם: איזה קול יש לכם (סופרן, אלט, טנור, בס – או שעוד לא בטוחים), והאם שרתם בעבר בחבורה.</p>
+        <a href={url('akordJoin')} class="join-banner"><span class="head">לפרטים נוספים ולתיאום חזרת ניסיון</span><span class="join-go">לחצו כאן ←</span></a>
         <a href={`tel:${contact.phone}`} class="c-item">
           <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={phoneIcon}></path></svg></span>
           <span><span class="c-label">לפרטים והצטרפות: חגי</span><span dir="ltr" class="head c-big">{contact.phoneLabel}</span></span>
-        </a>
-        <a href={`mailto:${contact.email}?subject=${encodeURIComponent('הצטרפות לאקורד חדש')}`} class="c-item">
-          <span class="c-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg></span>
-          <span><span class="c-label">אימייל</span><span dir="ltr" class="c-mid c-email">{contact.email}</span></span>
         </a>
       </div>
     </div>
@@ -562,6 +558,10 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
 
   .box { flex: 1.4 1 520px; min-width: 0; background: var(--bg); color: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
   @media (max-width: 640px) { .box { padding: 28px 20px; flex-basis: 100%; } }
+  .join-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: var(--ah-blue); color: #fff; padding: 26px 24px; }
+  .join-banner:hover { background: #16305f; color: #fff; }
+  .join-banner .head { flex: 1 1 240px; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.15; }
+  .join-go { background: var(--ah-yellow); color: var(--ink); padding: 12px 22px; font-size: 18px; font-weight: 700; }
   .box-title { font-size: 32px; line-height: 1.1; }
   .box-hint { margin: -6px 0 6px; font-size: 17px; line-height: 1.6; color: var(--muted); }
   .c-item { display: flex; align-items: center; gap: 14px; color: var(--ink); padding-top: 18px; border-top: 2px solid var(--ink); }

@@ -4,6 +4,9 @@
 import { url } from '../../data/routes';
 import Search from '../Search.astro';
 
+// base: בדף ההצטרפות הקישורים חוזרים לעמוד החבורה
+interface Props { base?: string }
+const { base = '' } = Astro.props;
 const items = [
   { href: '#meet', label: 'הכירו אותנו' },
   { href: '#greenfields', label: 'שדות ירוקים' },
@@ -26,11 +29,11 @@ const items = [
       <span aria-hidden="true">☰</span> תפריט
     </button>
     <nav id="ah-nav" aria-label="תפריט החבורה" class="ah-nav">
-      {items.map((it) => <a href={it.href}>{it.label}</a>)}
+      {items.map((it) => <a href={base + it.href}>{it.label}</a>)}
     </nav>
     <div class="ah-actions">
       <Search tone="dark" />
-      <a href="#join" class="ah-join">הצטרפו אלינו</a>
+      <a href={url('akordJoin')} class="ah-join">הצטרפו אלינו</a>
     </div>
   </div>
 </header>
