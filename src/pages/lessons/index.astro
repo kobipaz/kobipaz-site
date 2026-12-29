@@ -58,8 +58,16 @@ const courses: { key: RouteKey; look: string; title: string; en?: string; line: 
 const workshops = [
   { id: 'guitar-recording', look: 'wall', title: 'סדנת הקלטת גיטרות', line: 'לגיטריסטים שרוצים להקליט את עצמם, ושזה יישמע כמו שהם מנגנים.', items: ['סדנה אישית', '4 מפגשים', 'אונליין, בזום'],
     src: '/images/lessons/guitar-recording.webp', w: 758, h: 852, alt: 'שלוש גיטרות אקוסטיות על מעמד בסלון' },
-  { id: 'podcast', look: 'olive', title: 'סדנת יצירת פודקאסט', line: 'מרשימת הציוד ועד פרק ערוך: מרכיבים, מתקינים, מקליטים ועורכים.', items: ['סדנה אישית', '4 שיעורים בזום', 'רשימת ציוד הקלטה', 'התקנת הציוד והתוכנה', 'הקלטה ועריכה'],
+  { id: 'podcast', look: 'olive', title: 'סדנת יצירת פודקאסט', line: 'מרשימת הציוד ועד פרק ערוך: מרכיבים, מתקינים, מקליטים ועורכים.', items: ['סדנה אישית', '4 שיעורים בזום', 'רשימת ציוד הקלטה', 'התקנת הציוד והתוכנה', 'הקלטה ועריכה'],
     src: '/images/lessons/podcast-phone.webp', w: 470, h: 944, alt: 'קובי פז מחייך ליד מיקרופון, אוזניות וממשק הקלטה, על מסך של טלפון' },
+];
+// אייקונים לפרטי סדנת הפודקאסט, לפי הסדר של items: אישי, וידאו, רשימה, חיבור הציוד, מיקרופון
+const podIcons = [
+  '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5 21.5 7v10l-6-3.5z"/>',
+  '<path d="M10 6h11M10 12h11M10 18h11"/><path d="m2.5 6 1.6 1.6L7 4.7M2.5 12l1.6 1.6L7 10.7M2.5 18l1.6 1.6L7 16.7"/>',
+  '<path d="M8 2.5V8M16 2.5V8M5.5 8h13v3.5a6.5 6.5 0 0 1-13 0zM12 18v3.5"/>',
+  '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3M8.5 21.5h7"/>',
 ];
 // מספר הסדנאות כמו בפליירים (קובי, 30.12). בטופס הזמנה, אם ייבנה: 054-9765098
 const signUp = (name: string) => waLink('972522540657') + '?text=' + encodeURIComponent(`היי קובי, הגעתי מהאתר ואשמח לשמוע על ${name}`);
@@ -165,7 +173,7 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
             {w.look !== 'olive' && <ul>{w.items.map((i) => <li>{i}</li>)}</ul>}
             <div class="go"><a href={signUp(w.title)} target="_blank" rel="noopener" class="btn">להרשמה בוואטסאפ</a><a href="tel:0522540657" class="tel" dir="ltr">052-2540657</a></div>
           </div>
-          <div class="c-art"><img src={w.src} width={w.w} height={w.h} alt={w.alt} loading="lazy" />{w.look === 'olive' && <ul class="side">{w.items.map((i) => <li>{i}</li>)}</ul>}</div>
+          <div class="c-art"><img src={w.src} width={w.w} height={w.h} alt={w.alt} loading="lazy" />{w.look === 'olive' && <ul class="side">{w.items.map((i, n) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={podIcons[n]} /></svg><span>{i}</span></li>)}</ul>}</div>
         </div>
       </section>
     ))}
@@ -278,14 +286,14 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
   .wall { background: #e4dfdb; color: #111; }
   .lx .wall .btn { background: #34503f; }
   .lx .wall .btn:hover { background: #111; }
-  .olive { background: #2c2f22; }
+  .olive { background: radial-gradient(ellipse at 42% 50%, #5b6146, #343827 58%, #2c2f22); }
   /* פודקאסט: הטלפון במרכז, הטקסט מימינו, והפרטים לאורך הצד השמאלי שלו */
   .olive .c-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; }
   .olive h2 { font-size: clamp(44px, 5.4vw, 76px); }
   .olive .c-art { display: flex; align-items: stretch; gap: clamp(20px, 4vw, 60px); }
   .course .side { flex: 1; margin: 0; padding-block: 18px; flex-direction: column; flex-wrap: nowrap; gap: 0; }
-  .course .side li { flex: 1; display: flex; align-items: center; border: 0; border-top: 2px solid rgba(193,154,78,.75); padding: 8px 0; font: 400 clamp(22px, 2.3vw, 32px)/1.15 var(--font-head); }
-  .course .side li:last-child { border-bottom: 2px solid rgba(193,154,78,.75); }
+  .course .side li { flex: 1; display: flex; align-items: center; gap: 18px; border: 0; padding: 0; font: 400 clamp(21px, 2.1vw, 29px)/1.15 var(--font-head); }
+  .side svg { flex: none; width: clamp(48px, 4.7vw, 66px); height: clamp(48px, 4.7vw, 66px); padding: clamp(12px, 1.2vw, 17px); border-radius: 50%; background: #e0b65c; color: #23251b; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .olive .c-art img { display: block; flex: none; width: auto; height: min(640px, 74vh); min-height: 520px; filter: drop-shadow(0 26px 34px rgba(0,0,0,.5)); }
   .tel { font-size: 20px; padding-block: 10px; }
   .tel:hover { text-decoration: underline; }
@@ -333,9 +341,12 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
     .split .c-art { margin-inline: calc(var(--pad) * -1); }
     .split .c-art img { position: static; display: block; width: 100%; height: 300px; }
     .olive .c-in { grid-template-columns: minmax(0, 1fr); }
-    .olive .c-art img { height: 420px; min-height: 0; }
-    .course .side { padding-block: 6px; }
-    .course .side li { font-size: 19px; }
+    .olive { background: radial-gradient(ellipse at 60% 28%, #5b6146, #343827 58%, #2c2f22); }
+    .olive .c-art img { height: 400px; min-height: 0; }
+    .course .side { padding-block: 0; }
+    .course .side li { font-size: 18px; gap: 10px; }
+    .side svg { width: 42px; height: 42px; padding: 10px; }
+    .olive .c-art { gap: 18px; }
     .wall .c-art img { height: 380px; object-position: 20% 60%; }
     .beat-top { grid-template-columns: 1fr; }
     .chords { margin-inline-start: 0; }
@@ -349,6 +360,9 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
     .hero h1 { font-size: 21vw; }
     .hero img { object-position: 60% 50%; }
     .daw { margin-inline: calc(var(--pad) * -1); padding: 16px 12px; }
+    .olive .c-art img { height: 370px; }
+    .course .side li { font-size: 16px; gap: 8px; }
+    .side svg { width: 34px; height: 34px; padding: 8px; }
     .grid { grid-template-columns: 1fr; gap: 3px; }
     .grid > span:first-child { display: none; }
     .tname { background: none; border: 0; padding: 5px 0 0; font-size: 15px; color: var(--on-dark-soft); }
