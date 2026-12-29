@@ -1,5 +1,5 @@
 ---
-// דואטים מוזיקליים – קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם
+// דואטים מוזיקליים – קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא
 import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
@@ -13,14 +13,15 @@ const filters = [
   { key: 'chen', label: 'חן בר' },
   { key: 'gila', label: 'גילה חסיד' },
   { key: 'inbar', label: 'ענבר קדם' },
+  { key: 'isabelle', label: 'איזבל בן גיא' },
 ];
 ---
 <Layout title="דואטים מוזיקליים" active="projects"
-  description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם.">
+  description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא.">
 
   <ProjectHero crumb="דואטים מוזיקליים" eyebrow={`${duets.length} שירים · 2013–2018`}>
     <Fragment slot="title">דואטים <span class="accent">מוזיקליים</span></Fragment>
-    <p slot="lead" class="head lead-big">קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם</p>
+    <p slot="lead" class="head lead-big">קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא</p>
     <a slot="actions" href="#songs" class="btn btn-dark">▶︎ להאזנה לדואטים</a>
   </ProjectHero>
 
