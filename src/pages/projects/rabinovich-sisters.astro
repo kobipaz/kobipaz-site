@@ -3,6 +3,8 @@
 import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import Facts from '../../components/projects/Facts.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import shots from '../../data/rabinovichRibbon.json';
 import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
 
@@ -28,12 +30,16 @@ const facts = [
 <Layout title="האחיות רבינוביץ׳" active="more"
   description="האחיות רבינוביץ׳ – הדסה, גליה ונירה רבינוביץ׳ נפגשות באולפני גיטר לעיבודים חדשים של קובי פז, לשירים מבית אביהן ולשירי החגים.">
 
-  <ProjectHero crumb="האחיות רבינוביץ׳" eyebrow="פרויקט · 2008–2013" size={130} rule>
+  <ProjectHero crumb="האחיות רבינוביץ׳" eyebrow="פרויקט · 2008–2013" size={130}>
     <Fragment slot="title">האחיות <span class="accent">רבינוביץ׳</span></Fragment>
     <div slot="under" class="head names">{W}</div>
     <p slot="lead" class="head lead-big">שלוש האחיות נפגשות באולפני גיטר לעיבודים חדשים של קובי פז – לשירים מבית אביהן ולשירי החגים</p>
     <a slot="actions" href="#songs" class="btn btn-dark">▶︎ לצפייה בשירים</a>
   </ProjectHero>
+
+  <Ribbon shots={shots} h={380} duration={75} dark label="תמונות מההופעה המשותפת">
+    <div class="wrap ribbon-note">האחיות רבינוביץ׳ וקובי פז בהופעה משותפת<span class="hover-only"> · העבירו את העכבר על הבאנר כדי לעצור</span></div>
+  </Ribbon>
 
   <Facts facts={facts} />
 
@@ -54,5 +60,7 @@ const facts = [
   .accent { color: var(--accent); }
   .names { margin-top: 14px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
   .lead-big { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; }
+  .ribbon-note { padding-top: 14px; font-size: 14px; color: var(--on-dark-muted); }
+  @media (hover: none) { .hover-only { display: none; } }
   .songs-inner { padding-block: 80px; }
 </style>

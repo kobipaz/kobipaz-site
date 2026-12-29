@@ -4,6 +4,7 @@
 // "הופעות קרובות" – אין עדיין הופעות אמיתיות, לכן מוצג מצב ריק.
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
+import LiveAlbum from '../../components/songwriter/LiveAlbum.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
 import { site } from '../../data/site';
@@ -127,6 +128,8 @@ const youtube = site.social.youtube;
       <div><dt>משוררים ומשוררות</dt><dd class="head">{poets.length}</dd></div>
     </dl>
   </section>
+
+  <LiveAlbum />
 
   <section id="evenings" class="wrap evenings">
     <div class="ev-head">
