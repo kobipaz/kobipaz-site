@@ -43,7 +43,7 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
     </div>
 
     <div class:list={['row', { vertical }]} data-course-player={JSON.stringify(data)}>
-      <ol aria-label={`רשימת ה${title}`} class="plist">
+      <ol aria-label={`רשימת ${title}`} class="plist">
         {lessons.map((l, i) => (
           <li>
             <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -73,7 +73,7 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
             <div class="label" data-label>{first.label}</div>
             <div class="head ctitle" data-title>{first.title}</div>
             <p class="desc" data-desc>{first.desc}</p>
-            <div class="tags-h">ב{unitNext} הזה</div>
+            <div class="tags-h">ב{unit} הזה</div>
             <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
             <div class="next-box"><span class="next-label" data-next-label>{next?.label}</span> <span data-next>{first.next}</span></div>
             <div class="ctrl">
@@ -92,7 +92,7 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
               <div class="label" data-label>{first.label}</div>
               <div class="head ctitle" data-title>{first.title}</div>
               <p class="desc" data-desc>{first.desc}</p>
-              <div class="tags-h">ב{unitNext} הזה</div>
+              <div class="tags-h">ב{unit} הזה</div>
               <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
               {next && <div class="next-line"><span data-next-label>{next.label}</span> <span data-next>{first.next}</span></div>}
             </div>
