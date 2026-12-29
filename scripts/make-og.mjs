@@ -14,7 +14,7 @@ const items = [
   // top: ממלא את כל המסגרת לרוחב, וחותך רק למעלה ולמטה, החל מהגובה הזה (px, אחרי הקטנה ל-1200)
   { name: 'gvanim-2', src: 'public/images/gvanim/gvanim-cover-2560.webp', top: 90 },
   { name: 'rabinovich-sisters', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
-  { name: 'greek-album', src: 'public/images/greek-album/collage-still.webp', top: 0 },
+  { name: 'greek-album', src: 'public/images/greek-album/collage-2-still.webp', top: 0 },
   // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
   { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
