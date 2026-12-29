@@ -3,6 +3,7 @@
 // accessKey: מפתח ציבורי של Web3Forms. כל עוד הוא ריק, הטופס פותח הודעת מייל מוכנה, והפונה שולח אותה.
 import Layout from '../../../layouts/Layout.astro';
 import Footer from '../../../components/Footer.astro';
+import YouTube from '../../../components/YouTube.astro';
 import AkordHeader from '../../../components/akord-hadash/Header.astro';
 import { url } from '../../../data/routes';
 
@@ -24,6 +25,11 @@ const experience = ['כן, שרתי בחבורה בעבר', 'אוהב/ת ויו�
       <p class="when">חזרה שבועית בימי שני בערב · יהוד מונוסון והסביבה (פתח תקווה, ראש העין, קרית אונו, אור יהודה ועוד)</p>
     </div>
     <img src="/images/akord/akord-main-1400.webp" alt="חברי אקורד חדש בצילום קבוצתי בערב, וקובי פז בקלידים בשורה הראשונה" />
+  </section>
+
+  <section class="wrap meet" aria-labelledby="meet-title">
+    <h2 id="meet-title" class="head">הכירו את החבורה</h2>
+    <YouTube id="L5KpeCAJfkQ" title="חבורת הזמר – אקורד חדש" playSize={96} />
   </section>
 
   <section id="form" class="wrap contact">
@@ -91,6 +97,9 @@ const experience = ['כן, שרתי בחבורה בעבר', 'אוהב/ת ויו�
   .hero .when { font-size: 17px; font-weight: 700; }
   .hero img { flex: 1.2 1 520px; min-width: 0; width: 100%; height: auto; max-height: 520px; display: block; object-fit: cover; }
   @media (max-width: 640px) { .hero-text, .hero img { flex-basis: 100%; } }
+  .meet { padding-top: clamp(36px, 4vw, 56px); }
+  .meet h2 { margin: 0 0 20px; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; }
+  .meet :global(lite-youtube) { max-width: 960px; }
   .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .chips label { position: relative; cursor: pointer; }
   .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
