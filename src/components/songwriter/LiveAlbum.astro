@@ -1,116 +1,155 @@
 ---
-// אלבום "הופעות חיות" בעמוד ההופעות: שורות "מוצדקות", כל תמונה ביחס שלה בלי חיתוך. לחיצה פותחת בגדול.
+// אלבום "הופעות חיות" בעמוד ההופעות – "מסך במה": תמונה גדולה שמתחלפת לבד, ומתחתיה פס תמונות קטנות. בלי חיתוך.
+// ההחלפה נעצרת כשהעכבר או המיקוד על האלבום, כשהוא מחוץ למסך, בכפתור העצירה, ולמי שביקש להפחית תנועה.
 // התמונות מעורבבות כך שאין שתיים ברצף מאותו אירוע: scripts/make-live-album.py, src/data/livePicks.json.
+// החלטת קובי: בלי קרדיטים, שמות ותאריכים, ובלי תמונות עם האחיות רבינוביץ׳.
 import photos from '../../data/liveAlbum.json';
 
 type Photo = { src: string; w: number; h: number; alt: string };
 const all = photos as Photo[];
 const BASE = '/images/live';
-const FIRST = 17; // כמה תמונות מוצגות לפני "לכל התמונות"
-const tile = (p: Photo) => `--ar:${p.w}/${p.h};--g:${Math.round((p.w / p.h) * 100)};--b:${Math.round((p.w / p.h) * 250)}px`;
+const first = all[0];
 ---
-<section id="photos" class="album" aria-labelledby="photos-h" data-live-album data-photos={JSON.stringify(all.map((p) => [p.src, p.w, p.h, p.alt]))} data-base={BASE}>
-  <div class="wrap">
-    <div class="a-head">
-      <h2 id="photos-h" class="head">הופעות חיות</h2>
-      <span class="a-count">אלבום · {all.length} תמונות</span>
-    </div>
-    <div class="tiles">
-      {all.map((p, k) => (
-        <button type="button" class="tile" data-set="live" data-i={k} style={tile(p)} hidden={k >= FIRST} aria-label={`פתיחה בגדול: ${p.alt}`}>
-          <img src={`${BASE}/${p.src}-t.webp`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
-        </button>
-      ))}
-    </div>
-    {all.length > FIRST && (
-      <div class="more"><button type="button" class="btn btn-accent" data-more>לכל {all.length} התמונות</button></div>
-    )}
+<section id="photos" class="album" aria-labelledby="photos-h" data-live-album data-base={BASE} data-photos={JSON.stringify(all.map((p) => [p.src, p.alt]))}>
+  <div class="wrap a-head">
+    <h2 id="photos-h" class="head">הופעות חיות</h2>
+    <button type="button" class="a-btn" data-play aria-label="עצירת ההחלפה האוטומטית" hidden>
+      <svg class="i-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"></rect><rect x="9.5" y="2" width="3.5" height="12"></rect></svg>
+      <svg class="i-play" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2 L14 8 L4 14 Z"></path></svg>
+    </button>
   </div>
-
-  <dialog class="lb" aria-label="תמונות מהופעות חיות">
-    <div class="lb-top">
-      <span data-count aria-live="polite"></span>
-      <button type="button" class="lb-btn" data-close aria-label="סגירה"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+  <div class="stage" data-stage>
+    <div class="slide on">
+      <img class="bg" src={`${BASE}/${first.src}-s.webp`} alt="" aria-hidden="true" />
+      <img class="fg" src={`${BASE}/${first.src}-l.webp`} alt={first.alt} decoding="async" />
     </div>
-    <div class="lb-stage">
-      <img alt="" data-img />
-      <button type="button" class="lb-btn prev" data-step="-1" aria-label="התמונה הקודמת"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-      <button type="button" class="lb-btn next" data-step="1" aria-label="התמונה הבאה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-    </div>
-  </dialog>
+    <button type="button" class="a-btn prev" data-step="-1" aria-label="התמונה הקודמת"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+    <button type="button" class="a-btn next" data-step="1" aria-label="התמונה הבאה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+  </div>
+  <div class="film" data-film>
+    {all.map((p, i) => (
+      <button type="button" data-set="live" data-i={i} aria-label={p.alt} aria-current={i === 0 ? 'true' : undefined}>
+        <img src={`${BASE}/${p.src}-s.webp`} width={Math.round((p.w / p.h) * 160)} height="160" alt="" loading="lazy" decoding="async" />
+      </button>
+    ))}
+  </div>
 </section>
 
 <style>
   [hidden] { display: none !important; }
-  .album { padding-block: 72px; border-bottom: 2px solid var(--ink); }
-  .a-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 28px; }
+  .album { background: #0b0b0b; color: #fff; }
+  .a-head { padding-block: 48px 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   .a-head h2 { margin: 0; font-size: clamp(44px, 6vw, 64px); line-height: 1; }
-  .a-count { font-size: 16px; font-weight: 700; color: var(--link); }
-  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
-  /* שומר שהשורה האחרונה לא תימתח */
-  .tiles::after { content: ''; flex: 1000 1 0; min-width: 0; }
-  .tile { flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar); padding: 0; border: 0; background: #d9c8ba; cursor: zoom-in; }
-  .tile img { display: block; width: 100%; height: 100%; }
-  .tile:hover img { filter: brightness(1.1); }
-  .more { margin-top: 28px; text-align: center; }
+  .a-btn { width: 48px; height: 48px; padding: 0; border: 2px solid #fff; background: rgba(8, 8, 8, .55); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .a-btn:hover { background: #fff; color: var(--ink); }
+  .i-play, .paused .i-pause { display: none; }
+  .paused .i-play { display: block; }
+  .stage { position: relative; height: min(66vh, 720px); min-height: 300px; overflow: hidden; }
+  .prev, .next { position: absolute; z-index: 2; top: calc(50% - 24px); }
+  .prev { right: 16px; }
+  .next { left: 16px; }
+  /* השקופיות נוצרות גם בסקריפט, לכן global */
+  .stage :global(.slide) { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
+  .stage :global(.slide.on) { opacity: 1; }
+  .stage :global(.bg) { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; filter: blur(28px) brightness(.38); }
+  .stage :global(.fg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .film { display: flex; gap: 6px; overflow-x: auto; padding: 12px 12px 20px; scrollbar-width: thin; scrollbar-color: #666 #0b0b0b; }
+  .film button { flex: none; height: 84px; padding: 0; border: 3px solid transparent; background: none; opacity: .5; cursor: pointer; }
+  .film button:hover, .film button[aria-current] { opacity: 1; }
+  .film button[aria-current] { border-color: var(--accent); }
+  .film img { display: block; height: 100%; width: auto; }
   @media (max-width: 640px) {
-    .album { padding-block: 48px; }
-    .tiles { gap: 6px; }
-    .tile { flex-basis: calc(var(--b) * .6); }
+    .a-head { padding-block: 32px 18px; }
+    .stage { height: 52vh; }
+    .film button { height: 64px; }
   }
-
-  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #080808; color: #fff; }
-  .lb[open] { display: flex; flex-direction: column; }
-  .lb-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; font-weight: 700; }
-  .lb-stage { position: relative; flex: 1; min-height: 0; }
-  .lb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  .lb-btn { width: 48px; height: 48px; border: 2px solid #fff; background: rgba(8, 8, 8, .65); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .lb-btn:hover { background: #fff; color: var(--ink); }
-  .prev, .next { position: absolute; top: calc(50% - 24px); }
-  .prev { right: 12px; }
-  .next { left: 12px; }
+  @media (prefers-reduced-motion: reduce) { .stage :global(.slide) { transition: none; } }
 </style>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-live-album]');
   if (root) {
-    const photos: [string, number, number, string][] = JSON.parse(root.dataset.photos!);
+    const photos: [string, string][] = JSON.parse(root.dataset.photos!);
     const base = root.dataset.base!;
-    const lb = root.querySelector<HTMLDialogElement>('dialog')!;
-    const img = lb.querySelector<HTMLImageElement>('[data-img]')!;
-    const count = lb.querySelector<HTMLElement>('[data-count]')!;
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const film = root.querySelector<HTMLElement>('[data-film]')!;
+    const thumbs = [...film.querySelectorAll<HTMLButtonElement>('button')];
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = photos.length;
+    const slides: (HTMLElement | undefined)[] = [stage.querySelector<HTMLElement>('.slide')!];
     let cur = 0;
-    const show = (i: number) => {
-      cur = (i + photos.length) % photos.length;
-      const [src, , , alt] = photos[cur];
-      img.src = `${base}/${src}-l.webp`;
-      img.alt = alt;
-      count.textContent = `${cur + 1} מתוך ${photos.length}`;
-      new Image().src = `${base}/${photos[(cur + 1) % photos.length][0]}-l.webp`;
+    let stopped = calm;
+    let hover = false;
+    let visible = false;
+    let timer = 0;
+
+    const slide = (i: number) => {
+      if (slides[i]) return slides[i]!;
+      const d = document.createElement('div');
+      d.className = 'slide';
+      const [src, alt] = photos[i];
+      const bg = new Image(); bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); bg.src = `${base}/${src}-s.webp`;
+      const fg = new Image(); fg.className = 'fg'; fg.alt = alt; fg.src = `${base}/${src}-l.webp`;
+      d.setAttribute('aria-hidden', 'true');
+      d.append(bg, fg);
+      stage.prepend(d);
+      return (slides[i] = d);
     };
-    root.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) =>
-      b.addEventListener('click', () => { show(Number(b.dataset.i)); lb.showModal(); }));
-    lb.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.step))));
-    lb.querySelector('[data-close]')!.addEventListener('click', () => lb.close());
-    lb.addEventListener('keydown', (e) => { // עברית: שמאלה = הבאה
-      if (e.key === 'ArrowLeft') show(cur + 1);
-      if (e.key === 'ArrowRight') show(cur - 1);
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!stopped && !hover && visible) timer = window.setTimeout(() => go(cur + 1), 4500);
+    };
+    const go = async (i: number) => {
+      const to = (i + n) % n;
+      cur = to;
+      clearTimeout(timer);
+      const d = slide(to);
+      thumbs.forEach((t, k) => (k === to ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      const r = thumbs[to].getBoundingClientRect(), f = film.getBoundingClientRect();
+      film.scrollBy({ left: r.left + r.width / 2 - (f.left + f.width / 2), behavior: calm ? 'auto' : 'smooth' });
+      await d.querySelector<HTMLImageElement>('.fg')!.decode().catch(() => {});
+      if (cur !== to) return; // בינתיים עברו לתמונה אחרת
+      slides.forEach((s, k) => {
+        s?.classList.toggle('on', k === to);
+        k === to ? s?.removeAttribute('aria-hidden') : s?.setAttribute('aria-hidden', 'true');
+      });
+      slide((to + 1) % n); // טעינה מראש של הבאה
+      schedule();
+    };
+
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    stage.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.step))));
+    root.addEventListener('keydown', (e) => { // עברית: שמאלה = הבאה
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      go(cur + (e.key === 'ArrowLeft' ? 1 : -1));
+    });
+    const label = () => {
+      root.classList.toggle('paused', stopped);
+      play.setAttribute('aria-label', stopped ? 'הפעלת ההחלפה האוטומטית' : 'עצירת ההחלפה האוטומטית');
+    };
+    play.hidden = false;
+    label();
+    play.addEventListener('click', () => { stopped = !stopped; label(); schedule(); });
+    [stage, film].forEach((el) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+      el.addEventListener('pointerleave', () => { hover = false; schedule(); });
+      el.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) { hover = true; schedule(); } });
+      el.addEventListener('focusout', () => { hover = false; schedule(); });
     });
     let x0: number | null = null;
-    const stage = lb.querySelector<HTMLElement>('.lb-stage')!;
     stage.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
     stage.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const d = e.changedTouches[0].clientX - x0;
-      if (Math.abs(d) > 50) show(cur + (d > 0 ? 1 : -1));
+      if (Math.abs(d) > 45) go(cur + (d > 0 ? 1 : -1));
       x0 = null;
     });
-    const more = root.querySelector<HTMLButtonElement>('[data-more]');
-    more?.addEventListener('click', () => {
-      const hidden = [...root.querySelectorAll<HTMLButtonElement>('.tile[hidden]')];
-      hidden.forEach((t) => (t.hidden = false));
-      more.parentElement!.remove();
-      hidden[0]?.focus({ preventScroll: true });
-    });
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible) slide((cur + 1) % n);
+      schedule();
+    }, { threshold: 0.35 }).observe(stage);
   }
 </script>

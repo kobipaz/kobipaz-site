@@ -70,6 +70,7 @@ for i, p in enumerate(picks, 1):
         v = im.copy()
         v.thumbnail((box, box), Image.LANCZOS)
         v.save(out / f'live-{i:02d}-{tag}.webp', quality=q, method=6)
+    im.resize((round(im.width * 160 / im.height), 160), Image.LANCZOS).save(out / f'live-{i:02d}-s.webp', quality=76, method=6)
     data.append({'src': f'live-{i:02d}', 'w': v.width, 'h': v.height, 'alt': p['alt']})
 dump('liveAlbum.json', data)
 
