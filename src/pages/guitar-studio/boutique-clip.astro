@@ -32,7 +32,7 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
           <div class="lead">{boutiqueText.map((t) => <p>{t}</p>)}</div>
           <a href={boutiqueOrder.href} target="_blank" rel="noopener" class="btn btn-dark order">{boutiqueOrder.label}</a>
         </div>
-        <img src="/images/studio-flyers/boutique.webp" width="1822" height="1950" alt="ארבע חברות שרות יחד מול המיקרופון באולפן" decoding="async" />
+        <img src="/images/studio-flyers/boutique-family.webp" width="1700" height="1133" alt="משפחה מקליטה יחד באולפן, עם אוזניות מול המיקרופון" decoding="async" />
       </div>
       <div class="intro-body">
         <ol class="steps">
@@ -77,7 +77,7 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
 <style>
   /* אזור בהיר בתוך תת־האתר הכהה */
   .light { background: #d9d3cc; color: var(--ink); }
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 32px 56px; align-items: center; margin-bottom: 40px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 56px; align-items: center; margin-bottom: 40px; }
   .top img { display: block; width: 100%; height: auto; }
   @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } }
   .intro { padding-block: 72px; }

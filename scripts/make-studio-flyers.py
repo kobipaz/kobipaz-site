@@ -20,7 +20,7 @@ save(hero, (752, 231, 1168, 856), 'hero-singer')
 save(hero, (1488, 231, 1905, 856), 'hero-piano')
 for n, (a, b) in zip(['sax', 'bass', 'acoustic'], rows): save(hero, (439, a, 745, b), f'hero-{n}')
 for n, (a, b) in zip(['mix', 'laptop', 'electric'], rows): save(hero, (1175, a, 1482, b), f'hero-{n}')
-save(boutique, (0, 400, 1822, 2350), 'boutique', 0)
+# תמונות קליפ בוטיק (boutique-wide, boutique-family) הן מהמקור של קובי: DSC_0004, DSC_0246 – לא נחתכות יותר מהפלייר
 for i, m in enumerate(mobile, 1): save(m, (568, 0, m.width - 4, m.height - 12), f'mobile-{i}', 0)
 R = [(0, 444), (446, 889), (891, 1331)]
 C = [
