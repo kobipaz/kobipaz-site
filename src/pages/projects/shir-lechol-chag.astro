@@ -63,7 +63,11 @@ const facts = [
   { role: 'הקלטה וצילום', name: 'בסלון ובאולפני גיטר' },
 ];
 
-const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסיד · אורי הרפז · טלי ורוני פז · רוני ימנר · מאור גרינר · מור בוני · טל גבע עמיר · אופיר דליגדיש · איזבל בן גיא · איתי עמרן · עדי יונתן · מור פרץ · עדי צ׳זרה · אודי ורזגר · מיכל ורונן לבשטיין';
+const guests = [
+  'עוזי רוזנבלט', 'מורן לארי', 'גילה חסיד', 'אורי הרפז', 'טלי ורוני פז', 'רוני ימנר',
+  'מאור גרינר', 'מור בוני', 'טל גבע עמיר', 'אופיר דליגדיש', 'איזבל בן גיא', 'איתי עמרן',
+  'עדי יונתן', 'מור פרץ', 'עדי צ׳זרה', 'אודי ורזגר', 'מיכל ורונן לבשטיין',
+];
 ---
 <Layout title="שיר לכל חג" active="projects"
   description="שיר לכל חג – פרויקט מתמשך של קובי פז מאז 2012: ביצועים חדשים לחגים ומועדים שונים לשירים מוכרים ואהובים.">
@@ -76,6 +80,15 @@ const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסי�
       <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
     </Fragment>
   </ProjectHero>
+
+  <section aria-labelledby="guests-h" class="guests">
+    <div class="wrap guests-inner">
+      <h2 id="guests-h" class="head">אורחות ואורחים בפרויקט</h2>
+      <ul class="head">
+        {guests.map((g) => <li>{g}</li>)}
+      </ul>
+    </div>
+  </section>
 
   <section aria-labelledby="year-h" class="year">
     <div class="wrap year-inner">
@@ -110,11 +123,6 @@ const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסי�
     <p>לכל חג – וגם ליום השואה, ליום הזיכרון ולימים שבין לבין – קובי מזמין זמרת, זמר או נגן, כותב עיבוד חדש לשיר שמתאים לרגע, ומקליט ומצלם אותו בלייב, בסלון או באולפני גיטר. כך נאספו לאורך יותר מעשור שירי חג אהובים, פיוטים מהתפילה, שירי זיכרון, ושירים שקיבלו משמעות חדשה בימי מלחמת חרבות ברזל.</p>
   </section>
 
-  <section aria-labelledby="guests-h" class="wrap guests">
-    <h2 id="guests-h" class="head">אורחות ואורחים בפרויקט</h2>
-    <p class="head">{guests}</p>
-  </section>
-
 </Layout>
 
 <style>
@@ -146,12 +154,15 @@ const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסי�
 
   .songs-inner { padding-block: 72px 80px; }
 
-  .about { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
+  .about { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
   .about h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .about p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
 
-  .guests { padding-block: 64px 80px; }
-  .guests h2 { margin: 0; font-size: 40px; border-top: 4px solid var(--ink); padding-top: 14px; }
-  .guests p { margin: 18px 0 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.6; }
-
+  .guests { background: var(--ink); color: var(--bg); }
+  .guests-inner { padding-block: 44px 52px; }
+  .guests h2 { margin: 0; font-size: clamp(20px, 2vw, 24px); color: #f08a68; }
+  .guests ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; font-size: clamp(25px, 3.5vw, 46px); line-height: 1.3; }
+  /* כל שם נשאר שלם בשורה אחת, והנקודה צמודה אליו */
+  .guests li { white-space: nowrap; }
+  .guests li:not(:last-child)::after { content: ''; display: inline-block; width: .2em; height: .2em; margin-inline: .38em; border-radius: 50%; background: var(--accent); vertical-align: .2em; }
 </style>
