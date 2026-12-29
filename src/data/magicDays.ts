@@ -1,9 +1,9 @@
 // Magic Days: פרטי ההרכב, השירים והסרטונים.
-// הטלפונים: מתיאורי הסרטונים בערוץ היוטיוב של הלהקה
+// הטלפונים להזמנות: קובי מסר, 29.12.2026
 export const channel = 'https://www.youtube.com/@MagicDaysBand';
 export const phones = [
-  { tel: '+972525999190', label: '052-5999190' },
   { tel: '+972523629508', label: '052-3629508' },
+  { tel: '+972549765098', label: '054-9765098' },
 ];
 
 export const cast = [
