@@ -82,11 +82,11 @@ pages.sharim = { dir: 'שרים בגבעה', widths: [800, 1400, 2048], files: {
   '52696149_10156830528738400_6457133272521506816_n.jpg': 'kobi',
   '72576324_136350511117670_2770013705579003904_n.jpg': 'home-2019' } };
 // גרפיקות לשירים (עמוד הזמר־יוצר): 320 לתמונה הקטנה ברשימה, 1600 לתצוגה בגדול
-pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [320, 1600], files: {
+pages['songs-poets'] = { dir: 'שירי משוררים', out: 'songs', widths: [320, 800, 1600], files: {
   'הפלגה 16x9.jpg': 'haflaga', 'אדוארד אדוארד.jpg': 'edward-edward',
   'הפעמון של העולם 16x9.jpg': 'hapaamon-shel-haolam',
   'אהבה ברשת 16x9.jpg': 'ahava-bareshet', 'פרח הלילה.pdf.png': 'perach-halaila', 'ואחרי כל זה.jpg': 'veacharei-kol-ze', 'זיכרון מהמלחמה 16x9.jpg': 'zikaron-mehamilchama' } }; // ארבעה שירים בגרסת 16:9
-pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 1600], files: {
+pages['songs-beini'] = { dir: 'ביני לבין עצמי', out: 'songs', widths: [320, 800, 1600], files: {
   'אספי את כל אהבתי.jpg': 'ispi-et-kol-ahavati', 'ביני לבין עצמי.jpg': 'beini-lvein-atzmi', 'כל מה שרציתי.jpg': 'kol-ma-sheratziti',
   'חכי לי סלוניקי.jpg': 'chaki-li-saloniki', 'עד קצה העולם 16x9.jpg': 'ad-ktze-haolam', 'כמה שנים 2.jpg': 'kama-shanim' } }; // כמה שנים: גרסה 2 (לבקשת קובי)
 // נעמי: כרטיס בדף הפקות במה (4:3) ורצועת הכרזה (המקור 828px – לא מגדילים)

@@ -36,13 +36,15 @@ const songArt: Record<string, [string, number, number]> = {
   'כמה שנים': ['kama-shanim', 1600, 900], // גרסה 2 (לבקשת קובי)
 };
 const ART = '/images/songs';
+// קובצי השמע של „בקצה הבדידות”, לפי סדר השירים (אותם קבצים כמו בדף האלבום)
+const bikzeFiles = ['01-ahava-al-saf-tehom', '02-bikze-habdidut', '03-kmo-yad-shel-maamin', '04-meuchar-midai', '05-bishchunat-hayaldut', '06-pgisha-acharei-shanim', '07-erev-ra', '08-shuv-anachnu-kan', '09-tzipor-bein-choshech-laor', '10-schiya'];
 const pad = (i: number) => String(i + 1).padStart(2, '0');
 
 const albums: { title: string; sub: string; cover: boolean; page?: string; tracks: Track[] }[] = [
   {
     title: 'בקצה הבדידות', sub: '2016 · קובי פז שר רפי וייכרט', cover: true, page: url('bikzeHabdidut'),
     tracks: ['אהבה על סף תהום', 'בקצה הבדידות', 'כמו יד של מאמין', 'מאוחר מדי', 'בשכונת הילדות', 'פגישה אחרי שנים', 'ערב רע', 'שוב אנחנו כאן', 'ציפור בין חושך לאור', 'שחייה']
-      .map((t) => ({ title: t, href: url('bikzeHabdidut'), label: `${t} בדף האלבום` })),
+      .map((t, i) => ({ title: t, audio: `/audio/bikze-habdidut/${bikzeFiles[i]}.mp3` })),
   },
   {
     title: 'ביני לבין עצמי', sub: 'שירים שלי', cover: false,
@@ -71,6 +73,8 @@ const albums: { title: string; sub: string; cover: boolean; page?: string; track
   },
 ];
 
+const [bikze, ...galleries] = albums;
+
 // שלושת הקליפים הראשונים מעמוד הקליפים
 const clips = [
   { id: 'az_m70LLspQ', title: 'אהבה ברשת' },
@@ -97,47 +101,64 @@ const clips = [
     <img class="hero-photo" src="/images/kobi/guitar-shoulder-2000.webp" width="2000" height="1125" alt="קובי פז עם גיטרה על הכתפיים, על רקע קיר אפור בהיר" fetchpriority="high" />
   </section>
 
-  <section id="songs" class="wrap songs">
-    <h2 class="head">השירים שלי</h2>
-    <div class="albums">
-      {albums.map((al) => (
-        <div class="album">
-          <div class="al-side">
-            <!-- תמונה: עטיפת האלבום, ריבוע -->
-            {al.title === 'בקצה הבדידות'
-              ? <img class="al-cover" src="/images/bikze/cover-360.webp" width="180" height="180" alt="עטיפת האלבום בקצה הבדידות" loading="lazy" />
-              : <div class="ph al-cover" aria-hidden="true"></div>}
-            <div class="al-kind">אלבום</div>
-            <div class="head al-title">{al.title}</div>
-            <div class="al-sub">{al.sub}</div>
-            {al.page && <a href={al.page} class="al-link">לגרסה האינטראקטיבית של האלבום ←</a>}
-          </div>
-          <ol class="tracks" aria-label={`השירים באלבום ${al.title}`}>
-            {al.tracks.map((t, i) => (
+  <!-- השירים (עיצוב חדש, קובי 29.12.2026): האלבום על שחור עם העטיפה, ואחריו גלריות של הגרפיקה לכל שיר -->
+  <section id="songs" class="on-dark bikze">
+    <div class="wrap bikze-in">
+      <h2 class="head">השירים שלי</h2>
+      <div class="bikze-row">
+        <div class="bikze-main">
+          <h3 class="head">{bikze.title}</h3>
+          <p class="al-sub">אלבום · {bikze.sub}</p>
+          <ol class="tracks" aria-label={`השירים באלבום ${bikze.title}`}>
+            {bikze.tracks.map((t, i) => (
               <li>
-                {t.audio ? (
-                  <button type="button" class="t-play t-audio" data-audio-src={t.audio} aria-label={`נגן את „${t.title}”`}>
-                    <svg class="ic-play" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg>
-                    <svg class="ic-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#fff"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"></rect></svg>
-                  </button>
-                ) : t.href
-                  ? <a href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} aria-label={t.label} class="t-play"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="#fff"></path></svg></a>
-                  : <span class="t-play t-none" aria-hidden="true"></span>}
-                <span class="t-n">{pad(i)}</span>
-                <span class="t-title">{t.title}</span>
-                {al.title !== 'בקצה הבדידות' && songArt[t.title] && (
-                  <button type="button" class="t-art" data-art={`${ART}/${songArt[t.title][0]}-1600.webp`}
-                    data-art-w={songArt[t.title][1]} data-art-h={songArt[t.title][2]} data-art-title={t.title}
-                    aria-label={`הגרפיקה של „${t.title}” בגדול`}>
-                    <img src={`${ART}/${songArt[t.title][0]}-320.webp`} width={songArt[t.title][1]} height={songArt[t.title][2]} alt="" loading="lazy" decoding="async" />
-                  </button>
-                )}
+                <button type="button" class="t-row t-audio" data-audio-src={t.audio} aria-label={`נגן את „${t.title}”`}>
+                  <span class="ic" aria-hidden="true"><svg class="ic-play" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"></path></svg><svg class="ic-pause" width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></span>
+                  <span class="t-n">{pad(i)}</span>
+                  <span class="t-title">{t.title}</span>
+                </button>
               </li>
             ))}
           </ol>
+          <a href={bikze.page} class="btn btn-accent al-link">לגרסה האינטראקטיבית של האלבום ←</a>
         </div>
-      ))}
+        <img class="al-cover" src="/images/bikze-booklet/page-01-1400.webp" srcset="/images/bikze-booklet/page-01-800.webp 800w, /images/bikze-booklet/page-01-1400.webp 1213w" sizes="(max-width: 900px) 92vw, 560px" width="1213" height="1213" alt="עטיפת האלבום בקצה הבדידות" loading="lazy" />
+      </div>
     </div>
+  </section>
+
+  <section class="wrap songs">
+    {galleries.map((al) => (
+      <div class="gallery">
+        <div class="g-head">
+          <h3 class="head">{al.title}</h3>
+          <p class="al-sub">{al.sub}</p>
+        </div>
+        <ol class:list={['cards', `n${al.tracks.length}`]} aria-label={`השירים באלבום ${al.title}`}>
+          {al.tracks.map((t) => {
+            const [file, w, h] = songArt[t.title];
+            const Tag = t.audio ? 'button' : 'a';
+            const act = t.audio
+              ? { type: 'button', 'data-audio-src': t.audio, 'aria-label': `נגן את „${t.title}”` }
+              : { href: t.href, target: '_blank', rel: 'noopener', 'aria-label': t.label };
+            return (
+              <li>
+                <Tag class:list={['card', { 't-audio': t.audio }]} {...act}>
+                  <span class="c-pic"><img class:list={{ wide: h < 800 && w > 1500 }} src={`${ART}/${file}-800.webp`} width={w} height={h} alt="" loading="lazy" decoding="async" /></span>
+                  <span class="c-row">
+                    <span class="ic" aria-hidden="true"><svg class="ic-play" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"></path></svg><svg class="ic-pause" width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></span>
+                    <span class="t-title">{t.title}</span>
+                  </span>
+                </Tag>
+                <button type="button" class="t-art" data-art={`${ART}/${file}-1600.webp`} data-art-w={w} data-art-h={h} data-art-title={t.title} aria-label={`הגרפיקה של „${t.title}” בגדול`}>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2h5v5M7 16H2v-5M16 2l-6 6M2 16l6-6"></path></svg>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))}
     <!-- תצוגה בגדול של הגרפיקה של שיר -->
     <dialog class="art-lb" aria-label="הגרפיקה של השיר" data-art-lb>
       <div class="art-lb-inner">
@@ -197,33 +218,60 @@ const clips = [
   .btn-line:hover { background: rgba(255,255,255,.14); color: #fff; }
   .hero-img { flex: 0 1 440px; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; background: #e6d6c8; color: #7a6a5c; }
 
-  .songs { padding-block: 72px; }
-  .songs h2 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
-  .albums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 56px; }
-  .album { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-  .al-side { flex: 0 0 180px; display: flex; flex-direction: column; gap: 8px; }
-  .al-cover { width: 180px; height: 180px; background: #e6d6c8; color: #7a6a5c; }
-  .al-kind { font-size: 14px; font-weight: 700; color: var(--link); }
-  .al-title { font-size: 28px; line-height: 1.1; }
-  .al-sub { font-size: 15px; color: var(--muted); }
-  .al-link { font-size: 15px; font-weight: 700; margin-top: 4px; }
-  .tracks { flex: 1 1 240px; margin: 0; padding: 0; list-style: none; }
-  .tracks li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #d9c8ba; }
-  .t-play { width: 44px; height: 44px; flex-shrink: 0; background: var(--ink); display: flex; align-items: center; justify-content: center; }
-  .t-play:hover { background: var(--accent); }
-  .t-none { background: #d9c8ba; }
-  .t-audio { border: 0; padding: 0; cursor: pointer; }
-  .t-audio .ic-pause, .t-audio.is-playing .ic-play { display: none; }
-  .t-audio.is-playing .ic-pause { display: block; }
-  .t-audio.is-playing { background: var(--accent); }
-  .t-n { font-size: 15px; font-weight: 700; color: var(--link); width: 24px; flex: none; }
-  .t-title { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; }
-  /* גרפיקה קטנה ליד השיר: גובה קבוע, רוחב לפי התמונה – בלי חיתוך */
-  .t-art { flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
-  .t-art img { display: block; height: 48px; width: auto; max-width: 86px; object-fit: contain; }
-  .t-art:hover img { filter: brightness(1.08); outline: 2px solid var(--accent); }
-  .t-art:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 640px) { .tracks li { gap: 10px; } .t-art img { height: 40px; max-width: 72px; } }
+  .bikze { background: #0f0e0d; }
+  .bikze-in { padding-block: 64px 72px; }
+  .bikze h2 { margin: 0 0 40px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
+  .bikze-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; }
+  .bikze h3 { margin: 0; font-size: clamp(48px, 5.6vw, 80px); line-height: 1; color: #f0a58c; }
+  .al-sub { margin: 10px 0 0; font-size: 18px; color: var(--muted); }
+  .bikze .al-sub { color: var(--on-dark-soft); }
+  .al-cover { display: block; width: 100%; height: auto; clip-path: inset(0 1%); }
+  .bikze .al-link { margin-top: 28px; color: #fff; }
+
+  .ic { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; }
+  .ic-pause, .is-playing .ic-play { display: none; }
+  .is-playing .ic-pause { display: block; }
+  .t-title { min-width: 0; font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .tracks { margin: 28px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
+  .tracks li { break-inside: avoid; border-bottom: 1px solid #3a3734; }
+  .t-row { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border: 0; background: none; color: var(--bg); font-family: inherit; text-align: right; cursor: pointer; }
+  .t-row .ic { background: none; border: 2px solid #6d6761; }
+  .t-row:hover .ic, .t-row.is-playing .ic { background: var(--accent); border-color: var(--accent); }
+  .t-row.is-playing .t-title { color: #f0a58c; }
+  .t-n { font-size: 15px; font-weight: 700; color: #f0a58c; width: 22px; flex: none; }
+
+  .songs { padding-block: 72px; display: grid; gap: 72px; }
+  .g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 28px; }
+  .g-head h3 { margin: 0; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
+  .g-head .al-sub { margin: 0; }
+  .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; }
+  .cards li { position: relative; grid-column: span 4; }
+  .cards.n7 li:nth-child(n + 4) { grid-column: span 3; }
+  .c-pic { display: block; }
+  .card { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: right; cursor: pointer; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .card img.wide { object-fit: contain; background: #111; }
+  .c-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; height: 44px; }
+  .card:hover { color: var(--link); }
+  .card:hover .ic, .card.is-playing .ic { background: var(--accent); }
+  .card:hover img { outline: 3px solid var(--accent); }
+  .t-art { position: absolute; bottom: 56px; left: 0; width: 44px; height: 44px; padding: 0; border: 0; background: rgba(17, 17, 17, .6); color: #fff; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+  .t-art:hover { background: var(--accent); }
+  .card:focus-visible, .t-row:focus-visible, .t-art:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 900px) {
+    .bikze-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .al-cover { order: -1; max-width: 480px; margin-inline: auto; }
+    .cards { gap: 28px 14px; }
+    .cards li, .cards.n7 li:nth-child(n + 4) { grid-column: span 6; }
+    .cards.n7 li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .tracks { columns: 1; }
+    .c-row { gap: 10px; }
+    .c-row .t-title { font-size: 17px; }
+    .t-art { width: 32px; height: 32px; }
+    .t-art svg { width: 14px; height: 14px; }
+  }
   /* תצוגה בגדול */
   .art-lb { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100dvh; overflow: visible; }
   .art-lb::backdrop { background: rgba(8, 8, 8, .88); }
