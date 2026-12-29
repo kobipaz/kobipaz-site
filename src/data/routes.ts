@@ -88,6 +88,7 @@ export const routes = {
   clips: { path: '/songwriter/clips/', title: 'קליפים', status: 'built', design: 'Clips.dc.html' },
   liveShows: { path: '/songwriter/shows/', title: 'הופעות', status: 'built', design: 'LiveShows.dc.html' },
   songwriterCompositions: { path: '/songwriter/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'SongwriterCompositions.dc.html' },
+  beiniLveinAtzmi: { path: '/songwriter/beini-lvein-atzmi/', title: 'ביני לבין עצמי', status: 'built' },
   bikzeHabdidut: { path: '/songwriter/bikze-habdidut/', title: 'בקצה הבדידות', status: 'built', design: 'AlbumBikzeHabdidut.dc.html' },
 
   // תת־אתר: אולפני גיטר

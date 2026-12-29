@@ -47,7 +47,7 @@ const albums: { title: string; sub: string; cover: boolean; page?: string; track
       .map((t, i) => ({ title: t, audio: `/audio/bikze-habdidut/${bikzeFiles[i]}.mp3` })),
   },
   {
-    title: 'ביני לבין עצמי', sub: 'שירים שלי', cover: false,
+    title: 'ביני לבין עצמי', sub: 'שירים שלי', cover: false, page: url('beiniLveinAtzmi'),
     tracks: [
       ['כמה שנים', 'u33g7WPVICQ'],
       ['כל מה שרציתי', '6UfyMniFAYE'],
@@ -111,6 +111,7 @@ const clips = [
         <div class="g-head">
           <h3 class="head">{al.title}</h3>
           <p class="al-sub">{al.sub}</p>
+          {al.page && <a href={al.page} class="g-link">לדף האלבום ←</a>}
         </div>
         <ol class:list={['cards', `n${al.tracks.length}`]} aria-label={`השירים באלבום ${al.title}`}>
           {al.tracks.map((t) => {
@@ -257,6 +258,8 @@ const clips = [
   .g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 28px; }
   .g-head h3 { margin: 0; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
   .g-head .al-sub { margin: 0; }
+  .g-link { margin-inline-start: auto; font-size: 18px; font-weight: 700; color: var(--tint); border-bottom: 2px solid var(--accent); }
+  .g-link:hover { color: #fff; }
   .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; }
   .cards li { position: relative; grid-column: span 4; }
   .cards.n7 li:nth-child(n + 4) { grid-column: span 3; }
