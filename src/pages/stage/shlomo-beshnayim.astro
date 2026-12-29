@@ -6,7 +6,7 @@ import Credits from '../../components/stage/Credits.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
 import Program from '../../components/stage/Program.astro';
 import Prose from '../../components/stage/Prose.astro';
-import Band from '../../components/stage/Band.astro';
+import { url } from '../../data/routes';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE478-_HxaENVKJvDiG_jjeD_';
 
@@ -64,11 +64,16 @@ const program = [
     <p>נבראתי לך · מנגב לך את הדמעות</p>
   </Prose>
 
-  <Band title="רוצים את המופע אצלכם?" text="שלמה בשניים מגיע לאולמות, למתנ״סים ולאירועים פרטיים." cta="להזמנת המופע" />
+  <!-- בלי פס הזמנה: המופע כבר לא פעיל (קובי, 29.12.2026) -->
+  <section class="wrap back">
+    <a href={url('stage')}>→ לכל הפקות הבמה</a>
+  </section>
 </Layout>
 
 <style>
   .poster { background: #000; }
   .poster-img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; }
+  .back { padding-block: 64px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
   .credits-wrap { padding-bottom: 72px; }
 </style>
