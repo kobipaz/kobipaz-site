@@ -5,6 +5,7 @@
 // כפתורי ספוטיפיי/יוטיוב מוצגים רק כשיש קישור ב-site.ts.
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
+import LaunchShow from '../../components/songwriter/LaunchShow.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
 import { site } from '../../data/site';
@@ -161,6 +162,8 @@ const clips = [
       </div>
     </div>
   </section>
+
+  <LaunchShow />
 
   <section class="wrap bottom">
     <div class="shows">
