@@ -1,7 +1,7 @@
 ---
 // חבורת הזמר "אקורד חדש" – לפי design/AkordHadash.dc.html (תת־אתר עם כותרת משלו)
 // בגרסה הזו: שני הטפסים (הזמנת הופעה, הצטרפות לחבורה) מוסתרים, ובמקומם טלפון ומייל.
-// לוח ההופעות: אין עדיין הופעות אמיתיות, לכן בשתי הלשוניות מוצג מצב ריק.
+// לוח ההופעות: הרשימה ב-gigs. הופעה שעברה יורדת מהלוח לבד; כשאין הופעות מוצג מצב ריק.
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
@@ -13,6 +13,12 @@ const contact = {
   phoneLabel: '050-3780380',
   email: 'accordhadash.choir@gmail.com',
 };
+// הופעות קרובות, מתוך האפליקציה של החבורה (29.12.2026). end: סוף ההופעה, שעון ישראל
+const gigs = [
+  { day: 'חמישי', date: '7.1.27', time: '22:15', end: '2027-01-07T22:55:00+02:00', title: 'חלון לים התיכון', detail: 'שירים יווניים שעשו עלייה, בניצוחו של קובי פז', place: 'אולם רשרש' },
+  { day: 'שישי', date: '8.1.27', time: '9:30', end: '2027-01-08T10:10:00+02:00', title: 'מפגש אינטימי', detail: 'עם האנסמבל של ג׳יני רבין ועם שירן', place: 'אולם מאדים' },
+  { day: 'שישי', date: '8.1.27', time: '11:30', end: '2027-01-08T12:50:00+02:00', title: 'שיר בדרך אליך – מחווה לרחל שפירא', detail: 'עם חבורות זמר נוספות', place: 'אולם כוכב הצפון' },
+];
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45rOzUxzFPk3FN6FBVBiOyT';
 
 // הצילומים לרצועה הנעה (גובה 300px, רוחב לפי העיצוב)
@@ -269,12 +275,26 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
       </div>
     </div>
 
-    <div role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0" class="no-gigs">
-      <div class="no-gigs-text">
-        <div class="head">כרגע אין הופעות פתוחות לקהל</div>
-        <p>רוצים שהחבורה תשיר אצלכם? התקשרו או כתבו לנו, ונשמח לתאם.</p>
+    <div role="tabpanel" id="panel-next" aria-labelledby="tab-next" tabindex="0">
+      <div class="gig-box" id="gig-box" hidden={gigs.length === 0}>
+        <p class="gig-fest">זמר סובב ים המלח 2027</p>
+        <ul class="gig-list">
+          {gigs.map((g) => (
+            <li class="gig" data-end={g.end}>
+              <div class="gig-when"><span dir="ltr" class="head gig-date">{g.date}</span><span class="gig-hour">יום {g.day} · {g.time}</span></div>
+              <div class="gig-what"><strong>{g.title}</strong><span>{g.detail}</span></div>
+              <div class="gig-place">{g.place}, ים המלח</div>
+            </li>
+          ))}
+        </ul>
       </div>
-      <a href="#booking" class="btn btn-blue">להזמנת הופעה</a>
+      <div class="no-gigs" id="gigs-empty" hidden={gigs.length > 0}>
+        <div class="no-gigs-text">
+          <div class="head">כרגע אין הופעות פתוחות לקהל</div>
+          <p>רוצים שהחבורה תשיר אצלכם? התקשרו או כתבו לנו, ונשמח לתאם.</p>
+        </div>
+        <a href="#booking" class="btn btn-blue">להזמנת הופעה</a>
+      </div>
     </div>
     <div role="tabpanel" id="panel-past" aria-labelledby="tab-past" tabindex="0" class="no-gigs" hidden>
       <div class="no-gigs-text">
@@ -513,6 +533,16 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
     gap: 20px 40px; align-items: center; justify-content: space-between;
   }
   .no-gigs[hidden] { display: none; }
+  .gig-fest { margin: 28px 0 0; font-size: 20px; font-weight: 700; color: var(--ah-blue); }
+  .gig-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .gig { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--ink); }
+  .gig[hidden] { display: none; }
+  .gig-when { flex: 0 0 160px; }
+  .gig-date { display: block; font-size: 32px; line-height: 1.1; text-align: right; }
+  .gig-hour { font-size: 16px; color: #2b2b2b; }
+  .gig-what { flex: 1 1 320px; min-width: 0; font-size: 18px; line-height: 1.5; color: #2b2b2b; }
+  .gig-what strong { display: block; font-size: 22px; line-height: 1.3; color: var(--ink); }
+  .gig-place { flex: 0 1 220px; font-size: 18px; }
   @media (max-width: 640px) { .no-gigs { padding: 28px 20px; } }
   .no-gigs-text { flex: 1 1 420px; min-width: 0; }
   .no-gigs-text .head { font-size: clamp(26px, 3vw, 32px); line-height: 1.15; }
@@ -601,6 +631,13 @@ const phoneIcon = 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 
   );
 
   // --- לוח הופעות: לשוניות (חצים, Home/End) ---
+  // הופעה שהסתיימה יורדת מהלוח; אחרי האחרונה חוזרת ההפניה להזמנת הופעה
+  const gigRows = [...document.querySelectorAll<HTMLElement>('#gigs .gig')];
+  gigRows.forEach((g) => { g.hidden = Date.parse(g.dataset.end!) < Date.now(); });
+  if (gigRows.every((g) => g.hidden)) {
+    document.getElementById('gig-box')!.hidden = true;
+    document.getElementById('gigs-empty')!.hidden = false;
+  }
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('#gigs [role="tab"]')];
   function activate(t: HTMLButtonElement, focus = true) {
     tabs.forEach((x) => {
