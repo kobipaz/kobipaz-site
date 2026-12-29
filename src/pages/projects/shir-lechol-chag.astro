@@ -5,7 +5,6 @@ import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import Facts from '../../components/projects/Facts.astro';
 import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
-import CtaBand from '../../components/projects/CtaBand.astro';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLNXPXaCZOuCDr7pGRcaGaWiJh8xehwvSG';
 
@@ -66,7 +65,7 @@ const facts = [
 
 const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסיד · אורי הרפז · טלי ורוני פז · רוני ימנר · מאור גרינר · מור בוני · טל גבע עמיר · אופיר דליגדיש · איזבל בן גיא · איתי עמרן · עדי יונתן · מור פרץ · עדי צ׳זרה · אודי ורזגר · מיכל ורונן לבשטיין';
 ---
-<Layout title="שיר לכל חג" active="more"
+<Layout title="שיר לכל חג" active="projects"
   description="שיר לכל חג – פרויקט מתמשך של קובי פז מאז 2012: ביצועים חדשים לחגים ומועדים שונים לשירים מוכרים ואהובים.">
 
   <ProjectHero crumb="שיר לכל חג" eyebrow="פרויקט מתמשך · מאז 2012">
@@ -116,8 +115,6 @@ const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסי�
     <p class="head">{guests}</p>
   </section>
 
-  <CtaBand title="החג הבא כבר בדרך" text="זמרות, זמרים ונגנים שרוצים להתארח בשיר הבא מוזמנים לכתוב לי." />
-  <div class="after-band"></div>
 </Layout>
 
 <style>
@@ -157,5 +154,4 @@ const guests = 'עוזי רוזנבלט · מורן לארי · גילה חסי�
   .guests h2 { margin: 0; font-size: 40px; border-top: 4px solid var(--ink); padding-top: 14px; }
   .guests p { margin: 18px 0 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.6; }
 
-  .after-band { height: 40px; }
 </style>

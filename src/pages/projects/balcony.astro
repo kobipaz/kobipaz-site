@@ -5,7 +5,6 @@ import ProjectHero from '../../components/projects/ProjectHero.astro';
 import Facts from '../../components/projects/Facts.astro';
 import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
-import CtaBand from '../../components/projects/CtaBand.astro';
 import { url } from '../../data/routes';
 
 const raw = [
@@ -26,7 +25,7 @@ const facts = [
   { role: 'מבצעים אורחים', name: 'אופיר דליגדיש · נוף צחייק · בר דמתי' },
 ];
 ---
-<Layout title="שירים במרפסת" active="more"
+<Layout title="שירים במרפסת" active="projects"
   description="שירים במרפסת – פרויקט המשך ל״שירים בסלון״: קובי פז מארח אמנים לדואטים אקוסטיים במרפסת ביתו, בביצועים חיים.">
 
   <ProjectHero crumb="שירים במרפסת" eyebrow="פרויקט המשך ל״שירים בסלון״" rule>
@@ -59,8 +58,6 @@ const facts = [
     { key: 'shirLeCholChag', label: 'שיר לכל חג' },
   ]} />
 
-  <CtaBand title="רוצים לשיר במרפסת?" text="זמרות וזמרים שרוצים להצטרף לשיר הבא מוזמנים לכתוב לי." />
-  <div class="after-band"></div>
 </Layout>
 
 <style>
@@ -76,5 +73,4 @@ const facts = [
   .about-body p { margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
   .about-body p + p { margin-top: 16px; }
 
-  .after-band { height: 40px; }
 </style>

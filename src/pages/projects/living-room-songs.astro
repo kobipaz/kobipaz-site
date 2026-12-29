@@ -4,7 +4,6 @@ import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import Facts from '../../components/projects/Facts.astro';
 import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
-import CtaBand from '../../components/projects/CtaBand.astro';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE46RH_JMn8Bf9Bx1vgCcwujN';
 
@@ -38,7 +37,7 @@ const facts = [
   { role: 'הקלטה, מיקס, צילום ועריכה', name: 'קובי פז · אולפני גיטר' },
 ];
 ---
-<Layout title="שירים בסלון – Living Room Songs" active="more"
+<Layout title="שירים בסלון – Living Room Songs" active="projects"
   description="שירים בסלון – Living Room Songs: קובי פז מארח בסלון ביתו אמנים צעירים לדואטים לשירים מוכרים ואהובים, מוקלטים ומצולמים בלייב.">
 
   <ProjectHero crumb="שירים בסלון" eyebrow="פרויקט מתמשך · מאז 2018">
@@ -79,8 +78,6 @@ const facts = [
     <p>הכול בלייב, בסלון. בשירי 2018 הקול והכלים נכנסו להקלטה במכשיר Zoom R24, משם למיקסר Roland GO:MIXER ומשם ישר לטלפון שצילם את הווידאו. את המיקס והמאסטרינג קובי עשה אחר כך ב־Pro Tools וב־Cubase. בשירים החדשים ההקלטה, המיקס, הצילום והעריכה נעשו באולפני גיטר.</p>
   </section>
 
-  <CtaBand title="רוצים לשיר בסלון?" text="זמרות וזמרים שרוצים להצטרף לשיר הבא בפרויקט מוזמנים לכתוב לי." />
-  <div class="after-band"></div>
 </Layout>
 
 <style>
@@ -100,5 +97,4 @@ const facts = [
   .about h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .about p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
 
-  .after-band { height: 40px; }
 </style>

@@ -2,7 +2,6 @@
 // דואטים מוזיקליים – קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם
 import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
-import CtaBand from '../../components/projects/CtaBand.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
 import ProductionList from '../../components/ProductionList.astro';
 import { duets } from '../../data/productions';
@@ -16,7 +15,7 @@ const filters = [
   { key: 'inbar', label: 'ענבר קדם' },
 ];
 ---
-<Layout title="דואטים מוזיקליים" active="more"
+<Layout title="דואטים מוזיקליים" active="projects"
   description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד וענבר קדם.">
 
   <ProjectHero crumb="דואטים מוזיקליים" eyebrow={`${duets.length} שירים · 2013–2018`}>
@@ -33,7 +32,6 @@ const filters = [
     { key: 'shirLeCholChag', label: 'שיר לכל חג' },
   ]} />
 
-  <CtaBand title="רוצים להקליט דואט?" text="זמרות וזמרים שרוצים לעבוד יחד על שיר מוזמנים לכתוב לי." />
 </Layout>
 
 <style>
