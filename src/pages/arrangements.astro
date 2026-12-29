@@ -76,7 +76,7 @@ const items = works.map((w) => ({ id: w.id, title: w.title, sub: `${w.perf} · $
   <Facts facts={facts} />
 
   <MediaList id="works" items={items} filters={filters} filterLabel="סינון לפי תזמורת"
-    listLabel="רשימת העיבודים" prevLabel="העיבוד הקודם" nextLabel="העיבוד הבא" rowHeight={72} sticky>
+    listLabel="רשימת העיבודים" rowHeight={72} sticky>
     <h2 slot="head" class="head sec-h">העיבודים</h2>
     {(_: unknown, i: number) => {
       const w = works[i];

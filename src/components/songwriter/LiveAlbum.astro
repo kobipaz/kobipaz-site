@@ -24,8 +24,8 @@ const first = all[0];
       <img class="bg" src={`${BASE}/${first.src}-s.webp`} alt="" aria-hidden="true" />
       <img class="fg" src={`${BASE}/${first.src}-l.webp`} alt={first.alt} decoding="async" />
     </div>
-    <button type="button" class="a-btn prev" data-step="-1" aria-label="התמונה הקודמת"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-    <button type="button" class="a-btn next" data-step="1" aria-label="התמונה הבאה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+    <button type="button" class="turn-zone turn-prev" data-step="-1" aria-label="התמונה הקודמת"></button>
+    <button type="button" class="turn-zone turn-next" data-step="1" aria-label="התמונה הבאה"></button>
   </div>
   <div class="film" data-film>
     {all.map((p, i) => (
@@ -38,7 +38,7 @@ const first = all[0];
 
   <dialog class="full" aria-label="האלבום המלא – הופעות חיות" data-full>
     <div class="f-top">
-      <button type="button" class="f-back" data-back hidden>→ לכל התמונות</button>
+      <button type="button" class="f-back" data-back hidden>לכל התמונות</button>
       <span class="head f-title" data-title>הופעות חיות</span>
       <button type="button" class="a-btn" data-close aria-label="סגירת האלבום"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
     </div>
@@ -54,8 +54,8 @@ const first = all[0];
     </div>
     <div class="f-one" data-one hidden>
       <img alt="" data-img />
-      <button type="button" class="a-btn prev" data-fstep="-1" aria-label="התמונה הקודמת"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-      <button type="button" class="a-btn next" data-fstep="1" aria-label="התמונה הבאה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+      <button type="button" class="turn-zone turn-prev" data-fstep="-1" aria-label="התמונה הקודמת"></button>
+      <button type="button" class="turn-zone turn-next" data-fstep="1" aria-label="התמונה הבאה"></button>
     </div>
   </dialog>
 </section>
@@ -70,9 +70,6 @@ const first = all[0];
   .i-play, .paused .i-pause { display: none; }
   .paused .i-play { display: block; }
   .stage { position: relative; height: min(66vh, 720px); min-height: 300px; overflow: hidden; }
-  .prev, .next { position: absolute; z-index: 2; top: calc(50% - 24px); }
-  .prev { right: 16px; }
-  .next { left: 16px; }
   /* השקופיות נוצרות גם בסקריפט, לכן global */
   .stage :global(.slide) { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
   .stage :global(.slide.on) { opacity: 1; }

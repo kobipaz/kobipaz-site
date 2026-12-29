@@ -90,7 +90,7 @@ const items = songs.map((s) => ({ id: s.id, title: s.title, sub: `ביצוע: ${
     </div>
   </section>
 
-  <MediaList id="songs" items={items} listLabel="רשימת השירים" prevLabel="השיר הקודם" nextLabel="השיר הבא" sticky>
+  <MediaList id="songs" items={items} listLabel="רשימת השירים" sticky>
     <h2 slot="head" class="head sec-h">השירים</h2>
     <div slot="tools" class="hint">{count} שירים · בחרו שיר מהרשימה</div>
     {(_: unknown, i: number) => {

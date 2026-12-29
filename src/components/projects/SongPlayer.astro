@@ -81,10 +81,6 @@ const data = items.map((s) => ({ ...s, meta: metaOf(s) }));
           <div class="now-note" data-f="note" hidden={!first.note}>{first.note}</div>
           {items.some((s) => s.credits) && <div class="now-credits" data-f="credits" hidden={!first.credits}>{first.credits}</div>}
         </div>
-        <div class="arrows">
-          <button type="button" data-step="-1" aria-label="השיר הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-          <button type="button" data-step="1" aria-label="השיר הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-        </div>
       </div>
       {playlist && <a href={playlist} target="_blank" rel="noopener" class="pl-link">לפלייליסט המלא ביוטיוב ←</a>}
     </div>
@@ -147,12 +143,6 @@ const data = items.map((s) => ({ ...s, meta: metaOf(s) }));
   .now-orig { font-size: 16px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 6px; }
   .now-note { font-size: 16px; line-height: 1.6; color: var(--on-dark-muted); margin-top: 8px; max-width: 620px; }
   .now-credits { font-size: 15px; line-height: 1.7; color: var(--on-dark-soft); margin-top: 14px; border-top: 1px solid #3a3a3a; padding-top: 12px; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .arrows button:hover { background: var(--bg); color: var(--ink); }
   .pl-link { display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 </style>
 
@@ -190,9 +180,6 @@ const data = items.map((s) => ({ ...s, meta: metaOf(s) }));
     }
 
     buttons.forEach((b, i) => b.addEventListener('click', () => show(visible.indexOf(i), true)));
-    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-      b.addEventListener('click', () => show(pos + Number(b.dataset.step), false)),
-    );
 
     if (!groups) return;
     let cat = 'all';

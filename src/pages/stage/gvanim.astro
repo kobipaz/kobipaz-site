@@ -94,10 +94,6 @@ const first = program[0];
               <div class="head now-title" data-now-title>{first.title}</div>
               <div class="now-note" data-now-note>{first.note}</div>
             </div>
-            <div class="arrows">
-              <button type="button" data-step="-1" aria-label="הקטע הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-              <button type="button" data-step="1" aria-label="הקטע הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-            </div>
           </div>
         </div>
       </div>
@@ -200,12 +196,6 @@ const first = program[0];
   .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
   .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
   .now-note { font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .arrows button:hover { background: var(--bg); color: var(--ink); }
 
   .s2027-wrap { padding-top: 80px; }
   .s2027 { border: 4px solid var(--ink); padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
@@ -261,7 +251,4 @@ const first = program[0];
     }
   }
   buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
-  );
 </script>

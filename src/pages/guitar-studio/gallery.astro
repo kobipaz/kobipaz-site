@@ -140,14 +140,10 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
         </button>
       </div>
       <div class="lb-stage">
-        <button type="button" class="lb-arrow lb-prev" data-lb-step="-1" aria-label="התמונה הקודמת">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
+        <button type="button" class="turn-zone turn-prev" data-lb-step="-1" aria-label="התמונה הקודמת"></button>
         <!-- התמונה הנבחרת (בגודל מלא, בלי חיתוך) -->
         <img class="lb-img" data-lb-img alt="" data-base={IMG_BASE} />
-        <button type="button" class="lb-arrow lb-next" data-lb-step="1" aria-label="התמונה הבאה">
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
+        <button type="button" class="turn-zone turn-next" data-lb-step="1" aria-label="התמונה הבאה"></button>
       </div>
       <div class="lb-thumbs" data-lb-thumbs></div>
     </dialog>
@@ -240,20 +236,13 @@ const isLatin = (s: string) => /^[A-Za-z]/.test(s);
     background: transparent; color: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .lb-close:hover { border-color: var(--bg); }
-  .lb-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
+  .lb-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 12px; }
   .lb-img {
     flex: 0 1 auto; min-width: 0; aspect-ratio: var(--ar, 4/3); height: auto; object-fit: contain; background: #262626;
     width: min(100%, calc((100dvh - 230px) * var(--arn, 1.333)));
   }
-  .lb-arrow {
-    width: 56px; height: 56px; flex: 0 0 56px; border: 0; border-radius: 50%; background: #2a2a2a;
-    color: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer;
-  }
-  .lb-next { background: var(--accent); color: #fff; }
-  .lb-arrow:hover { filter: brightness(1.2); }
   @media (max-width: 640px) {
     .lb-stage { gap: 6px; padding: 0 6px; }
-    .lb-arrow { width: 44px; height: 44px; flex-basis: 44px; }
   }
   .lb-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 20px 18px; }
   .lb-thumbs :global(button) {

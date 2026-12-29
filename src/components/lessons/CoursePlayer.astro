@@ -33,7 +33,6 @@ const data = lessons.map((l, i) => ({
   label: label(i), url: watch(l.id, i), next: nextText(i), last: i === n - 1,
 }));
 const first = data[0];
-const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
 ---
 <section id="lessons" class="on-dark c-player">
   <div class="wrap inner">
@@ -77,8 +76,6 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
             <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
             <div class="next-box"><span class="next-label" data-next-label>{next?.label}</span> <span data-next>{first.next}</span></div>
             <div class="ctrl">
-              <button type="button" class="arrow" data-step="-1" aria-label={`${unitNext} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-              <button type="button" class="arrow" data-step="1" aria-label={`${unitNext} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
               <a href={first.url} data-url target="_blank" rel="noopener" class="btn btn-accent">▶︎ לצפייה ביוטיוב</a>
             </div>
             <a href={playlistUrl} target="_blank" rel="noopener" class="pl-link pl-block">לפלייליסט המלא ←</a>
@@ -95,10 +92,6 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
               <div class="tags-h">ב{unit} הזה</div>
               <ul class="tags" data-tags>{first.tags.map((t) => <li>{t}</li>)}</ul>
               {next && <div class="next-line"><span data-next-label>{next.label}</span> <span data-next>{first.next}</span></div>}
-            </div>
-            <div class="arrows">
-              <button type="button" class="arrow" data-step="-1" aria-label={`${unitNext} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-              <button type="button" class="arrow" data-step="1" aria-label={`${unitNext} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
             </div>
           </div>
           <div class="links">
@@ -154,13 +147,8 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
   .next-line { margin-top: 18px; font-size: 15px; color: var(--on-dark-muted); }
   .next-box { margin-top: 22px; border-top: 1px solid #3a3a3a; padding-top: 14px; font-size: 15px; color: var(--on-dark-muted); }
   .next-label { font-weight: 700; color: var(--bg); }
-  .arrows, .ctrl { display: flex; gap: 10px; }
+  .ctrl { display: flex; gap: 10px; }
   .ctrl { flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
-  .arrow {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none;
-  }
-  .arrow:hover { background: var(--bg); color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 28px; align-items: center; }
   .on-dark .btn-accent { color: #fff; }
   .on-dark .pl-link { color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
@@ -212,9 +200,6 @@ const unitNext = unit === 'שיעור' ? 'השיעור' : 'הסרטון';
       }
     }
     buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-    row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-      b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
-    );
     // כרטיסי "תוכנית הקורס" בוחרים שיעור וגוללים לנגן
     document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) =>
       b.addEventListener('click', () => {

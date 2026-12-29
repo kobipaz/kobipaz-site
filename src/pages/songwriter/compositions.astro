@@ -97,10 +97,6 @@ const first = songs[0];
                   {s.prem && <Fragment><dt>ביצוע בכורה</dt><dd>{s.prem}</dd></Fragment>}
                 </dl>
               </div>
-              <div class="arrows">
-                <button type="button" data-step="-1" aria-label="השיר הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-                <button type="button" data-step="1" aria-label="השיר הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-              </div>
             </div>
           ))}
         </div>
@@ -173,12 +169,6 @@ const first = songs[0];
   .facts dt { color: var(--on-dark-muted); }
   .facts dd { margin: 0; }
   .facts .strong { font-weight: 700; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .arrows button:hover { background: var(--bg); color: var(--ink); }
 
   .plist { flex: 1 1 340px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
   .plist li { border-bottom: 1px solid #3a3a3a; }
@@ -220,7 +210,4 @@ const first = songs[0];
     }
   }
   buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-  row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
-  );
 </script>

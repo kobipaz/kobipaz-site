@@ -17,7 +17,7 @@ const top = (p: Production) => p.credits.findIndex((r) => /עיבוד/.test(r.ro
 const media = items.map((p) => ({ id: p.id, title: p.title, sub: p.by, len: p.year, key: p.key, lang: p.lang }));
 ---
 <MediaList id={id} items={media} filters={filters} filterLabel={filterLabel}
-  listLabel={`רשימת השירים – ${heading}`} prevLabel="השיר הקודם" nextLabel="השיר הבא" rowHeight={72}>
+  listLabel={`רשימת השירים – ${heading}`} rowHeight={72}>
   <div slot="head">
     <h2 class="head pl-h">{heading}</h2>
     {sub && <div class="pl-sub">{sub}</div>}

@@ -178,10 +178,6 @@ const youtube = site.social.youtube;
                   <div class="now-ev">{[EV[v.ev].title, EV[v.ev].place].filter(Boolean).join(' · ')}</div>
                   <div class="now-note">{v.note}</div>
                 </div>
-                <div class="arrows">
-                  <button type="button" data-step="-1" aria-label="השיר הקודם"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-                  <button type="button" data-step="1" aria-label="השיר הבא"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-                </div>
               </div>
               <dl class="credits">
                 {v.credits.map((cr) => (
@@ -293,12 +289,6 @@ const youtube = site.social.youtube;
   .now-title { margin: 4px 0 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; }
   .now-ev { font-size: 18px; line-height: 1.5; margin-top: 8px; font-weight: 700; }
   .now-note { font-size: 17px; line-height: 1.55; color: var(--on-dark-soft); margin-top: 6px; max-width: 640px; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .arrows button:hover { background: var(--bg); color: var(--ink); }
   .credits { margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px 28px; }
   .credits > div { border-top: 2px solid var(--bg); padding-top: 10px; }
   .credits dt { font-size: 14px; color: var(--on-dark-muted); }
@@ -389,7 +379,4 @@ const youtube = site.social.youtube;
 
   filters.forEach((f) => f.addEventListener('click', () => filter(f.dataset.ev!, true)));
   buttons.forEach((b, i) => b.addEventListener('click', () => show(list.indexOf(i), true)));
-  wrap.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => show(pos + Number(b.dataset.step), false)),
-  );
 </script>

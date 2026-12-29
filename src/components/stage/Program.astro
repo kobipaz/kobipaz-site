@@ -56,10 +56,6 @@ const first = items[0];
             <div class="head now-title" data-now-title>{first.title}</div>
             <div class="now-note" data-now-note>{first.note}</div>
           </div>
-          <div class="arrows">
-            <button type="button" data-step="-1" aria-label={`ה${unit} הקודם`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-            <button type="button" data-step="1" aria-label={`ה${unit} הבא`}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-          </div>
         </div>
         {playlist && !playlistInHead && <a href={playlist} target="_blank" rel="noopener" class="pl-link pl-under">לפלייליסט המלא ביוטיוב ←</a>}
       </div>
@@ -105,12 +101,6 @@ const first = items[0];
   .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
   .now-note { font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
   .now-note:empty { display: none; }
-  .arrows { display: flex; gap: 10px; }
-  .arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .arrows button:hover { background: var(--bg); color: var(--ink); }
 </style>
 
 <script>
@@ -140,8 +130,5 @@ const first = items[0];
       }
     }
     buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-    row.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-      b.addEventListener('click', () => select(sel + Number(b.dataset.step), false)),
-    );
   });
 </script>

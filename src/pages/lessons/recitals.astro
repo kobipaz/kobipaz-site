@@ -119,10 +119,6 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
             <div dir="auto" class="head stage-title" data-now-title>{first.title}</div>
             <div class="stage-meta"><span dir="auto" data-now-orig>{first.orig}</span><span data-now-sep hidden={!first.orig}> · </span><span data-now-time>{first.time}</span></div>
           </div>
-          <div class="arrows">
-            <button type="button" data-step="-1" aria-label="הביצוע הקודם" class="sq-btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-            <button type="button" data-step="1" aria-label="הביצוע הבא" class="sq-btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-          </div>
         </div>
         <div class="chips-wrap">
           <div class="chips-label">עוד בתוכנייה</div>
@@ -249,7 +245,6 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
   .stage-text { min-width: 0; }
   .stage-title { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
   .stage-meta { font-size: 18px; color: var(--on-dark-soft); margin-top: 8px; }
-  .arrows { display: flex; gap: 10px; }
   .chips-wrap { margin-top: 36px; border-top: 1px solid #3a3a3a; padding-top: 18px; }
   .chips-label { font-size: 14px; color: var(--on-dark-muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -318,9 +313,6 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
       // הסרטון נטען מיד, כי המשתמש כבר לחץ על "ניגון"
       show(Number(b.dataset.open), true);
     }),
-  );
-  dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-    b.addEventListener('click', () => show(cur + Number(b.dataset.step), false)),
   );
   chips.forEach((c, i) => c.addEventListener('click', () => show(i, false)));
   dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());

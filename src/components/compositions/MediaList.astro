@@ -23,14 +23,12 @@ interface Props {
   id: string;
   items: MediaItem[];
   listLabel: string;           // aria-label של הרשימה
-  prevLabel: string;
-  nextLabel: string;
   filters?: { key: string; label: string }[];
   filterLabel?: string;
   sticky?: boolean;
   rowHeight?: number;
 }
-const { id, items, listLabel, prevLabel, nextLabel, filters, filterLabel, sticky = false, rowHeight = 64 } = Astro.props;
+const { id, items, listLabel, filters, filterLabel, sticky = false, rowHeight = 64 } = Astro.props;
 const first = items[0];
 const details = await Promise.all(items.map((it, i) => Astro.slots.render('default', [it, i])));
 const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
@@ -72,10 +70,6 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
           {details.map((html, i) => (
             <div class="ml-d" data-d={i} hidden={i !== 0}><Fragment set:html={html} /></div>
           ))}
-          <div class="ml-arrows">
-            <button type="button" data-step="-1" aria-label={prevLabel}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
-            <button type="button" data-step="1" aria-label={nextLabel}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
-          </div>
         </div>
         <a class="ml-yt" data-yt href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener">לצפייה ביוטיוב ←</a>
       </div>
@@ -137,12 +131,6 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
   .ml-d :global(.d-dl dt) { color: var(--on-dark-muted); }
   .ml-d :global(.d-dl dd) { margin: 0; }
   .ml-d :global(.d-dl dd.b) { font-weight: 700; }
-  .ml-arrows { grid-column: 2; grid-row: 1; display: flex; gap: 10px; }
-  .ml-arrows button {
-    width: 48px; height: 48px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .ml-arrows button:hover { background: var(--bg); color: var(--ink); }
   .ml-yt { display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
 </style>
 
@@ -176,13 +164,6 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
     }
 
     buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const pos = shown.indexOf(sel);
-        const n = shown.length;
-        select(shown[(pos + Number(b.dataset.step) + n) % n], false);
-      }),
-    );
     filters.forEach((f) =>
       f.addEventListener('click', () => {
         const key = f.dataset.filter!;

@@ -98,3 +98,9 @@ section.poster:not(:has(img)),
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* דפדוף בתמונות בלי חיצים (החלטת קובי): לחיצה על צד התמונה. חצי שמאלי = הבאה, חצי ימני = הקודמת */
+.turn-zone { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.turn-prev { right: 0; }
+.turn-next { left: 0; }
+.turn-zone:focus-visible { outline-offset: -6px; }
