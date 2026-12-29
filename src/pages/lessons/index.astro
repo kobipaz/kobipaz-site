@@ -162,10 +162,10 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
           <div class="c-txt">
             <h2 class="head">{w.title}</h2>
             <p class="lead">{w.line}</p>
-            <ul>{w.items.map((i) => <li>{i}</li>)}</ul>
+            {w.look !== 'olive' && <ul>{w.items.map((i) => <li>{i}</li>)}</ul>}
             <div class="go"><a href={signUp(w.title)} target="_blank" rel="noopener" class="btn">להרשמה בוואטסאפ</a><a href="tel:0522540657" class="tel" dir="ltr">052-2540657</a></div>
           </div>
-          <div class="c-art"><img src={w.src} width={w.w} height={w.h} alt={w.alt} loading="lazy" /></div>
+          <div class="c-art"><img src={w.src} width={w.w} height={w.h} alt={w.alt} loading="lazy" />{w.look === 'olive' && <ul class="side">{w.items.map((i) => <li>{i}</li>)}</ul>}</div>
         </div>
       </section>
     ))}
@@ -279,7 +279,14 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
   .lx .wall .btn { background: #34503f; }
   .lx .wall .btn:hover { background: #111; }
   .olive { background: #2c2f22; }
-  .olive .c-art img { display: block; width: auto; height: min(640px, 74vh); min-height: 520px; margin-inline: auto; filter: drop-shadow(0 26px 34px rgba(0,0,0,.5)); }
+  /* פודקאסט: הטלפון במרכז, הטקסט מימינו, והפרטים לאורך הצד השמאלי שלו */
+  .olive .c-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; }
+  .olive h2 { font-size: clamp(44px, 5.4vw, 76px); }
+  .olive .c-art { display: flex; align-items: stretch; gap: clamp(20px, 4vw, 60px); }
+  .course .side { flex: 1; margin: 0; padding-block: 18px; flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .course .side li { flex: 1; display: flex; align-items: center; border: 0; border-top: 2px solid rgba(193,154,78,.75); padding: 8px 0; font: 400 clamp(22px, 2.3vw, 32px)/1.15 var(--font-head); }
+  .course .side li:last-child { border-bottom: 2px solid rgba(193,154,78,.75); }
+  .olive .c-art img { display: block; flex: none; width: auto; height: min(640px, 74vh); min-height: 520px; filter: drop-shadow(0 26px 34px rgba(0,0,0,.5)); }
   .tel { font-size: 20px; padding-block: 10px; }
   .tel:hover { text-decoration: underline; }
   .lx .olive .btn { background: #c19a4e; color: #111; }
@@ -325,7 +332,10 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
     .split .c-in { padding-top: 0; }
     .split .c-art { margin-inline: calc(var(--pad) * -1); }
     .split .c-art img { position: static; display: block; width: 100%; height: 300px; }
-    .olive .c-art img { height: 500px; min-height: 0; }
+    .olive .c-in { grid-template-columns: minmax(0, 1fr); }
+    .olive .c-art img { height: 420px; min-height: 0; }
+    .course .side { padding-block: 6px; }
+    .course .side li { font-size: 19px; }
     .wall .c-art img { height: 380px; object-position: 20% 60%; }
     .beat-top { grid-template-columns: 1fr; }
     .chords { margin-inline-start: 0; }
