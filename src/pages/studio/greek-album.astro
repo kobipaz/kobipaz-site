@@ -45,6 +45,15 @@ const team = [
 <Layout title="האלבום היווני" active="studio"
   description="האלבום היווני – שירים יווניים אהובים בגרסאות עבריות של המשורר יענק׳לה גלפז, בעיבוד והפקה מוזיקלית של קובי פז.">
 
+  <!-- הקולאז׳ המונפש של קובי (29.12.2026): גרפיקה לכל שיר, בראש העמוד ובלי חיתוך. מי שביטל הנפשות במכשיר רואה תמונה אחת -->
+  <section class="cover">
+    <picture>
+      <source srcset="/images/greek-album/collage-still.webp" media="(prefers-reduced-motion: reduce)" />
+      <img class="cover-img" src="/images/greek-album/collage.webp" width="1000" height="562" fetchpriority="high"
+        alt="קולאז׳ מתחלף של האלבום היווני: פסל יווני, מסגרת אבן מסולסלת וים המלח, ובכל תמונה שם של שיר אחר ושמות המבצעים" />
+    </picture>
+  </section>
+
   <section class="hero wrap">
     <nav aria-label="פירורי לחם" class="crumbs">
       <a href={url('studio')}>הפקות אולפן</a><span aria-hidden="true">/</span><span aria-current="page">האלבום היווני</span>
@@ -65,13 +74,6 @@ const team = [
           <a href={playlist} target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="cover">
-    <div class="cover-inner">
-      <!-- תמונה: עטיפת הסינגל "ההולך באור" – קולאז׳ יווני (ראו IMAGES-TODO.md) -->
-      <div class="ph cover-img" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -174,9 +176,13 @@ const team = [
   .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
   .hero-side .btns { margin-top: 24px; }
 
-  .cover { background: #fff; border-block: 2px solid var(--ink); }
-  .cover-inner { max-width: 1280px; margin-inline: auto; }
-  .cover-img { width: 100%; aspect-ratio: 1000 / 562; }
+  .cover { background: #fff; border-bottom: 2px solid var(--ink); }
+  /* התמונה כולה, בלי חיתוך; במסך רחב הגובה מוגבל כדי שהכותרת תיראה מיד מתחתיה */
+  .cover-img { display: block; width: auto; max-width: 100%; height: auto; max-height: max(320px, 64vh); margin-inline: auto; }
+  /* כשיש לבן בצדדים, שולי הקולאז׳ נמסים לתוכו */
+  @media (min-aspect-ratio: 23 / 20) {
+    .cover-img { height: max(320px, 64vh); -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+  }
 
   .credits-wrap { padding-bottom: 72px; }
   .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
