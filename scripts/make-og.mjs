@@ -11,7 +11,11 @@ const items = [
   // אולפני גיטר: הלוגו הלבן במרכז, על הרקע הכהה של דף האולפן, עם שוליים נדיבים
   { name: 'guitar-studio', src: 'public/images/guitar-studio/guitar-studios-logo-white.svg', bg: '#111111', h: 380 },
   { name: 'naomi', src: `${M}/נעמי/נעמי - כרטיס 4x3.jpg` },
-  { name: 'gvanim', src: 'public/images/gvanim/gvanim-cover-2560.webp' },
+  // top: ממלא את כל המסגרת לרוחב, וחותך רק למעלה ולמטה, החל מהגובה הזה (px, אחרי הקטנה ל-1200)
+  { name: 'gvanim-2', src: 'public/images/gvanim/gvanim-cover-2560.webp', top: 90 },
+  { name: 'rabinovich-sisters', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
+  { name: 'greek-album', src: 'public/images/greek-album/collage-still.webp', top: 0 },
+  // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
   { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
   { name: 'shlomo-beshnayim', src: 'public/images/shlomo/cover-2563.webp' },
@@ -38,6 +42,12 @@ const only = process.argv.slice(2);
 for (const it of items.filter((i) => !only.length || only.includes(i.name))) {
   const isSvg = it.src.endsWith('.svg');
   const input = isSvg ? sharp(it.src, { density: 600 }) : sharp(it.src).rotate();
+  if (it.top !== undefined) {
+    const wide = await sharp(it.src).resize(W).png().toBuffer();
+    await sharp(wide).extract({ left: 0, top: it.top, width: W, height: H }).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/og/${it.name}.jpg`);
+    console.log(`✓ og/${it.name}.jpg  ${Math.round(statSync(`public/og/${it.name}.jpg`).size / 1024)}KB`);
+    continue;
+  }
   const img = await input.resize(W, it.h ?? H, { fit: 'inside', withoutEnlargement: !isSvg }).png().toBuffer();
   const meta = await sharp(img).metadata();
   const bg = it.bg ?? (await edgeColor(img));
