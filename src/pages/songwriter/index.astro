@@ -84,7 +84,7 @@ const clips = [
 ---
 <Layout title="קובי פז – זמר־יוצר" bare
   description="קובי פז, זמר־יוצר: השירים, האלבומים „בקצה הבדידות” ו„ביני לבין עצמי”, לחנים לשירי משוררים, קליפים והופעות.">
-  <SongwriterHeader slot="header" />
+  <SongwriterHeader slot="header" cta={false} />
 
   <section class="hero">
     <div class="wrap hero-row">
@@ -101,34 +101,12 @@ const clips = [
     <img class="hero-photo" src="/images/kobi/guitar-shoulder-2000.webp" width="2000" height="1125" alt="קובי פז עם גיטרה על הכתפיים, על רקע קיר אפור בהיר" fetchpriority="high" />
   </section>
 
-  <!-- השירים (עיצוב חדש, קובי 29.12.2026): האלבום על שחור עם העטיפה, ואחריו גלריות של הגרפיקה לכל שיר -->
-  <section id="songs" class="on-dark bikze">
-    <div class="wrap bikze-in">
-      <h2 class="head">השירים שלי</h2>
-      <div class="bikze-row">
-        <div class="bikze-main">
-          <h3 class="head">{bikze.title}</h3>
-          <p class="al-sub">אלבום · {bikze.sub}</p>
-          <ol class="tracks" aria-label={`השירים באלבום ${bikze.title}`}>
-            {bikze.tracks.map((t, i) => (
-              <li>
-                <button type="button" class="t-row t-audio" data-audio-src={t.audio} aria-label={`נגן את „${t.title}”`}>
-                  <span class="ic" aria-hidden="true"><svg class="ic-play" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"></path></svg><svg class="ic-pause" width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></span>
-                  <span class="t-n">{pad(i)}</span>
-                  <span class="t-title">{t.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <a href={bikze.page} class="btn btn-accent al-link">לגרסה האינטראקטיבית של האלבום ←</a>
-        </div>
-        <img class="al-cover" src="/images/bikze-booklet/page-01-1400.webp" srcset="/images/bikze-booklet/page-01-800.webp 800w, /images/bikze-booklet/page-01-1400.webp 1213w" sizes="(max-width: 900px) 92vw, 560px" width="1213" height="1213" alt="עטיפת האלבום בקצה הבדידות" loading="lazy" />
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap songs">
-    {galleries.map((al) => (
+  <!-- השירים. הסדר (קובי, 29.12.2026): ביני לבין עצמי, בקצה הבדידות (על שחור עם העטיפה), שירי משוררים -->
+  {galleries.map((al, gi) => (
+    <>
+    <section id={gi === 0 ? 'songs' : undefined} class:list={['on-dark', 'band', gi === 0 ? 'band-beini' : 'band-poets']}>
+      <div class="wrap songs">
+      {gi === 0 && <h2 class="head">השירים שלי</h2>}
       <div class="gallery">
         <div class="g-head">
           <h3 class="head">{al.title}</h3>
@@ -158,7 +136,35 @@ const clips = [
           })}
         </ol>
       </div>
-    ))}
+      </div>
+    </section>
+    {gi === 0 && (
+  <section class="on-dark bikze">
+    <div class="wrap bikze-in">
+      <div class="bikze-row">
+        <div class="bikze-main">
+          <h3 class="head">{bikze.title}</h3>
+          <p class="al-sub">אלבום · {bikze.sub}</p>
+          <ol class="tracks" aria-label={`השירים באלבום ${bikze.title}`}>
+            {bikze.tracks.map((t, i) => (
+              <li>
+                <button type="button" class="t-row t-audio" data-audio-src={t.audio} aria-label={`נגן את „${t.title}”`}>
+                  <span class="ic" aria-hidden="true"><svg class="ic-play" width="14" height="14" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14 Z" fill="currentColor"></path></svg><svg class="ic-pause" width="14" height="14" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" fill="currentColor"></path></svg></span>
+                  <span class="t-n">{pad(i)}</span>
+                  <span class="t-title">{t.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <a href={bikze.page} class="btn btn-accent al-link">לגרסה האינטראקטיבית של האלבום ←</a>
+        </div>
+        <img class="al-cover" src="/images/bikze-booklet/page-01-1400.webp" srcset="/images/bikze-booklet/page-01-800.webp 800w, /images/bikze-booklet/page-01-1400.webp 1213w" sizes="(max-width: 900px) 92vw, 560px" width="1213" height="1213" alt="עטיפת האלבום בקצה הבדידות" loading="lazy" />
+      </div>
+    </div>
+  </section>
+    )}
+    </>
+  ))}
     <!-- תצוגה בגדול של הגרפיקה של שיר -->
     <dialog class="art-lb" aria-label="הגרפיקה של השיר" data-art-lb>
       <div class="art-lb-inner">
@@ -169,7 +175,6 @@ const clips = [
         <div class="art-lb-cap" data-art-cap></div>
       </div>
     </dialog>
-  </section>
 
   <section class="on-dark">
     <div class="wrap clips">
@@ -197,7 +202,6 @@ const clips = [
       <h2 class="head">עליי</h2>
       <div class="btns">
         <a href={url('about')} class="btn btn-outline">לביוגרפיה</a>
-        <a href={url('contact')} class="btn btn-accent">להזמנת הופעה</a>
       </div>
     </div>
   </section>
@@ -220,7 +224,7 @@ const clips = [
 
   .bikze { background: #0f0e0d; }
   .bikze-in { padding-block: 64px 72px; }
-  .bikze h2 { margin: 0 0 40px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
+  .songs h2 { margin: 0 0 -32px; font-size: clamp(40px, 5vw, 52px); line-height: 1.1; }
   .bikze-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: center; }
   .bikze h3 { margin: 0; font-size: clamp(48px, 5.6vw, 80px); line-height: 1; color: #f0a58c; }
   .al-sub { margin: 10px 0 0; font-size: 18px; color: var(--muted); }
@@ -240,6 +244,15 @@ const clips = [
   .t-row.is-playing .t-title { color: #f0a58c; }
   .t-n { font-size: 15px; font-weight: 700; color: #f0a58c; width: 22px; flex: none; }
 
+  /* כל אלבום ברצועה כהה משלו, באותה שפה כמו „בקצה הבדידות” (קובי, 29.12.2026) */
+  .band-beini { background: #12312f; --tint: #8fd0c4; }
+  .band-poets { background: #3b2417; --tint: #ecc48c; }
+  .band .g-head h3 { font-size: clamp(48px, 5.6vw, 80px); line-height: 1; color: var(--tint); }
+  .band .al-sub { color: var(--on-dark-soft); }
+  .band .card, .band .card:hover { color: var(--bg); }
+  .band .c-row .ic { background: none; border: 2px solid rgba(255, 255, 255, .4); }
+  .band .card:hover .ic, .band .card.is-playing .ic { background: var(--accent); border-color: var(--accent); }
+  .band .card.is-playing .t-title { color: var(--tint); }
   .songs { padding-block: 72px; display: grid; gap: 72px; }
   .g-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 28px; }
   .g-head h3 { margin: 0; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }

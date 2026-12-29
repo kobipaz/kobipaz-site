@@ -6,9 +6,10 @@ import Search from '../Search.astro';
 
 interface Props {
   current?: 'songs' | 'clips' | 'compositions' | 'shows';
+  cta?: boolean; // כפתור "להזמנת הופעה". בעמוד הראשי של הזמר־יוצר מוסתר (קובי, 29.12.2026)
   bookingHref?: string; // ברירת מחדל: צור קשר. בעמוד ההופעות: #booking
 }
-const { current, bookingHref = url('contact') } = Astro.props;
+const { current, cta = true, bookingHref = url('contact') } = Astro.props;
 
 const items = [
   { id: 'songs', label: 'שירים', href: url('songwriter', 'songs') },
@@ -29,7 +30,7 @@ const items = [
     </nav>
     <div class="sw-actions">
       <Search tone="dark" />
-      <a href={bookingHref} class="sw-cta">להזמנת הופעה</a>
+      {cta && <a href={bookingHref} class="sw-cta">להזמנת הופעה</a>}
     </div>
   </header>
 </div>
