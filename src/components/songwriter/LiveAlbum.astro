@@ -1,6 +1,7 @@
 ---
 // אלבום "הופעות חיות" בעמוד ההופעות – "מסך במה": תמונה גדולה שמתחלפת לבד, ומתחתיה פס תמונות קטנות. בלי חיתוך.
-// ההחלפה נעצרת כשהעכבר או המיקוד על האלבום, כשהוא מחוץ למסך, בכפתור העצירה, ולמי שביקש להפחית תנועה.
+// התמונות רצות לבד ומהר (EVERY; בקשת קובי), גם כשהעכבר עליהן. נעצרות בכפתור העצירה, במיקוד מקלדת, כשהאלבום פתוח או מחוץ למסך, ולמי שביקש להפחית תנועה.
+// "לאלבום המלא" פותח חלון עם כל התמונות; לחיצה על תמונה בו מגדילה אותה.
 // התמונות מעורבבות כך שאין שתיים ברצף מאותו אירוע: scripts/make-live-album.py, src/data/livePicks.json.
 // החלטת קובי: בלי קרדיטים, שמות ותאריכים, ובלי תמונות עם האחיות רבינוביץ׳.
 import photos from '../../data/liveAlbum.json';
@@ -33,6 +34,30 @@ const first = all[0];
       </button>
     ))}
   </div>
+  <div class="wrap all"><button type="button" class="btn btn-accent" data-open>לאלבום המלא · {all.length} תמונות</button></div>
+
+  <dialog class="full" aria-label="האלבום המלא – הופעות חיות" data-full>
+    <div class="f-top">
+      <button type="button" class="f-back" data-back hidden>→ לכל התמונות</button>
+      <span class="head f-title" data-title>הופעות חיות</span>
+      <button type="button" class="a-btn" data-close aria-label="סגירת האלבום"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div class="f-grid" data-grid>
+      <div class="tiles">
+        {all.map((p, i) => (
+          <button type="button" class="tile" data-set="live" data-i={i} aria-label={`פתיחה בגדול: ${p.alt}`}
+            style={`--ar:${p.w}/${p.h};--g:${Math.round((p.w / p.h) * 100)};--b:${Math.round((p.w / p.h) * 230)}px`}>
+            <img src={`${BASE}/${p.src}-t.webp`} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="f-one" data-one hidden>
+      <img alt="" data-img />
+      <button type="button" class="a-btn prev" data-fstep="-1" aria-label="התמונה הקודמת"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3 L11 8 L6 13"></path></svg></button>
+      <button type="button" class="a-btn next" data-fstep="1" aria-label="התמונה הבאה"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 L5 8 L10 13"></path></svg></button>
+    </div>
+  </dialog>
 </section>
 
 <style>
@@ -49,16 +74,34 @@ const first = all[0];
   .prev { right: 16px; }
   .next { left: 16px; }
   /* השקופיות נוצרות גם בסקריפט, לכן global */
-  .stage :global(.slide) { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
+  .stage :global(.slide) { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
   .stage :global(.slide.on) { opacity: 1; }
   .stage :global(.bg) { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; filter: blur(28px) brightness(.38); }
   .stage :global(.fg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  .film { display: flex; gap: 6px; overflow-x: auto; padding: 12px 12px 20px; scrollbar-width: thin; scrollbar-color: #666 #0b0b0b; }
+  .film { display: flex; gap: 6px; overflow-x: auto; padding: 12px; scrollbar-width: thin; scrollbar-color: #666 #0b0b0b; }
   .film button { flex: none; height: 84px; padding: 0; border: 3px solid transparent; background: none; opacity: .5; cursor: pointer; }
   .film button:hover, .film button[aria-current] { opacity: 1; }
   .film button[aria-current] { border-color: var(--accent); }
   .film img { display: block; height: 100%; width: auto; }
+  .all { padding-block: 12px 40px; text-align: center; }
+  .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; position: fixed; margin: 0; padding: 0; border: 0; background: #0b0b0b; color: #fff; }
+  .full[open] { display: flex; flex-direction: column; }
+  .f-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+  .f-title { font-size: 24px; }
+  .f-back { min-height: 44px; padding: 8px 14px; border: 2px solid #fff; background: none; color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .f-back:hover { background: #fff; color: var(--ink); }
+  .f-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 32px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tiles::after { content: ''; flex: 1000 1 0; min-width: 0; }
+  .tile { flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar); padding: 0; border: 0; background: #1c1c1c; cursor: zoom-in; }
+  .tile img { display: block; width: 100%; height: 100%; }
+  .tile:hover img { filter: brightness(1.12); }
+  .f-one { position: relative; flex: 1; min-height: 0; }
+  .f-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   @media (max-width: 640px) {
+    .f-grid { padding-inline: 10px; }
+    .tiles { gap: 6px; }
+    .tile { flex-basis: calc(var(--b) * .6); }
     .a-head { padding-block: 32px 18px; }
     .stage { height: 52vh; }
     .film button { height: 64px; }
@@ -75,12 +118,13 @@ const first = all[0];
     const film = root.querySelector<HTMLElement>('[data-film]')!;
     const thumbs = [...film.querySelectorAll<HTMLButtonElement>('button')];
     const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const EVERY = 2000; // אלפיות שנייה לתמונה
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const n = photos.length;
     const slides: (HTMLElement | undefined)[] = [stage.querySelector<HTMLElement>('.slide')!];
     let cur = 0;
     let stopped = calm;
-    let hover = false;
+    let hold = false; // מיקוד מקלדת או אלבום פתוח
     let visible = false;
     let timer = 0;
 
@@ -98,7 +142,7 @@ const first = all[0];
     };
     const schedule = () => {
       clearTimeout(timer);
-      if (!stopped && !hover && visible) timer = window.setTimeout(() => go(cur + 1), 4500);
+      if (!stopped && !hold && visible) timer = window.setTimeout(() => go(cur + 1), EVERY);
     };
     const go = async (i: number) => {
       const to = (i + n) % n;
@@ -114,13 +158,14 @@ const first = all[0];
         s?.classList.toggle('on', k === to);
         k === to ? s?.removeAttribute('aria-hidden') : s?.setAttribute('aria-hidden', 'true');
       });
-      slide((to + 1) % n); // טעינה מראש של הבאה
+      for (let k = 1; k <= 3; k++) slide((to + k) % n); // טעינה מראש של הבאות
       schedule();
     };
 
     thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
     stage.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.step))));
     root.addEventListener('keydown', (e) => { // עברית: שמאלה = הבאה
+      if (full.open) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       go(cur + (e.key === 'ArrowLeft' ? 1 : -1));
@@ -133,10 +178,8 @@ const first = all[0];
     label();
     play.addEventListener('click', () => { stopped = !stopped; label(); schedule(); });
     [stage, film].forEach((el) => {
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
-      el.addEventListener('pointerleave', () => { hover = false; schedule(); });
-      el.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) { hover = true; schedule(); } });
-      el.addEventListener('focusout', () => { hover = false; schedule(); });
+      el.addEventListener('focusin', (e) => { if ((e.target as HTMLElement).matches(':focus-visible')) { hold = true; schedule(); } });
+      el.addEventListener('focusout', () => { hold = false; schedule(); });
     });
     let x0: number | null = null;
     stage.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
@@ -146,6 +189,56 @@ const first = all[0];
       if (Math.abs(d) > 45) go(cur + (d > 0 ? 1 : -1));
       x0 = null;
     });
+
+    // האלבום המלא
+    const full = root.querySelector<HTMLDialogElement>('[data-full]')!;
+    const grid = full.querySelector<HTMLElement>('[data-grid]')!;
+    const one = full.querySelector<HTMLElement>('[data-one]')!;
+    const img = full.querySelector<HTMLImageElement>('[data-img]')!;
+    const back = full.querySelector<HTMLButtonElement>('[data-back]')!;
+    const title = full.querySelector<HTMLElement>('[data-title]')!;
+    const tiles = [...grid.querySelectorAll<HTMLButtonElement>('.tile')];
+    let big = -1;
+    const enlarge = (i: number) => {
+      big = (i + n) % n;
+      img.src = `${base}/${photos[big][0]}-l.webp`;
+      img.alt = photos[big][1];
+      title.textContent = `${big + 1} מתוך ${n}`;
+      one.hidden = back.hidden = false;
+      grid.style.visibility = 'hidden'; // שומר על מקום הגלילה
+      grid.style.position = 'absolute';
+      grid.style.inset = '68px 0 0';
+      new Image().src = `${base}/${photos[(big + 1) % n][0]}-l.webp`;
+    };
+    const all = () => {
+      const was = big;
+      big = -1;
+      one.hidden = back.hidden = true;
+      grid.removeAttribute('style');
+      title.textContent = 'הופעות חיות';
+      if (was >= 0) { tiles[was].scrollIntoView({ block: 'nearest', behavior: 'instant' }); tiles[was].focus({ preventScroll: true }); }
+    };
+    root.querySelector('[data-open]')!.addEventListener('click', () => { all(); full.showModal(); document.documentElement.style.overflow = 'hidden'; hold = true; schedule(); });
+    full.addEventListener('close', () => { document.documentElement.style.overflow = ''; hold = false; schedule(); });
+    full.addEventListener('cancel', (e) => { if (big >= 0) { e.preventDefault(); all(); } }); // Esc: קודם חזרה לכל התמונות
+    full.querySelector('[data-close]')!.addEventListener('click', () => full.close());
+    back.addEventListener('click', all);
+    tiles.forEach((t, i) => t.addEventListener('click', () => { enlarge(i); back.focus(); }));
+    full.querySelectorAll<HTMLButtonElement>('[data-fstep]').forEach((b) => b.addEventListener('click', () => enlarge(big + Number(b.dataset.fstep))));
+    full.addEventListener('keydown', (e) => {
+      if (big < 0) return;
+      if (e.key === 'ArrowLeft') enlarge(big + 1);
+      if (e.key === 'ArrowRight') enlarge(big - 1);
+    });
+    let x1: number | null = null;
+    one.addEventListener('touchstart', (e) => { x1 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    one.addEventListener('touchend', (e) => {
+      if (x1 === null) return;
+      const d = e.changedTouches[0].clientX - x1;
+      if (Math.abs(d) > 45) enlarge(big + (d > 0 ? 1 : -1));
+      x1 = null;
+    });
+
     new IntersectionObserver(([en]) => {
       visible = en.isIntersecting;
       if (visible) slide((cur + 1) % n);
