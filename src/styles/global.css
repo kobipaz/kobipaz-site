@@ -61,7 +61,7 @@ button { font-family: inherit; }
 .btn-outline:hover { background: var(--ink); color: var(--bg); }
 .btn-light { background: var(--bg); color: var(--ink); }
 .btn-light:hover { background: #fff; color: var(--ink); }
-.btn-outline-light { border-color: currentColor; color: inherit; }
+.btn-outline-light { background: transparent; border-color: currentColor; color: inherit; }
 .btn-outline-light:hover { background: rgba(255,255,255,.12); }
 
 /* מקום שמור לתמונה שעוד לא הגיעה. היחס נקבע בכל מקום לפי העיצוב. */

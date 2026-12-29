@@ -23,18 +23,23 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   description="קליפ בוטיק מאולפני גיטר: שיר מוכר או שיר שנכתב ומוקלט במיוחד לאירוע שלכם, יחד עם וידאו קליפ מרגש. המתנה המושלמת לכל אירוע.">
   <GsHeader slot="header" active="clip" />
 
-  <section class="light">
+  <section class="light gs-light">
     <div class="wrap intro">
-      <div class="eyebrow">אולפני גיטר · שיר וקליפ במתנה</div>
+      <div class="top">
+        <div>
+          <div class="eyebrow">אולפני גיטר · שיר וקליפ במתנה</div>
       <h1 class="head">קליפ בוטיק</h1>
+          <div class="lead">{boutiqueText.map((t) => <p>{t}</p>)}</div>
+          <a href={boutiqueOrder.href} target="_blank" rel="noopener" class="btn btn-dark order">{boutiqueOrder.label}</a>
+        </div>
+        <img src="/images/studio-flyers/boutique.webp" width="1822" height="1950" alt="ארבע חברות שרות יחד מול המיקרופון באולפן" decoding="async" />
+      </div>
       <div class="intro-body">
-        <div class="lead">{boutiqueText.map((t) => <p>{t}</p>)}</div>
         <ol class="steps">
           {steps.map((s) => (
             <li><div class="head step-t">{s.title}</div><div class="step-d">{s.text}</div></li>
           ))}
         </ol>
-        <a href={boutiqueOrder.href} target="_blank" rel="noopener" class="btn btn-dark order">{boutiqueOrder.label}</a>
       </div>
 
       <div id="gifts" class="gifts" data-gifts>
@@ -71,9 +76,12 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
 
 <style>
   /* אזור בהיר בתוך תת־האתר הכהה */
-  .light { background: var(--bg); color: var(--ink); --link: #b8401f; --link-hover: #8a2e14; }
+  .light { background: #d9d3cc; color: var(--ink); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 32px 56px; align-items: center; margin-bottom: 40px; }
+  .top img { display: block; width: 100%; height: auto; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } }
   .intro { padding-block: 72px; }
-  h1 { margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
+  h1 { color: var(--gs-slate); margin: 6px 0 28px; font-size: clamp(56px, 8vw, 88px); line-height: 1; }
   .intro-body { max-width: 1160px; display: flex; flex-direction: column; gap: 14px; }
   .lead { max-width: 860px; font-size: 20px; line-height: 1.5; }
   .lead p { margin: 0 0 6px; }
@@ -82,7 +90,7 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
   .steps li { border-top: 3px solid var(--ink); padding-top: 10px; }
   .step-t { font-size: 22px; }
   .step-d { font-size: 15px; color: var(--muted); }
-  .order { align-self: flex-start; margin-top: 12px; padding: 14px 26px; }
+  .order { margin-top: 24px; padding: 14px 26px; }
 
   .gifts { margin-top: 64px; border-top: 4px solid var(--ink); padding-top: 18px; }
   .gifts-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -93,10 +101,10 @@ const count = (k: string) => (k === ALL ? gifts.length : gifts.filter((g) => g.k
     min-height: 44px; padding: 8px 18px; border: 2px solid var(--ink); background: transparent;
     color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
   }
-  .chips button:hover { background: #e4dfd4; }
+  .chips button:hover { background: #c9c2ba; }
   .chips .cc { font-weight: 400; color: var(--muted); }
   .chips button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-  .chips button[aria-pressed='true'] .cc { color: #f0a58c; }
+  .chips button[aria-pressed='true'] .cc { color: var(--gs-yellow); }
 
   .ggrid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 32px 24px; }
   .ggrid li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }

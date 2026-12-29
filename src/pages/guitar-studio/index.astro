@@ -6,7 +6,8 @@ import GsHeader from '../../components/guitar-studio/GsHeader.astro';
 import GsFooter from '../../components/guitar-studio/GsFooter.astro';
 import GsCta from '../../components/guitar-studio/GsCta.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
-import equipmentShots from '../../data/studioEquipment.json';
+import collage from '../../data/studioCollage.json';
+import GsMobile from '../../components/guitar-studio/GsMobile.astro';
 import { boutiqueText, featuredGifts } from '../../components/guitar-studio/boutique';
 import ribbonShots from '../../data/studioRibbon.json';
 import { gsArea } from '../../components/guitar-studio/contact';
@@ -113,6 +114,17 @@ const productions: Production[] = [
   },
 ];
 
+// הקולאז' מהפלייר: חמש עמודות, שלוש גדולות ושתיים של שלוש תמונות
+const small = (n: string, alt: string) => ({ n, alt, w: 303, h: 200 });
+const big = (n: string, alt: string) => ({ n, alt, w: 413, h: 621 });
+const mosaic = [
+  [big('drums', 'מתופף מקליט באולפן')],
+  [small('sax', 'נגן סקסופון בריטון בהקלטה'), small('bass', 'נגן גיטרה בס'), small('acoustic', 'גיטרה אקוסטית מול מיקרופון')],
+  [big('singer', 'זמרת עם אוזניות מול המיקרופון')],
+  [small('mix', 'עמדת המיקס'), small('laptop', 'עבודה בחדר הבקרה'), small('electric', 'נגינה בגיטרה חשמלית')],
+  [big('piano', 'נגנית ליד הפסנתר בחדר הבקרה')],
+];
+
 // רשימת הציוד העיקרי – תתווסף כשתגיע רשימה מקובי. כל עוד היא ריקה, היא לא מוצגת.
 const equipment: { group: string; items: string[] }[] = [];
 ---
@@ -120,17 +132,26 @@ const equipment: { group: string; items: string[] }[] = [];
   description="אולפני גיטר – הפקה, הקלטה, מיקס ומאסטרינג, הפקות וידאו קליפ ועיצוב גרפי. האולפן של קובי פז.">
   <GsHeader slot="header" />
 
-  <section class="wrap hero">
-    <h1>
-      <!-- לוגו Guitar Studios (על רקע שחור) -->
-      <img class="hero-logo" src="/images/guitar-studio/guitar-studios-logo-white.svg" width="413" height="442" alt="Guitar Studios" />
-      <span class="head hero-name">אולפני גיטר</span>
-    </h1>
-    <p>הפקה מוזיקלית, הקלטה ועריכה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
+  <!-- ראש הדף: לפי הפלייר הצהוב של קובי. התמונות: scripts/make-studio-flyers.py -->
+  <section class="hero gs-light">
+    <div class="wrap hero-top">
+      <h1>
+        <img class="hero-logo" src="/images/guitar-studio/guitar-studios-logo-slate.svg" width="413" height="442" alt="Guitar Studios" />
+        <span class="hero-words">
+          <span class="head hero-name">אולפני גיטר</span>
+          <span class="head hero-tag">הבית שלנו למוזיקה שלכם</span>
+        </span>
+      </h1>
+      <p>הפקה מוזיקלית, הקלטה ועריכה, מיקס ומאסטרינג<br />הפקות וידאו קליפ ועיצוב גרפי<br /><span class="area">{gsArea}</span></p>
+    </div>
+    <div class="mosaic" dir="ltr">
+      {mosaic.map((col) => (
+        <div class:list={['m-col', col.length === 1 ? 'm-big' : 'm-small', { 'm-extra': col[0].n === 'drums' }]}>
+          {col.map((m) => <img src={`/images/studio-flyers/hero-${m.n}.webp`} width={m.w} height={m.h} alt={m.alt} decoding="async" />)}
+        </div>
+      ))}
+    </div>
   </section>
-
-  <!-- באנר רץ: 25 תמונות נבחרות מהגלריה (scripts/make-studio-ribbon.py) -->
-  <div class="hero-ribbon"><Ribbon shots={ribbonShots} h={400} gap={12} duration={200} label="תמונות מהאולפן" /></div>
 
   <section id="services" class="wrap services">
     <h2 class="head">שירותי האולפן</h2>
@@ -147,7 +168,10 @@ const equipment: { group: string; items: string[] }[] = [];
     </div>
   </section>
 
-  <section id="productions" class="rule">
+  <!-- באנר רץ: 25 תמונות נבחרות מהגלריה (scripts/make-studio-ribbon.py) -->
+  <Ribbon shots={ribbonShots} h={400} gap={12} duration={200} label="תמונות מהאולפן" />
+
+  <section id="productions">
     <div class="wrap productions">
       <div class="sec-head">
         <h2 class="head">הפקות אולפן</h2>
@@ -186,10 +210,17 @@ const equipment: { group: string; items: string[] }[] = [];
     </div>
   </section>
 
-  <section id="boutique" class="boutique">
+  <GsMobile />
+
+  <section id="boutique" class="boutique gs-light">
     <div class="wrap">
-      <h2 class="head">קליפ בוטיק</h2>
-      <div class="bq-text">{boutiqueText.map((t) => <p>{t}</p>)}</div>
+      <div class="bq-top">
+        <div>
+          <h2 class="head">קליפ בוטיק</h2>
+          <div class="bq-text">{boutiqueText.map((t) => <p>{t}</p>)}</div>
+        </div>
+        <img src="/images/studio-flyers/boutique.webp" width="1822" height="1950" alt="ארבע חברות שרות יחד מול המיקרופון באולפן" loading="lazy" decoding="async" />
+      </div>
       <ul class="bq-grid">
         {featuredGifts.map((g) => (
           <li>
@@ -208,8 +239,13 @@ const equipment: { group: string; items: string[] }[] = [];
       <h2 class="head">האולפן והציוד</h2>
       <a href={url('studioGallery')} class="more">לגלריה המלאה ←</a>
     </div>
-    <!-- מיקרופונים, ציוד הקלטה וכלי נגינה (scripts/make-studio-ribbon.py) -->
-    <Ribbon shots={equipmentShots} h={340} gap={12} duration={120} label="מיקרופונים, ציוד הקלטה וכלי נגינה" />
+    <!-- הקולאז' של קובי; כל תמונה בנפרד, כדי שיסתדר גם בטלפון (scripts/make-studio-flyers.py) -->
+    <div class="collage" dir="ltr">
+      {collage.map((c) => (
+        <img src={c.src} width={c.w} height={c.h} alt={c.alt} loading="lazy" decoding="async"
+          style={`--ar:${c.w}/${c.h};--g:${Math.round((c.w / c.h) * 100)}`} />
+      ))}
+    </div>
     {equipment.length > 0 && (
       <dl class="wrap equipment">
         {equipment.map((e) => (<div><dt>{e.group}</dt><dd>{e.items.join(' · ')}</dd></div>))}
@@ -223,20 +259,41 @@ const equipment: { group: string; items: string[] }[] = [];
 </Layout>
 
 <style>
-  .rule { border-top: 1px solid #3a3a3a; }
   .hint { font-size: 16px; color: var(--on-dark-muted); }
 
-  .hero { padding-block: 32px 40px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; }
-  .hero h1 { margin: 0; font-weight: 400; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 32px; }
-  .hero-logo { display: block; width: auto; max-width: 100%; height: clamp(170px, 20vw, 230px); }
-  .hero-name { display: block; font-size: clamp(44px, 6vw, 76px); line-height: 1; color: var(--accent); }
-  .hero p { margin: 0; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; }
-  .hero-ribbon { margin-bottom: 72px; }
+  .hero { background: var(--gs-yellow); color: var(--gs-slate); }
+  .hero-top { padding-block: 20px 36px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; }
+  .hero h1 { margin: 0; font-weight: 400; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px; }
+  .hero-logo { display: block; width: auto; max-width: 100%; height: clamp(130px, 14vw, 180px); }
+  .hero-words { display: grid; gap: 10px; text-shadow: .055em .055em 0 var(--gs-shade); }
+  .hero-name { font-size: clamp(52px, 7.4vw, 100px); line-height: .95; }
+  .hero-tag { font-size: clamp(25px, 3.35vw, 45px); line-height: 1.1; }
+  .hero p { margin: 0; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; font-weight: 500; color: var(--ink); }
+  .mosaic { display: flex; gap: 7px; padding: 0 7px 7px; max-width: 1500px; margin-inline: auto; }
+  .m-col { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .m-big { flex: 413 1 0; }
+  .m-small { flex: 303 1 0; justify-content: space-between; }
+  .m-col img { display: block; width: 100%; height: auto; }
+  .m-big img { height: 100%; object-fit: cover; }
+  @media (max-width: 760px) {
+    /* בטלפון: הזמרת ליד שלוש תמונות, ומתחת שלוש תמונות ליד הפסנתר */
+    .mosaic { flex-wrap: wrap; }
+    .m-extra { display: none; }
+    .m-big { flex: 0 0 calc((100% - 7px) * .575); }
+    .m-small { flex: 0 0 calc((100% - 7px) * .425); }
+    .m-col:nth-child(3) { order: -1; }
+  }
 
-  .services { padding-bottom: 80px; }
+  .services { padding-block: 72px; }
   .services h2 { margin: 0 0 12px; font-size: clamp(40px, 5vw, 52px); }
   .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 40px 48px; margin-top: 28px; }
-  .svc { display: block; border-top: 2px solid var(--accent); padding-top: 18px; color: var(--bg); }
+  .svc { display: block; position: relative; padding-inline-start: 44px; color: var(--bg); }
+  /* הכוכבית הזהובה מהפלייר השחור */
+  .svc::before {
+    content: ''; position: absolute; inset-inline-start: 0; top: 1px; width: 28px; height: 28px; background: var(--accent);
+    -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat;
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' stroke='black' stroke-width='4.4' stroke-linecap='round'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5'/%3E%3C/svg%3E");
+  }
   .svc h3 { margin: 0 0 10px; font-size: 23px; line-height: 1.25; font-weight: 700; }
   .svc p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--on-dark-soft); }
   a.svc:hover { color: var(--bg); }
@@ -273,9 +330,12 @@ const equipment: { group: string; items: string[] }[] = [];
   .pmore .pcredits { margin-top: 0; }
   .pcredits-en { margin: 0 0 8px; font-size: 15px; }
 
-  /* אזור בהיר, כמו בדף קליפ בוטיק */
-  .boutique { background: var(--bg); color: var(--ink); --link: #b8401f; --link-hover: #8a2e14; padding-block: 72px; }
-  .boutique h2 { margin: 0 0 20px; font-size: clamp(48px, 6vw, 68px); line-height: 1; }
+  /* אזור בהיר, בגוון הקיר שבפלייר */
+  .boutique { background: #d9d3cc; color: var(--ink); padding-block: 72px; }
+  .bq-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px 56px; align-items: center; }
+  .bq-top img { display: block; width: 100%; height: auto; }
+  @media (max-width: 860px) { .bq-top { grid-template-columns: minmax(0, 1fr); } }
+  .boutique h2 { color: var(--gs-slate); margin: 0 0 20px; font-size: clamp(48px, 6vw, 68px); line-height: 1; }
   .bq-text { max-width: 860px; font-size: 20px; line-height: 1.5; }
   .bq-text p { margin: 0 0 6px; }
   .bq-text p:last-child { font-weight: 700; }
@@ -286,9 +346,12 @@ const equipment: { group: string; items: string[] }[] = [];
 
   .studio { padding-block: 72px; }
   .studio .sec-head { margin-bottom: 28px; }
+  .collage { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: 6px; max-width: 1700px; margin-inline: auto; }
+  .collage img { display: block; flex: var(--g) 1 calc(var(--g) * 1.55px); width: 0; height: auto; aspect-ratio: var(--ar); min-width: 0; }
+  @media (min-width: 900px) { .collage img { flex-basis: calc((100% - 40px) * var(--g) / 590); } }
   .equipment { margin-block: 40px 0; font-size: 17px; line-height: 1.5; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px 48px; }
   .equipment dt { font-weight: 700; }
   .equipment dd { margin: 0; color: var(--on-dark-muted); }
   .more { font-size: 17px; font-weight: 700; }
-  .area { font-size: 18px; color: #b5b2aa; }
+  .area { font-size: 18px; font-weight: 700; }
 </style>

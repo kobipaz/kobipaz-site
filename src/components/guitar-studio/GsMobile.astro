@@ -1,0 +1,71 @@
+---
+// "האולפן הנייד" – מתוך שלושת הפליירים של קובי (29.12.2026): הירוק, האדום והכחול, עם פס הצבעים.
+import { gsWhatsapp } from './contact';
+const panels = [
+  { color: '#5f621b', band: '#c2d466', img: 1, alt: 'זמרת מקליטה מול מיקרופון, ולפניה ציוד ההקלטה הנייד', items: [
+    { name: 'הקלטת הופעות חיות', text: 'פאבים, מועדונים ואולמות' },
+    { name: 'הקלטת מקהלות וחבורות זמר', text: 'בתי ספר ותנועות נוער' },
+  ] },
+  { color: '#822513', band: '#d3b603', img: 2, alt: 'קלידן וגיטריסט מקליטים, ולפניהם ציוד ההקלטה הנייד', items: [
+    { name: 'הקלטת הרכבים מוזיקליים שונים', text: 'להקות, הרכבי ג׳אז, הרכבים קאמריים' },
+    { name: 'הקלטת נאומים בכנסים וטקסים', text: '' },
+  ] },
+  { color: '#02508e', band: '#5aa320', img: 3, alt: 'שני גיטריסטים מקליטים, ולפניהם ציוד ההקלטה הנייד', items: [
+    { name: 'הקלטת מיקס במקום', text: 'סטריאו', en: 'Live to 2-Track' },
+    { name: 'הקלטה בערוצים', text: 'אפשרות למיקס באולפן הנייח', en: 'Multitrack Recording' },
+  ] },
+];
+---
+<section id="mobile" class="mobile">
+  <div class="wrap">
+    <div class="m-head">
+      <h2 class="head">האולפן הנייד</h2>
+      <p>מגיע עד אליכם</p>
+    </div>
+    <div class="m-grid">
+      {panels.map((p) => (
+        <article class="panel" style={`--c:${p.color};--band:${p.band}`}>
+          <img src={`/images/studio-flyers/mobile-${p.img}.webp`} width="1318" height="1988" alt={p.alt} loading="lazy" decoding="async" />
+          <div class="spectrum" aria-hidden="true"></div>
+          <div class="p-body">
+            {p.items.map((s) => (
+              <div class="item">
+                <h3>{s.name}</h3>
+                {s.text && <p>{s.text}</p>}
+                {s.en && <p lang="en" dir="ltr" class="en">{s.en}</p>}
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+    <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-accent">לתיאום הקלטה אצלכם</a>
+  </div>
+</section>
+
+<style>
+  .mobile { background: #15141b; padding-block: 80px; }
+  .m-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin-bottom: 32px; }
+  h2 { margin: 0; font-size: clamp(44px, 6vw, 68px); line-height: 1; }
+  .m-head p { margin: 0; font-size: clamp(24px, 3vw, 32px); color: var(--accent); font-weight: 500; }
+  .m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 36px; }
+  .panel { display: flex; flex-direction: column; background: var(--c); }
+  img { display: block; width: 100%; height: auto; }
+  .spectrum { height: 5px; background: linear-gradient(to left, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
+  .p-body { padding: 24px 24px 30px; display: grid; gap: 20px; }
+  .item { padding-inline-start: 16px; position: relative; }
+  .item::before { content: ''; position: absolute; inset-inline-start: 0; top: 9px; border-block: 6px solid transparent; border-right: 8px solid var(--band); }
+  h3 { margin: 0; font-size: 22px; line-height: 1.25; color: #ffdfa8; }
+  .item p { margin: 2px 0 0; font-size: 17px; color: #fff; }
+  .item .en { text-align: right; font-weight: 700; font-size: 15px; }
+  @media (max-width: 860px) {
+    /* בטלפון: כמו בפלייר עצמו – הטקסט מימין, פס הצבעים, והתמונה משמאל */
+    .m-grid { grid-template-columns: minmax(0, 1fr); }
+    .panel { display: grid; grid-template-columns: minmax(0, 1fr) 5px minmax(0, 44%); }
+    .p-body { order: -1; padding: 20px 14px; align-content: center; }
+    .spectrum { height: auto; background: linear-gradient(#f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
+    img { order: 1; height: 100%; object-fit: cover; }
+    h3 { font-size: 19px; }
+    .item p { font-size: 16px; }
+  }
+</style>

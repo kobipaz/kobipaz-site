@@ -1,21 +1,27 @@
 ---
-// פס "רוצים להקליט?" בתחתית עמודי אולפני גיטר.
+// פס "רוצים להקליט?" בתחתית עמודי אולפני גיטר: רקע צהוב, והקשת השחורה עם הלוגו מהפלייר של קובי.
 // בעיצוב: "לטופס יצירת קשר" + "וואטסאפ". אין טפסים באתר בגרסה הזו – לכן כפתור וואטסאפ של האולפן.
 import { gsWhatsapp } from './contact';
 
 interface Props { title: string }
 const { title } = Astro.props;
 ---
-<section class="gs-cta-band">
+<section class="gs-cta-band gs-light">
   <div class="wrap inner">
     <h2 class="head">{title}</h2>
-    <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-accent">וואטסאפ <span dir="ltr">{gsWhatsapp.label}</span></a>
+    <a href={gsWhatsapp.href} target="_blank" rel="noopener" class="btn btn-dark">וואטסאפ <span dir="ltr">{gsWhatsapp.label}</span></a>
   </div>
+  <div class="dome"><img src="/images/guitar-studio/guitar-studios-logo-white.svg" width="413" height="442" alt="" loading="lazy" /></div>
 </section>
 
 <style>
-  .gs-cta-band { border-top: 1px solid #3a3a3a; }
-  .inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
-  h2 { margin: 0; font-size: clamp(38px, 5vw, 56px); line-height: 1; }
+  .gs-cta-band { background: var(--gs-yellow); color: var(--gs-slate); overflow: hidden; }
+  .inner { padding-block: 64px 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
+  h2 { margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1; }
   .btn { font-size: 17px; padding: 16px 30px; min-height: 56px; }
+  .dome {
+    width: min(640px, 92%); aspect-ratio: 2.5; margin-inline: auto; background: var(--ink);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0; display: flex; align-items: flex-end; justify-content: center;
+  }
+  .dome img { height: 80%; width: auto; }
 </style>
