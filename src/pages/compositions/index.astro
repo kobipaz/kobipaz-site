@@ -6,6 +6,8 @@ import MediaList from '../../components/compositions/MediaList.astro';
 import NameBand from '../../components/compositions/NameBand.astro';
 import Facts from '../../components/compositions/Facts.astro';
 import CtaBand from '../../components/compositions/CtaBand.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import ribbonShots from '../../data/compositionsRibbon.json';
 import { url } from '../../data/routes';
 
 const FULL = 'לחן, עיבוד והפקה מוזיקלית';
@@ -72,6 +74,9 @@ const items = songs.map((s) => ({ id: s.id, title: s.title, sub: `ביצוע: ${
       </div>
     </div>
   </section>
+
+  <!-- באנר רץ: 12 תמונות מהאולפן (scripts/make-compositions-ribbon.py) -->
+  <Ribbon shots={ribbonShots} h={400} gap={12} duration={105} label="תמונות מהאולפן" />
 
   <NameBand label="המבצעים" names={singers} size={40} />
   <Facts facts={facts} />

@@ -4,6 +4,8 @@
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
 import YouTube from '../../components/YouTube.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import ribbonShots from '../../data/compositionsRibbon.json';
 import { url } from '../../data/routes';
 
 const FULL = 'לחן, עיבוד והפקה מוזיקלית';
@@ -51,6 +53,9 @@ const first = songs[0];
       </div>
     </div>
   </section>
+
+  <!-- באנר רץ: 12 תמונות מהאולפן (scripts/make-compositions-ribbon.py) -->
+  <Ribbon shots={ribbonShots} h={400} gap={12} duration={105} label="תמונות מהאולפן" />
 
   <section aria-label="המבצעים" class="wrap head singers">
     {singers.map((s, i) => (
