@@ -1,19 +1,26 @@
 ---
 // כפתור שיתוף בכל עמודי האתר (קובי, 28.12.2026). נטען מ-Layout.astro, צף בפינה השמאלית התחתונה.
-// בטלפון ובטאבלט: חלון השיתוף של המכשיר. במחשב: תפריט קטן – וואטסאפ, פייסבוק, מייל והעתקת קישור.
+// תפריט עם אייקונים: וואטסאפ, פייסבוק, מייל, העתקת קישור. בטלפון ובטאבלט גם "עוד" – חלון השיתוף של המכשיר.
 // משתפים את הכתובת הנקייה של העמוד; התמונה והכותרת מגיעות מתגיות ה-Open Graph שב-Layout.
 interface Props { url: string; title: string }
 const { url, title } = Astro.props;
+
+// סמלי וואטסאפ ופייסבוק: simple-icons (24×24). השאר אייקוני קו.
+const brand = {
+  whatsapp: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z',
+  facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+};
 ---
 <div class="share" data-share data-url={url} data-title={title} data-pagefind-ignore>
   <div class="share-menu" id="share-menu" role="group" aria-label="שיתוף העמוד" hidden>
-    <button type="button" data-via="וואטסאפ">וואטסאפ</button>
-    <button type="button" data-via="פייסבוק">פייסבוק</button>
-    <button type="button" data-via="מייל">מייל</button>
-    <button type="button" data-via="העתקת קישור">העתקת קישור</button>
+    <button type="button" data-via="וואטסאפ"><span class="ic wa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.whatsapp}></path></svg></span>וואטסאפ</button>
+    <button type="button" data-via="פייסבוק"><span class="ic fb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.facebook}></path></svg></span>פייסבוק</button>
+    <button type="button" data-via="מייל"><span class="ic mail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span>מייל</button>
+    <button type="button" data-via="העתקת קישור"><span class="ic link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"></path></svg></span>העתקת קישור</button>
+    <button type="button" data-via="חלון השיתוף של המכשיר" data-native hidden><span class="ic more"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></span>עוד</button>
   </div>
   <button type="button" class="share-btn" aria-expanded="false" aria-controls="share-menu">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"></path></svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"></path></svg>
     <span data-label>שיתוף</span>
   </button>
   <span class="visually-hidden" role="status" data-status></span>
@@ -22,20 +29,38 @@ const { url, title } = Astro.props;
 <style>
   .share {
     position: fixed; z-index: 40; left: calc(16px + env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
   }
-  .share-btn, .share-menu button { font-size: 16px; font-weight: 700; cursor: pointer; min-height: 48px; color: #fff; }
+  .share-btn, .share-menu button { font-weight: 700; cursor: pointer; border: 0; }
   .share-btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-    background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3);
+    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 20px; border-radius: 999px;
+    font-size: 16px; color: #fff; background: #111; box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.28);
+    transition: background .2s, transform .2s;
   }
-  .share-btn:hover, .share-btn[aria-expanded='true'] { background: #b8401f; }
-  .share-menu { display: flex; flex-direction: column; min-width: 180px; background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
-  .share-menu[hidden] { display: none; }
-  .share-menu button { background: transparent; border: 0; border-bottom: 1px solid #3a3a3a; padding: 10px 18px; text-align: right; }
-  .share-menu button:last-child { border-bottom: 0; }
-  .share-menu button:hover { background: #333; }
-  @media (max-width: 640px) { .share-btn { padding: 10px 12px; font-size: 15px; } }
+  .share-btn svg { width: 20px; height: 20px; }
+  .share-btn:hover { background: #b8401f; transform: translateY(-2px); }
+  .share-btn[aria-expanded='true'] { background: #b8401f; }
+  .share-menu {
+    min-width: 224px; padding: 8px; display: flex; flex-direction: column; gap: 2px; border-radius: 20px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(17,17,17,.08), 0 16px 48px rgba(0,0,0,.28);
+    transform-origin: bottom left; animation: share-in .18s ease-out;
+  }
+  .share-menu[hidden], .share-menu button[hidden] { display: none; }
+  .share-menu button {
+    display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 10px; border-radius: 14px;
+    background: transparent; color: #111; font-size: 17px; text-align: right; transition: background .15s;
+  }
+  .share-menu button:hover { background: #f2efe8; }
+  .ic { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+  .ic svg { width: 22px; height: 22px; }
+  .wa { background: #25d366; }
+  .fb { background: #fff; color: #0866ff; }
+  .fb svg { width: 42px; height: 42px; }
+  .mail { background: #d2502d; }
+  .link { background: #111; }
+  .more { background: #e6e1d6; color: #111; }
+  @keyframes share-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+  @media (prefers-reduced-motion: reduce) { .share-menu { animation: none; } .share-btn { transition: none; } .share-btn:hover { transform: none; } }
   /* מקום פנוי בתחתית, כדי שהכפתור לא יכסה את הקישורים שבסוף העמוד */
   :global(body > footer) { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
   @media print { .share { display: none; } }
@@ -64,13 +89,11 @@ const { url, title } = Astro.props;
       catch { window.prompt('העתיקו את הקישור:', url); }
     }
 
-    btn.addEventListener('click', async () => {
-      if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
-        try { await navigator.share({ title, url }); track('חלון השיתוף של המכשיר'); return; }
-        catch (e) { if ((e as DOMException).name === 'AbortError') return; } // ביטול. כל שגיאה אחרת – פותחים את התפריט
-      }
-      toggle(menu.hidden);
-    });
+    // "עוד" מוצג רק במכשירי מגע שיש בהם חלון שיתוף
+    if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+      menu.querySelector<HTMLElement>('[data-native]')!.hidden = false;
+    }
+    btn.addEventListener('click', () => toggle(menu.hidden));
     menu.addEventListener('click', (e) => {
       const via = (e.target as Element).closest<HTMLElement>('[data-via]')?.dataset.via;
       if (!via) return;
@@ -78,7 +101,8 @@ const { url, title } = Astro.props;
       if (via === 'וואטסאפ') window.open(`https://wa.me/?text=${t}%0A${u}`, '_blank', 'noopener');
       else if (via === 'פייסבוק') window.open(`https://www.facebook.com/sharer/sharer.php?u=${u}`, '_blank', 'noopener');
       else if (via === 'מייל') location.href = `mailto:?subject=${t}&body=${u}`;
-      else copy();
+      else if (via === 'העתקת קישור') copy();
+      else navigator.share({ title, url }).catch(() => {}); // ביטול – לא עושים כלום
       track(via);
       toggle(false);
       btn.focus();
