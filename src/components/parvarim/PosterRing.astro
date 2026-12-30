@@ -1,0 +1,216 @@
+---
+// כרזות ההופעות של הפרברים, על טבעת שמסתובבת לאט ונעצרת לרגע על כל כרזה. בלי חיתוך ובלי חיצים.
+// נתונים ותמונות: scripts/make-parvarim-posters.py
+import posters from '../../data/parvarimPosters.json';
+
+const label = (p: { place: string; year: number }) => `${p.place} · ${p.year}`;
+---
+<section id="posters" class="posters" aria-labelledby="posters-h" data-ring>
+  <div class="wrap"><h2 id="posters-h" class="head">הופעות שהיו</h2></div>
+  <ul class="ring" data-stage>
+    {posters.map((p, i) => (
+      <li>
+        <button type="button" data-i={i} data-label={label(p)} data-large={`${p.src}-l.webp`} aria-label={`הגדלת הכרזה: ${label(p)}`}>
+          <img src={`${p.src}-s.webp`} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" draggable="false" />
+        </button>
+      </li>
+    ))}
+  </ul>
+  <div class="wrap under">
+    <p class="head cap" data-cap>{label(posters[0])}</p>
+    <button type="button" class="pause" data-pause hidden>עצירת הסיבוב</button>
+  </div>
+
+  <dialog class="big" aria-label="כרזה בגדול" data-big>
+    <div class="b-top">
+      <span class="head" data-title></span>
+      <button type="button" class="b-x" data-close aria-label="סגירה"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div class="b-one" data-one>
+      <img alt="" data-img />
+      <button type="button" class="turn-zone turn-prev" data-step="-1" aria-label="הכרזה הקודמת"></button>
+      <button type="button" class="turn-zone turn-next" data-step="1" aria-label="הכרזה הבאה"></button>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  [hidden] { display: none !important; }
+  .posters { --box: min(72vw, 440px); background: var(--placeholder); padding-block: 72px 56px; overflow: hidden; }
+  .posters h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
+  .ring { list-style: none; margin: 32px 0 0; padding: 0 var(--pad); display: flex; gap: 20px; overflow-x: auto; align-items: center; }
+  .ring li { flex: none; }
+  .ring button { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+  /* ריבוע שהכרזה נכנסת אליו בשלמותה; כרזה לאורך מקבלת קצת יותר גובה */
+  .ring img { display: block; width: auto; height: auto; max-width: var(--box); max-height: calc(var(--box) * 1.12); box-shadow: 0 14px 34px rgba(17,17,17,.28); user-select: none; -webkit-user-drag: none; }
+  /* כשהסקריפט פעיל: טבעת */
+  .ring.on { position: relative; display: block; height: calc(var(--box) * 1.12 + 48px); margin-top: 20px; padding: 0; overflow: visible; perspective: 1500px; touch-action: pan-y; cursor: grab; }
+  .ring.on.drag, .ring.on.drag button { cursor: grabbing; }
+  .ring.on li { position: absolute; top: 50%; left: 50%; will-change: transform; }
+  .under { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .cap { margin: 8px 0 0; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.2; min-height: 1.2em; }
+  .pause { min-height: 44px; padding: 8px 16px; border: 0; background: none; color: var(--ink); font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .pause:hover { color: var(--link); }
+  .big { position: fixed; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--bg); }
+  .big[open] { display: flex; flex-direction: column; }
+  .b-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; font-size: clamp(18px, 2.4vw, 24px); }
+  .b-x { flex: none; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; background: none; color: inherit; cursor: pointer; }
+  .b-x:hover { background: var(--accent); }
+  .b-one { position: relative; flex: 1; min-height: 0; margin: 0 12px 16px; }
+  .b-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 640px) { .posters { padding-block: 52px 40px; } .ring.on { perspective: 1000px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ring]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const stage = $('[data-stage]'), cap = $('[data-cap]'), pause = $('[data-pause]');
+    const cards = [...stage.querySelectorAll<HTMLLIElement>('li')];
+    const btns = cards.map((c) => c.querySelector('button')!);
+    const n = cards.length, step = (2 * Math.PI) / n;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mod = (i: number) => ((i % n) + n) % n;
+    const HOLD = 2600, MOVE = 1100; // עצירה על כרזה, ומעבר לבאה (אלפיות שנייה)
+
+    let pos = 0, front = -1, radius = 0;
+    const measure = () => { radius = (parseFloat(getComputedStyle(btns[0].querySelector('img')!).maxWidth) * 1.06) / 2 / Math.tan(step / 2); };
+    const draw = () => {
+      cards.forEach((c, i) => {
+        let d = mod(i - pos);
+        if (d > n / 2) d -= n;
+        const a = d * step, deg = Math.abs(a) * (180 / Math.PI);
+        // עברית: הבאה בתור נמצאת משמאל
+        c.style.transform = `translate(-50%, -50%) translate3d(${-Math.sin(a) * radius}px, 0, ${(Math.cos(a) - 1) * radius}px) rotateY(${-a}rad)`;
+        c.style.zIndex = String(100 - Math.round(deg / 2));
+        c.style.opacity = String(Math.min(1, Math.max(0, (86 - deg) / 20)));
+        c.style.visibility = deg > 85 ? 'hidden' : 'visible';
+      });
+      const f = mod(Math.round(pos));
+      if (f !== front) {
+        front = f;
+        cap.textContent = btns[f].dataset.label!;
+        btns.forEach((b, i) => { b.tabIndex = i === f ? 0 : -1; b.setAttribute('aria-label', `${i === f ? 'הגדלת' : 'מעבר אל'} הכרזה: ${b.dataset.label}`); });
+      }
+    };
+
+    // תנועה: מיקום אחד, שנע ליעד
+    let raf = 0, idleSince = performance.now();
+    const moveTo = (to: number, ms = MOVE) => {
+      cancelAnimationFrame(raf);
+      const from = pos, t0 = performance.now();
+      const done = () => { pos = mod(to); raf = 0; idleSince = performance.now(); draw(); };
+      if (calm) return done();
+      const tick = (t: number) => {
+        const k = Math.min(1, Math.max(0, (t - t0) / ms));
+        if (k >= 1) return done();
+        pos = from + (to - from) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
+        draw();
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    const toCard = (i: number) => {
+      let d = mod(i - pos);
+      if (d > n / 2) d -= n;
+      moveTo(Math.round(pos + d), 500 + Math.min(3, Math.abs(d)) * 200);
+    };
+
+    // סיבוב אוטומטי: עוצר במעבר עכבר, במיקוד מקלדת, מחוץ למסך ובכפתור
+    let stopped = calm, over = false, seen = false, drag: { x: number; pos: number; moved: boolean } | null = null;
+    const big = $<HTMLDialogElement>('[data-big]');
+    setInterval(() => {
+      if (stopped || over || !seen || drag || raf || big.open || document.hidden || stage.contains(document.activeElement)) { if (!raf) idleSince = performance.now(); return; }
+      if (performance.now() - idleSince >= HOLD) moveTo(pos + 1);
+    }, 200);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(stage);
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect();
+      stage.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; });
+    }, { rootMargin: '600px' }).observe(root);
+    stage.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+    stage.addEventListener('pointerleave', () => { over = false; });
+    if (!calm) {
+      pause.hidden = false;
+      pause.addEventListener('click', () => { stopped = !stopped; pause.textContent = stopped ? 'המשך הסיבוב' : 'עצירת הסיבוב'; });
+    }
+
+    // גרירה והחלקה
+    let swallow = false;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      swallow = false;
+      cancelAnimationFrame(raf); raf = 0;
+      drag = { x: e.clientX, pos, moved: false };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) < 8) return;
+      drag.moved = true;
+      stage.classList.add('drag');
+      pos = drag.pos + dx / (radius * step);
+      draw();
+    });
+    const drop = (e: PointerEvent) => {
+      if (!drag) return;
+      const { moved, pos: from, x } = drag, dx = e.clientX - x;
+      drag = null;
+      stage.classList.remove('drag');
+      swallow = moved && e.type === 'pointerup';
+      // החלקה קצרה מספיקה כדי לעבור כרזה
+      moveTo(moved && e.type === 'pointerup' && Math.abs(dx) > 40 && Math.round(pos) === Math.round(from) ? Math.round(from) + Math.sign(dx) : Math.round(pos), 450);
+    };
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+
+    // כרזה בצד: מגיעה לקדמה. הכרזה שבקדמה: נפתחת בגדול
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      if (swallow) { swallow = false; return; }
+      if (i === front) show(i); else toCard(i);
+    }));
+    stage.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const to = mod(front + (e.key === 'ArrowLeft' ? 1 : -1));
+      toCard(to);
+      btns[to].focus({ preventScroll: true });
+    });
+
+    // כרזה בגדול
+    const img = $<HTMLImageElement>('[data-img]'), title = $('[data-title]'), one = $('[data-one]');
+    let cur = 0;
+    const set = (i: number) => {
+      cur = mod(i);
+      img.src = btns[cur].dataset.large!;
+      img.alt = `כרזת הופעה: ${btns[cur].dataset.label}`;
+      title.textContent = btns[cur].dataset.label!;
+    };
+    function show(i: number) { set(i); big.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    big.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      pos = cur; draw(); idleSince = performance.now();
+      (document.activeElement as HTMLElement | null)?.blur();
+    });
+    $('[data-close]').addEventListener('click', () => big.close());
+    one.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => set(cur + Number(b.dataset.step))));
+    big.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') set(cur + 1);
+      if (e.key === 'ArrowRight') set(cur - 1);
+    });
+    let x0: number | null = null;
+    one.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    one.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const d = e.changedTouches[0].clientX - x0;
+      if (Math.abs(d) > 45) set(cur + (d > 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    stage.classList.add('on');
+    measure();
+    draw();
+    addEventListener('resize', () => { measure(); draw(); });
+  }
+</script>

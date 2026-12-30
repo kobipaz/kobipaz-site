@@ -5,6 +5,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
+import PosterRing from '../../components/parvarim/PosterRing.astro';
 import { url } from '../../data/routes';
 import { booking, facebook, gigs } from '../../data/haparvarim';
 
@@ -165,6 +166,9 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
       </ul>
     </div>
   </section>
+
+  <!-- כרזות ההופעות, על טבעת מסתובבת -->
+  <PosterRing />
 
   <!-- הזמנת הופעה, שוב בסוף הדף -->
   <section class="book-end" aria-labelledby="book-end-title">
