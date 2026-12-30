@@ -43,6 +43,7 @@ const pages = {
       'שרה׳לה שרון.tiff': 'sarale-sharon',
       'אבשלום קור.jpg': 'avshalom-kor',
       'להקת האחים והאחיות.jpg': 'haachim-vehaachayot',
+      'עדי אבהרמי.tiff': 'adi-avrahami', // כך כתוב שם הקובץ בתיקייה
     },
   },
 };

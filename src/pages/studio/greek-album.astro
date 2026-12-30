@@ -3,18 +3,20 @@
 // הושמט: בלוק "העיבודים" (בעיצוב יש רק טקסט שמור לקובי) ונגן השמע התחתון.
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
+import GreekRibbon from '../../components/greek/GreekRibbon.astro';
+import GreekAlbum from '../../components/greek/GreekAlbum.astro';
 import { url } from '../../data/routes';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5';
 
 const songs = [
-  { title: 'אני אוהב אותך', greek: 'Roz', singers: 'יואב יפת ועינת בירון', orig: 'חאריס אלקסיו, דימיטרה גלאני ויאניס פאריוס', writers: 'Giannis Miliokas', time: '4:55', id: 'BHfEF5-Zu5w' },
-  { title: 'המיקרופון שהתיתם', greek: 'To tango tis Nefelis', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לורנה מקניט / חאריס אלקסיו', time: '4:00', id: 'MbbMjW62wuQ' },
-  { title: 'אולי היום יפגשו', greek: 'Anathema Se', singers: 'קובי פז', orig: 'פנטליס תלסינוס', writers: 'Pantelis Thalassinos', time: '3:12', id: '5_lNz7f8KOw' },
-  { title: 'עוד רגע חתונה', greek: 'Ta Fantasmata', singers: 'יענק׳לה גלפז', orig: 'יורגוס דלארס', writers: 'Manolis Famellos', time: '4:50', id: '18gtKHabd1o' },
+  { title: 'אני אוהב אותך', greek: 'Roz', el: 'Ροζ', singers: 'יואב יפת ועינת בירון', orig: 'חאריס אלקסיו, דימיטרה גלאני ויאניס פאריוס', writers: 'Giannis Miliokas', time: '4:55', id: 'BHfEF5-Zu5w' },
+  { title: 'המיקרופון שהתיתם', greek: 'To tango tis Nefelis', el: 'Το τανγκό της Νεφέλης', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לורנה מקניט / חאריס אלקסיו', time: '4:00', id: 'MbbMjW62wuQ' },
+  { title: 'אולי היום יפגשו', greek: 'Anathema Se', el: 'Ανάθεμά σε', singers: 'קובי פז', orig: 'פנטליס תלסינוס', writers: 'Pantelis Thalassinos', time: '3:12', id: '5_lNz7f8KOw' },
+  { title: 'עוד רגע חתונה', greek: 'Ta Fantasmata', el: 'Τα φαντάσματα', singers: 'יענק׳לה גלפז', orig: 'יורגוס דלארס', writers: 'Manolis Famellos', time: '4:50', id: '18gtKHabd1o' },
   // שני אלה חסומים להטמעה ונפתחים ביוטיוב, ולכן הם בסוף (קובי, 29.12.2026)
-  { title: 'ההולך באור', greek: 'Aspro Peristeri', singers: 'יואב יפת ועינת בירון', orig: 'יורגוס דלארס', writers: 'P. Kontelis / G. Hatzinasios', time: '3:26', id: 'cNeebWfefas' },
-  { title: 'לא נראה', greek: 'Mia Pista Apo Fosforo', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לינה ניקולקופולו / ת׳אנוס מיקרוטסיקוס', time: '4:50', id: 'WEzp_N2hbgw' },
+  { title: 'ההולך באור', greek: 'Aspro Peristeri', el: 'Άσπρο περιστέρι', singers: 'יואב יפת ועינת בירון', orig: 'יורגוס דלארס', writers: 'P. Kontelis / G. Hatzinasios', time: '3:26', id: 'cNeebWfefas' },
+  { title: 'לא נראה', greek: 'Mia Pista Apo Fosforo', el: 'Μια πίστα από φώσφορο', singers: 'עינת בירון', orig: 'חאריס אלקסיו', writers: 'לינה ניקולקופולו / ת׳אנוס מיקרוטסיקוס', time: '4:50', id: 'WEzp_N2hbgw' },
 ];
 const first = songs[0];
 
@@ -46,6 +48,7 @@ const team = [
 <Layout image="/og/greek-album-2.jpg" title="האלבום היווני" active="studio"
   description="האלבום היווני – שירים יווניים אהובים בגרסאות עבריות של המשורר יענק׳לה גלפז, בעיבוד והפקה מוזיקלית של קובי פז.">
 
+  <div class="greek">
   <!-- הקולאז׳ המונפש של קובי (29.12.2026), נבנה מחדש מהגרפיקות ביוטיוב: "ההולך באור" עם השם הנכון, ובלי "ידעתי ידעתי" (אין אישור לפרסם). גרפיקה לכל שיר, בראש העמוד ובלי חיתוך. מי שביטל הנפשות במכשיר רואה תמונה אחת -->
   <section class="cover">
     <picture>
@@ -62,10 +65,12 @@ const team = [
     <div class="hero-row">
       <div class="hero-main">
         <div class="eyebrow">הפקת אולפן · אלבום</div>
+        <div class="el el-line" lang="el" dir="ltr">Ελληνικά τραγούδια στα εβραϊκά</div>
         <h1 class="head">האלבום <span class="accent">היווני</span></h1>
         <div class="head sub">שירים יווניים אהובים בגרסאות עבריות מפי המשורר יענק׳לה גלפז</div>
       </div>
       <div class="hero-side">
+        <img class="olive" src="/images/greek-album/art/olive.svg" width="560" height="250" alt="" />
         <div class="role">
           <div class="role-label">התפקיד שלי</div>
           <div class="head role-name">עיבודים וניהול מוזיקלי</div>
@@ -77,6 +82,8 @@ const team = [
       </div>
     </div>
   </section>
+
+  <GreekRibbon />
 
   <section class="wrap credits-wrap">
     <dl class="credits">
@@ -102,7 +109,7 @@ const team = [
             <li>
               <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
                 <span class="head pn">{i + 1}</span>
-                <span class="pt"><span class="ptitle">{p.title}</span><span class="pnote"><span lang="el-Latn" dir="ltr">{p.greek}</span> · {p.singers}</span></span>
+                <span class="pt"><span class="ptitle">{p.title}</span><span class="pnote"><span class="el" lang="el" dir="ltr">{p.el}</span> · {p.singers}</span></span>
                 <span class="ptime">{p.time}</span>
               </button>
             </li>
@@ -119,7 +126,7 @@ const team = [
             </div>
           </div>
           <dl class="orig">
-            <div><dt>השיר המקורי</dt><dd lang="el-Latn" dir="ltr" data-now-greek>{first.greek}</dd></div>
+            <div><dt>השיר המקורי</dt><dd dir="ltr"><span class="el" lang="el" data-now-el>{first.el}</span><span class="lat" lang="el-Latn" data-now-greek>{first.greek}</span></dd></div>
             <div><dt>ביצוע מקורי</dt><dd data-now-orig>{first.orig}</dd></div>
             <div><dt>מילים ולחן במקור</dt><dd data-now-writers>{first.writers}</dd></div>
           </dl>
@@ -146,6 +153,8 @@ const team = [
     </dl>
   </section>
 
+  <GreekAlbum />
+
   <section class="band">
     <div class="wrap band-inner">
       <div>
@@ -159,25 +168,37 @@ const team = [
   <section class="wrap back">
     <a href={url('studio')}>→ לכל הפקות האולפן</a>
   </section>
+  </div>
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
+  /* האופי היווני: לבן מסויד, כחול אגאי, זהב וחמר, ומיאנדר בין החלקים. הצבעים מחליפים את צבעי האתר בעמוד הזה בלבד */
+  .greek {
+    --bg: #fbfaf5; --ink: #0e2350; --accent: #bb4f22; --link: #1d4f9f; --link-hover: #0e2350; --muted: #45506a; --muted-2: #45506a;
+    --gold: #e3a53c; --aegean: #1d4f9f; --on-dark-muted: #d3e0f4;
+    background: var(--bg); color: var(--ink);
+  }
+  @font-face { font-family: 'GFS Didot'; src: url('/fonts/gfs-didot-greek.woff2') format('woff2'); font-display: swap; unicode-range: U+0370-03FF, U+20; }
+  .el { font-family: 'GFS Didot', Georgia, serif; }
+  .el-line { margin-top: 14px; font-size: clamp(20px, 3.4vw, 44px); line-height: 1.15; color: var(--aegean); text-align: right; }
+  .olive { display: block; width: min(100%, 420px); height: auto; margin: 0 auto 20px 0; }
+
   .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
   .hero { padding-block: 24px 48px; }
   .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
   .hero-main { flex: 1 1 640px; min-width: 0; }
   .hero-main .eyebrow { font-size: 16px; }
+  .accent { color: var(--aegean); }
   .hero h1 { margin: 6px 0 0; font-size: clamp(56px, 10.5vw, 150px); line-height: .9; letter-spacing: -1px; }
   .sub { margin-top: 18px; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; max-width: 720px; }
   .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
-  .role { border-top: 4px solid var(--ink); padding-top: 14px; }
+  .role { border-top: 4px solid var(--aegean); padding-top: 14px; }
   .role-label { font-size: 15px; font-weight: 700; color: var(--muted); }
   .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
   .hero-side .btns { margin-top: 24px; }
 
-  .cover { background: #fff; border-bottom: 2px solid var(--ink); }
+  .cover { background: #fff url('/images/greek-album/art/key-blue.svg') center bottom 10px / 30px 28px repeat-x; padding-bottom: 48px; }
   /* התמונה כולה, בלי חיתוך; במסך רחב הגובה מוגבל כדי שהכותרת תיראה מיד מתחתיה */
   .cover-img { display: block; width: auto; max-width: 100%; height: auto; max-height: max(320px, 64vh); margin-inline: auto; }
   /* כשיש לבן בצדדים, שולי הקולאז׳ נמסים לתוכו */
@@ -185,28 +206,30 @@ const team = [
     .cover-img { height: max(320px, 64vh); -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
   }
 
-  .credits-wrap { padding-bottom: 72px; }
+  .credits-wrap { padding-block: 28px 72px; }
   .credits { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
-  .credits > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .credits > div { border-top: 8px double var(--aegean); padding-top: 12px; }
   .credits dt { font-size: 15px; color: var(--muted); }
   .credits dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
   .credits dd.me { color: var(--link); }
 
+  .program { background: var(--aegean); }
   .program-inner { padding-block: 80px; }
   .program-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
   .program-head h2 { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
   .hint { font-size: 16px; color: var(--on-dark-muted); }
   .program-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
   .plist { flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
-  .plist li { border-bottom: 1px solid #3a3a3a; }
+  .plist li { border-bottom: 1px solid #5f86c4; }
   .plist button {
     width: 100%; display: flex; align-items: center; gap: 16px; padding: 18px 12px; border: 0;
     background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 72px;
   }
-  .plist button:hover { background: #1f1f1f; }
-  .pn { font-size: 22px; width: 32px; flex: none; color: var(--accent); }
+  .plist button:hover { background: #173f82; }
+  .pn { font-size: 22px; width: 32px; flex: none; color: #f6c767; }
   .pt { flex: 1; min-width: 0; }
   .ptitle { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .pnote .el { font-size: 17px; }
   .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
   .ptime { font-size: 14px; flex: none; color: var(--on-dark-muted); }
   .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
@@ -218,23 +241,25 @@ const team = [
   @media (max-width: 960px) { .stage-player { position: static; order: -1; flex-basis: 100%; } }
   .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
   .now-text { min-width: 0; }
-  .now-n { font-size: 15px; font-weight: 700; color: var(--accent); }
+  .now-n { font-size: 15px; font-weight: 700; color: #f6c767; }
   .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
   .now-singers { font-size: 18px; font-weight: 700; margin-top: 8px; }
-  .orig { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px 24px; border-top: 1px solid #3a3a3a; padding-top: 16px; }
+  .orig { margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px 24px; border-top: 1px solid #5f86c4; padding-top: 16px; }
   .orig dt { font-size: 14px; color: var(--on-dark-muted); }
   .orig dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; }
   .orig dd[dir='ltr'] { text-align: right; }
-  .on-dark .pl-link { display: inline-block; margin-top: 24px; color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .orig dd .el { display: block; font-size: 24px; font-weight: 400; line-height: 1.2; }
+  .orig dd .lat { font-size: 15px; font-weight: 400; color: var(--on-dark-muted); }
+  .on-dark .pl-link { display: inline-block; margin-top: 24px; color: var(--bg); font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
 
   .text-block { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
   .text-block h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .text-block p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
 
   .team { padding-block: 72px 88px; }
-  .team h2 { margin: 0; font-size: 40px; line-height: 1; border-top: 4px solid var(--ink); padding-top: 18px; }
+  .team h2 { margin: 0; font-size: 40px; line-height: 1; background: url('/images/greek-album/art/key-blue.svg') right top / 30px 28px repeat-x; padding-top: 52px; }
   .team dl { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 0 40px; }
-  .team dl > div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #c9c4b8; padding: 12px 0; }
+  .team dl > div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #b9c8df; padding: 12px 0; }
   .team dt { font-size: 16px; color: var(--muted); }
   .team dd { margin: 0; font-size: 16px; font-weight: 700; text-align: left; }
   .team dd.me { color: var(--link); }
@@ -250,7 +275,7 @@ const team = [
 </style>
 
 <script>
-  type Item = { title: string; greek: string; singers: string; orig: string; writers: string; id: string };
+  type Item = { title: string; greek: string; el: string; singers: string; orig: string; writers: string; id: string };
   const row = document.querySelector<HTMLElement>('[data-program]')!;
   const items: Item[] = JSON.parse(row.dataset.program!);
   const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
@@ -266,6 +291,7 @@ const team = [
     field('title').textContent = it.title;
     field('singers').textContent = it.singers;
     field('greek').textContent = it.greek;
+    field('el').textContent = it.el;
     field('orig').textContent = it.orig;
     field('writers').textContent = it.writers;
     player.setVideo(it.id, it.title, play);

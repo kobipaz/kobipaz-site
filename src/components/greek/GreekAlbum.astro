@@ -1,0 +1,183 @@
+---
+// אלבום ההקלטות של "האלבום היווני": תמונה גדולה, פס תמונות קטנות וכפתור לאלבום המלא. בלי חיתוך, בלי חיצים ובלי שמות.
+// כל קישור עם data-greek-go="מספר" בעמוד (הבאנר הרץ) יורד לכאן ומציג את התמונה.
+import data from '../../data/greekPhotos.json';
+
+const photos = data.photos;
+const start = data.banner[0];
+const first = photos[start];
+---
+<section id="photos" class="galbum" aria-labelledby="photos-h" data-galbum data-start={start} data-photos={JSON.stringify(photos.map((p) => [p.src, p.alt]))}>
+  <div class="gkey" aria-hidden="true"></div>
+  <div class="wrap top">
+    <h2 id="photos-h" class="head">מההקלטות</h2>
+    <button type="button" class="btn more" data-all>לאלבום המלא · {photos.length} תמונות</button>
+  </div>
+  <div class="stage" data-stage>
+    <img src={`${first.src}-l.webp`} alt={first.alt} loading="lazy" decoding="async" data-main />
+    <button type="button" class="turn-zone turn-prev" data-step="-1" aria-label="התמונה הקודמת"></button>
+    <button type="button" class="turn-zone turn-next" data-step="1" aria-label="התמונה הבאה"></button>
+  </div>
+  <div class="film" data-film>
+    {photos.map((p, i) => (
+      <button type="button" data-i={i} aria-label={p.alt} aria-current={i === start ? 'true' : undefined}>
+        <img src={`${p.src}-s.webp`} width={Math.round((p.w / p.h) * 168)} height="168" alt="" loading="lazy" decoding="async" />
+      </button>
+    ))}
+  </div>
+
+  <dialog class="full" aria-label="אלבום ההקלטות – האלבום היווני" data-full>
+    <div class="f-top">
+      <button type="button" class="f-btn" data-back>לכל התמונות</button>
+      <span class="head f-title" data-title>מההקלטות</span>
+      <button type="button" class="f-btn f-x" data-close aria-label="סגירת האלבום"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div class="f-grid" data-grid>
+      <div class="tiles">
+        {photos.map((p, i) => (
+          <button type="button" class="tile" aria-label={`פתיחה בגדול: ${p.alt}`} style={`--ar:${p.w}/${p.h};--g:${Math.round((p.w / p.h) * 100)};--b:${Math.round((p.w / p.h) * 250)}px`}>
+            <img src={`${p.src}-h420.webp`} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="f-one" data-one hidden>
+      <img alt="" data-img />
+      <button type="button" class="turn-zone turn-prev" data-fstep="-1" aria-label="התמונה הקודמת"></button>
+      <button type="button" class="turn-zone turn-next" data-fstep="1" aria-label="התמונה הבאה"></button>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  [hidden] { display: none !important; }
+  .galbum { background: var(--ink); color: var(--bg); padding-bottom: 28px; }
+  .gkey { height: 56px; background: url('/images/greek-album/art/key-gold.svg') center / 30px 28px repeat-x; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 28px 28px; }
+  .top h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .more { background: var(--gold); color: var(--ink); font-size: 18px; }
+  .more:hover { background: var(--bg); }
+  .stage { position: relative; height: min(62vh, 740px); min-height: 300px; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .film { display: flex; gap: 6px; overflow-x: auto; padding: 16px 12px 12px; scrollbar-width: thin; scrollbar-color: var(--gold) var(--ink); }
+  .film button { flex: none; height: 88px; padding: 0; border: 4px solid transparent; background: none; opacity: .6; cursor: pointer; }
+  .film button:hover, .film button[aria-current] { opacity: 1; }
+  .film button[aria-current] { border-color: var(--gold); }
+  .film img { display: block; height: 100%; width: auto; max-width: none; }
+  .galbum :focus-visible { outline-color: var(--gold); }
+  .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; position: fixed; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--bg); }
+  .full[open] { display: flex; flex-direction: column; }
+  .f-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+  .f-title { font-size: 24px; }
+  .f-btn { min-height: 48px; padding: 8px 14px; border: 2px solid currentColor; background: none; color: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .f-btn:hover { background: var(--gold); color: var(--ink); }
+  .f-x { width: 48px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .f-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 24px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tiles::after { content: ''; flex: 1000 1 0; min-width: 0; }
+  .tile { flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar); padding: 0; border: 0; background: #1b3566; cursor: zoom-in; }
+  .tile img { display: block; width: 100%; height: 100%; }
+  .tile:hover img { filter: brightness(1.12); }
+  .f-one { position: relative; flex: 1; min-height: 0; }
+  .f-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 640px) {
+    .gkey { height: 40px; background-size: 21px 20px; }
+    .stage { height: 46vh; }
+    .film button { height: 68px; }
+    .f-grid { padding-inline: 10px; }
+    .tiles { gap: 6px; }
+    .tile { flex-basis: calc(var(--b) * .6); }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-galbum]');
+  if (root) {
+    const photos: [string, string][] = JSON.parse(root.dataset.photos!);
+    const n = photos.length;
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stage = $('[data-stage]'), main = $<HTMLImageElement>('[data-main]'), film = $('[data-film]');
+    const thumbs = [...film.querySelectorAll<HTMLButtonElement>('button')];
+    let cur = Number(root.dataset.start);
+
+    const center = (smooth: boolean) => {
+      const r = thumbs[cur].getBoundingClientRect(), f = film.getBoundingClientRect();
+      film.scrollBy({ left: r.left + r.width / 2 - (f.left + f.width / 2), behavior: smooth && !calm ? 'smooth' : 'instant' });
+    };
+    const go = (i: number, smooth = true) => {
+      cur = (i + n) % n;
+      main.src = `${photos[cur][0]}-l.webp`;
+      main.alt = photos[cur][1];
+      thumbs.forEach((t, k) => (k === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      center(smooth);
+      new Image().src = `${photos[(cur + 1) % n][0]}-l.webp`;
+    };
+    center(false);
+    thumbs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    stage.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(cur + Number(b.dataset.step))));
+    root.addEventListener('keydown', (e) => { // עברית: שמאלה = הבאה
+      if (full.open || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      go(cur + (e.key === 'ArrowLeft' ? 1 : -1));
+    });
+
+    // מהבאנר אל התמונה באלבום
+    document.querySelectorAll<HTMLElement>('[data-greek-go]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(Number(a.dataset.greekGo), false);
+      root.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' });
+      thumbs[cur].focus({ preventScroll: true });
+    }));
+
+    const swipe = (el: HTMLElement, turn: (d: number) => void) => {
+      let x0: number | null = null;
+      el.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (x0 === null) return;
+        const d = e.changedTouches[0].clientX - x0;
+        if (Math.abs(d) > 45) turn(d > 0 ? 1 : -1);
+        x0 = null;
+      });
+    };
+    swipe(stage, (d) => go(cur + d));
+
+    // האלבום המלא
+    const full = $<HTMLDialogElement>('[data-full]'), grid = $('[data-grid]'), one = $('[data-one]');
+    const img = $<HTMLImageElement>('[data-img]'), back = $('[data-back]'), title = $('[data-title]');
+    const tiles = [...grid.querySelectorAll<HTMLButtonElement>('.tile')];
+    let big = -1;
+    const enlarge = (i: number) => {
+      big = (i + n) % n;
+      img.src = `${photos[big][0]}-l.webp`;
+      img.alt = photos[big][1];
+      title.textContent = `${big + 1} מתוך ${n}`;
+      one.hidden = false;
+      grid.hidden = true;
+      back.style.visibility = '';
+      new Image().src = `${photos[(big + 1) % n][0]}-l.webp`;
+    };
+    const all = () => {
+      const was = big;
+      big = -1;
+      one.hidden = true;
+      grid.hidden = false;
+      back.style.visibility = 'hidden';
+      title.textContent = 'מההקלטות';
+      if (was >= 0) { tiles[was].scrollIntoView({ block: 'nearest', behavior: 'instant' }); tiles[was].focus({ preventScroll: true }); }
+    };
+    $('[data-all]').addEventListener('click', () => { big = -1; all(); full.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    full.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    full.addEventListener('cancel', (e) => { if (big >= 0) { e.preventDefault(); all(); } }); // Esc: קודם חזרה לכל התמונות
+    $('[data-close]').addEventListener('click', () => full.close());
+    back.addEventListener('click', all);
+    tiles.forEach((t, i) => t.addEventListener('click', () => { enlarge(i); back.focus(); }));
+    full.querySelectorAll<HTMLElement>('[data-fstep]').forEach((b) => b.addEventListener('click', () => enlarge(big + Number(b.dataset.fstep))));
+    full.addEventListener('keydown', (e) => {
+      if (big < 0) return;
+      if (e.key === 'ArrowLeft') enlarge(big + 1);
+      if (e.key === 'ArrowRight') enlarge(big - 1);
+    });
+    swipe(one, (d) => enlarge(big + d));
+  }
+</script>

@@ -1,0 +1,48 @@
+---
+// באנר רץ ל"האלבום היווני": תמונות מההקלטות, וביניהן איורים יווניים. נעצר במעבר עכבר.
+// לחיצה על תמונה יורדת אל האלבום שבתחתית העמוד (GreekAlbum), ישר לאותה תמונה.
+import data from '../../data/greekPhotos.json';
+
+const ART = '/images/greek-album/art';
+const tiles: [string, number][] = [['tile-bouzouki', 250], ['tile-amphora', 300], ['tile-olive', 220], ['tile-village', 400], ['tile-column', 230]];
+const shots = data.banner.map((i) => ({ i, ...data.photos[i] }));
+const both = [0, 1];
+---
+<section class="grib" aria-label="תמונות מההקלטות. לחיצה על תמונה מובילה לאלבום">
+  <div class="gkey" aria-hidden="true"></div>
+  <div class="view">
+    <div class="track">
+      {both.map((copy) => shots.map((p, k) => {
+        const t = k % 3 === 2 ? tiles[((k - 2) / 3) % tiles.length] : null;
+        return (
+          <Fragment>
+            <a class="shot" href="#photos" data-greek-go={p.i} aria-label={`לאלבום: ${p.alt}`} tabindex={copy ? -1 : undefined} aria-hidden={copy ? 'true' : undefined}>
+              <img src={`${p.src}-h420.webp`} srcset={`${p.src}-h420.webp 1x, ${p.src}-h840.webp 2x`} width={Math.round((p.w / p.h) * 420)} height="420" alt="" loading={!copy && k < 3 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            {t && <img class="tile" src={`${ART}/${t[0]}.svg`} width={t[1]} height="420" alt="" decoding="async" />}
+          </Fragment>
+        );
+      }))}
+    </div>
+  </div>
+  <div class="gkey" aria-hidden="true"></div>
+</section>
+
+<style>
+  .grib { --h: clamp(230px, 32vw, 400px); background: var(--ink); }
+  .gkey { height: 48px; background: url('/images/greek-album/art/key-gold.svg') center / 30px 28px repeat-x; }
+  .view { overflow: hidden; }
+  .track { display: flex; width: max-content; animation: grib-run 190s linear infinite; }
+  .track:has(:focus-visible) { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .track:hover { animation-play-state: paused; } }
+  @keyframes grib-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  .shot { flex: none; display: block; margin-left: 10px; background: #1b3566; cursor: pointer; }
+  .shot:hover { outline: 5px solid var(--gold); outline-offset: -5px; }
+  .shot:focus-visible { outline: 5px solid var(--gold); outline-offset: -5px; }
+  .shot img { position: relative; z-index: -1; }
+  .shot { position: relative; z-index: 0; }
+  .shot img, .tile { display: block; height: var(--h); width: auto; max-width: none; }
+  .tile { flex: none; margin-left: 10px; }
+  @media (max-width: 640px) { .gkey { height: 34px; background-size: 21px 20px; } .track { animation-duration: 130s; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .view { overflow-x: auto; } }
+</style>
