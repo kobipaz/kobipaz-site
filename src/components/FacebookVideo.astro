@@ -1,0 +1,42 @@
+---
+// סרטון מפייסבוק בתוך העמוד. הנגן של פייסבוק נטען רק אחרי לחיצה (פרטיות), ועד אז מוצגת תמונה שלנו.
+interface Props { href: string; poster: string; title: string }
+const { href, poster, title } = Astro.props;
+---
+<facebook-video data-href={href} data-title={title}>
+  <button type="button" aria-label={`ניגון הסרטון: ${title}`}>
+    <img src={poster} width="1200" height="675" alt="" loading="lazy" decoding="async" />
+    <span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#fff"></path></svg></span>
+  </button>
+</facebook-video>
+
+<style is:global>
+  facebook-video { display: block; position: relative; aspect-ratio: 16 / 9; background: #14160f; overflow: hidden; }
+  facebook-video button { all: unset; position: absolute; inset: 0; cursor: pointer; }
+  facebook-video button:focus-visible { outline: 4px solid var(--accent); outline-offset: -4px; }
+  facebook-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  facebook-video span { position: absolute; bottom: 18px; left: 18px; width: 76px; height: 76px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+  facebook-video span svg { width: 36%; }
+  @media (max-width: 640px) { facebook-video span { width: 60px; height: 60px; bottom: 12px; left: 12px; } }
+  facebook-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+
+<script>
+  class FacebookVideo extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', (e) => {
+        const f = document.createElement('iframe');
+        const q = new URLSearchParams({ href: this.dataset.href!, show_text: 'false', autoplay: 'true', mute: '0', width: String(Math.round(this.clientWidth)) });
+        f.src = `https://www.facebook.com/plugins/video.php?${q}`;
+        f.title = this.dataset.title!;
+        f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+        f.allowFullscreen = true;
+        (e.currentTarget as HTMLElement).remove();
+        this.append(f);
+        f.focus();
+        document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title! } } }));
+      });
+    }
+  }
+  if (!customElements.get('facebook-video')) customElements.define('facebook-video', FacebookVideo);
+</script>

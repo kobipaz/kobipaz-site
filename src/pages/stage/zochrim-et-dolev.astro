@@ -1,0 +1,201 @@
+---
+// זוכרים את דולב באהבה – ערב לזכרו של סא״ל דולב קידר ז״ל, 27.10.2016. קובי: אלבום התמונות הוא העיקר, עם צוות ההפקה ושמות האמנים.
+// המקורות: הפלייר, הליינאפ האחרון (26.10.2016), והפוסט שקובי כתב אחרי הערב. העיצוב: הפלייר הוורוד. הסדר (קובי, 30.12.2026): פלייר, סרטונים, באנר תמונות רץ, ובהמשך הדף האלבום המלא.
+import Layout from '../../layouts/Layout.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
+import photos from '../../data/dolevPhotos.json';
+import DolevAlbum from '../../components/stage/DolevAlbum.astro';
+import FacebookVideo from '../../components/FacebookVideo.astro';
+import { url } from '../../data/routes';
+
+const sang: { name: string; note?: string; songs: string[] }[] = [
+  { name: 'מקהלת בית הספר גולדה', note: 'בית הספר שבו למד דולב. בניצוחה של אירנה פרוג', songs: ['ילד של אבא'] },
+  { name: 'מור בוני', songs: ['שיר של יום חולין', 'הללויה'] },
+  { name: 'מאיה ברנדסקי', songs: ['זיכרון אחד של אהבה', 'חיוכים', 'נעמה'] },
+  { name: 'חני דינור', songs: ['שנת שמיטה', 'מישהו הולך תמיד איתי', 'היי שקטה'] },
+  { name: 'הסיקסטיז', note: 'יואל לרנר ומוטי דיכנה', songs: ['סן פרנסיסקו', 'Imagine'] },
+  { name: 'אפי נצר', songs: ['בלדה לחובש', 'המנון גבעתי'] },
+  { name: 'רן אלירן', songs: ['אנחנו חייבים להם הכול', 'זר של נרקיסים'] },
+  { name: 'משי קליינשטיין', songs: ['צליל מיתר', 'בגלל הרוח'] },
+  { name: 'משי קליינשטיין ובני גנץ', songs: ['לאחד החיילים'] },
+  { name: 'רן אלירן ואפי נצר', songs: ['אקורדיון ישן'] },
+  { name: 'קובי פז והקהל', songs: ['שוב יוצא הזמר אל הדרך'] },
+  { name: 'כל הזמרים', songs: ['שירים עד כאן'] },
+];
+const groups = [
+  { title: 'צוות ההפקה', rows: [
+    ['קובי פז', 'עיבודים וניהול מוזיקלי'], ['שוקי שצוב', 'הפקה'], ['שלומית טריגר הגואל', 'עריכה ובימוי'], ['רן תגר', 'הנחיה'],
+    ['אליעזר גרוס', 'סאונד ותאורה'], ['מיכל כץ וכפיר עוז', 'הקרנת המצגות'],
+  ] },
+  { title: 'ניגנו', rows: [
+    ['קובי פז', 'פסנתר'], ['עידן סוכובולסקי', 'פסנתר'], ['דנה אייזן', 'חליל'], ['יוגב כהן', 'גיטרות'], ['ליאור עוזרי', 'גיטרה בס'], ['יואב פינקלמן', 'תופים וכלי הקשה'],
+  ] },
+  { title: 'נשאו דברים', rows: [
+    ['אלי קידר', 'אביו של דולב'], ['יהודה בן חמו', 'ראש עיריית כפר סבא'], ['ד״ר ערן כהן', ''], ['רועי אלקבץ', ''], ['בני גנץ', 'הרמטכ״ל לשעבר'],
+  ] },
+];
+// הבאנר: מספרי התמונות, בסדר שמערבב בין האמנים
+const RIBBON = [139, 117, 101, 73, 113, 74, 69, 135, 123, 49, 95, 121, 79, 87, 137];
+const shots = RIBBON.map((n) => {
+  const p = photos.find((x) => x.src.endsWith(`-${n}`))!;
+  return { src: p.src, w: Math.round((420 * p.w) / p.h), alt: p.alt };
+});
+const videos = [
+  { href: 'https://www.facebook.com/yediotahronot/videos/1474891272539038/', poster: '/images/dolev/video-duet.webp', title: 'לאחד החיילים', by: 'משי קליינשטיין ובני גנץ', src: 'ידיעות אחרונות' },
+  { href: 'https://www.facebook.com/orit.stotsky/videos/10153984655152546/', poster: '/images/dolev/video-finale.webp', title: 'שירים עד כאן', by: 'כל הזמרים, בשיר שסיים את הערב', src: 'אורית פז' },
+];
+---
+<Layout image="/og/zochrim-et-dolev.jpg" title="זוכרים את דולב" active="stage"
+  description="זוכרים את דולב באהבה – ערב מוזיקלי לזכרו של סא״ל דולב קידר ז״ל, כפר סבא, 27.10.2016. עיבודים וניהול מוזיקלי: קובי פז.">
+  <div class="dv">
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="words">
+          <nav aria-label="פירורי לחם" class="crumbs">
+            <a href={url('stage')}>הפקות במה</a><span aria-hidden="true">/</span><span aria-current="page">זוכרים את דולב</span>
+          </nav>
+          <h1 class="head">זוכרים<br />את דולב<br />באהבה</h1>
+          <p class="lead">ערב מוזיקלי לזכרו של סא״ל דולב קידר ז״ל, לציון יום הולדתו ה־40</p>
+          <p class="when"><time datetime="2016-10-27">27.10.2016</time><br />אודיטוריום בית ספיר, כפר סבא</p>
+          <p class="mine">עיבודים וניהול מוזיקלי: <b>קובי פז</b></p>
+        </div>
+        <img src="/images/dolev/flyer-600.webp" srcset="/images/dolev/flyer-600.webp 600w, /images/dolev/flyer-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 540px" width="1200" height="1591" decoding="async" fetchpriority="high"
+          alt="הפלייר של הערב: זוכרים את דולב באהבה, לציון יום הולדתו ה־40, עם רשימת האמנים וצוות ההפקה" />
+      </div>
+    </section>
+
+    <section class="wrap about">
+      <p>דולב גדל בכפר סבא, ונפל במבצע צוק איתן ב־21 ביולי 2014, כשהיה מפקד גדוד בבה״ד 1. יום אחרי התאריך שבו היה חוגג 40 באו מאות מתושבי העיר לערב של שירים וסיפורים, עם המשפחה, החברים ואמנים שהופיעו בהתנדבות.</p>
+    </section>
+
+    <section class="wrap videos" aria-labelledby="vid-h">
+      <h2 id="vid-h" class="head">שני רגעים מהערב</h2>
+      <div class="pair">
+        {videos.map((v) => (
+          <figure>
+            <FacebookVideo href={v.href} poster={v.poster} title={`${v.title} – ${v.by}`} />
+            <figcaption><span class="head">{v.title}</span><span>{v.by}</span><a href={v.href} target="_blank" rel="noopener">לצפייה בפייסבוק של {v.src} ←</a></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <Ribbon shots={shots} h={420} gap={12} duration={110} label="תמונות מהערב" />
+
+    <section class="wrap sang" aria-labelledby="sang-h">
+      <h2 id="sang-h" class="head">שרו</h2>
+      <ul>
+        {sang.map((s) => (
+          <li>
+            <div class="who"><span class="head">{s.name}</span>{s.note && <small>{s.note}</small>}</div>
+            <p>{s.songs.map((t, i) => <>{i > 0 && <span class="dot" aria-hidden="true"> · </span>}<bdi>{t}</bdi></>)}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="own">את <a href={url('oneMoreSoul')}>״זיכרון אחד של אהבה״</a> כתב והלחין קובי פז.</p>
+    </section>
+
+    <section class="crew">
+      <div class="wrap crew-in">
+        {groups.map((g) => (
+          <div>
+            <h2 class="head">{g.title}</h2>
+            <dl>{g.rows.map(([n, r]) => <div><dt>{n}</dt>{r && <dd>{r}</dd>}</div>)}</dl>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap after" aria-labelledby="after-h">
+      <h2 id="after-h" class="head">כך כתבתי אחרי המופע</h2>
+      <div>
+        <p>אני רוצה להודות לאומנים הנפלאים שלקחו חלק בערב לזכרו של סא״ל דולב קידר: אפי נצר, רן אלירן, חני דינור, יואל לרנר, מוטי דיכנה, מאיה ברנדסקי, מור בוני, משי קליינשטיין ובני גנץ.</p>
+        <p>תודה לנגנים הנפלאים שהיו יחד איתי על הבמה: יוגב כהן, יואב פינקלמן, ליאור עוזרי, דנה אייזן.</p>
+        <p>תודה לשוקי שצוב שהפיק את הערב ולשלומית הגואל שערכה וביימה את הערב. תודה מיוחדת לידידי, הפסנתרן והמעבד עידן סוכובולסקי, שהגיע במיוחד ללוות את אפי ורן. תודה למיכל כץ ולכפיר עוז על הקרנת המצגות ולאליעזר גרוס על הסאונד והתאורה.</p>
+        <p class="hug">מחבקים את המשפחה, וזוכרים את דולב באהבה.</p>
+        <p class="sign">קובי פז</p>
+      </div>
+    </section>
+
+    <DolevAlbum />
+
+    <section class="wrap press" aria-labelledby="press-h">
+      <div>
+        <h2 id="press-h" class="head">מהעיתונות</h2>
+        <blockquote>״האמנים כולם הגיעו בהתנדבות, ועל כך תודה גדולה.״</blockquote>
+        <p>אלי קידר, אביו של דולב</p>
+      </div>
+      <img src="/images/dolev/press.webp" width="554" height="562" loading="lazy" decoding="async"
+        alt="כתבה בעיתון: ״זוכרים את דולב באהבה״, עם תמונה של מקהלת בית הספר גולדה מאיר על הבמה. כתב: זאב שרגא, צילום: רמי זרנגר" />
+    </section>
+
+    <section class="wrap back"><a href={url('stage')}>→ לכל הפקות הבמה</a></section>
+  </div>
+</Layout>
+
+<style>
+  .dv { --pink: #9c1981; --fold: #611f5b; --coal: #28282a; }
+
+  /* הוורוד של הפלייר ממלא את הפתיחה, ומאחוריו הקיפול הכהה שלו */
+  .hero { background: linear-gradient(120deg, transparent 62%, var(--fold) 62.1%) var(--pink); color: #fff; }
+  .hero-in { padding-block: 40px 56px; display: grid; grid-template-columns: 1fr min(540px, 44%); gap: 40px 72px; align-items: center; }
+  .hero img { display: block; width: 100%; height: auto; box-shadow: 0 20px 50px rgba(40, 8, 36, .45); }
+  .hero .crumbs, .hero .crumbs a, .hero .crumbs [aria-current] { color: #fff; }
+  h1 { margin: 40px 0 0; font-size: clamp(64px, 8.6vw, 124px); line-height: .98; }
+  .lead { margin: 28px 0 0; max-width: 20em; font-size: 23px; line-height: 1.5; }
+  .when { margin: 20px 0 0; font-size: 21px; font-weight: 700; line-height: 1.5; }
+  .mine { margin: 20px 0 0; font-size: 19px; }
+
+  .about { padding-block: 64px 0; }
+  .about p { margin: 0; max-width: 34em; font-size: clamp(20px, 2vw, 25px); line-height: 1.65; }
+
+  .sang { padding-block: 80px 72px; }
+  .dv h2 { margin: 0; font-size: clamp(44px, 5.5vw, 68px); line-height: 1; }
+  .sang ul { list-style: none; margin: 32px 0 0; padding: 0; }
+  .sang li { display: grid; grid-template-columns: 5fr 7fr; gap: 4px 32px; align-items: baseline; padding: 16px 0; border-bottom: 2px solid var(--pink); }
+  .who .head { font-size: clamp(25px, 2.6vw, 34px); line-height: 1.15; }
+  .who small { display: block; margin-top: 2px; font-size: 16px; color: var(--muted); }
+  .sang li p { margin: 0; font-size: 20px; }
+  .dot { color: var(--pink); }
+  .own { margin: 24px 0 0; font-size: 18px; }
+  .own a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  .crew { background: var(--coal); color: #fff; }
+  .crew-in { padding-block: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .crew h2 { font-size: 34px; }
+  .crew dl { margin: 22px 0 0; display: grid; gap: 14px; }
+  .crew dt { font-size: 21px; font-weight: 700; line-height: 1.3; }
+  .crew dd { margin: 0; font-size: 17px; line-height: 1.4; }
+
+  .after { padding-block: 80px; display: grid; grid-template-columns: 5fr 7fr; gap: 28px 32px; align-items: start; }
+  .after p { margin: 18px 0 0; max-width: 34em; font-size: 20px; line-height: 1.7; }
+  .after div p:first-child { margin-top: 4px; }
+  .after .hug { font-size: 25px; font-weight: 700; line-height: 1.45; }
+  .after .sign { margin-top: 6px; color: var(--muted); }
+  .videos { padding-block: 56px 72px; }
+  .pair { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  figure { margin: 0; }
+  figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; font-size: 17px; }
+  figcaption .head { font-size: 28px; line-height: 1.2; }
+  figcaption a { margin-top: 6px; font-weight: 700; }
+  .press { padding-block: 72px 24px; display: grid; grid-template-columns: 1fr auto; gap: 32px 64px; align-items: center; }
+  .press blockquote { margin: 28px 0 0; max-width: 17em; font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; line-height: 1.4; }
+  .press p { margin: 12px 0 0; font-size: 18px; color: var(--muted); }
+  .press img { display: block; width: 554px; height: auto; border: 1px solid #c9c3b6; }
+  .back { padding-block: 48px 64px; }
+  .back a { font-weight: 700; font-size: 17px; }
+
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; padding-block: 24px 40px; }
+    h1 { margin-top: 28px; }
+    h1 { font-size: clamp(64px, 20vw, 120px); }
+    .about { padding-block: 44px 0; }
+    .sang { padding-block: 56px 52px; }
+    .sang li { grid-template-columns: 1fr; }
+    .crew-in, .pair { grid-template-columns: 1fr; }
+    .crew-in { padding-block: 52px; gap: 44px; }
+    .videos { padding-block: 44px 52px; }
+    .after { grid-template-columns: 1fr; padding-block: 56px; }
+    .press { grid-template-columns: 1fr; padding-top: 52px; }
+  }
+</style>

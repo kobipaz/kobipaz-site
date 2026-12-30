@@ -113,7 +113,7 @@ export const routes = {
   emanuelZamir: { path: '/stage/emanuel-zamir/', title: 'מחווה לעמנואל זמיר וחבורת האש', status: 'soon' },
   shuliNatanRanEliran: { path: '/stage/shuli-natan-ran-eliran/', title: 'שולי נתן ורן אלירן', status: 'soon' },
   hiVehuVehahi: { path: '/stage/hi-vehu-vehahi/', title: 'היא והוא וההיא', status: 'soon' },
-  zochrimEtDolev: { path: '/stage/zochrim-et-dolev/', title: 'זוכרים את דולב', status: 'soon' },
+  zochrimEtDolev: { path: '/stage/zochrim-et-dolev/', title: 'זוכרים את דולב', status: 'built' },
   // --- end D ---
   // --- group E ---
   // --- end E ---
