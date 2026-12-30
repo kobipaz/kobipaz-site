@@ -30,6 +30,7 @@ const credits = [
       <img src={`${P}-2048.webp`} srcset={`${P}-1024.webp 1024w, ${P}-2048.webp 2048w`} sizes="(max-width: 1440px) 100vw, 1440px"
         width="2048" height="1365" alt="כרזת המופע היא והוא וההיא: גבר בחולצה שחורה מביט המום למצלמה, ושתי נשים משני צדיו צועקות לעברו" />
     </section>
+    <p class="wrap photo-by">צילום: רמי זרניגר</p>
 
     <Prose title="על המופע" first>
       <p>ערב של שירי צמדים ושלישיות ממיטב הזמר העברי, עם הרבה הומור: מה שהוא אומר לה, מה שהיא עונה לו, ומה שקורה כשמצטרפת גם ההיא.</p>
@@ -50,6 +51,7 @@ const credits = [
   .hv :global(.role) { border-top-color: #4d8a0a; }
   .poster { background: #23242a; }
   .poster img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; }
+  .photo-by { margin-block: 12px 0; font-size: 15px; color: var(--muted); }
   .credits-wrap { padding-top: 40px; }
   .back { padding-block: 64px 56px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; }
   .back a { font-weight: 700; font-size: 17px; padding-block: 8px; }
