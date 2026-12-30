@@ -178,17 +178,18 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
       </section>
     ))}
 
+    {/* הדרכת ההרכבים ומיד אחריה הרסיטלים: ממשיכים זה את זה (קובי, 30.12.2026) */}
+    <a href={url('coaching')} class="coach"><span class="wrap"><b class="head">הדרכת הרכבי נוער ומבוגרים</b> מחדר החזרות לבמה: הרכבים, מקהלות ותזמורת נוער ←</span></a>
     <section class="pair">
       <a href={url('recitals')}>
         <img src={`${img}album4-08-l.webp`} width="1600" height="901" alt="" loading="lazy" />
-        <h2 class="head">רסיטלים</h2><p>הגשת הרכבי נגינה לבגרות: עשרה ביצועים לצפייה ←</p>
+        <h2 class="head">רסיטלים</h2><p>מחדר החזרות לבחינת הבגרות: עשרה ביצועים של הרכבי נגינה ←</p>
       </a>
       <a href={url('graduates')}>
         <img src={`${img}general-13-l.webp`} width="1600" height="1066" alt="" loading="lazy" />
         <h2 class="head">תלמידים ובוגרים</h2><p>מהכיתה לאולפן: השירים שהקלטנו יחד ←</p>
       </a>
     </section>
-    <a href={url('coaching')} class="coach"><span class="wrap"><b class="head">הדרכת הרכבי נוער ומבוגרים</b> מחדר החזרות לבמה: הרכבים, מקהלות ותזמורת נוער ←</span></a>
   </div>
 
   <section id="private" class="private">

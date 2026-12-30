@@ -6,19 +6,8 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { recitals as all } from '../../data/recitals';
 
-const all = [
-  { title: 'Johnny B. Goode', orig: 'צ׳אק ברי', lang: 'en', time: '2:40', id: 'gyBHjX_9XM4' },
-  { title: 'À Tout le Monde', orig: 'מגאדת׳', lang: 'en', time: '4:08', id: 'YczdpojXlBo' },
-  { title: 'The Messin’ Around Intermission', orig: '', lang: 'en', time: '2:19', id: 'incX2SZK4-s' },
-  { title: 'Runaway', orig: 'ג׳מירוקוואי', lang: 'en', time: '3:58', id: 'QpKqLPyqums' },
-  { title: 'Master of Puppets', orig: 'מטאליקה', lang: 'en', time: '2:47', id: 'thCGlXVFJ9o' },
-  { title: 'Love Is a Beautiful Thing', orig: '', lang: 'en', time: '3:45', id: '4f6eD_tgA0w' },
-  { title: 'לבד במדבר', orig: '', lang: 'he', time: '3:39', id: 'zJYlg8P7acA' },
-  { title: 'I Got the Blues', orig: '', lang: 'en', time: '4:48', id: '5mLiFQgp9mU' },
-  { title: 'אצלך בעולם', orig: '', lang: 'he', time: '3:43', id: 'sM9v0d0sTZI' },
-  { title: 'I Wanna Dance with Somebody', orig: 'ויטני יוסטון', lang: 'en', time: '4:44', id: '0lcRnoaRv-E' },
-];
 const n = all.length;
 const pad = (i: number) => (i + 1 < 10 ? '0' : '') + (i + 1);
 const first = all[0];
@@ -54,6 +43,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
         <div class="role">
           <div class="role-label">התפקיד שלי</div>
           <div class="head role-name">הדרכת ההרכבים</div>
+          <a href={url('coaching')} class="role-link">הכול מתחיל בחדר החזרות: הדרכת הרכבי נוער ומבוגרים ←</a>
         </div>
       </div>
     </div>
@@ -160,9 +150,14 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
     </div>
   </section>
 
-  <section class="wrap back">
-    <a href={url('coaching')}>→ להדרכת הרכבים</a>
-  </section>
+  <!-- הקשר להדרכת ההרכבים (קובי, 30.12.2026): שני העמודים ממשיכים זה את זה. העיצוב מעמוד ההדרכה -->
+  <a href={url('coaching')} class="origin">
+    <span class="wrap">
+      <span class="origin-line">לפני הבמה יש חדר חזרות</span>
+      <span class="head tapes"><span class="tape t1">הדרכת הרכבי</span> <span class="tape t2">נוער ומבוגרים</span></span>
+      <span class="origin-line">הרכבי רוק, ג׳אז, פופ ולטין, מקהלות ותזמורת נוער <b>לעמוד ההדרכה ←</b></span>
+    </span>
+  </a>
 </Layout>
 
 <style>
@@ -274,8 +269,18 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
   .cta p { margin: 10px 0 0; font-size: 18px; }
   .cta-btn { padding: 16px 30px; font-size: 17px; color: #fff; }
 
-  .back { padding-block: 40px 56px; }
-  .back a { font-weight: 700; font-size: 17px; }
+  .role-link { display: inline-block; margin-top: 12px; font-size: 17px; font-weight: 700; }
+
+  .origin { display: block; background: #3a3d42; color: #fff; overflow: hidden; }
+  .origin:hover { color: #fff; background: #44484e; }
+  .origin .wrap { display: block; padding-block: 60px 68px; }
+  .origin-line { display: block; font-size: 20px; line-height: 1.5; }
+  .origin-line b { display: inline-block; margin-inline-start: 10px; color: #dcb77c; }
+  .origin:hover b { text-decoration: underline; }
+  .tapes { display: flex; flex-direction: column; align-items: flex-start; margin: 22px 0 28px; font-size: clamp(40px, 7vw, 92px); line-height: 1; color: #17181a; }
+  .tape { padding: .13em .34em .19em; clip-path: polygon(.6% 0, 99.2% 0, 100% 14%, 99.3% 27%, 100% 41%, 99.2% 58%, 99.9% 73%, 99.3% 88%, 99.8% 100%, .3% 100%, 1% 86%, .1% 71%, .8% 55%, 0 39%, .8% 22%, .1% 9%); }
+  .t1 { background: #f4f1ea; transform: rotate(-1.2deg); }
+  .t2 { background: #dcb77c; transform: rotate(.7deg); margin: -.04em .5em 0 0; }
 </style>
 
 <script>
