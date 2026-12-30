@@ -98,7 +98,11 @@ const brand = {
       const via = (e.target as Element).closest<HTMLElement>('[data-via]')?.dataset.via;
       if (!via) return;
       const u = encodeURIComponent(url), t = encodeURIComponent(title);
-      if (via === 'וואטסאפ') window.open(`https://wa.me/?text=${t}%0A${u}`, '_blank', 'noopener');
+      // בטלפון ובטאבלט לא פותחים לשונית חדשה: האפליקציה נפתחת, והלשונית נשארת ריקה ולבנה כשחוזרים (קובי, 30.12.2026)
+      const touch = matchMedia('(pointer: coarse)').matches;
+      if (via === 'וואטסאפ' && touch) location.href = `whatsapp://send?text=${t}%0A${u}`;
+      else if (via === 'פייסבוק' && touch) location.href = `https://www.facebook.com/sharer/sharer.php?u=${u}`;
+      else if (via === 'וואטסאפ') window.open(`https://wa.me/?text=${t}%0A${u}`, '_blank', 'noopener');
       else if (via === 'פייסבוק') window.open(`https://www.facebook.com/sharer/sharer.php?u=${u}`, '_blank', 'noopener');
       else if (via === 'מייל') location.href = `mailto:?subject=${t}&body=${u}`;
       else if (via === 'העתקת קישור') copy();
