@@ -22,7 +22,6 @@ const iso = (d: string) => { const [day, month, year] = d.split('.'); return `20
 
   <section class="wrap intro">
     <h1 class="head">הרכבים <span class="accent">מוזיקליים</span></h1>
-    <p>שלושה הרכבים, שלושה עולמות של שירים. בכולם קובי פז שר ומנגן.</p>
   </section>
 
   <nav class="strings" aria-label="ההרכבים">
@@ -47,7 +46,7 @@ const iso = (d: string) => { const [day, month, year] = d.split('.'); return `20
         <a href={url('haparvarim')} class="btn btn-main">לעמוד של הפרברים</a>
         <a href={url('haparvarimBooking')} class="btn btn-outline-light">הזמנת מופע</a>
       </div>
-      <button type="button" class="play" data-id="STd1hUZ_-m4" data-title="הפרברים – החולמים אחר השמש">
+      <button type="button" class="play" data-id="4O183jLLdn8" data-title="הפרברים – החולמים אחר השמש">
         <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="currentColor"></path></svg></span>
         <span>לצפייה: ״החולמים אחר השמש״</span>
       </button>
@@ -104,7 +103,7 @@ const iso = (d: string) => { const [day, month, year] = d.split('.'); return `20
 
   <dialog class="screen" aria-label="נגן וידאו" data-screen>
     <button type="button" class="screen-close" data-close>סגירה</button>
-    <YouTube id="STd1hUZ_-m4" title="הפרברים – החולמים אחר השמש" />
+    <YouTube id="4O183jLLdn8" title="הפרברים – החולמים אחר השמש" />
   </dialog>
 
   <Footer slot="footer" links={[{ label: 'חבורות זמר והרכבים קוליים', href: url('choirs') }, { label: 'הפקות במה', href: url('stage') }]} />
@@ -117,8 +116,7 @@ const iso = (d: string) => { const [day, month, year] = d.split('.'); return `20
   .accent { color: var(--accent); }
 
   .intro { padding-block: 40px 28px; }
-  .intro h1 { margin: 0 0 16px; font-size: clamp(56px, 9vw, 120px); line-height: .95; }
-  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; }
+  .intro h1 { margin: 0; font-size: clamp(56px, 9vw, 120px); line-height: .95; }
 
   /* שלושה מיתרים, מהעבה לדק. המיתר נמתח מקצה לקצה, והשם יושב עליו */
   .strings { padding-bottom: 56px; overflow: hidden; }
