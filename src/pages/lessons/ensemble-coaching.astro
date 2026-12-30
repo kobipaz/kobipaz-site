@@ -7,7 +7,7 @@ import YouTube from '../../components/YouTube.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
 import { url } from '../../data/routes';
 
-// פס התמונות הרץ בסוף הדף, מהעבודה עם ההרכבים (קובי, 30.12.2026). 14 תמונות מ-Dropbox: אתר אינטרנט - קובי פז/הרכבים מוזיקליים, בלי חיתוך; אין שתי תמונות ברצף מאותו אירוע.
+// פס התמונות הרץ בסוף הדף, מהעבודה עם ההרכבים (קובי, 30.12.2026). 14 תמונות מ-Dropbox: אתר אינטרנט - קובי פז/הרכבים מוזיקליים, בלי חיתוך; אין שתי תמונות ברצף מאותו אירוע. גובה אחיד, בלי רווחים. תיקוני אור וצבע: scripts/make-coaching-ribbon.py.
 // להוספה: { src: '/images/coaching/coaching-01', w: <רוחב בגובה 400>, alt: '…' }, והקבצים coaching-01-h400.webp ו-coaching-01-h800.webp
 const photos: { src: string; w: number; alt: string }[] = [
   { src: '/images/coaching/coaching-01', w: 600, alt: 'מקהלת תיכון ״בגין״ שרה בכנס מקהלות בראש העין' },
@@ -210,7 +210,7 @@ const vocal: Video[] = [
       </div>
     </section>
 
-    {photos.length > 0 && <div class="strip"><Ribbon shots={photos} h={400} gap={12} duration={photos.length * 9} label="תמונות מהעבודה עם ההרכבים" /></div>}
+    {photos.length > 0 && <div class="strip"><Ribbon shots={photos} h={400} gap={0} duration={photos.length * 9} label="תמונות מהעבודה עם ההרכבים" /></div>}
 
     <nav class="wrap more" aria-label="עמודים קשורים">
       <a href={url('recitals')}><span class="head">רסיטלים</span><span>הרכבי נגינה בבגרות במוזיקה: עשרה ביצועים ←</span></a>
