@@ -1,0 +1,216 @@
+---
+// הדרכת הרכבי נוער ומבוגרים (קובי, 30.12.2026). פתח הדבר: הטקסט של קובי, בנוסח שאישר.
+// העיצוב: חדר החזרות. הכותרת על רצועות גאפר טייפ, והצבעים (אפור, אדום ועץ OSB) מחדר החזרות שרואים בסרטונים.
+// הפרטים על כל סרטון מהתיאורים שלו ביוטיוב. השנים לפי תאריכי ההעלאה, חוץ מ"בגין" (כתוב על המסך בסרטון) ובת ים (חגיגות ה־70).
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+
+interface Credit { role: string; name: string }
+interface Video { id: string; title: string; en?: boolean; band: string; note?: string; time: string; credits: Credit[] }
+
+const bands: Video[] = [
+  {
+    id: 'MeaQtByKr4E', title: 'Apache', en: true, band: 'הרכב מחווה ללהקת הצלליות', time: '3:15',
+    credits: [
+      { role: 'גיטרה חשמלית', name: 'אביעד סולקין' },
+      { role: 'פסנתר ואורגן', name: 'יהל בכר' },
+      { role: 'גיטרה בס', name: 'ניצן כהן' },
+      { role: 'תופים', name: 'עמית שריון' },
+    ],
+  },
+  {
+    id: 'ZlS18w_YmWw', title: 'I’m a Believer', en: true, band: 'הרכב מחווה לצלליות וללהיטי שנות השישים', time: '3:00',
+    credits: [
+      { role: 'זמר אורח', name: 'אריאל אלפסי' },
+      { role: 'גיטרה חשמלית', name: 'אביעד סולקין' },
+      { role: 'פסנתר ואורגן', name: 'יהל בכר' },
+      { role: 'גיטרה בס', name: 'ניצן כהן' },
+      { role: 'תופים', name: 'עמית שריון' },
+    ],
+  },
+  {
+    id: '5q6kS0GHV98', title: 'Manhã de Carnaval', en: true, band: 'שיר הנושא מהסרט ״אורפאו נגרו״', time: '3:17',
+    credits: [
+      { role: 'לחן', name: 'לואיז בונפה' },
+      { role: 'מילים', name: 'אנטוניו מריה' },
+      { role: 'משתתפים', name: 'אריאל אלפסי, גלי אוריין, רומי רוט, יהל בכר, איתמר גד, יואב שפר וקובי פז' },
+    ],
+  },
+  {
+    id: '8ujDZLgy0vk', title: 'עבדים', band: 'הבונג׳ובים', time: '4:30',
+    credits: [
+      { role: 'מילים ולחן', name: 'ברי סחרוף' },
+      { role: 'שירה', name: 'רומי רוט' },
+      { role: 'גיטרות חשמליות', name: 'יואב פרי נוי, איתן שינדר' },
+      { role: 'פסנתר ואורגן', name: 'יהל בכר' },
+      { role: 'גיטרה בס', name: 'ניצן כהן' },
+      { role: 'תופים', name: 'אלעד לוי' },
+    ],
+  },
+];
+
+const vocal: Video[] = [
+  {
+    id: 'GQTz-Es2H0M', title: 'אחרי הנצח', band: 'ההרכב הווקאלי של מגמת המוזיקה, תיכון ״עתיד רזיאל״, הרצליה',
+    note: 'מתוך מופע הרכבי מגמת המוזיקה, 2025', time: '3:56',
+    credits: [
+      { role: 'ניצוח, עיבוד, ניהול מוזיקלי ופסנתר', name: 'קובי פז' },
+      { role: 'חליל', name: 'לידיה גויחבורג' },
+      { role: 'מילים ולחן', name: 'איתן דרמון' },
+      { role: 'מנחה', name: 'רן זיו' },
+      { role: 'הקלטה', name: 'עופר פרוינד' },
+      { role: 'צילום וידאו', name: 'יעקב בן דוד' },
+      { role: 'מיקס ועריכה', name: 'אולפני גיטר' },
+    ],
+  },
+  {
+    id: 'NlqwPEL0ziY', title: 'מקהלת תיכון ״בגין״', band: 'מגמת המוזיקה, תיכון ״בגין״, ראש העין',
+    note: 'כנס מקהלות, ראש העין, 2017', time: '6:00',
+    credits: [{ role: 'ניצוח', name: 'קובי פז' }],
+  },
+];
+---
+<Layout title="הדרכת הרכבי נוער ומבוגרים" active="lessons"
+  description="קובי פז, מדריך הרכבים ומנצח: הרכבי רוק, ג׳אז, פופ ולטין, מקהלות תיכון ותזמורת נוער. סרטונים מקונסרבטוריון ״מיקיי״, מ״עתיד רזיאל״, מ״בגין״ ומבת ים.">
+  <div class="ec">
+    <section class="hero">
+      <div class="wrap">
+        <nav aria-label="פירורי לחם" class="crumbs">
+          <a href={url('lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><span aria-current="page">הדרכת הרכבי נוער ומבוגרים</span>
+        </nav>
+        <h1 class="head"><span class="tape t1">הדרכת הרכבי</span> <span class="tape t2">נוער ומבוגרים</span></h1>
+        <p class="head opener">את דרכי המוזיקלית לא התחלתי עם תווים ולא באקדמיה. התחלתי עם גיטרה ביד ורוקנרול.</p>
+      </div>
+    </section>
+
+    <section class="wrap intro" aria-label="פתח דבר">
+      <p>כבר בחטיבת הביניים הופעתי עם חברים מהשכבה, ומהר מאוד התחלתי גם לנהל את מופעי סוף השנה של בית הספר. האהבה למוזיקה הקלה בוערת בי מאז, וכמוזיקאי וכאיש חינוך חשוב לי להעביר אותה לדורות הבאים של המוזיקאים.</p>
+      <p>בקונסרבטוריונים ובמגמות המוזיקה בתיכון אני פוגש תלמידים רבים עם תשוקה למוזיקה, לנגינה יחד וליצירה משותפת. לנגן לצידם, בהרכבים שאני מדריך, זו בעיניי שליחות. והסיפוק הגדול ביותר מגיע אחר כך, כשבוגרי המגמות מנגנים איתי בהפקות מקצועיות.</p>
+      <p>בעשור האחרון הדרכתי עשרות רבות של הרכבים, בגילים שונים ובמגוון סגנונות: רוק, ג׳אז, פופ, לטין ועוד. בקונסרבטוריון צהלה בתל אביב הדרכתי הרכבי נוער ומבוגרים, ועמדתי בראש המחלקה לתאוריה, סאונד והפקה מוזיקלית.</p>
+      <p>כמנצח עבדתי עם תזמורת הנוער הייצוגית של בת ים ועם מקהלת תיכון ״בגין״ בראש העין. בתיכון שבכפר הנוער ״עתיד רזיאל״ בהרצליה ניצחתי על מקהלת מגמת המוזיקה, לצד ניהול המגמה. כל זאת במקביל לעבודה עם תזמורות ומקהלות מקצועיות.</p>
+    </section>
+
+    <section id="bands" class="bands">
+      <div class="wrap">
+        <div class="top">
+          <h2 class="head">מחדר החזרות</h2>
+          <p>הרכבים מקונסרבטוריון ״מיקיי״, צהלה, תל אביב, 2021.<br /><b>ניהול מוזיקלי, עיבוד, הקלטה, צילום ועריכה: קובי פז</b></p>
+        </div>
+        <div class="grid">
+          {bands.map((v) => (
+            <article>
+              <YouTube id={v.id} title={`${v.band} – ${v.title}`} playSize={72} />
+              <div class="txt">
+                <h3 class="head" lang={v.en ? 'en' : undefined}><bdi>{v.title}</bdi></h3>
+                <p class="band">{v.band} <span class="time">{v.time}</span></p>
+                <dl>{v.credits.map((c) => <div><dt>{c.role}</dt><dd>{c.name}</dd></div>)}</dl>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="vocal" class="vocal">
+      <div class="wrap">
+        <h2 class="head">הרכבים קוליים</h2>
+        {vocal.map((v) => (
+          <article>
+            <div class="vid"><YouTube id={v.id} title={`${v.title} – ${v.band}`} playSize={84} /></div>
+            <div class="txt">
+              <h3 class="head">{v.title}</h3>
+              <p class="band">{v.band}</p>
+              {v.note && <p class="note">{v.note} <span class="time">{v.time}</span></p>}
+              <dl>{v.credits.map((c) => <div><dt>{c.role}</dt><dd>{c.name}</dd></div>)}</dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="orchestra" class="orchestra">
+      <div class="wrap">
+        <div class="otop">
+          <h2 class="head">תזמורת הנוער הייצוגית של בת ים</h2>
+          <p>״לא נפסיק לשיר״, חגיגות ה־70 למדינת ישראל, בת ים, 2018.<br />שרה מקהלת הקונסרבטוריון העירוני בניהולו של תמיר בן צבי, בליווי תזמורת הנוער.<br /><b>מעבד ומנצח: קובי פז</b></p>
+        </div>
+        <YouTube id="owbNPiQq6i8" title="תזמורת הנוער של בת ים – לא נפסיק לשיר" playSize={104} />
+      </div>
+    </section>
+
+    <nav class="wrap more" aria-label="עמודים קשורים">
+      <a href={url('recitals')}><span class="head">רסיטלים</span><span>הרכבי נגינה בבגרות במוזיקה: עשרה ביצועים ←</span></a>
+      <a href={url('graduates')}><span class="head">תלמידים ובוגרים</span><span>השירים שהקלטנו יחד באולפן ←</span></a>
+      <a href={url('shmeiYamHatichon')}><span class="head">שמי ים התיכון</span><span>מופע תזמורת כפר הנוער ״עתיד רזיאל״ ←</span></a>
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .ec { --wall: #3a3d42; --red: #b3261c; --osb: #dcb77c; }
+
+  .hero { background: var(--wall); color: #fff; padding-block: 24px 64px; overflow: hidden; }
+  .hero .crumbs, .hero .crumbs a { color: #e4e2dc; }
+  .hero .crumbs [aria-current] { color: #fff; }
+  h1 { margin: 52px 0 0; font-size: clamp(44px, 10.6vw, 148px); line-height: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  /* גאפר טייפ: הקצוות קרועים */
+  .tape { padding: .13em .34em .19em; clip-path: polygon(.6% 0, 99.2% 0, 100% 14%, 99.3% 27%, 100% 41%, 99.2% 58%, 99.9% 73%, 99.3% 88%, 99.8% 100%, .3% 100%, 1% 86%, .1% 71%, .8% 55%, 0 39%, .8% 22%, .1% 9%); }
+  .t1 { background: #f4f1ea; color: #17181a; transform: rotate(-1.2deg); }
+  .t2 { background: var(--red); color: #fff; transform: rotate(.7deg); margin: -.04em .5em 0 0; }
+  .opener { margin: 52px 0 0; max-width: 21em; font-size: clamp(27px, 3.7vw, 48px); line-height: 1.2; text-wrap: balance; }
+
+  .intro { padding-block: 64px 76px; columns: 2; column-gap: 64px; font-size: 19px; line-height: 1.7; }
+  .intro p { margin: 0 0 1.1em; break-inside: avoid; }
+
+  .bands { background: var(--osb); color: #1b1710; padding-block: 72px 80px; }
+  .top { display: flex; flex-wrap: wrap; gap: 16px 56px; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+  h2 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1; }
+  .top p { margin: 0; font-size: 18px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid article { background: #fbf9f4; display: flex; flex-direction: column; min-width: 0; }
+  .grid .txt { padding: 24px 28px 30px; }
+  h3 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; }
+  .band { margin: 6px 0 0; font-size: 18px; font-weight: 700; }
+  .time { font-weight: 400; margin-inline-start: 8px; white-space: nowrap; }
+  dl { margin: 18px 0 0; display: grid; gap: 5px; font-size: 16px; }
+  dl div { display: grid; grid-template-columns: 8.2em 1fr; gap: 12px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 700; }
+
+  .vocal { background: #17141f; color: #fff; padding-block: 76px 88px; }
+  .vocal article { display: grid; grid-template-columns: 1.65fr 1fr; gap: 48px; align-items: center; margin-top: 44px; }
+  .vocal article + article { grid-template-columns: 1fr 1.65fr; margin-top: 72px; }
+  .vocal article + article .vid { order: 2; }
+  .vid, .vocal .txt { min-width: 0; }
+  .note { margin: 6px 0 0; font-size: 17px; }
+  .vocal dl div { grid-template-columns: 1fr; gap: 0; }
+  .vocal dl { gap: 10px 24px; grid-template-columns: 1fr 1fr; }
+  .vocal dl div:first-child { grid-column: 1 / -1; }
+  .vocal dt { color: #cbc5d8; font-size: 15px; }
+  .vocal dd { font-size: 17px; }
+
+  .orchestra { background: #1d1f7a; color: #fff; padding-block: 76px 88px; }
+  .otop { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+  .otop h2 { flex: 1 1 460px; max-width: 11em; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; }
+  .otop p { flex: 1 1 420px; margin: 0; font-size: 18px; line-height: 1.65; }
+
+  .more { padding-block: 56px 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .more a { display: block; border-top: 4px solid var(--ink); padding-top: 14px; color: var(--ink); font-size: 17px; }
+  .more a:hover { border-color: var(--accent); color: var(--link-hover); }
+  .more .head { display: block; font-size: 30px; line-height: 1.15; margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .hero { padding-bottom: 44px; }
+    h1 { margin-top: 36px; }
+    .t2 { margin-right: .2em; }
+    .opener { margin-top: 36px; }
+    .intro { columns: 1; padding-block: 44px 40px; font-size: 18px; }
+    .bands, .vocal, .orchestra { padding-block: 52px 56px; }
+    .grid, .more { grid-template-columns: 1fr; }
+    .grid .txt { padding: 20px 20px 24px; }
+    .vocal article, .vocal article + article { grid-template-columns: 1fr; gap: 20px; margin-top: 32px; }
+    .vocal article + article { margin-top: 52px; }
+    .vocal article + article .vid { order: 0; }
+  }
+</style>

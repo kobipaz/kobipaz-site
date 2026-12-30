@@ -188,7 +188,7 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
         <h2 class="head">תלמידים ובוגרים</h2><p>מהכיתה לאולפן: השירים שהקלטנו יחד ←</p>
       </a>
     </section>
-    <p class="wrap soon"><b class="head">הדרכת הרכבי נוער ומבוגרים</b> בקרוב</p>
+    <a href={url('coaching')} class="coach"><span class="wrap"><b class="head">הדרכת הרכבי נוער ומבוגרים</b> מחדר החזרות לבמה: הרכבים, מקהלות ותזמורת נוער ←</span></a>
   </div>
 
   <section id="private" class="private">
@@ -321,8 +321,10 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
   .pair a::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,8,9,.94) 6%, rgba(8,8,9,.6) 38%, rgba(8,8,9,0) 80%); }
   .pair h2 { font-size: clamp(38px, 4.4vw, 60px); }
   .pair p { font-size: 18px; font-weight: 700; margin-top: 10px; }
-  .lx .soon { margin-inline: auto; font-size: 18px; padding-block: 34px; color: var(--on-dark-muted); }
-  .soon b { font-size: 26px; color: var(--bg); font-weight: 400; margin-left: 12px; }
+  .lx .coach { display: block; background: #b3261c; color: #fff; font-size: 18px; font-weight: 700; }
+  .lx .coach:hover { background: #8f1c14; }
+  .coach .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; padding-block: 40px; }
+  .coach b { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.1; font-weight: 400; }
 
   .private { position: relative; overflow: hidden; background: #141619; isolation: isolate; }
   .private img { position: absolute; z-index: -1; right: 0; top: 0; width: 72%; height: 100%; object-fit: cover; object-position: 100% 25%;

@@ -81,7 +81,7 @@ export const routes = {
   doricoBooking: { path: '/lessons/dorico/booking/', title: 'קורס תיווי אישי בדוריקו – הזמנה', status: 'built' },
   musicTheory: { path: '/lessons/music-theory/', title: 'תאוריה מוזיקלית', status: 'built', design: 'MusicTheory.dc.html' },
   theoryOnTheBar: { path: '/lessons/theory-on-the-bar/', title: 'תאוריה על הבר', status: 'built', design: 'TheoryOnTheBar.dc.html' },
-  coaching: { path: '/lessons/ensemble-coaching/', title: 'הדרכת הרכבי נוער ומבוגרים', status: 'soon' },
+  coaching: { path: '/lessons/ensemble-coaching/', title: 'הדרכת הרכבי נוער ומבוגרים', status: 'built' },
   recitals: { path: '/lessons/recitals/', title: 'רסיטלים – הגשת הרכבי נגינה לבגרות', status: 'built', design: 'Recitals.dc.html' },
   graduates: { path: '/lessons/graduates/', title: 'תלמידים ובוגרים', status: 'built' },
 
