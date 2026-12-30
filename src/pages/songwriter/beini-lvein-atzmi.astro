@@ -2,48 +2,42 @@
 // ביני לבין עצמי – דף האלבום. הרעיון: בגרפיקות של הסינגלים יש דרך, אז האלבום הוא דרך וכל שיר הוא תחנה.
 // הכביש מצויר בסקריפט לפי מיקום התחנות, והמכונית (מהעטיפה של „כל מה שרציתי”) נוסעת עם הגלילה.
 // הכביש נגמר לפני „חכי לי סלוניקי”: שיר זיכרון, בלי מכונית.
-// הקרדיטים והסיפורים: מתיאורי הסרטונים ביוטיוב ומקובץ הקרדיטים של „חכי לי סלוניקי” ב-Dropbox.
+// הקרדיטים: מקובי („כל מה שרציתי”), מתיאורי הסרטונים ביוטיוב ומקובץ הקרדיטים של „חכי לי סלוניקי” ב-Dropbox.
 import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
 import Footer from '../../components/Footer.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
 
-type Song = { id: string; art: string; w: number; h: number; title: string; year: string; len: string; by: string; story: string; bg: string; tint: string; credits: [string, string][]; clip?: string };
+type Song = { id: string; art: string; w: number; h: number; title: string; year: string; len: string; by: string; bg: string; tint: string; credits: [string, string][]; clip?: string };
 const songs: Song[] = [
   {
-    id: 'u33g7WPVICQ', art: 'kama-shanim', w: 1600, h: 900, title: 'כמה שנים', year: '2020', len: '3:44', by: 'מילים, לחן ועיבוד: קובי פז',
-    story: 'שיר אהבה למדינה. כתבתי אותו יותר מעשור לפני שיצא, ובינתיים הוא קיבל משמעות חדשה.',
+    id: 'u33g7WPVICQ', art: 'kama-shanim', w: 1600, h: 900, title: 'כמה שנים', year: '2020', len: '3:44', by: 'מילים ולחן: קובי פז',
     bg: '#0e3d4d', tint: '#86d6ee',
     credits: [['עיבוד והפקה מוזיקלית', 'קובי פז'], ['גיטרות חשמליות', 'אביעד יוגב'], ['תופים', 'דוד יעקובוביץ׳'], ['גיטרה אקוסטית, גיטרה בס, פסנתר והמונד', 'קובי פז'], ['מיקס', 'דוד יעקובוביץ׳'], ['מאסטרינג', 'רונן הילל'], ['איור ועיצוב', 'עליזה אשכנזי חיון']],
   },
   {
     id: '6UfyMniFAYE', art: 'kol-ma-sheratziti', w: 1600, h: 895, title: 'כל מה שרציתי', year: '2014', len: '2:59', by: 'מילים ולחן: קובי פז',
-    story: 'כתבתי והלחנתי לאורית, כשהיינו זוג נשוי טרי.',
     bg: '#23403b', tint: '#9fd3c4',
-    credits: [],
+    credits: [['קלידים, גיטרה אקוסטית, גיטרה בס ותכנותים', 'קובי פז'], ['גיטרות חשמליות', 'אביעד יוגב'], ['עריכה ומיקס', 'קובי פז, אולפני גיטר'], ['מאסטרינג', 'רונן הילל, אייסקרים']],
   },
   {
     id: 'OshG9cb51ek', art: 'ad-ktze-haolam', w: 1600, h: 900, title: 'עד קצה העולם', year: '2025', len: '2:45', by: 'מילים ולחן: קובי פז',
-    story: 'כתבתי והלחנתי אותו בגיל 15, בכיתה ט׳. עברו 25 שנה עד שיצא לראשונה.',
     bg: '#3a1f17', tint: '#f3cf72',
     credits: [['עיבוד והפקה מוזיקלית', 'קובי פז'], ['גיטרות, בס, פסנתר וקלידים', 'קובי פז'], ['תופים וכלי הקשה', 'יואב פינקלמן'], ['טכנאי הקלטה', 'עופר פרוינד'], ['מיקס ועריכה דיגיטלית', 'קובי פז'], ['מאסטרינג', 'רונן הילל'], ['הוקלט ב', 'אולפני גיטר ומצלול'], ['איור ועיצוב', 'עליזה אשכנזי חיון']],
   },
   {
     id: '5vjkpuqWxSo', art: 'ispi-et-kol-ahavati', w: 1600, h: 900, title: 'אספי את כל אהבתי', year: '2022', len: '2:56', by: 'מילים: אוסנת פז · לחן: קובי פז',
-    story: 'פרידה לפני דרך ארוכה, במילים של אוסנת פז. סביב השירה: גיטרה קלאסית, אקורדיון וחליל.',
     bg: '#191614', tint: '#ff9d6b',
     credits: [['עיבוד והפקה מוזיקלית', 'קובי פז'], ['פסנתר, רוודס ואקורדיון', 'גלעד שפירא'], ['גיטרה קלאסית', 'יוגב כהן'], ['גיטרה בס', 'אייל שרף'], ['חליל', 'אודי ורזגר'], ['תופים וכלי הקשה', 'יואב פינקלמן'], ['הקלטה', 'עופר פרוינד, קובי פז'], ['מיקס', 'עופר פרוינד'], ['מאסטרינג', 'רונן הילל'], ['הוקלט ב', 'אולפני אייסקרים ואולפני גיטר'], ['איור ועיצוב', 'עליזה אשכנזי חיון']],
   },
   {
-    id: '46iBqSbdndQ', art: 'beini-lvein-atzmi', w: 1600, h: 844, title: 'ביני לבין עצמי', year: '2022', len: '3:00', by: 'מילים, לחן ועיבוד: קובי פז',
-    story: 'שיר הנושא. הקלטתי אותו באולפן שלי, אולפני גיטר.',
+    id: '46iBqSbdndQ', art: 'beini-lvein-atzmi', w: 1600, h: 844, title: 'ביני לבין עצמי', year: '2022', len: '3:00', by: 'מילים ולחן: קובי פז',
     bg: '#2c2c2e', tint: '#f2a873',
-    credits: [['הפקה מוזיקלית ומיקס', 'עופר פרוינד, קובי פז'], ['מאסטרינג', 'רונן הילל, אייסקרים'], ['הוקלט ב', 'אולפני גיטר'], ['צילום העטיפה', 'רמי זרנגר']],
+    credits: [['עיבוד', 'קובי פז'], ['הפקה מוזיקלית ומיקס', 'עופר פרוינד, קובי פז'], ['מאסטרינג', 'רונן הילל, אייסקרים'], ['הוקלט ב', 'אולפני גיטר'], ['צילום העטיפה', 'רמי זרנגר']],
   },
   {
     id: 'OmPEbGDeg_k', art: 'chaki-li-saloniki', w: 1600, h: 900, title: 'חכי לי סלוניקי', year: '2013', len: '3:31', by: 'מילים ולחן: יהודי סלוניקי · נוסח עברי: יעקב גלעד',
-    story: 'השיר נכתב בימי מלחמת העולם השנייה בידי יהודים מסלוניקי. הקלטתי אותו לזכר סבי, ג׳קו פילו, שנולד בעיר, שרד את אושוויץ ועלה לארץ ב־1946. לא הספקתי להכיר אותו, אבל זכיתי להיקרא על שמו.',
     bg: '#40291a', tint: '#e9bd86', clip: 'https://www.youtube.com/watch?v=0tid1v5u43o',
     credits: [['עיבוד והפקה מוזיקלית', 'קובי פז'], ['בס, גיטרות, קלידים, כלי הקשה ותכנותים', 'קובי פז'], ['פסנתר', 'גילה חסיד'], ['מאסטרינג', 'רונן הילל'], ['הוקלט ב', 'אולפני גיטר'], ['עיצוב העטיפה', 'עליזה אשכנזי חיון']],
   },
@@ -53,13 +47,12 @@ const ART = '/images/songs';
 const people = ['אוסנת פז', 'אביעד יוגב', 'דוד יעקובוביץ׳', 'יואב פינקלמן', 'גלעד שפירא', 'יוגב כהן', 'אייל שרף', 'אודי ורזגר', 'גילה חסיד', 'עופר פרוינד', 'רונן הילל', 'עליזה אשכנזי חיון', 'רמי זרנגר'];
 ---
 <Layout image="/og/beini-lvein-atzmi.jpg" title="ביני לבין עצמי – קובי פז" bare
-  description="ביני לבין עצמי: שישה סינגלים של קובי פז, עם הגרפיקה, הסיפור והקרדיטים של כל שיר.">
+  description="ביני לבין עצמי: שישה סינגלים של קובי פז, עם הגרפיקה והקרדיטים של כל שיר.">
   <SongwriterHeader slot="header" current="songs" cta={false} />
 
   <div class="trip" data-trip>
     <section class="open">
       <h1 class="head"><span>ביני</span> <span>לבין עצמי</span></h1>
-      <p class="lead">שישה סינגלים של קובי פז. בכל אחד מהם מישהו בדרך: הולך, נוסע, מחכה או חוזר.</p>
       <nav class="fan" aria-label="שירי האלבום">
         {songs.map((s, i) => (
           <a href={`#${s.art}`} class="pc" style={`--i:${i}`} aria-label={`לשיר „${s.title}”`}>
@@ -77,7 +70,6 @@ const people = ['אוסנת פז', 'אביעד יוגב', 'דוד יעקובוב
           <div class="txt">
             <p class="meta">{s.year} · <span dir="ltr">{s.len}</span></p>
             <h2 class="head" id={`h-${s.art}`}>{s.title}</h2>
-            <p class="story">{s.story}</p>
             <p class="by">{s.by}</p>
             {s.credits.length > 0 && (
               <details>
@@ -126,7 +118,6 @@ const people = ['אוסנת פז', 'אביעד יוגב', 'דוד יעקובוב
   .open h1 { margin: 0; font-size: clamp(64px, 13vw, 190px); line-height: .9; }
   .open h1 span { display: inline-block; }
   .open h1 span:last-child { color: #f2a873; }
-  .lead { margin: 24px auto 0; max-width: 34ch; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; text-wrap: balance; }
   .fan { margin: 64px auto 0; max-width: 1320px; display: flex; justify-content: center; }
   .pc {
     flex: 0 1 270px; min-width: 0; margin-inline: -18px; padding: 8px; background: #f2efe8; box-shadow: 0 14px 30px rgba(0,0,0,.4);
@@ -148,8 +139,7 @@ const people = ['אוסנת פז', 'אביעד יוגב', 'דוד יעקובוב
   .flip .txt { grid-column: 1; }
   .meta { margin: 0; font-size: 17px; font-weight: 700; color: var(--tint); }
   .stop h2 { margin: 6px 0 0; font-size: clamp(46px, 5.6vw, 92px); line-height: 1; color: var(--tint); text-wrap: balance; }
-  .story { margin: 22px 0 0; max-width: 38ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; }
-  .by { margin: 16px 0 0; font-size: 16px; font-weight: 700; }
+  .by { margin: 18px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; font-weight: 700; }
   details { margin-top: 18px; max-width: 520px; }
   summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; color: var(--tint); text-decoration: underline; text-underline-offset: 5px; list-style: none; }
   summary::-webkit-details-marker { display: none; }
