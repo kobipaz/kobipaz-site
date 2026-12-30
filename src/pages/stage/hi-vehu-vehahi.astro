@@ -1,0 +1,56 @@
+---
+// היא והוא וההיא – לפי הכרזה של ״הפקות יפות״ (פרטי הקשר שעליה הוסרו). המופע לא פעיל, אז אין הזמנה.
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Prose from '../../components/stage/Prose.astro';
+import { url } from '../../data/routes';
+
+const P = '/images/hi-vehu-vehahi/poster';
+const credits = [
+  { role: 'שירה', name: 'עדי אברהמי, נירית מיליס וקובי פז' },
+  { role: 'עיבודים וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'פסנתר', name: 'קובי פז', me: true },
+  { role: 'כלי נשיפה', name: 'גיא נחמיאס' },
+  { role: 'תופים וכלי הקשה', name: 'יואב פינקלמן' },
+  { role: 'יוצר ומפיק המופע', name: 'שוקי שצוב, הפקות יפות' },
+];
+---
+<Layout image="/og/hi-vehu-vehahi.jpg" title="היא והוא וההיא – שירי צמדים ושלישיות" active="stage"
+  description="היא והוא וההיא – מופע של שירי צמדים ושלישיות מהזמר העברי, עם עדי אברהמי, נירית מיליס וקובי פז.">
+
+  <div class="hv">
+    <Hero current="היא והוא וההיא" eyebrow="הפקת במה · ערב זמר" role="עיבודים וניהול מוזיקלי, פסנתר ושירה" h1Max={128}>
+      <Fragment slot="title">היא והוא וההיא</Fragment>
+      <div class="h-sub">עדי אברהמי, נירית מיליס וקובי פז</div>
+      <div class="h-line">השירים שבינו לבינה ובינה לבינו</div>
+    </Hero>
+
+    <section class="poster">
+      <img src={`${P}-2048.webp`} srcset={`${P}-1024.webp 1024w, ${P}-2048.webp 2048w`} sizes="(max-width: 1440px) 100vw, 1440px"
+        width="2048" height="1365" alt="כרזת המופע היא והוא וההיא: גבר בחולצה שחורה מביט המום למצלמה, ושתי נשים משני צדיו צועקות לעברו" />
+    </section>
+
+    <Prose title="על המופע" first>
+      <p>ערב של שירי צמדים ושלישיות ממיטב הזמר העברי, עם הרבה הומור: מה שהוא אומר לה, מה שהיא עונה לו, ומה שקורה כשמצטרפת גם ההיא.</p>
+    </Prose>
+
+    <section class="wrap credits-wrap"><Credits credits={credits} /></section>
+
+    <section class="wrap back">
+      <a href={url('duets')}>לדואטים של קובי עם נירית ועם עדי ←</a>
+      <a href={url('stage')}>→ לכל הפקות הבמה</a>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* הירוק מהכרזה, כהה מספיק לטקסט על הרקע הבהיר */
+  .hv { --link: #3a6a08; --link-hover: #274a04; --accent: #3a6a08; }
+  .hv :global(.role) { border-top-color: #4d8a0a; }
+  .poster { background: #23242a; }
+  .poster img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; }
+  .credits-wrap { padding-top: 40px; }
+  .back { padding-block: 64px 56px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; }
+  .back a { font-weight: 700; font-size: 17px; padding-block: 8px; }
+</style>

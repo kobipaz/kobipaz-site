@@ -112,7 +112,7 @@ export const routes = {
   rachelShapira: { path: '/stage/rachel-shapira/', title: 'ערב מחווה לרחל שפירא', status: 'built' },
   emanuelZamir: { path: '/stage/emanuel-zamir/', title: 'מחווה לעמנואל זמיר וחבורת האש', status: 'soon' },
   shuliNatanRanEliran: { path: '/stage/shuli-natan-ran-eliran/', title: 'שולי נתן ורן אלירן', status: 'soon' },
-  hiVehuVehahi: { path: '/stage/hi-vehu-vehahi/', title: 'היא והוא וההיא', status: 'soon' },
+  hiVehuVehahi: { path: '/stage/hi-vehu-vehahi/', title: 'היא והוא וההיא', status: 'built' },
   zochrimEtDolev: { path: '/stage/zochrim-et-dolev/', title: 'זוכרים את דולב', status: 'built' },
   // --- end D ---
   // --- group E ---

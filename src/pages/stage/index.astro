@@ -17,7 +17,7 @@ const shows: { kind: string; name: string; desc: string; role: string; page: Rou
   { kind: 'ערב זמר', name: 'אהבה מעבר לים', desc: 'שירים שתורגמו ועשו עלייה לארץ ישראל, בהנחיית יורם רותם', role: 'עיבוד וניהול מוזיקלי', page: 'ahavaMeeverLayam' },
   { kind: 'ערב זמר', name: 'שרים לשובם', desc: 'מופע מיוחד בשידור חי למען החטופים, דצמבר 2023', role: 'פסנתר, גיטרה ושירה', page: 'sharimLeshuvam' },
   { kind: 'ערב זמר', name: 'שולי נתן ורן אלירן', desc: 'מופע לכבוד 50 שנה לשחרור ירושלים', role: 'עיבוד וניהול מוזיקלי', page: 'shuliNatanRanEliran' },
-  { kind: 'ערב זמר', name: 'היא והוא וההיא', desc: 'השירים שבינו לבינה ובינה לבינו, ממיטב הזמר העברי', role: 'עיבוד וניהול מוזיקלי', page: 'hiVehuVehahi' },
+  { kind: 'ערב זמר', name: 'היא והוא וההיא', desc: 'השירים שבינו לבינה ובינה לבינו, ממיטב הזמר העברי. עם עדי אברהמי ונירית מיליס', role: 'עיבודים וניהול מוזיקלי, פסנתר ושירה', page: 'hiVehuVehahi' },
   { kind: 'ערב זמר', name: 'זוכרים את דולב', desc: 'ערב מוזיקלי לזכרו של סא״ל דולב קידר ז״ל, אוקטובר 2016', role: 'עיבודים וניהול מוזיקלי', page: 'zochrimEtDolev' },
 ];
 // תמונת כרטיס למופעים שכבר יש להם תמונות (התמונה כולה בתוך המסגרת, בלי חיתוך)
@@ -32,6 +32,7 @@ const cardImg: Record<string, { src: string; srcset: string }> = {
   'ערב מחווה לרחל שפירא': { src: '/images/rachel-shapira/poster-400.webp', srcset: '/images/rachel-shapira/poster-400.webp 400w, /images/rachel-shapira/poster-800.webp 800w' },
   'שרים לשובם': { src: '/images/sharim-leshuvam/poster-400.webp', srcset: '/images/sharim-leshuvam/poster-400.webp 400w, /images/sharim-leshuvam/poster-800.webp 800w' },
   'זוכרים את דולב': { src: '/images/dolev/card-400.webp', srcset: '/images/dolev/card-400.webp 400w, /images/dolev/card-800.webp 800w' },
+  'היא והוא וההיא': { src: '/images/hi-vehu-vehahi/card-400.webp', srcset: '/images/hi-vehu-vehahi/card-400.webp 400w, /images/hi-vehu-vehahi/card-800.webp 800w' },
   'נעמי': { src: '/images/naomi/naomi-card-400.webp', srcset: '/images/naomi/naomi-card-400.webp 400w, /images/naomi/naomi-card-800.webp 800w' },
   'אהבה מעבר לים': { src: '/images/ahava/ahava-01-h380.webp', srcset: '/images/ahava/ahava-01-h380.webp 784w, /images/ahava/ahava-01-h760.webp 1568w' },
 };

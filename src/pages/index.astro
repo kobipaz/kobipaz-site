@@ -1,6 +1,7 @@
 ---
 // עמוד הבית – לפי design/Editorial.dc.html
 import Layout from '../layouts/Layout.astro';
+import PressClip from '../components/press/PressClip.astro';
 import { url } from '../data/routes';
 import { site, waLink } from '../data/site';
 
@@ -117,6 +118,8 @@ const services = [
       <span class="sub-text">שדות ירוקים · הופעות · הצטרפו אלינו ←</span>
     </a>
   </section>
+
+  <PressClip />
 
   <section class="cta wrap">
     <h2 class="head">יש פרויקט?<br />בואו נדבר.</h2>

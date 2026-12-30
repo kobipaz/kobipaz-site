@@ -1,0 +1,64 @@
+---
+// "מהעיתונות": כתבה אחת בשני צילומים, בעמוד הבית. לחיצה פותחת בגודל קריא; בטלפון גוללים לצדדים.
+const S = '/images/press/melabes-2016';
+---
+<section class="wrap press" aria-labelledby="press-h" data-press>
+  <h2 id="press-h" class="head">מהעיתונות</h2>
+  <div class="press-top">
+    <div>
+      <div class="head ttl">״האור בקצה הבדידות״</div>
+      <p>ראיון עם קובי פז, אחרי צאת אלבום הבכורה. מאת מזל טלבי לוי, מלאבס ראש העין, 8.9.2016</p>
+    </div>
+    <button type="button" class="btn btn-dark" data-open="0">לקריאת הכתבה</button>
+  </div>
+  <!-- כתבה אחת בשני צילומים, באותו גובה, בלי חיתוך -->
+  <div class="pages">
+    <button type="button" class="clip" style="--r:1.4124" data-open="0" aria-label="פתיחת הכתבה בגדול, עמודים 38–39">
+      <img src={`${S}-1100.webp`} srcset={`${S}-1100.webp 1100w, ${S}-2048.webp 2048w`} sizes="(max-width: 700px) 100vw, 650px"
+        width="2048" height="1450" loading="lazy" decoding="async" alt="עמודים 38–39: קובי פז עם גיטרה על הכתפיים, ולצדו הראיון" />
+    </button>
+    <button type="button" class="clip" style="--r:1.2487" data-open="1" aria-label="פתיחת הכתבה בגדול, עמוד 40">
+      <img src={`${S}-b-900.webp`} srcset={`${S}-b-900.webp 900w, ${S}-b-1948.webp 1948w`} sizes="(max-width: 700px) 100vw, 570px"
+        width="1948" height="1560" loading="lazy" decoding="async" alt="עמוד 40, המשך הכתבה: קובי פז על הבמה במופע החימום לאריאל זילבר, ותמונה משפחתית" />
+    </button>
+  </div>
+  <dialog aria-label="הכתבה האור בקצה הבדידות">
+    <button type="button" class="x" data-close aria-label="סגירה"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    <div class="scroll" tabindex="0" role="group" aria-label="הכתבה, אפשר לגלול"><img data-src={`${S}-2048.webp`} width="2048" height="1450" alt="הכתבה, עמודים 38–39" /><img data-src={`${S}-b-1948.webp`} width="1948" height="1560" alt="המשך הכתבה, עמוד 40" /></div>
+  </dialog>
+</section>
+
+<style>
+  .press { padding-block: 72px; }
+  h2 { margin: 0 0 16px; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.1; }
+  .press-top { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; justify-content: space-between; border-top: 4px solid var(--ink); padding-top: 16px; margin-bottom: 28px; }
+  .ttl { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
+  .press-top p { margin: 6px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  /* מסגרת אחת לכתבה: מסגרת שחורה, פספרטו בהיר, ושני הדפים מונחים עליו */
+  .pages {
+    display: flex; gap: clamp(14px, 2vw, 28px); padding: clamp(18px, 3.6vw, 48px);
+    background: #fdfcf8; border: clamp(9px, 1.2vw, 16px) solid #1a1917;
+    box-shadow: inset 0 0 0 1px #d8d2c4, inset 0 5px 16px rgba(0,0,0,.2), 0 2px 3px rgba(0,0,0,.25), 0 22px 44px -14px rgba(0,0,0,.42);
+  }
+  .clip { flex: var(--r) 1 0; min-width: 0; padding: 0; border: 0; background: #fff; cursor: zoom-in; line-height: 0; box-shadow: 0 0 0 1px #ddd7ca, 0 4px 14px rgba(0,0,0,.18); transition: box-shadow .2s; }
+  .clip:hover { box-shadow: 0 0 0 1px #b9b1a0, 0 8px 22px rgba(0,0,0,.28); }
+  .clip img { display: block; width: 100%; height: auto; }
+  @media (max-width: 700px) { .press { padding-block: 56px; } .pages { flex-direction: column; } .clip { flex: none; } }
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #080808; }
+  .scroll { width: 100%; height: 100%; overflow: auto; }
+  .scroll img { display: block; width: max(100%, 1500px); max-width: none; height: auto; }
+  .x { position: fixed; top: 12px; left: 12px; z-index: 1; width: 48px; height: 48px; border: 2px solid #fff; background: #080808; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-press]').forEach((root) => {
+    const d = root.querySelector('dialog')!;
+    const imgs = [...d.querySelectorAll<HTMLImageElement>('img')];
+    root.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => {
+      imgs.forEach((i) => { if (!i.src) i.src = i.dataset.src!; });
+      d.showModal();
+      imgs[Number(b.dataset.open)].scrollIntoView({ behavior: 'instant', block: 'start', inline: 'start' });
+    }));
+    d.querySelector('[data-close]')!.addEventListener('click', () => d.close());
+  });
+</script>
