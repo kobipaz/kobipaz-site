@@ -1,6 +1,5 @@
 ---
 // אלבום ההקלטות של "האלבום היווני": תמונה גדולה, פס תמונות קטנות וכפתור לאלבום המלא. בלי חיתוך, בלי חיצים ובלי שמות.
-// כל קישור עם data-greek-go="מספר" בעמוד (הבאנר הרץ) יורד לכאן ומציג את התמונה.
 import data from '../../data/greekPhotos.json';
 
 const photos = data.photos;
@@ -105,12 +104,12 @@ const first = photos[start];
       const r = thumbs[cur].getBoundingClientRect(), f = film.getBoundingClientRect();
       film.scrollBy({ left: r.left + r.width / 2 - (f.left + f.width / 2), behavior: smooth && !calm ? 'smooth' : 'instant' });
     };
-    const go = (i: number, smooth = true) => {
+    const go = (i: number) => {
       cur = (i + n) % n;
       main.src = `${photos[cur][0]}-l.webp`;
       main.alt = photos[cur][1];
       thumbs.forEach((t, k) => (k === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-      center(smooth);
+      center(true);
       new Image().src = `${photos[(cur + 1) % n][0]}-l.webp`;
     };
     center(false);
@@ -121,14 +120,6 @@ const first = photos[start];
       e.preventDefault();
       go(cur + (e.key === 'ArrowLeft' ? 1 : -1));
     });
-
-    // מהבאנר אל התמונה באלבום
-    document.querySelectorAll<HTMLElement>('[data-greek-go]').forEach((a) => a.addEventListener('click', (e) => {
-      e.preventDefault();
-      go(Number(a.dataset.greekGo), false);
-      root.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' });
-      thumbs[cur].focus({ preventScroll: true });
-    }));
 
     const swipe = (el: HTMLElement, turn: (d: number) => void) => {
       let x0: number | null = null;

@@ -84,6 +84,7 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
       iframe.title = this.dataset.title || 'YouTube';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin'; // בלי זה יוטיוב עלול להציג "שגיאה 153"
       // מבקשים מהנגן לדווח על תחילת ניגון (בשביל הספירה, ובשביל לא להסיר נגן פעיל)
       iframe.addEventListener('load', () => iframe.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), ORIGIN));
       this.querySelector('.lyt-btn')?.setAttribute('hidden', '');
