@@ -3,22 +3,29 @@
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/stage/Hero.astro';
 import Credits from '../../components/stage/Credits.astro';
-import Program from '../../components/stage/Program.astro';
+import TropicalRibbon from '../../components/stage/TropicalRibbon.astro';
+import TropicalSongs from '../../components/stage/TropicalSongs.astro';
+import TropicalAlbum from '../../components/stage/TropicalAlbum.astro';
 import Prose from '../../components/stage/Prose.astro';
-import Band from '../../components/stage/Band.astro';
+import { url } from '../../data/routes';
+
+const PLAYLIST = 'https://www.youtube.com/playlist?list=PLxpPKaxVx8kRHzeAcI3s-KX5oDq77SlCd';
+const PHOTOGRAPHERS = 'יסמין ואריה צלמים';
 
 const credits = [
   { role: 'שרים ומנגנים', name: 'המנצחים של מיל״ה – המרכז הישראלי למקהלות ולחבורות זמר' },
   { role: 'גיטרה קלאסית, יוקללה ושירה', name: 'קובי פז', me: true },
-  { role: 'שנה', name: '2025' },
+  { role: 'שנה', name: '2026' },
   { role: 'עיבודים וניהול מוזיקלי', name: 'רועי פרידמן' },
+  { role: 'עורך ומנחה', name: 'נועם גילאור' },
+  { role: 'צילום סטילס', name: PHOTOGRAPHERS },
 ];
 
 const program = [
-  { title: 'סילבריו', note: 'מחווה לארץ טרופית יפה', time: '3:20', id: 'j2TWFSYMWsI' },
-  { title: 'אפילו דקה', note: 'מחווה לארץ טרופית יפה', time: '3:59', id: 'g0xeLqUvooA' },
-  { title: 'אצלי בבית', note: 'מחווה לארץ טרופית יפה', time: '1:43', id: '8z6UnjtI2QI' },
-  { title: 'והגשם יבוא', note: 'מחווה לארץ טרופית יפה', time: '3:42', id: 'GR-1q1pPIeI' },
+  { title: 'סילבריו', time: '3:20', id: 'j2TWFSYMWsI' },
+  { title: 'אפילו דקה', time: '3:59', id: 'g0xeLqUvooA' },
+  { title: 'אצלי בבית', time: '1:43', id: '8z6UnjtI2QI' },
+  { title: 'והגשם יבוא', time: '3:42', id: 'GR-1q1pPIeI' },
 ];
 ---
 <Layout image="/og/tropical-tribute.jpg" title="מחווה לארץ טרופית יפה" active="stage"
@@ -29,33 +36,51 @@ const program = [
     <div class="h-sub">המנצחים של מיל״ה שרים ומנגנים</div>
     <Fragment slot="buttons">
       <a href="#program" class="btn btn-dark">▶︎ לצפייה בשירים מהמופע</a>
+      <a href="#photos" class="btn btn-outline">לאלבום התמונות</a>
     </Fragment>
   </Hero>
 
+  <TropicalRibbon />
+
   <section class="wrap cover">
-    <!-- תמונה: קובי מנגן בגיטרה ושר על הבמה -->
-    <img class="cover-img" src="/images/tropical/tropical-cover-1200.webp"
-      srcset="/images/tropical/tropical-cover-800.webp 800w, /images/tropical/tropical-cover-1200.webp 1200w, /images/tropical/tropical-cover-1720.webp 1720w"
-      sizes="(max-width: 1280px) 100vw, 1216px" width="1720" height="1393" alt="שירה ונגינה בגיטרה על הבמה במופע המחווה לארץ טרופית יפה" />
     <Credits credits={credits} />
   </section>
 
-  <Program items={program} hint={`${program.length} שירים · בחרו שיר מהרשימה`} unit="שיר" />
+  <TropicalSongs id="program" heading="מהמופע" hint="ארבעה שירים · לחצו על ציור, והשיר יתנגן בתוכו" items={program} />
+
+  <TropicalAlbum credit={PHOTOGRAPHERS} />
 
   <Prose title="על המופע המקורי" first>
     <p>״ארץ טרופית יפה״ נולד ב־1977 כפרויקט של שירים ברזילאיים בתרגום לעברית, שהוקלטו לתוכנית הרדיו ״דו רה ומי עוד״ בקול ישראל. השתתפו בו מתי כספי, יהודית רביץ, הפרברים, קורין אלאל ואחרים, והשירים הפכו לחלק מהפסקול הישראלי.</p>
-    <p>בשנת 2025 העלתה עמותת מיל״ה מופע מחווה ל״ארץ טרופית יפה״, שבו מנצחי המקהלות וחבורות הזמר שרו וניגנו ממיטב שירי הפרויקט, במסגרת אירועי ״סובב ים המלח״.</p>
   </Prose>
 
   <Prose title="המחווה">
-    <p>ב־2025 עלו המנצחים של מיל״ה, המרכז הישראלי למקהלות ולחבורות זמר, לבמה במחווה לארץ טרופית יפה. הפעם המנצחים עצמם שרו וניגנו את השירים. את העיבודים ואת הניהול המוזיקלי עשה רועי פרידמן, וקובי ניגן בגיטרה קלאסית וביוקללה ושר.</p>
+    <p>ב־2026, במסגרת אירועי ״סובב ים המלח״, העלתה מיל״ה, המרכז הישראלי למקהלות ולחבורות זמר, מופע מחווה לארץ טרופית יפה. הפעם מנצחי המקהלות וחבורות הזמר עצמם שרו וניגנו ממיטב שירי הפרויקט. את העיבודים ואת הניהול המוזיקלי עשה רועי פרידמן, וקובי ניגן בגיטרה קלאסית וביוקללה ושר.</p>
   </Prose>
 
-  <Band title="מתכננים ערב מחווה?" text="עיבודים, ניהול מוזיקלי ונגינה על הבמה, מהחזרה הראשונה ועד ההופעה." />
+  <section class="all-songs">
+    <a href={PLAYLIST} target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5 L14 8 L4 14.5 Z" fill="currentColor"></path></svg>
+      <span class="head">לכל השירים במופע</span>
+      <span class="yt">הפלייליסט ביוטיוב ←</span>
+    </a>
+  </section>
+
+  <section class="wrap back">
+    <a href={url('stage')}>→ לכל הפקות הבמה</a>
+  </section>
 </Layout>
 
 <style>
   .cover { padding-bottom: 72px; }
-  /* התמונה כולה, בלי חיתוך: עד 80% מגובה המסך */
-  .cover-img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; background: var(--ink); }
+  @media (min-width: 1200px) { .cover :global(.credits) { grid-template-columns: repeat(3, 1fr); } }
+  .all-songs { margin-top: 72px; background: #17120e url('/images/tropical/art/border.svg') center top / 120px 28px repeat-x; padding-top: 28px; }
+  .all-songs a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; padding: 44px var(--pad); background: #e9a820; color: #17120e; transition: background .15s; }
+  .all-songs a:hover { background: #f6c945; }
+  .all-songs a:focus-visible { outline: 5px solid #17120e; outline-offset: -10px; }
+  .all-songs svg { width: 40px; height: 40px; }
+  .all-songs .head { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; }
+  .all-songs .yt { font-size: 18px; font-weight: 700; }
+  .back { padding-block: 64px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
 </style>

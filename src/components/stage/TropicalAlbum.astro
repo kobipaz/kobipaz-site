@@ -1,0 +1,142 @@
+---
+// אלבום התמונות של "ארץ טרופית יפה": כמה תמונות בעמוד, וכפתור לאלבום המלא. בלי חיתוך ובלי חיצים.
+// כל כפתור עם data-album-open="מספר" בעמוד (גם בבאנר הרץ) פותח את התמונה בגדול.
+import photos from '../../data/tropicalPhotos.json';
+
+const { credit } = Astro.props as { credit: string };
+const PICKS = [12, 7, 9, 15, 2, 13]; // התמונות שמוצגות בעמוד עצמו
+const ar = (p: { w: number; h: number }) => p.w / p.h;
+---
+<section id="photos" class="talbum" aria-labelledby="photos-h" data-talbum data-photos={JSON.stringify(photos.map((p) => [p.src, p.alt]))}>
+  <div class="inner">
+    <div class="top">
+      <h2 id="photos-h" class="head">אלבום התמונות</h2>
+      <p>צילום סטילס: {credit}</p>
+    </div>
+    <div class="few">
+      {PICKS.map((i) => (
+        <button type="button" data-album-open={i} aria-label={`פתיחה בגדול: ${photos[i].alt}`}>
+          <img src={`${photos[i].src}-h840.webp`} width={photos[i].w} height={photos[i].h} alt={photos[i].alt} loading="lazy" decoding="async" />
+        </button>
+      ))}
+    </div>
+    <button type="button" class="btn more" data-all>לאלבום המלא · {photos.length} תמונות</button>
+  </div>
+
+  <dialog class="full" aria-label="אלבום התמונות – ארץ טרופית יפה" data-full>
+    <div class="f-top">
+      <button type="button" class="f-btn" data-back>לכל התמונות</button>
+      <span class="head f-title" data-title>אלבום התמונות</span>
+      <button type="button" class="f-btn f-x" data-close aria-label="סגירת האלבום"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    </div>
+    <div class="f-grid" data-grid>
+      <div class="tiles">
+        {photos.map((p, i) => (
+          <button type="button" class="tile" data-i={i} aria-label={`פתיחה בגדול: ${p.alt}`} style={`--ar:${p.w}/${p.h};--g:${Math.round(ar(p) * 100)};--b:${Math.round(ar(p) * 250)}px`}>
+            <img src={`${p.src}-h420.webp`} srcset={`${p.src}-h420.webp 1x, ${p.src}-h840.webp 2x`} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="f-one" data-one hidden>
+      <img alt="" data-img />
+      <button type="button" class="turn-zone turn-prev" data-step="-1" aria-label="התמונה הקודמת"></button>
+      <button type="button" class="turn-zone turn-next" data-step="1" aria-label="התמונה הבאה"></button>
+    </div>
+    <p class="f-credit">צילום סטילס: {credit}</p>
+  </dialog>
+</section>
+
+<style>
+  [hidden] { display: none !important; }
+  .talbum { background: #17120e url('/images/tropical/art/border.svg') center bottom / 120px 28px repeat-x; color: #f5e8c8; }
+  .inner { max-width: 1440px; margin-inline: auto; padding: 64px var(--pad) 92px; text-align: center; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; text-align: start; }
+  .top h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .top p { margin: 0; font-size: 18px; }
+  .few { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .few button { padding: 0; border: 0; background: #2a211a; cursor: zoom-in; }
+  .few img { display: block; width: 100%; height: auto; }
+  .few button:hover, .tile:hover { outline: 5px solid #f6c945; outline-offset: -5px; }
+  .few img, .tile img { position: relative; z-index: -1; }
+  .few button, .tile { position: relative; z-index: 0; }
+  .more { margin-top: 28px; background: #f6c945; color: #17120e; font-size: 18px; }
+  .more:hover { background: #f5e8c8; }
+  .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; position: fixed; margin: 0; padding: 0; border: 0; background: #17120e; color: #f5e8c8; }
+  .full[open] { display: flex; flex-direction: column; }
+  .f-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+  .f-title { font-size: 24px; }
+  .f-btn { min-height: 48px; padding: 8px 14px; border: 2px solid currentColor; background: none; color: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+  .f-btn:hover { background: #f6c945; color: #17120e; }
+  .f-x { width: 48px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .f-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 16px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tiles::after { content: ''; flex: 1000 1 0; min-width: 0; }
+  .tile { flex: var(--g) 1 var(--b); min-width: 0; aspect-ratio: var(--ar); padding: 0; border: 0; background: #2a211a; cursor: zoom-in; }
+  .tile img { display: block; width: 100%; height: 100%; }
+  .f-one { position: relative; flex: 1; min-height: 0; }
+  .f-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .f-credit { flex: none; margin: 0; padding: 8px 16px 12px; text-align: center; font-size: 15px; }
+  @media (max-width: 640px) {
+    .inner { padding-top: 48px; }
+    .few { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .f-grid { padding-inline: 10px; }
+    .tiles { gap: 6px; }
+    .tile { flex-basis: calc(var(--b) * .6); }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-talbum]');
+  if (root) {
+    const photos: [string, string][] = JSON.parse(root.dataset.photos!);
+    const n = photos.length;
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const full = $<HTMLDialogElement>('[data-full]'), grid = $('[data-grid]'), one = $('[data-one]');
+    const img = $<HTMLImageElement>('[data-img]'), back = $('[data-back]'), title = $('[data-title]');
+    const tiles = [...grid.querySelectorAll<HTMLButtonElement>('.tile')];
+    let big = -1;
+
+    const enlarge = (i: number) => {
+      big = (i + n) % n;
+      img.src = `${photos[big][0]}-l.webp`;
+      img.alt = photos[big][1];
+      title.textContent = `${big + 1} מתוך ${n}`;
+      one.hidden = false;
+      grid.hidden = true;
+      back.style.visibility = '';
+      new Image().src = `${photos[(big + 1) % n][0]}-l.webp`;
+    };
+    const all = () => {
+      const was = big;
+      big = -1;
+      one.hidden = true;
+      grid.hidden = false;
+      back.style.visibility = 'hidden';
+      title.textContent = 'אלבום התמונות';
+      if (was >= 0) { tiles[was].scrollIntoView({ block: 'nearest', behavior: 'instant' }); tiles[was].focus({ preventScroll: true }); }
+    };
+    const open = () => { full.showModal(); document.documentElement.style.overflow = 'hidden'; };
+
+    document.querySelectorAll<HTMLElement>('[data-album-open]').forEach((b) => b.addEventListener('click', () => { enlarge(Number(b.dataset.albumOpen)); open(); }));
+    $('[data-all]').addEventListener('click', () => { big = -1; all(); open(); });
+    full.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    $('[data-close]').addEventListener('click', () => full.close());
+    back.addEventListener('click', all);
+    tiles.forEach((t, i) => t.addEventListener('click', () => { enlarge(i); back.focus(); }));
+    full.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => enlarge(big + Number(b.dataset.step))));
+    full.addEventListener('keydown', (e) => { // עברית: שמאלה = הבאה
+      if (big < 0) return;
+      if (e.key === 'ArrowLeft') enlarge(big + 1);
+      if (e.key === 'ArrowRight') enlarge(big - 1);
+    });
+    let x0: number | null = null;
+    one.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    one.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const d = e.changedTouches[0].clientX - x0;
+      if (Math.abs(d) > 45) enlarge(big + (d > 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
+</script>

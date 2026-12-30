@@ -1,0 +1,44 @@
+---
+// באנר רץ ל"ארץ טרופית יפה": תמונות מהמופע, וביניהן איורי לינול. נעצר במעבר עכבר; לחיצה על תמונה פותחת אותה באלבום (TropicalAlbum).
+import photos from '../../data/tropicalPhotos.json';
+
+const ART = '/images/tropical/art';
+const tiles: [string, number][] = [['tile-sun', 420], ['tile-leaves', 280], ['tile-guitar', 300], ['tile-fans', 360], ['tile-flowers', 300]];
+const both = [0, 1];
+---
+<section class="trib" aria-label="תמונות מהמופע">
+  <div class="frieze" aria-hidden="true"></div>
+  <div class="view">
+    <div class="track">
+      {both.map((copy) => photos.map((p, i) => {
+        const t = tiles[i % tiles.length];
+        return (
+          <Fragment>
+            <button type="button" class="shot" data-album-open={i} aria-label={`פתיחה בגדול: ${p.alt}`} tabindex={copy ? -1 : undefined} aria-hidden={copy ? 'true' : undefined}>
+              <img src={`${p.src}-h420.webp`} srcset={`${p.src}-h420.webp 1x, ${p.src}-h840.webp 2x`} width={Math.round((p.w / p.h) * 420)} height="420" alt="" loading={!copy && i < 3 ? 'eager' : 'lazy'} decoding="async" />
+            </button>
+            {i !== 9 && i !== 14 && <img class="tile" src={`${ART}/${t[0]}.svg`} width={t[1]} height="420" alt="" decoding="async" />}
+          </Fragment>
+        );
+      }))}
+    </div>
+  </div>
+  <div class="frieze flip" aria-hidden="true"></div>
+</section>
+
+<style>
+  .trib { background: #17120e; --h: clamp(230px, 34vw, 420px); margin-bottom: 40px; }
+  .frieze { height: 28px; background: url('/images/tropical/art/border.svg') center / 120px 28px repeat-x; }
+  .flip { transform: scaleY(-1); }
+  .view { overflow: hidden; padding-block: 10px; }
+  .track { display: flex; width: max-content; animation: trib-run 190s linear infinite; }
+  .track:has(:focus-visible) { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .track:hover { animation-play-state: paused; } }
+  @keyframes trib-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  .shot { flex: none; padding: 0; border: 0; background: #2a211a; margin-left: 10px; cursor: zoom-in; }
+  .shot:focus-visible { outline-offset: -6px; }
+  .shot img, .tile { display: block; height: var(--h); width: auto; max-width: none; }
+  .tile { flex: none; margin-left: 10px; }
+  @media (max-width: 640px) { .frieze { height: 18px; background-size: 77px 18px; } .track { animation-duration: 130s; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .view { overflow-x: auto; } }
+</style>
