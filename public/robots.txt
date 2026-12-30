@@ -1,3 +1,12 @@
+# תצוגה מקדימה של קישורים (כותרת ותמונה) בפייסבוק, בוואטסאפ ובשאר הרשתות. אלה לא מנועי חיפוש (30.12.2026)
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: TelegramBot
+Allow: /
+
 # האתר מוסתר ממנועי חיפוש עד ההשקה
 User-agent: *
 Disallow: /
