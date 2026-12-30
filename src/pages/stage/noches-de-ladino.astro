@@ -1,11 +1,9 @@
 ---
-// לילות לאדינו – לפי design/NochesDeLadino.dc.html
+// לילות לאדינו – העמוד כולו הוא הלילה שבכרזה: ירח, סמטה שבכל חלון מואר בה שיר, ותמונות על חבל כביסה (30.12.2026)
 import Layout from '../../layouts/Layout.astro';
-import Hero from '../../components/stage/Hero.astro';
-import Credits from '../../components/stage/Credits.astro';
-import Ribbon from '../../components/stage/Ribbon.astro';
-import Program from '../../components/stage/Program.astro';
-import Prose from '../../components/stage/Prose.astro';
+import LadinoMoon from '../../components/stage/LadinoMoon.astro';
+import LadinoStreet from '../../components/stage/LadinoStreet.astro';
+import LadinoLine from '../../components/stage/LadinoLine.astro';
 import Band from '../../components/stage/Band.astro';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45CQoQX-XZbO2t8Bpd0AzO8';
@@ -59,75 +57,84 @@ const shots = [
 ];
 
 const program = [
-  { title: 'מחרוזת אוסה סה', note: 'מחרוזת', time: '2:41', id: 'jziiunCjRSs' },
+  { title: 'מחרוזת אוסה סה', time: '2:41', id: 'jziiunCjRSs' },
   { title: 'אוברטורה', note: 'פתיחה כלית', time: '1:08', id: 'KMbgJaGtv0M' },
   { title: 'אדיו', note: 'Adio', time: '3:26', id: '9U8gcN726y8' },
   { title: 'אברהם אבינו', note: 'Cuando el rey Nimrod', time: '2:56', id: 'p0QlKeJK-go' },
   { title: 'צור משלו אכלנו', note: 'Los bilbilicos', time: '3:17', id: '0UyiuxlkYs8' },
   { title: 'La Vida Do Por El Raki', note: 'עם Zorba the Greek', time: '5:29', id: 'JUYBgsEK9lM' },
   { title: 'Morenica', note: 'שחרחורת', time: '4:20', id: 'juQekUqx_RA' },
-  { title: 'Aide To Malono', note: 'Noches de Ladino', time: '3:19', id: '9BHyX5Bncl4' },
-  { title: 'Alevanta Jaco', note: 'Noches de Ladino', time: '3:35', id: 'nW8Tro4SwDI' },
-  { title: 'מחרוזת שירי ילדים בלאדינו', note: 'מחרוזת', time: '3:28', id: 'uODdryg5XeE' },
+  { title: 'Aide To Malono', time: '3:19', id: '9BHyX5Bncl4' },
+  { title: 'Alevanta Jaco', time: '3:35', id: 'nW8Tro4SwDI' },
+  { title: 'מחרוזת שירי ילדים בלאדינו', time: '3:28', id: 'uODdryg5XeE' },
 ];
 ---
 <Layout image="/og/noches-de-ladino.jpg" title="לילות לאדינו – Noches de Ladino" active="stage"
   description="לילות לאדינו – רומנסות וסיפורים מבית ההורים, בהנחיית יורם רותם, בעיבודים ובניהול מוזיקלי של קובי פז.">
+  <div class="night">
+    <LadinoMoon>
+      <a href="#program" class="btn btn-sun">▶︎ לשירים מהמופע</a>
+      <a href="https://www.facebook.com/groups/2220834924808623/" target="_blank" rel="noopener" class="btn btn-outline-light">קבוצת הפייסבוק של המופע</a>
+    </LadinoMoon>
 
-  <Hero current="לילות לאדינו" eyebrow="הפקת במה" role="עיבודים וניהול מוזיקלי">
-    <Fragment slot="title">לילות <span class="accent">לאדינו</span></Fragment>
-    <div lang="es" dir="ltr" class="es">Noches de Ladino</div>
-    <div class="h-sub">רומנסות וסיפורים מבית ההורים</div>
-    <Fragment slot="buttons">
-      <a href="#program" class="btn btn-dark">▶︎ לצפייה בשירים מהמופע</a>
-      <a href="https://www.facebook.com/groups/2220834924808623/" target="_blank" rel="noopener" class="btn btn-outline">קבוצת הפייסבוק של המופע</a>
-    </Fragment>
-  </Hero>
+    <LadinoStreet id="program" items={program} playlist={playlist} />
 
-  <section class="poster">
-    <!-- תמונה: כרזת המופע – ירח מלא מעל סמטה -->
-    <div class="ph ph-dark poster-img" aria-hidden="true"></div>
-  </section>
+    <section class="wrap about">
+      <h2 class="head">על המופע</h2>
+      <p>ערב של רומנסות, שירי עם וסיפורים בלאדינו, השפה שהביאו איתם יוצאי ספרד. השירים עוברים מבית ההורים אל הבמה, ובין שיר לשיר נשמעים הסיפורים שמאחוריהם. את המופע יצר והפיק שוקי שצוב, את הערב ערך וסיפר יורם רותם, בייעוץ אומנותי של מתילדה כהן סראנו, ואת העיבודים כתב וניהל מוזיקלית קובי פז. על הבמה שרים בטי קליין ושבי קציר, ולצידם הרכב של חמישה נגנים.</p>
+    </section>
 
-  <section class="wrap credits-wrap">
-    <Credits credits={credits} />
-  </section>
+    <LadinoLine shots={shots} />
 
-  <section aria-labelledby="ldn-stage" class="wrap cast">
-    <h2 id="ldn-stage" class="head">על הבמה</h2>
-    <div class="cast-grid">
-      {cast.map((m) => (
-        <div class:list={['member', { lead: m.lead }]}>
-          <div class:list={['head', 'm-name', { me: m.me }]}>{m.name}</div>
-          <div class="m-role">{m.role}</div>
-        </div>
-      ))}
-    </div>
-  </section>
+    <section class="wrap people">
+      <div>
+        <h2 class="head corner">על הבמה</h2>
+        <ul class="cast">
+          {cast.map((m) => (
+            <li class:list={[{ lead: m.lead, me: m.me }]}><span class="head">{m.name}</span>{m.role}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="head corner pink">מאחורי המופע</h2>
+        <dl>
+          {credits.map((c) => (
+            <div class:list={[{ me: c.me }]}><dt>{c.role}</dt><dd class="head">{c.name}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
 
-  <div class="ribbon-gap"><Ribbon shots={shots} h={300} gap={12} duration={180} /></div>
-
-  <Program items={program} hint={`${program.length} סרטונים · בחרו שיר מהרשימה`} unit="שיר" playlist={playlist} />
-
-  <Prose title="על המופע" first>
-    <p>ערב של רומנסות, שירי עם וסיפורים בלאדינו, השפה שהביאו איתם יוצאי ספרד. השירים עוברים מבית ההורים אל הבמה, ובין שיר לשיר נשמעים הסיפורים שמאחוריהם. את המופע יצר והפיק שוקי שצוב, את הערב ערך וסיפר יורם רותם, בייעוץ אומנותי של מתילדה כהן סראנו, ואת העיבודים כתב וניהל מוזיקלית קובי פז. על הבמה שרים בטי קליין ושבי קציר, ולצידם הרכב של חמישה נגנים.</p>
-  </Prose>
-
-  <Band title="מפיקים מופע משלכם?" text="עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה." />
+    <Band title="מפיקים מופע משלכם?" text="עיבודים וניהול מוזיקלי למופעי במה, מהרעיון הראשון ועד ערב הבכורה." />
+  </div>
 </Layout>
 
 <style>
-  .es { margin-top: 14px; font-size: 22px; font-weight: 500; color: var(--muted); text-align: right; }
-  .poster { background: #000; }
-  .poster-img { max-width: 1280px; margin-inline: auto; aspect-ratio: 16 / 9; }
-  .credits-wrap { padding-bottom: 72px; }
-  .cast { padding-bottom: 72px; }
-  .cast h2 { margin: 0 0 28px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
-  .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 40px; }
-  .member { border-top: 4px solid var(--ink); padding-top: 14px; }
-  .member.lead { border-top-color: var(--accent); }
-  .m-name { font-size: clamp(28px, 3vw, 34px); line-height: 1.1; }
-  .m-name.me { color: var(--link); }
-  .m-role { font-size: 17px; color: var(--muted); margin-top: 4px; }
-  .ribbon-gap { padding-bottom: 72px; }
+  .night { background: #000; color: #fff; }
+  .btn-sun { background: #ffb03f; color: #17120e; }
+  .btn-sun:hover { background: #ffc570; color: #17120e; }
+  .night :global(:focus-visible) { outline-color: #ffb03f; }
+
+  .about { display: flex; flex-wrap: wrap; gap: 20px 64px; padding-block: 24px 64px; }
+  .about h2 { flex: 1 1 280px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .about p { flex: 2 1 560px; min-width: 0; margin: 0; font-size: 20px; line-height: 1.7; color: #e2dfe9; }
+
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; }
+  /* הפינה המחודדת מהכרזה */
+  .corner { position: relative; margin: 0 0 28px; padding: 0 0 20px; font-size: clamp(36px, 4.4vw, 52px); line-height: 1; --c: #f7941d; }
+  .corner.pink { --c: #ec148a; }
+  .corner::before { content: ''; position: absolute; right: 0; bottom: 0; width: 100%; height: 9px; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .corner::after { content: ''; position: absolute; right: 0; top: 100%; width: 9px; height: 84px; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .cast, .people dl { margin: 0; padding: 0 28px 0 0; list-style: none; }
+  .cast li { margin-bottom: 22px; font-size: 17px; line-height: 1.4; color: #cfcbdc; }
+  .cast .head { display: block; font-size: 28px; line-height: 1.15; color: #fff; }
+  .cast .lead .head { font-size: 36px; color: #ffb03f; }
+  .cast .me .head { color: #ff3ea5; }
+  .people dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 22px 32px; }
+  .people dt { font-size: 16px; color: #cfcbdc; }
+  .people dd { margin: 0; font-size: 25px; line-height: 1.2; }
+  .people .me dd { color: #ff3ea5; }
+
+  .night :global(.back a) { color: #ffb03f; }
+  @media (max-width: 860px) { .people { grid-template-columns: 1fr; } }
 </style>

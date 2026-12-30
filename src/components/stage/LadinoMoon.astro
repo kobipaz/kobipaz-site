@@ -1,0 +1,56 @@
+---
+// ראש העמוד של "לילות לאדינו": הכותרת מהכרזה, והירח שמסתובב לאט מאחורי נגן הגיטרה.
+import { url } from '../../data/routes';
+const ART = '/images/ladino/art';
+---
+<section class="moon-hero">
+  <div class="wrap">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('stage')}>הפקות במה</a><span aria-hidden="true">/</span><span aria-current="page">לילות לאדינו</span>
+    </nav>
+    <div class="lockup">
+      <div class="moon" aria-hidden="true">
+        <img class="disc" src={`${ART}/moon.webp`} width="1000" height="1000" alt="" />
+        <span class="clip"><img class="man" src={`${ART}/guitarist.svg`} width="112" height="238" alt="" /></span>
+      </div>
+      <h1><img src={`${ART}/title.svg`} width="549" height="424" alt="לילות לאדינו – Noches de Ladino" /></h1>
+    </div>
+    <div class="under">
+      <p class="head sub">רומנסות וסיפורים מבית ההורים</p>
+      <p class="role">התפקיד שלי<b class="head">עיבודים וניהול מוזיקלי</b></p>
+      <div class="btns"><slot /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .moon-hero { padding-block: 24px 56px; overflow: hidden; }
+  .crumbs { color: #b9b4c4; }
+  .crumbs a { color: #ffb03f; }
+  .crumbs [aria-current] { color: #fff; }
+
+  /* היחס בין הירח לכותרת זהה לכרזה: ציור של 911×439 */
+  .lockup { position: relative; width: min(100%, 1000px, calc((100svh - 330px) * 2.075)); min-width: min(100%, 640px); aspect-ratio: 911 / 439; margin: 28px auto 0; }
+  .moon { position: absolute; right: 0; top: 9.1%; width: 43.8%; aspect-ratio: 1; animation: rise 1.8s cubic-bezier(.2, .7, .2, 1) both; }
+  .disc { display: block; width: 100%; height: 100%; animation: spin 260s linear infinite; }
+  .clip { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; }
+  .man { position: absolute; left: 22.3%; top: 49.3%; width: 28.1%; max-width: none; height: auto; }
+  h1 { position: absolute; left: 0; top: 0; width: 60.3%; margin: 0; line-height: 0; }
+  h1 img { width: 100%; height: auto; }
+  @keyframes rise { from { transform: translateY(45%); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+
+  .under { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: 44px; }
+  .sub { margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; flex: 1 1 340px; text-wrap: balance; }
+  .role { margin: 0; font-size: 15px; color: #b9b4c4; }
+  .role b { display: block; font-size: 26px; line-height: 1.15; color: #fff; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 640px) {
+    .lockup { aspect-ratio: auto; min-width: 0; width: 100%; margin-top: 20px; }
+    .moon { position: relative; top: auto; width: 74%; margin-inline: auto; }
+    h1 { position: relative; width: 92%; margin: 20px auto 0; }
+    .under { margin-top: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .moon, .disc { animation: none; } }
+</style>

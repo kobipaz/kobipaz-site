@@ -16,7 +16,7 @@ const items = [
   { name: 'rabinovich-sisters-2', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
   { name: 'greek-album-2', src: 'public/images/greek-album/collage-2-still.webp', top: 0 },
   // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
-  { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
+  { name: 'noches-de-ladino', src: 'public/images/ladino/art/poster-1800.webp', bg: '#000' },
   { name: 'sharim-leshuvam', src: 'public/images/sharim-leshuvam/poster-1080.webp', bg: '#0e1524' },
   { name: 'shmei-yam-hatichon', src: 'public/images/shmei-yam-hatichon/poster-2000.webp', bg: '#0f69b0' },
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },

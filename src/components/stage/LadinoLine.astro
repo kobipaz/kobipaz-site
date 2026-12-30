@@ -1,0 +1,106 @@
+---
+// תמונות המופע תלויות על חבל כביסה, כמו על הגג שבכרזה. נע לאט, נעצר במעבר עכבר; לחיצה פותחת תמונה בגדול.
+interface Props { shots: { w: number; alt: string; src: string }[] }
+const { shots } = Astro.props;
+const PEGS = ['#ffb03f', '#ec148a', '#2ba6de', '#f15a29'];
+// כביסה מהאיור, בציור נקי: סדין, חולצה, מכנסיים, שמלה
+const WASH = [
+  { w: 118, h: 150, c: '#f7941d', d: 'M6 4 C40 20 78 20 112 4 L116 132 C92 146 70 128 46 142 C30 148 14 142 2 138 Z' },
+  { w: 118, h: 112, c: '#ec148a', d: 'M34 4 C48 14 70 14 84 4 L116 30 L102 50 L90 42 L92 106 C70 110 48 110 26 106 L28 42 L16 50 L2 30 Z' },
+  { w: 84, h: 158, c: '#2ba6de', d: 'M10 4 C32 10 52 10 74 4 L82 152 L52 154 L42 56 L32 154 L2 152 Z' },
+  { w: 112, h: 150, c: '#f15a29', d: 'M36 4 C46 16 66 16 76 4 L88 10 L78 58 L108 138 C74 152 38 152 4 138 L34 58 L24 10 Z' },
+];
+const both = [0, 1];
+---
+<section class="line-sec" aria-label="תמונות מהמופע" data-line>
+  <div class="view">
+    <div class="track">
+      {both.map((copy) => shots.map((s, i) => (
+        <Fragment>
+          <button type="button" class="hang shot" data-open={i} style={`--p:${PEGS[i % 4]};--t:${[-.8, .6, -.3, .9][i % 4]}deg`} aria-label={`פתיחה בגדול: ${s.alt}`} tabindex={copy ? -1 : undefined} aria-hidden={copy ? 'true' : undefined}>
+            <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 26 100 2" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke" /></svg>
+            <span class="cloth"><img src={`${s.src}-h300.webp`} srcset={`${s.src}-h300.webp 1x, ${s.src}-h600.webp 2x`} width={s.w} height="300" alt="" loading="lazy" decoding="async" /></span>
+          </button>
+          {i % 3 === 2 && (() => { const g = WASH[((i - 2) / 3) % 4]; return (
+            <span class="hang wash" style={`--p:${PEGS[(i + 1) % 4]}`} aria-hidden="true">
+              <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 2 Q50 26 100 2" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke" /></svg>
+              <svg class="cloth" width={g.w} height={g.h} viewBox={`-3 0 ${g.w + 6} ${g.h + 4}`}><path d={g.d} fill={g.c} stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg>
+            </span>); })()}
+        </Fragment>
+      )))}
+    </div>
+  </div>
+
+  <dialog aria-label="תמונות מהמופע" data-box data-shots={JSON.stringify(shots.map((s) => [s.src, s.alt, s.w]))}>
+    <button type="button" class="close" data-close aria-label="סגירה">✕</button>
+    <div class="frame">
+      <img alt="" data-img />
+      <button type="button" class="turn-zone turn-prev" data-step="-1" aria-label="לתמונה הקודמת"></button>
+      <button type="button" class="turn-zone turn-next" data-step="1" aria-label="לתמונה הבאה"></button>
+    </div>
+    <p data-num></p>
+  </dialog>
+</section>
+
+<style>
+  .line-sec { padding-block: 24px 72px; }
+  .view { overflow: hidden; padding-block: 12px 30px; }
+  .track { display: flex; align-items: flex-start; width: max-content; animation: ladino-run 200s linear infinite; }
+  .track:has(:focus-visible) { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .track:hover { animation-play-state: paused; } }
+  @keyframes ladino-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
+  .hang { position: relative; flex: none; display: block; padding: 7px 13px 0; border: 0; background: none; }
+  .rope { position: absolute; inset: 0 0 auto; width: 100%; height: 20px; overflow: visible; }
+  .cloth { position: relative; display: block; transform: rotate(var(--t, 0deg)); transform-origin: 50% 0; transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+  .shot { cursor: zoom-in; }
+  .shot:hover .cloth { transform: rotate(calc(var(--t) * -2)); }
+  .shot .cloth { border: 3px solid #fff; }
+  .shot img { display: block; height: 300px; width: auto; max-width: none; }
+  .shot:focus-visible { outline-color: #ffb03f; outline-offset: -2px; }
+  /* אטבים */
+  .hang::before, .hang::after { content: ''; position: absolute; z-index: 1; top: 0; width: 9px; height: 26px; background: var(--p); border: 2px solid #000; border-radius: 2px; }
+  .hang::before { left: 30px; }
+  .hang::after { right: 30px; }
+
+  dialog { border: 0; padding: 0; margin: auto; background: none; color: #fff; max-width: none; max-height: none; overflow: visible; }
+  dialog::backdrop { background: rgba(0, 0, 0, .92); }
+  .frame { position: relative; border: 3px solid #fff; }
+  .frame img { display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100svh - 130px); }
+  .close { width: 48px; height: 48px; margin-bottom: 6px; border: 0; background: #ffb03f; color: #17120e; font-size: 20px; cursor: pointer; }
+  dialog p { margin: 10px 0 0; font-size: 16px; }
+
+  @media (max-width: 640px) { .shot img { height: 200px; } .wash svg.cloth { height: 100px; width: auto; } .track { animation-duration: 150s; } .hang::before { left: 22px; } .hang::after { right: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .view { overflow-x: auto; } .cloth { transition: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-line]').forEach((root) => {
+    const box = root.querySelector<HTMLDialogElement>('[data-box]')!;
+    const shots: [string, string, number][] = JSON.parse(box.dataset.shots!);
+    const img = box.querySelector<HTMLImageElement>('[data-img]')!;
+    let at = 0;
+    const go = (i: number) => {
+      at = (i + shots.length) % shots.length;
+      const [src, alt, w] = shots[at];
+      img.width = w * 2; img.height = 600;
+      img.src = `${src}-h600.webp`;
+      img.alt = alt;
+      box.querySelector('[data-num]')!.textContent = `${at + 1} מתוך ${shots.length}`;
+    };
+    root.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => { go(Number(b.dataset.open)); box.showModal(); }));
+    box.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(at + Number(b.dataset.step))));
+    box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(at + 1);
+      if (e.key === 'ArrowRight') go(at - 1);
+    });
+    let x0 = 0;
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) { e.preventDefault(); go(at + (dx > 0 ? 1 : -1)); }
+    });
+  });
+</script>
