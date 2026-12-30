@@ -79,8 +79,13 @@ const seats = rows.flatMap(({ r, n, size }, row) =>
           alt="הזמנה למופע שמי ים התיכון, מסע מוסיקלי בין חלום למציאות. בהובלת תזמורת הכפר ובשיתוף תלמידים ממגמת התאטרון. יום ד׳, 11.6.25, בשעה 19:30, באודיטוריום הכפר" />
         <figure class="kobi">
           <img src="/images/shmei-yam-hatichon/kobi-320.webp" srcset="/images/shmei-yam-hatichon/kobi-320.webp 320w, /images/shmei-yam-hatichon/kobi-640.webp 640w"
-            sizes="260px" width="320" height="240" loading="lazy" decoding="async" alt="קובי פז באולפן, לצד רמקולים ומסך עם תווים" />
+            sizes="300px" width="320" height="240" loading="lazy" decoding="async" alt="קובי פז באולפן, לצד רמקולים ומסך עם תווים" />
           <figcaption><span class="role">עיבודים ותזמורים</span><span class="head name">קובי פז</span><span class="note">רכז מגמת המוזיקה</span></figcaption>
+          <!-- דברי קובי בפרומו למופע (oh-XegG3i7E, 0:38–0:50) -->
+          <blockquote cite="https://www.youtube.com/watch?v=oh-XegG3i7E">
+            <p>״בחירת הרפרטואר זה המפתח לקסם של הערב הזה. יש פה קולאז׳ ישראלי, עכשווי, וותיק יותר, מה שנקרא נכסי צאן ברזל.״</p>
+            <a href="https://www.youtube.com/watch?v=oh-XegG3i7E" target="_blank" rel="noopener">מתוך הפרומו למופע ←</a>
+          </blockquote>
         </figure>
       </div>
     </section>
@@ -130,11 +135,14 @@ const seats = rows.flatMap(({ r, n, size }, row) =>
   .sy :global(.program .lyt-play path) { fill: var(--deep); }
 
   .about { background: var(--peach); color: var(--deep); }
-  .about-inner { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 56px; align-items: end; }
+  .about-inner { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px 56px; align-items: center; }
   .poster { display: block; width: 100%; height: auto; }
   .kobi { margin: 0; }
   .kobi img { display: block; width: 100%; height: auto; }
   .kobi figcaption { margin-top: 14px; }
+  .kobi blockquote { margin: 18px 0 0; }
+  .kobi blockquote p { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5; }
+  .kobi blockquote a { display: inline-block; margin-top: 10px; font-size: 16px; font-weight: 700; color: var(--deep); text-decoration: underline; text-underline-offset: 4px; }
   .role { display: block; font-size: 16px; font-weight: 700; }
   .name { display: block; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; }
   .note { display: block; margin-top: 4px; font-size: 16px; }
@@ -156,6 +164,7 @@ const seats = rows.flatMap(({ r, n, size }, row) =>
     .about-inner { grid-template-columns: 1fr; padding-block: 48px; }
     .kobi { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
     .kobi figcaption { margin-top: 0; }
+    .kobi blockquote { grid-column: 1 / -1; margin-top: 4px; }
     .crew dl { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 860px) {
