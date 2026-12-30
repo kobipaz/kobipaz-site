@@ -1,0 +1,245 @@
+---
+// הרכבים מוזיקליים – עמוד הקטגוריה (קובי, 30.12.2026).
+// הפתיחה: שלושה מיתרים, אחד לכל הרכב, שרוטטים במעבר עכבר ומובילים להרכב. אחריה "סצנה" לכל הרכב, בצבעים של התמונה שלו.
+// ההופעות הקרובות מגיעות מ-data/haparvarim.ts, והופעה שעבר תאריכה נעלמת לבד.
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+import { gigs } from '../../data/haparvarim';
+import { cast as yoshvimCast } from '../../data/yoshvim';
+import { cast as magicCast } from '../../data/magicDays';
+
+const strings = [
+  { id: 'haparvarim', name: 'הפרברים', note: 'צמד, משנות ה־60 ועד היום', color: '#8a4b22', width: 8 },
+  { id: 'yoshvim', name: 'יושבים על הגדר', note: 'משיריו של אריק איינשטיין', color: '#1d4f91', width: 5 },
+  { id: 'magic-days', name: 'Magic Days', note: 'רוקנרול של שנות ה־50 וה־60', color: '#a52a1a', width: 3, en: true },
+];
+const iso = (d: string) => { const [day, month, year] = d.split('.'); return `20${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`; };
+---
+<Layout image="/og/ensembles.jpg" title="הרכבים מוזיקליים" active="more"
+  description="ההרכבים של קובי פז: צמד הפרברים, יושבים על הגדר – מופע מחווה לאריק איינשטיין, ו־Magic Days – רוקנרול של שנות ה־50 וה־60.">
+
+  <section class="wrap intro">
+    <h1 class="head">הרכבים <span class="accent">מוזיקליים</span></h1>
+    <p>שלושה הרכבים, שלושה עולמות של שירים. בכולם קובי פז שר ומנגן.</p>
+  </section>
+
+  <nav class="strings" aria-label="ההרכבים">
+    {strings.map((s) => (
+      <a href={`#${s.id}`} class="string" style={`--c:${s.color}`} data-string>
+        <span class="wrap string-row">
+          <span class:list={['string-name', s.en ? 'rock' : 'head']} lang={s.en ? 'en' : undefined} dir={s.en ? 'ltr' : undefined}>{s.name}</span>
+          <span class="string-note">{s.note}</span>
+        </span>
+        <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q500 30 1000 30" stroke-width={s.width} vector-effect="non-scaling-stroke"></path></svg>
+      </a>
+    ))}
+  </nav>
+
+  <section id="haparvarim" class="scene prv" aria-labelledby="prv-t">
+    <img class="art" src="/images/parvarim/parvarim-24-h600.webp" width="873" height="600" alt="אורי הרפז וקובי פז עם גיטרות קלאסיות מול המיקרופונים" loading="lazy" decoding="async" />
+    <div class="text">
+      <h2 id="prv-t" class="head">הפרברים</h2>
+      <p class="head cast">אורי הרפז · קובי פז</p>
+      <p>מיטב שירי הפרברים ברוח הביצועים המקוריים, בהרמוניות הקוליות ובעיבודי הגיטרות שהפכו לסימן ההיכר של ההרכב.</p>
+      <div class="btns">
+        <a href={url('haparvarim')} class="btn btn-main">לעמוד של הפרברים</a>
+        <a href={url('haparvarimBooking')} class="btn btn-outline-light">הזמנת מופע</a>
+      </div>
+      <button type="button" class="play" data-id="STd1hUZ_-m4" data-title="הפרברים – החולמים אחר השמש">
+        <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="currentColor"></path></svg></span>
+        <span>לצפייה: ״החולמים אחר השמש״</span>
+      </button>
+      <div class="gigs" data-gigs>
+        <h3 class="head">הופעות קרובות</h3>
+        <ul>
+          {gigs.map((g) => (
+            <li data-date={iso(g.date)}>
+              <span class="head gig-date" dir="ltr">{g.date}</span>
+              <span class="gig-place">{g.place}{g.time && `, ${g.time}`}</span>
+              <a href={g.url} target="_blank" rel="noopener">כרטיסים<span class="visually-hidden"> – {g.place}, {g.date}</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="yoshvim" class="scene ysv">
+    <h2 class="art"><img src="/images/yoshvim/poster-1254.webp" width="1254" height="1254" alt="יושבים על הגדר – מופע משירי אריק איינשטיין" loading="lazy" decoding="async" /></h2>
+    <div class="text">
+      <p class="head lead">לשיריו היפים של גדול זמרי ישראל, אריק איינשטיין</p>
+      <p class="head cast">{yoshvimCast.map((c, i) => <Fragment>{i > 0 && ' · '}<span class="nb">{c.name}</span></Fragment>)}</p>
+      <p>ביצועים חיים, מילים על המסך לשירה משותפת, והסיפורים שמאחורי השירים שכולנו גדלנו עליהם.</p>
+      <div class="btns">
+        <a href={url('yoshvim')} class="btn btn-main">לעמוד של יושבים על הגדר</a>
+        <a href={url('yoshvimBooking')} class="btn btn-outline-light">הזמנת מופע</a>
+      </div>
+      <button type="button" class="play" data-id="UIzPDQLG1WU" data-title="קליפ הפרומו של יושבים על הגדר">
+        <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="currentColor"></path></svg></span>
+        <span>לצפייה: קליפ הפרומו של המופע</span>
+      </button>
+      <p class="approval">המופע מתקיים באישור משפחת איינשטיין</p>
+    </div>
+  </section>
+
+  <section id="magic-days" class="scene mgd">
+    <h2 class="art"><img src="/images/magic-days/cover-1536.webp" srcset="/images/magic-days/cover-768.webp 768w, /images/magic-days/cover-1536.webp 1536w"
+      sizes="(max-width: 960px) 100vw, 60vw" width="1536" height="1024" alt="Magic Days – Rock & Roll and Country music" loading="lazy" decoding="async" /></h2>
+    <div class="text">
+      <p class="head lead">מיטב להיטי הרוק אנד רול של שנות ה־50 וה־60</p>
+      <p class="head cast">{magicCast.map((c, i) => <Fragment>{i > 0 && ' · '}<span class="nb">{c.name}</span></Fragment>)}</p>
+      <p>בביצועים בועטים ומרננים, עם הרמוניות קוליות והרבה אנרגיה.</p>
+      <div class="btns">
+        <a href={url('magicDays')} class="btn btn-main">לעמוד של <span lang="en" dir="ltr">Magic Days</span></a>
+        <a href={url('magicDays', 'booking')} class="btn btn-outline">הזמנת מופע</a>
+      </div>
+      <button type="button" class="play" data-id="snEaWpDwf2s" data-title="Magic Days – Johnny B. Goode">
+        <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="currentColor"></path></svg></span>
+        <span>לצפייה: <span lang="en" dir="ltr">Johnny B. Goode</span></span>
+      </button>
+    </div>
+  </section>
+
+  <dialog class="screen" aria-label="נגן וידאו" data-screen>
+    <button type="button" class="screen-close" data-close>סגירה</button>
+    <YouTube id="STd1hUZ_-m4" title="הפרברים – החולמים אחר השמש" />
+  </dialog>
+
+  <Footer slot="footer" links={[{ label: 'חבורות זמר והרכבים קוליים', href: url('choirs') }, { label: 'הפקות במה', href: url('stage') }]} />
+</Layout>
+
+<style>
+  @font-face { font-family: 'Lobster'; src: url('/fonts/lobster-latin.woff2') format('woff2'); font-display: swap; }
+  .rock { font-family: 'Lobster', var(--font-head); font-weight: 400; }
+  .nb { white-space: nowrap; }
+  .accent { color: var(--accent); }
+
+  .intro { padding-block: 40px 28px; }
+  .intro h1 { margin: 0 0 16px; font-size: clamp(56px, 9vw, 120px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 22px); line-height: 1.5; }
+
+  /* שלושה מיתרים, מהעבה לדק. המיתר נמתח מקצה לקצה, והשם יושב עליו */
+  .strings { padding-bottom: 56px; overflow: hidden; }
+  .string { display: block; color: var(--ink); }
+  .string:hover, .string:focus-visible { color: var(--c); }
+  .string:focus-visible { outline-offset: -4px; }
+  .string-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 32px; padding-top: 18px; }
+  .string-name { font-size: clamp(42px, 6vw, 80px); line-height: 1.05; }
+  .string-note { font-size: clamp(17px, 1.6vw, 21px); color: var(--muted); }
+  .string svg { display: block; width: 100%; height: 60px; margin-block: -18px -22px; overflow: visible; pointer-events: none; }
+  .string path { fill: none; stroke: var(--c); }
+  @media (max-width: 640px) { .string-row { flex-direction: column; align-items: flex-start; padding-top: 22px; } }
+
+  /* סצנה לכל הרכב */
+  .scene { position: relative; display: grid; align-items: center; overflow: hidden; scroll-margin-top: 0; }
+  .scene h2 { margin: 0; }
+  .scene p { margin: 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; max-width: 34em; }
+  .scene h2.art { font-size: 0; line-height: 0; }
+  .art, .art img { display: block; width: 100%; height: auto; }
+  .text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  .scene .lead { font-size: clamp(32px, 3.4vw, 52px); line-height: 1.15; text-wrap: balance; }
+  .scene .cast { margin: 14px 0 18px; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; text-wrap: balance; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .play { display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; padding: 4px 0; border: 0; background: none; color: inherit; font-size: 18px; font-weight: 700; text-align: start; cursor: pointer; }
+  .play:hover > span:last-child { text-decoration: underline; text-underline-offset: 5px; }
+  .play-ic { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--spot); color: var(--spot-ink); transition: transform .15s; }
+  .play:hover .play-ic { transform: scale(1.08); }
+  .play-ic svg { width: 20px; height: 20px; }
+  .btn-main { background: var(--spot); color: var(--spot-ink); }
+  .btn-main:hover { background: var(--spot-hover); color: var(--spot-ink); }
+
+  /* הפרברים: הרקע בצבע הקיר שבצילום, והתמונה נמסה לתוכו ויושבת על תחתית הסצנה */
+  .prv { --spot: #e2a35a; --spot-ink: #1d1510; --spot-hover: #f0b875; background: #211c19; color: #f6ede0; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .prv .text { grid-column: 1; grid-row: 1; padding-block: 72px; }
+  .prv .art { grid-column: 2; grid-row: 1; align-self: end; max-width: 980px; justify-self: end;
+    -webkit-mask: linear-gradient(to left, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 14%); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to left, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 14%); mask-composite: intersect; }
+  .prv h2 { font-size: clamp(64px, 8.4vw, 132px); line-height: .92; }
+  .gigs { align-self: stretch; margin-top: 34px; max-width: 540px; }
+  .gigs h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
+  .gigs ul { list-style: none; margin: 0; padding: 0; }
+  .gigs li { display: flex; align-items: center; gap: 6px 18px; padding: 8px 0; border-top: 1px solid rgba(246,237,224,.28); font-size: 17px; }
+  .gigs li[hidden], .gigs[hidden] { display: none; }
+  .gig-date { flex: none; width: 82px; font-size: 21px; text-align: right; color: var(--spot); }
+  .gig-place { flex: 1; }
+  .gigs a { padding-block: 8px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .gigs a:hover { color: var(--spot); }
+
+  /* יושבים על הגדר: לילה כחול ופנסים כתומים, מהכרזה */
+  .ysv { --spot: #f39a35; --spot-ink: #14100c; --spot-hover: #ffb25c; background: #0c111d; color: #f3efe6; grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+  .ysv .art { grid-column: 1; grid-row: 1; max-width: 860px; justify-self: center;
+    -webkit-mask: linear-gradient(to left, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 91%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to left, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, #000 91%, transparent); mask-composite: intersect; }
+  .ysv .text { grid-column: 2; grid-row: 1; padding-block: 72px; }
+  .scene .approval { margin-top: 26px; font-size: 16px; color: #c4c6cd; }
+
+  /* Magic Days: הקאבר נצמד לשמאל המסך, כמו בעמוד הלהקה */
+  .mgd { --spot: #a52a1a; --spot-ink: #fff; --spot-hover: #821e11; background: #f4e7c8; color: #24140d; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+  .mgd .art { grid-column: 2; grid-row: 1; }
+  .mgd .text { grid-column: 1; grid-row: 1; padding-block: 24px; }
+
+  .prv .text, .mgd .text { padding-inline: max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))) 32px; }
+  .ysv .text { padding-inline: 32px max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))); }
+
+  @media (max-width: 960px) {
+    .scene { display: flex; flex-direction: column; align-items: stretch; }
+    .scene .art { order: -1; max-width: none; }
+    .scene .text { padding: 28px var(--pad) 56px; }
+    .prv .art { -webkit-mask: linear-gradient(to bottom, #000 82%, transparent); mask: linear-gradient(to bottom, #000 82%, transparent); }
+    .prv .text { padding-top: 8px; }
+    .btns { align-self: stretch; }
+  }
+  @media (max-width: 480px) { .btns .btn { flex: 1 1 100%; } .gigs li { column-gap: 12px; } .gig-date { width: 74px; } }
+
+  .screen { width: min(1100px, 94vw, calc(78vh * 16 / 9)); max-width: none; padding: 0; border: 0; background: #000; color: #fff; }
+  .screen::backdrop { background: rgba(10,8,7,.86); }
+  .screen-close { display: block; min-height: 48px; padding: 10px 20px; border: 0; background: none; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .screen-close:hover { text-decoration: underline; }
+</style>
+
+<script>
+  // המיתרים: פריטה בנקודה שבה העכבר נוגע, ורטט שדועך. למי שביקש להפחית תנועה, המיתר נשאר ישר.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const plucks = [...document.querySelectorAll<HTMLAnchorElement>('[data-string]')].map((a, i) => {
+    const path = a.querySelector('path')!;
+    let raf = 0;
+    const pluck = (at = 0.5) => {
+      if (calm.matches) return;
+      cancelAnimationFrame(raf);
+      const x = 1000 * Math.min(.92, Math.max(.08, at));
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = (now - start) / 1000;
+        const amp = 34 * Math.exp(-3 * t);
+        const y = 30 + amp * Math.cos(t * Math.PI * 2 * (7 + i * 2));
+        path.setAttribute('d', `M0 30Q${x} ${amp < .4 ? 30 : y.toFixed(2)} 1000 30`);
+        if (amp >= .4) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    a.addEventListener('pointerenter', (e) => pluck(e.clientX / innerWidth));
+    a.addEventListener('focus', () => pluck());
+    return pluck;
+  });
+  plucks.forEach((p, i) => setTimeout(() => p(.7 - i * .2), 500 + i * 180));
+
+  // הופעה שעבר תאריכה לא מוצגת. כשאין הופעות, כל הרשימה מוסתרת
+  const gigs = document.querySelector<HTMLElement>('[data-gigs]')!;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+  const rows = [...gigs.querySelectorAll<HTMLLIElement>('li')];
+  rows.forEach((li) => { li.hidden = li.dataset.date! < today; });
+  gigs.hidden = rows.every((li) => li.hidden);
+
+  // הסרטונים נפתחים בחלון מעל העמוד, והסגירה עוצרת את הניגון
+  const screen = document.querySelector<HTMLDialogElement>('[data-screen]')!;
+  const player = screen.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void; unmount(): void };
+  document.querySelectorAll<HTMLButtonElement>('.play').forEach((b) => b.addEventListener('click', () => {
+    screen.showModal();
+    player.setVideo(b.dataset.id!, b.dataset.title!, true);
+  }));
+  screen.querySelector('[data-close]')!.addEventListener('click', () => screen.close());
+  screen.addEventListener('click', (e) => { if (e.target === screen) screen.close(); });
+  screen.addEventListener('close', () => player.unmount());
+</script>

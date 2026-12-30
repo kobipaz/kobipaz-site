@@ -50,6 +50,7 @@ export const routes = {
   echadMishelanu: { path: '/theatre/echad-mishelanu/', title: 'אחד משלנו – מוזיקה לתיאטרון', status: 'built', design: 'EchadMishelanu.dc.html' },
 
   // הרכבים מוזיקליים
+  ensembles: { path: '/ensembles/', title: 'הרכבים מוזיקליים', status: 'built' },
   haparvarim: { path: '/ensembles/haparvarim/', title: 'הפרברים', status: 'built', design: 'Haparvarim.dc.html' },
   haparvarimBooking: { path: '/ensembles/haparvarim/booking/', title: 'הפרברים – הזמנת מופע', status: 'built' },
   yoshvim: { path: '/ensembles/yoshvim-al-hagader/', title: 'יושבים על הגדר', status: 'built', design: 'YoshvimAlHagader.dc.html' },
