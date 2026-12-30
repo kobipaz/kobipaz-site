@@ -45,6 +45,7 @@ export const routes = {
   media: { path: '/media/', title: 'יצירות והלחנה למדיה', status: 'built' },
   filmTv: { path: '/compositions/film-tv/', title: 'הלחנה לקולנוע וטלוויזיה', status: 'built', design: 'FilmTV.dc.html' },
   arrangements: { path: '/arrangements/', title: 'עיבודים ותזמורים', status: 'built', design: 'Arrangements.dc.html' },
+  shmeiYamHatichon: { path: '/arrangements/shmei-yam-hatichon/', title: 'שמי ים התיכון', status: 'built' },
   conductor: { path: '/conductor/', title: 'מנצח', status: 'built', design: 'Conductor.dc.html' },
   mikve: { path: '/theatre/mikve/', title: 'מקווה – מוזיקה לתיאטרון', status: 'built', design: 'Mikve.dc.html' },
   echadMishelanu: { path: '/theatre/echad-mishelanu/', title: 'אחד משלנו – מוזיקה לתיאטרון', status: 'built', design: 'EchadMishelanu.dc.html' },

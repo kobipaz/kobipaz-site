@@ -1,0 +1,167 @@
+---
+// שמי ים התיכון – מופע תזמורת כפר הנוער ״עתיד רזיאל״, 11.6.2025. הקרדיטים, הכרזה והתמונה מקובי (30.12.2026). העמוד שייך ל"עיבודים ותזמורים" (קובי).
+// העיצוב: מפת הישיבה של התזמורת במבט מלמעלה. כל עיגול הוא נגן, והגל יוצא מהמנצח ועובר בין השורות. הצבעים מהכרזה ומהלוגו של הכפר.
+import Layout from '../../layouts/Layout.astro';
+import Program from '../../components/stage/Program.astro';
+import { url } from '../../data/routes';
+
+const playlist = 'https://www.youtube.com/playlist?list=PLK4ugI_tTKzU';
+
+const songs = [
+  { title: 'ארץ קטנה עם שפם', time: '2:55', id: 'FZogvUySrCk' },
+  { title: 'מנעי קולך מבכי', time: '4:04', id: 'J37W06gx9ow' },
+  { title: 'גיבורי על', time: '3:26', id: '28vV_5cBcdY' },
+  { title: 'דרכנו', time: '4:06', id: 'TOykVFIKTgU' },
+  { title: 'רכבת לילה', time: '4:17', id: 'KlwrrEwcSl0' },
+  { title: 'מכתב לאחי', time: '3:29', id: 'YJP_Y2HaGKA' },
+  { title: 'תחת שמי ים התיכון', time: '4:56', id: 'WcdWT7yFqas' },
+  { title: 'הלא נודע', time: '3:51', id: 'WFcA0gtfuSM' },
+  { title: 'ילדים של החיים', time: '4:16', id: 'kRd5aEuJV-w' },
+];
+
+const credits = [
+  { role: 'ניצוח וניהול מוזיקלי', name: 'ד״ר לב ארנשטיין' },
+  { role: 'בימוי תאטרון', name: 'גיא סלמן שגיא', note: 'רכז מגמת התאטרון' },
+  { role: 'הנחיה ווקאלית', name: 'נינה מוקומל' },
+  { role: 'תלבושות ותפאורה', name: 'גלית נייס' },
+  { role: 'סאונד', name: 'אלי אמריליו' },
+  { role: 'צילום וידאו ועריכה', name: 'לירון גירוני' },
+];
+
+// שורות התזמורת: חצאי מעגלים סביב המנצח (500, 640). הצבע לפי האזור, כמו קבוצות הכלים.
+const CX = 500, CY = 640;
+const rows = [
+  { r: 150, n: 7, size: 21 }, { r: 235, n: 11, size: 23 }, { r: 325, n: 14, size: 25 },
+  { r: 420, n: 17, size: 27 }, { r: 520, n: 19, size: 30 },
+];
+const color = (row: number, t: number) => {
+  if (row === 4) return t > .3 && t < .7 ? 'coral' : 'navy';
+  if (row >= 2 && t > .34 && t < .66) return row === 2 ? 'sky' : 'white';
+  return t < .5 ? 'peach' : row % 2 ? 'coral' : 'white';
+};
+const seats = rows.flatMap(({ r, n, size }, row) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1);
+    const a = Math.PI * (0.03 + 0.94 * t);
+    return { x: +(CX + r * Math.cos(a)).toFixed(1), y: +(CY - r * Math.sin(a)).toFixed(1), size, c: color(row, t), d: +(row * .22 + Math.abs(t - .5) * .35).toFixed(2) };
+  }),
+);
+---
+<Layout image="/og/shmei-yam-hatichon.jpg" title="שמי ים התיכון" active="compositions"
+  description="שמי ים התיכון – מסע מוזיקלי בין חלום למציאות. מופע של תזמורת כפר הנוער ״עתיד רזיאל״, 2025. עיבודים ותזמורים: קובי פז.">
+  <div class="sy">
+    <section class="sea">
+      <svg class="orch" viewBox="-60 60 1120 660" aria-hidden="true">
+        {seats.map((s) => <circle class={`seat ${s.c}`} cx={s.x} cy={s.y} r={s.size} style={`animation-delay:${s.d}s`} />)}
+        <rect class="podium" x={CX - 38} y={CY - 38} width="76" height="76" rx="14" transform={`rotate(45 ${CX} ${CY})`} />
+      </svg>
+      <div class="wrap sea-inner">
+        <nav aria-label="פירורי לחם" class="crumbs">
+          <a href={url('arrangements')}>עיבודים ותזמורים</a><span aria-hidden="true">/</span><span aria-current="page">שמי ים התיכון</span>
+        </nav>
+        <div class="words">
+          <h1 class="head">שמי ים<br />התיכון</h1>
+          <p class="head tag">מסע מוזיקלי בין חלום למציאות</p>
+          <p class="who">תזמורת כפר הנוער ״עתיד רזיאל״, 2025<br /><b>עיבודים ותזמורים: קובי פז</b></p>
+          <a href="#songs" class="btn btn-coral">לשירים מהמופע</a>
+        </div>
+      </div>
+    </section>
+
+    <Program items={songs} id="songs" heading="השירים" hint="9 שירים · בחרו שיר מהרשימה" playlist={playlist} />
+
+    <section class="about">
+      <div class="wrap about-inner">
+        <img class="poster" src="/images/shmei-yam-hatichon/poster-1200.webp"
+          srcset="/images/shmei-yam-hatichon/poster-400.webp 400w, /images/shmei-yam-hatichon/poster-800.webp 800w, /images/shmei-yam-hatichon/poster-1200.webp 1200w, /images/shmei-yam-hatichon/poster-2000.webp 2000w"
+          sizes="(max-width: 960px) 92vw, 820px" width="2000" height="1043" loading="lazy" decoding="async"
+          alt="הזמנה למופע שמי ים התיכון, מסע מוסיקלי בין חלום למציאות. בהובלת תזמורת הכפר ובשיתוף תלמידים ממגמת התאטרון. יום ד׳, 11.6.25, בשעה 19:30, באודיטוריום הכפר" />
+        <figure class="kobi">
+          <img src="/images/shmei-yam-hatichon/kobi-320.webp" srcset="/images/shmei-yam-hatichon/kobi-320.webp 320w, /images/shmei-yam-hatichon/kobi-640.webp 640w"
+            sizes="260px" width="320" height="240" loading="lazy" decoding="async" alt="קובי פז באולפן, לצד רמקולים ומסך עם תווים" />
+          <figcaption><span class="role">עיבודים ותזמורים</span><span class="head name">קובי פז</span><span class="note">רכז מגמת המוזיקה</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap crew" aria-labelledby="crew">
+      <h2 class="head" id="crew">מאחורי המופע</h2>
+      <dl>
+        {credits.map((c) => (
+          <div><dt class="role">{c.role}</dt><dd><span class="head name">{c.name}</span>{c.note && <span class="note">{c.note}</span>}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="wrap more">
+      <a href={url('arrangements')} class="btn btn-dark">לעוד עיבודים ותזמורים</a>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .sy { --sea: #0f69b0; --deep: #0b1b40; --peach: #ffd2a0; --coral: #ff7848; --sky: #7fd0ff; }
+
+  .sea { position: relative; overflow: hidden; background: var(--sea); color: #fff; }
+  .sea-inner { position: relative; z-index: 1; min-height: min(780px, 90vh); padding-block: 24px 64px; display: flex; flex-direction: column; pointer-events: none; }
+  .sea-inner a { pointer-events: auto; }
+  .sea .crumbs, .sea .crumbs a, .sea .crumbs [aria-current] { color: #fff; }
+  .words { margin-block: auto; padding-top: 28px; }
+  .words h1 { margin: 0; font-size: clamp(76px, 12.4vw, 184px); line-height: .88; letter-spacing: -2px; }
+  .tag { margin: 26px 0 0; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.2; color: var(--peach); }
+  .who { margin: 12px 0 0; font-size: 19px; line-height: 1.6; }
+  .btn-coral { margin-top: 26px; background: var(--coral); color: var(--deep); }
+  .btn-coral:hover { background: var(--peach); color: var(--deep); }
+
+  .orch { position: absolute; left: -9%; bottom: -30px; width: min(70%, 1080px); height: auto; }
+  .seat { transform-box: fill-box; transform-origin: center; animation: sy-in .5s backwards cubic-bezier(.2, 1.6, .4, 1), sy-wave 3.6s 1s infinite ease-in-out; }
+  .navy { fill: var(--deep); } .peach { fill: var(--peach); } .coral { fill: var(--coral); } .white { fill: #fff; } .sky { fill: var(--sky); }
+  .podium { fill: var(--deep); }
+  @keyframes sy-in { from { transform: scale(0); } }
+  @keyframes sy-wave { 0%, 45%, 100% { transform: scale(1); } 18% { transform: scale(1.32); } }
+  @media (prefers-reduced-motion: reduce) { .seat { animation: none; } }
+
+  /* הנגן המשותף, בצבעי העמוד */
+  .sy :global(.program) { --accent: var(--coral); --link: #b8401f; background: var(--deep); }
+  .sy :global(.program .plist li) { border-color: #2c3f70; }
+  .sy :global(.program .plist button:not([aria-pressed='true']):hover) { background: #162a5a; }
+  .sy :global(.program .plist button[aria-pressed='true']) { background: var(--peach); color: var(--deep); }
+  .sy :global(.program .lyt-play path) { fill: var(--deep); }
+
+  .about { background: var(--peach); color: var(--deep); }
+  .about-inner { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 56px; align-items: end; }
+  .poster { display: block; width: 100%; height: auto; }
+  .kobi { margin: 0; }
+  .kobi img { display: block; width: 100%; height: auto; }
+  .kobi figcaption { margin-top: 14px; }
+  .role { display: block; font-size: 16px; font-weight: 700; }
+  .name { display: block; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1; }
+  .note { display: block; margin-top: 4px; font-size: 16px; }
+
+  .crew { padding-top: 72px; }
+  .crew h2 { margin: 0; font-size: clamp(44px, 5.5vw, 68px); line-height: 1; }
+  .crew dl { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+  .crew dl > div { display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto 1fr; column-gap: 14px; }
+  .crew dl > div::before { content: ''; width: 26px; height: 26px; border-radius: 50%; background: var(--dot); grid-row: span 2; }
+  .crew dl > div:nth-child(3n + 1) { --dot: var(--coral); }
+  .crew dl > div:nth-child(3n + 2) { --dot: var(--sea); }
+  .crew dl > div:nth-child(3n) { --dot: var(--deep); }
+  .crew .role { color: var(--muted); }
+  .crew dd { margin: 0; grid-column: 2; }
+
+  .more { padding-block: 64px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+
+  @media (max-width: 960px) {
+    .about-inner { grid-template-columns: 1fr; padding-block: 48px; }
+    .kobi { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+    .kobi figcaption { margin-top: 0; }
+    .crew dl { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .sea { display: flex; flex-direction: column-reverse; }
+    .sea-inner { width: 100%; min-height: 0; padding-bottom: 8px; }
+    .words h1 { font-size: clamp(76px, 24vw, 160px); }
+    .orch { position: static; display: block; width: 118%; margin: 0 -9% -24px; }
+  }
+  @media (max-width: 560px) { .crew dl { grid-template-columns: 1fr; gap: 26px; } .crew { padding-top: 56px; } }
+</style>

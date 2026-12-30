@@ -18,6 +18,7 @@ const items = [
   // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
   { name: 'noches-de-ladino', src: 'public/images/ladino/ladino-09-h600.webp' },
   { name: 'sharim-leshuvam', src: 'public/images/sharim-leshuvam/poster-1080.webp', bg: '#0e1524' },
+  { name: 'shmei-yam-hatichon', src: 'public/images/shmei-yam-hatichon/poster-2000.webp', bg: '#0f69b0' },
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
   { name: 'shlomo-beshnayim', src: 'public/images/shlomo/cover-2563.webp' },
   { name: 'tropical-tribute', src: 'public/images/tropical/tropical-cover-1720.webp' },
