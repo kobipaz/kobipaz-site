@@ -16,7 +16,7 @@ export interface Route {
 
 export const routes = {
   home: { path: '/', title: 'עמוד הבית', status: 'built', design: 'Editorial.dc.html' },
-  sitemap: { path: '/sitemap/', title: 'כל העמודים', status: 'built', design: 'SiteMap.dc.html' },
+  sitemap: { path: '/sitemap/', title: 'כל העבודות', status: 'built', design: 'SiteMap.dc.html' },
   about: { path: '/about/', title: 'אודות', status: 'built', design: 'About.dc.html' },
   services: { path: '/services/', title: 'שירותים', status: 'built', design: 'Services.dc.html' },
   gallery: { path: '/gallery/', title: 'גלריה', status: 'built', design: 'Gallery.dc.html' },
