@@ -132,19 +132,25 @@ const items = works.map((w) => ({ id: w.id, title: w.title, sub: `${w.perf} · $
   </section>
 
   <section aria-labelledby="overture" class="wrap overture">
+    <div class="ov-head">
+      <h2 id="overture" class="head">הצצה אל <span class="accent">מאחורי הקלעים</span></h2>
+      <p>של כתיבת עיבוד ותזמור</p>
+    </div>
     <div class="ov-row">
-      <div class="ov-video"><YouTube id="kqV4BGU7FJc" title="אוברטורה למופע המחווה לרחל שפירא" /></div>
+      <div class="ov-video">
+        <YouTube id="kqV4BGU7FJc" title="אוברטורה למופע המחווה לרחל שפירא – תווי העיבוד" />
+        <p class="ov-note"><strong>בסרטון רואים את תווי העיבוד והתזמור, ולא תזמורת חיה.</strong> התווים נכתבו בתוכנת <bdi lang="en">Dorico</bdi>, והנגינה הופקה במחשב עם <bdi lang="en">NotePerformer</bdi>.</p>
+      </div>
       <div class="ov-text">
-        <h2 id="overture" class="head accent">אוברטורה</h2>
+        <h3 class="head accent">אוברטורה</h3>
         <p class="head ov-sub">מחרוזת אינסטרומנטלית משיריה של הפזמונאית והמשוררת רחל שפירא</p>
         <p class="ov-songs">ומתוק האור בעיניים, חלומות, שיר על נחלים, מתנה, דרישת שלום.</p>
-        <p class="ov-credit">מעבד ומנצח: קובי פז</p>
+        <p class="ov-credit">עיבוד ותזמור: קובי פז</p>
         <a href={url('rachelShapira')} class="btn btn-outline">לערב המחווה לרחל שפירא</a>
       </div>
     </div>
     <div class="ov-learn">
       <div>
-        <p class="ov-peek">הצצה אל מאחורי הקלעים של כתיבת עיבוד ותזמור.</p>
         <p class="head ov-ask">רוצים גם אתם לדעת לתזמר ולעבד?</p>
       </div>
       <a href={url('dorico')} class="btn btn-accent">לקורס דוריקו</a>
@@ -195,15 +201,18 @@ const items = works.map((w) => ({ id: w.id, title: w.title, sub: `${w.perf} · $
   .youth-card dd { margin: 0; font-weight: 700; }
 
   .overture { padding-top: 88px; }
-  .ov-row { border-top: 4px solid var(--ink); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center; }
+  .ov-head { border-top: 4px solid var(--ink); padding-top: 20px; }
+  .ov-head h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .ov-head p { margin: 8px 0 0; font-size: clamp(20px, 2vw, 24px); color: var(--muted); }
+  .ov-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-start; }
+  .ov-note { margin: 0; background: #fff; border-right: 6px solid var(--accent); padding: 14px 18px; font-size: 18px; line-height: 1.55; }
   .ov-video { flex: 1.6 1 520px; min-width: min(100%, 300px); }
   .ov-text { flex: 1 1 320px; min-width: 0; }
-  .ov-text h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .ov-text h3 { margin: 0; font-size: clamp(34px, 4vw, 46px); line-height: 1.05; }
   .ov-sub { margin: 14px 0 0; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; }
   .ov-songs { margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
   .ov-credit { margin: 10px 0 22px; font-size: 18px; font-weight: 700; }
   .ov-learn { margin-top: 32px; background: var(--ink); color: var(--bg); padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
-  .ov-peek { margin: 0; font-size: 18px; line-height: 1.5; color: #d9d5cc; }
-  .ov-ask { margin: 6px 0 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
+  .ov-ask { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
   @media (max-width: 640px) { .ov-learn { padding: 24px 20px; } }
 </style>
