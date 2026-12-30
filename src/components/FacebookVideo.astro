@@ -1,5 +1,6 @@
 ---
-// סרטון מפייסבוק בתוך העמוד. הנגן של פייסבוק נטען רק אחרי לחיצה (פרטיות), ועד אז מוצגת תמונה שלנו.
+// סרטון מפייסבוק בתוך העמוד. הנגן של פייסבוק נטען כשמתקרבים לסרטון, כמו ביוטיוב, כדי שתספיק לחיצה אחת (קובי, 30.12.2026).
+// עד שהוא נטען מוצגת תמונה שלנו.
 interface Props { href: string; poster: string; title: string }
 const { href, poster, title } = Astro.props;
 ---
@@ -24,18 +25,29 @@ const { href, poster, title } = Astro.props;
 <script>
   class FacebookVideo extends HTMLElement {
     connectedCallback() {
-      this.querySelector('button')?.addEventListener('click', (e) => {
-        const f = document.createElement('iframe');
-        const q = new URLSearchParams({ href: this.dataset.href!, show_text: 'false', autoplay: 'true', mute: '0', width: String(Math.round(this.clientWidth)) });
-        f.src = `https://www.facebook.com/plugins/video.php?${q}`;
-        f.title = this.dataset.title!;
-        f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
-        f.allowFullscreen = true;
-        (e.currentTarget as HTMLElement).remove();
-        this.append(f);
-        f.focus();
+      const seen = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        this.mount();
+      }, { rootMargin: '300px 0px' });
+      seen.observe(this);
+    }
+    mount() {
+      const f = document.createElement('iframe');
+      const q = new URLSearchParams({ href: this.dataset.href!, show_text: 'false', width: String(Math.round(this.clientWidth)) });
+      f.src = `https://www.facebook.com/plugins/video.php?${q}`;
+      f.title = this.dataset.title!;
+      f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      this.querySelector('button')!.inert = true; // התמונה נשארת מתחת לנגן עד שהוא מופיע
+      this.append(f);
+      // פייסבוק לא מדווח על ניגון: לחיצה ראשונה בתוך הנגן נספרת כניגון
+      const onBlur = () => setTimeout(() => {
+        if (document.activeElement !== f) return;
+        window.removeEventListener('blur', onBlur);
         document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון סרטון', data: { סרטון: this.dataset.title! } } }));
       });
+      window.addEventListener('blur', onBlur);
     }
   }
   if (!customElements.get('facebook-video')) customElements.define('facebook-video', FacebookVideo);
