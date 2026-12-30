@@ -4,7 +4,12 @@
 // הפרטים על כל סרטון מהתיאורים שלו ביוטיוב. השנים לפי תאריכי ההעלאה, חוץ מ"בגין" (כתוב על המסך בסרטון) ובת ים (חגיגות ה־70).
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
+import Ribbon from '../../components/stage/Ribbon.astro';
 import { url } from '../../data/routes';
+
+// פס התמונות הרץ בסוף הדף, מהעבודה עם ההרכבים (קובי, 30.12.2026). התמונות יגיעו מקובי; כל עוד הרשימה ריקה הפס לא מוצג.
+// להוספה: { src: '/images/coaching/coaching-01', w: <רוחב בגובה 400>, alt: '…' }, והקבצים coaching-01-h400.webp ו-coaching-01-h800.webp
+const photos: { src: string; w: number; alt: string }[] = [];
 
 interface Credit { role: string; name: string }
 interface Video { id: string; title: string; en?: boolean; band: string; note?: string; time: string; credits: Credit[] }
@@ -190,6 +195,8 @@ const vocal: Video[] = [
       </div>
     </section>
 
+    {photos.length > 0 && <div class="strip"><Ribbon shots={photos} h={400} gap={12} duration={photos.length * 9} label="תמונות מהעבודה עם ההרכבים" /></div>}
+
     <nav class="wrap more" aria-label="עמודים קשורים">
       <a href={url('recitals')}><span class="head">רסיטלים</span><span>הרכבי נגינה בבגרות במוזיקה: עשרה ביצועים ←</span></a>
       <a href={url('graduates')}><span class="head">תלמידים ובוגרים</span><span>השירים שהקלטנו יחד באולפן ←</span></a>
@@ -262,6 +269,8 @@ const vocal: Video[] = [
   .otop { display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
   .otop h2 { flex: 1 1 460px; max-width: 11em; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; }
   .otop p { flex: 1 1 420px; margin: 0; font-size: 18px; line-height: 1.65; }
+
+  .strip { padding-top: 56px; }
 
   .more { padding-block: 56px 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .more a { display: block; border-top: 4px solid var(--ink); padding-top: 14px; color: var(--ink); font-size: 17px; }
