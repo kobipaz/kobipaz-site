@@ -45,6 +45,7 @@ const artistRows: [string, number, number, string, string[]?, string?][] = [
   ['dani-granot', 800, 1200, 'דני גרנות', ['דני גרנות'], 'דני גרנות שר ומנגן בגיטרה באולפן ההקלטות'],
   ['edna-goren', 720, 478, 'עדנה גורן', ['עדנה גורן'], 'עדנה גורן שרה על הבמה, קובי פז לצידה בגיטרה, ומאחור נגני אקורדיון, סקסופון וקלידים'],
   ['nirit-milis', 747, 1328, 'נירית מיליס', ['נירית מיליס']],
+  ['nurit-hirsh', 800, 600, 'נורית הירש', ['נורית הירש']],
 ];
 /** שם אמן בעמוד הבית → קישור לתמונה שלו באלבום (נפתחת בגדול) */
 export const artistPhoto = new Map(artistRows.flatMap(([id, , , , names]) => (names ?? []).map((n) => [n, `${url('galleryArtists')}#${id}`] as const)));
