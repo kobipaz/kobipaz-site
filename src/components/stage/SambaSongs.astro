@@ -1,0 +1,36 @@
+---
+// השירים מ"אין כמו הסמבה": כל קליפ במסגרת כמו בבאנר, על רקע ליים. שיר נוסף = שורה נוספת ב-items.
+import YouTube from '../YouTube.astro';
+
+interface Props { id: string; heading: string; items: { title: string; orig: string; time: string; id: string }[] }
+const { id, heading, items } = Astro.props;
+---
+<section id={id} class="ssongs">
+  <div class="inner">
+    <h2 class="head">{heading}</h2>
+    <ul>
+      {items.map((s) => (
+        <li>
+          <div class="frame"><YouTube id={s.id} title={`${s.title} – אין כמו הסמבה`} /></div>
+          <div class="cap">
+            <h3 class="head">{s.title}</h3>
+            <p><span lang="pt" dir="ltr">{s.orig}</span> · {s.time}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ssongs { background: #cdf23a; color: #120a24; }
+  .inner { max-width: 1440px; margin-inline: auto; padding: 64px var(--pad) 72px; }
+  h2 { margin: 0 0 32px; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 44px 40px; }
+  .frame { border: 7px solid #f5efe0; outline: 7px solid #120a24; background: #120a24; margin: 7px; }
+  li:nth-child(odd) .frame { transform: rotate(-.8deg); }
+  li:nth-child(even) .frame { transform: rotate(.8deg); }
+  .cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin: 22px 7px 0; }
+  h3 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; }
+  .cap p { margin: 0; font-size: 18px; font-weight: 500; }
+</style>

@@ -1,16 +1,27 @@
 ---
-// אין כמו הסמבה – מחווה לג׳ובים ול"ארץ טרופית יפה". השירים יתווספו כשקובי ישלח אותם (31.12.2026).
+// אין כמו הסמבה – מחווה לג׳ובים ול"ארץ טרופית יפה". שיר נוסף: שורה ב-songs.
 import Layout from '../../layouts/Layout.astro';
 import Hero from '../../components/stage/Hero.astro';
 import Credits from '../../components/stage/Credits.astro';
 import SambaBanner from '../../components/stage/SambaBanner.astro';
+import SambaSongs from '../../components/stage/SambaSongs.astro';
 import SambaAlbum from '../../components/stage/SambaAlbum.astro';
 import { url } from '../../data/routes';
 
+// הקרדיטים: קובי, 31.12.2026. השירה של קובי והתאריך: מתיאורי הסרטונים ביוטיוב
 const credits = [
-  { role: 'עיבוד, ניהול מוזיקלי, גיטרה קלאסית ושירה', name: 'קובי פז', me: true },
-  { role: 'מקום', name: 'בית הקשת' },
-  { role: 'שנה', name: '2017' },
+  { role: 'יוצר ומפיק המופע', name: 'אריק קיטה' },
+  { role: 'עיבוד וניהול מוזיקלי', name: 'קובי פז', me: true },
+  { role: 'שרות', name: 'מור בוני, מאיה רוז ורון קיטה' },
+  { role: 'פסנתר, גיטרה ושירה', name: 'קובי פז', me: true },
+  { role: 'סקסופונים', name: 'אריק קיטה' },
+  { role: 'גיטרה חשמלית', name: 'ליאור ניר' },
+  { role: 'גיטרה בס', name: 'נדב לביא' },
+  { role: 'תופים וכלי הקשה', name: 'אבינועם מרטון' },
+];
+const songs = [
+  { title: 'ארץ טרופית יפה', orig: 'País Tropical', time: '3:11', id: 'qCtiLBgbi20' },
+  { title: 'הו מה יהיה', orig: 'O Que Será', time: '2:21', id: 'RcKZtf2B5WM' },
 ];
 ---
 <Layout image="/og/ein-kmo-hasamba.jpg" title="אין כמו הסמבה"
@@ -19,8 +30,10 @@ const credits = [
   <Hero current="אין כמו הסמבה" eyebrow="מופע מחווה" role="עיבוד וניהול מוזיקלי">
     <Fragment slot="title">אין כמו <span class="accent">הסמבה</span></Fragment>
     <div class="h-sub">מחווה לאנטוניו קרלוס ג׳ובים ולתוכנית ״ארץ טרופית יפה״</div>
+    <div class="h-line">אמפי בית הקשת, ראש העין · 24.8.2017</div>
     <Fragment slot="buttons">
-      <a href="#photos" class="btn btn-dark">לאלבום התמונות</a>
+      <a href="#songs" class="btn btn-dark">▶︎ לצפייה בשירים מהמופע</a>
+      <a href="#photos" class="btn btn-outline">לאלבום התמונות</a>
     </Fragment>
   </Hero>
 
@@ -29,6 +42,8 @@ const credits = [
   <section class="wrap cover">
     <Credits credits={credits} />
   </section>
+
+  <SambaSongs id="songs" heading="מהמופע" items={songs} />
 
   <SambaAlbum />
 
@@ -39,6 +54,7 @@ const credits = [
 
 <style>
   .cover { padding-bottom: 72px; }
+  @media (min-width: 1100px) { .cover :global(.credits) { grid-template-columns: repeat(4, 1fr); } }
   .back { padding-block: 64px 56px; }
   .back a { font-weight: 700; font-size: 17px; }
 </style>
