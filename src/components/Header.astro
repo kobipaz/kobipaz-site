@@ -2,6 +2,7 @@
 // הכותרת והתפריט הראשי. תוכן התפריט: src/data/menu.ts
 // במחשב (1100px ומעלה): שורת קטגוריות, ולחיצה פותחת חלון עם כל העמודים. מתחת לזה: כפתור "תפריט" (MenuDrawer).
 import { url } from '../data/routes';
+import { pairOf } from '../data/en';
 import { categoryOf, menu } from '../data/menu';
 import Logo from './Logo.astro';
 import MenuDrawer from './MenuDrawer.astro';
@@ -9,8 +10,8 @@ import MenuGroup from './MenuGroup.astro';
 import Search from './Search.astro';
 
 const current = categoryOf(Astro.url.pathname);
-// בעמוד האנגלי מוצג "עברית" במקום EN, כדי שאפשר יהיה לחזור
-const isEn = Astro.url.pathname.startsWith(url('en'));
+// הגרסה האנגלית של העמוד הזה, ואם אין – עמוד הבית באנגלית. לעמודי האנגלית יש כותרת משלהם: en/EnHeader.astro
+const enHref = pairOf(Astro.url.pathname)?.en ?? url('en');
 const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === c.key);
 ---
 <header class="site-header">
@@ -18,9 +19,7 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
     <a href={url('home')} class="logo-link"><Logo /><span class="visually-hidden"> – קובי פז, עמוד הבית</span></a>
     <div class="header-actions">
       <Search />
-      {isEn
-        ? <a href={url('home')} class="lang lang-he" lang="he" data-back-he>עברית</a>
-        : <a href={url('en')} class="lang" lang="en" aria-label="EN – English">EN</a>}
+      <a href={enHref} class="lang" lang="en" aria-label="EN – English">EN</a>
       <a href={url('contact')} class="btn btn-dark contact-btn">צור קשר</a>
       <div class="small-only"><MenuDrawer /></div>
     </div>
@@ -80,7 +79,7 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
   }
   @media (max-width: 600px) {
     .header-actions { gap: 10px; }
-    .contact-btn, .lang:not(.lang-he) { display: none; }
+    .contact-btn, .lang { display: none; }
   }
 </style>
 
@@ -97,11 +96,4 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
     if (open.contains(document.activeElement)) open.querySelector('summary')!.focus();
     closeAll();
   });
-
-  // "עברית": חזרה לעמוד שממנו עברו לאנגלית. אם הגיעו ישר לעמוד האנגלי – לעמוד הבית
-  const he = document.querySelector<HTMLAnchorElement>('[data-back-he]');
-  if (he && document.referrer) {
-    const from = new URL(document.referrer);
-    if (from.origin === location.origin && !from.pathname.startsWith('/en/')) he.href = from.pathname;
-  }
 </script>

@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import ShareButton from '../components/ShareButton.astro';
 import { site } from '../data/site';
+import { pairOf } from '../data/en';
 
 interface Props {
   title: string;          // כותרת העמוד (בלי "קובי פז" – נוסף אוטומטית)
@@ -12,10 +13,14 @@ interface Props {
   bare?: boolean;         // כותרת הלשונית בלי הסיומת
   soon?: boolean;         // עמוד "בעבודה" – לא נכנס לאינדקס החיפוש
   keywords?: string;      // מילים שהחיפוש באתר ימצא בהן את העמוד (לא מוצגות). החיפוש לא מזהה מילה עם אות שימוש: "לעמנואל" לא נמצא בחיפוש "עמנואל"
+  lang?: 'he' | 'en';     // שפת העמוד. עמודי האנגלית: src/pages/en, דרך components/en/EnPage.astro
   image?: string;         // תמונת שיתוף (Open Graph), נתיב ב-public, למשל /og/naomi.jpg – תמיד JPG 1200x630 (scripts/make-og.mjs). בלי: ברירת מחדל
 }
-const { title, description = site.description, bare = false, soon = false, keywords } = Astro.props;
-const fullTitle = bare ? title : `${title} – ${site.name}`;
+const { title, description = site.description, bare = false, soon = false, keywords, lang = 'he' } = Astro.props;
+const en = lang === 'en';
+// אותו עמוד בשתי השפות (src/data/en.ts), כדי שגוגל יציג לכל אחד את השפה שלו
+const pair = pairOf(Astro.url.pathname);
+const fullTitle = bare ? title : `${title} – ${en ? 'Kobi Paz' : site.name}`;
 // תמונת שיתוף: של העמוד אם יש לו; בכל עמודי אולפני גיטר – הלוגו של האולפן; בכל השאר – ברירת המחדל (קובי)
 const image = Astro.props.image ?? (Astro.url.pathname.startsWith('/guitar-studio/') ? '/og/guitar-studio.jpg' : '/og/default.jpg');
 const siteUrl = Astro.site ?? new URL('https://kobipaz.co.il');
@@ -23,7 +28,7 @@ const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const imageUrl = image ? new URL(image, siteUrl).href : undefined;
 ---
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang={lang} dir={en ? 'ltr' : 'rtl'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,8 +42,14 @@ const imageUrl = image ? new URL(image, siteUrl).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content={en ? 'Kobi Paz' : site.name} />
+    <meta property="og:locale" content={en ? 'en_US' : 'he_IL'} />
+    {pair && (
+      <>
+        <link rel="alternate" hreflang="he" href={new URL(pair.he, siteUrl).href} />
+        <link rel="alternate" hreflang="en" href={new URL(pair.en, siteUrl).href} />
+      </>
+    )}
     {imageUrl && (
       <>
         <meta property="og:image" content={imageUrl} />
@@ -57,7 +68,7 @@ const imageUrl = image ? new URL(image, siteUrl).href : undefined;
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" />
   </head>
   <body>
-    <a class="skip-link" href="#main">דילוג לתוכן</a>
+    <a class="skip-link" href="#main">{en ? 'Skip to content' : 'דילוג לתוכן'}</a>
     {Astro.slots.has('header') ? <slot name="header" /> : <Header />}
     <main id="main" data-pagefind-body={soon ? undefined : ''}>
       {keywords && <span hidden data-keywords={keywords} data-pagefind-index-attrs="data-keywords" data-pagefind-weight="10"></span>}
@@ -65,7 +76,7 @@ const imageUrl = image ? new URL(image, siteUrl).href : undefined;
     </main>
     {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer />}
     <slot name="after" />
-    <ShareButton url={pageUrl} title={fullTitle} />
+    <ShareButton url={pageUrl} title={fullTitle} lang={lang} />
     <Analytics />
     <script>
     // סימון מיקוד על אזורי הדפדוף בתמונות: רק למי שעובר עם Tab (global.css, .turn-zone)

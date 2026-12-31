@@ -8,10 +8,11 @@ interface Props {
   playSize?: number;    // קוטר כפתור הניגון
   class?: string;
 }
+const en = Astro.url.pathname.startsWith('/en/');
 const { id, title, playSize = 96, class: cls } = Astro.props;
 ---
 <lite-youtube class:list={['lyt', cls]} data-id={id} data-title={title} style={`--play:${playSize}px`}>
-  <button type="button" class="lyt-btn" aria-label={`ניגון הסרטון: ${title}`}>
+  <button type="button" class="lyt-btn" aria-label={`${en ? 'Play video' : 'ניגון הסרטון'}: ${title}`}>
     <img class="lyt-thumb" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
     <span class="lyt-play" aria-hidden="true">
       <svg viewBox="0 0 16 16"><path d="M5 2 L14 8 L5 14 Z" fill="#fff"></path></svg>
@@ -40,6 +41,7 @@ const { id, title, playSize = 96, class: cls } = Astro.props;
     content: 'לצפייה ביוטיוב ←'; position: absolute; bottom: 14px; right: 14px; pointer-events: none;
     background: #111; color: #fff; font-size: 16px; font-weight: 700; padding: 6px 14px;
   }
+  html[lang='en'] lite-youtube[data-blocked]::after { content: 'Watch on YouTube →'; }
   lite-youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   /* כיתובים שהונחו על התמונה לא מסתירים את הנגן */
   lite-youtube:has(iframe) > :not(iframe) { display: none !important; }

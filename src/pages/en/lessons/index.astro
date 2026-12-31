@@ -1,0 +1,62 @@
+---
+// שיעורים וקורסים באנגלית. קורסי הווידאו עצמם בעברית, ולכן העמוד מפנה אליהם עם ציון השפה
+import EnPage from '../../../components/en/EnPage.astro';
+import EnCta from '../../../components/en/EnCta.astro';
+import { enUrl } from '../../../data/en';
+import { url } from '../../../data/routes';
+const topics = ['Music production', 'Cubase', 'Music notation', 'Digital editing', 'Mixing', 'Producing a song in the studio', 'Recording guitars', 'Podcasting'];
+const videos = [
+  ['Notation in Cubase', '6 video lessons', url('cubaseNotation')], ['Production in Studio One Prime (Fender Studio)', '4 video lessons', url('studioOnePrime')],
+  ['Music production series', '8 one-minute videos', url('musicProduction')], ['Music theory', '3 video lessons', url('musicTheory')], ['Theory riddles', '9 short videos', url('theoryOnTheBar')],
+];
+---
+<EnPage title="Lessons and courses" description="Private lessons with Kobi Paz, in the studio or online: music notation in Dorico, music production, mixing, recording and more.">
+  <section class="hero">
+    <img src="/images/kobi/studio-lesson-2000.webp" width="2000" height="1386" alt="Kobi Paz with a student in the studio, both smiling at the screen" fetchpriority="high" />
+    <div class="shade"><div class="wrap">
+      <h1 class="head">Come and make music</h1>
+      <p>Production, notation, theory, recording and studio work. For beginners, for people who have played for years, and for anyone who always wanted to know how it works.</p>
+    </div></div>
+  </section>
+  <section class="wrap two">
+    <div>
+      <div class="eyebrow">Private course · on Zoom</div>
+      <h2 class="head">Music notation in Dorico</h2>
+      <p>Six private lessons with Kobi. Learn to write for any ensemble, from a lead sheet to a full orchestra, and to hear it played back.</p>
+      <a href={enUrl('dorico')} class="btn btn-accent">About the course</a>
+    </div>
+    <div>
+      <div class="eyebrow">In the studio or online</div>
+      <h2 class="head">Private lessons</h2>
+      <p>One on one, on whatever interests you:</p>
+      <ul class="topics">{topics.map((t) => <li>{t}</li>)}</ul>
+      <a href={`${enUrl('contact')}?topic=lessons`} class="btn btn-dark">Ask about a lesson</a>
+    </div>
+  </section>
+  <section class="wrap vids" aria-labelledby="vids">
+    <h2 id="vids" class="head">Free video courses, in Hebrew</h2>
+    <p>The videos and their pages are in Hebrew.</p>
+    <ul>{videos.map(([t, d, h]) => <li><a href={h}><span class="head">{t}</span><span>{d}</span></a></li>)}</ul>
+  </section>
+  <EnCta topic="lessons" title="Not sure where to start?" text="Tell me what you play and what you would like to learn." />
+</EnPage>
+<style>
+  .hero { position: relative; background: #111; color: #fff; }
+  .hero img { display: block; width: 100%; height: min(62vw, 640px); object-fit: cover; object-position: 50% 30%; }
+  .shade { position: absolute; inset: auto 0 0; padding-block: 120px 40px; background: linear-gradient(transparent, rgba(0,0,0,.88) 55%); }
+  .hero h1 { margin: 0; font-size: clamp(46px, 8vw, 104px); line-height: .98; }
+  .hero p { max-width: 700px; margin: 16px 0 0; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; }
+  @media (max-width: 800px) { .hero img { height: auto; } .shade { position: static; background: #111; padding-block: 28px 36px; } }
+  .two { padding-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 56px; }
+  .two > div { border-top: 4px solid var(--ink); padding-top: 18px; }
+  .two h2, .vids h2 { margin: 6px 0 0; font-size: clamp(36px, 4.4vw, 52px); line-height: 1.05; }
+  .two p { margin: 16px 0 24px; font-size: 19px; line-height: 1.6; }
+  .topics { list-style: none; margin: -8px 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .topics li { border: 2px solid var(--ink); padding: 5px 12px; font-weight: 700; }
+  .vids { padding-top: 80px; }
+  .vids > p { font-size: 18px; color: var(--muted); }
+  .vids ul { list-style: none; margin: 24px 0 0; padding: 0; }
+  .vids a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding-block: 14px; border-top: 2px solid var(--ink); color: var(--ink); }
+  .vids a:hover { color: var(--link); }
+  .vids a .head { font-size: 25px; line-height: 1.2; }
+</style>

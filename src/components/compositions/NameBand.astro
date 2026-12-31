@@ -16,7 +16,7 @@ const { label, names, lang, size = 36 } = Astro.props;
     padding-block: 36px; display: flex; flex-wrap: wrap; gap: 10px 0; align-items: baseline;
     font-size: clamp(24px, 4vw, var(--size)); line-height: 1.25; color: #fff;
   }
-  .nb-inner[dir='ltr'] { justify-content: flex-end; }
+  :global(html[dir='rtl']) .nb-inner[dir='ltr'] { justify-content: flex-end; }
   .nb-item { white-space: nowrap; max-width: 100%; }
   @media (max-width: 480px) { .nb-item { white-space: normal; } }
   .alt { color: var(--bg); }

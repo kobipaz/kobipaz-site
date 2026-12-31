@@ -1,0 +1,121 @@
+---
+// צור קשר באנגלית. נשלח לקובי באותה דרך כמו הטופס העברי (Web3Forms). הכותרות במייל והנושא בעברית, ומצוין שהפנייה הגיעה מהאתר באנגלית
+import EnPage from '../../components/en/EnPage.astro';
+import { waLink } from '../../data/site';
+import { url } from '../../data/routes';
+import { contact, accessKey, contactTopics, type ContactTopic } from '../../data/contact';
+const labels: Record<ContactTopic, string> = {
+  media: 'Music for film, TV or theatre', arranging: 'Arranging and orchestration', lessons: 'Lessons and courses', production: 'Producing a song or album',
+  mix: 'Mixing and mastering', song: 'Composing a song', direction: 'Arrangements and musical direction for a show', show: 'Booking a performance',
+  coaching: 'Ensemble coaching', build: 'Building a studio or recording room',
+};
+const wa = `${waLink(contact.whatsapp)}?text=${encodeURIComponent('Hello Kobi, I found you through your website and would like to talk.')}`;
+---
+<EnPage title="Contact" description="Get in touch with Kobi Paz about film music, orchestral arrangements, music production and private lessons.">
+  <section class="wrap hero"><h1 class="head">Contact</h1><p>Choose a subject, leave your details, and I will get back to you.</p></section>
+  <section class="wrap grid">
+    <div>
+      <form id="en-form" action="https://api.web3forms.com/submit" method="POST" data-wa={waLink(contact.whatsapp)} data-mail={contact.email}>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label>Subject (required)
+          <select name="topic" required>
+            <option value="">Choose a subject</option>
+            {(Object.keys(labels) as ContactTopic[]).map((k) => <option value={contactTopics[k]} data-key={k}>{labels[k]}</option>)}
+            <option value="נושא אחר">Something else</option>
+          </select>
+        </label>
+        <label>Full name (required)<input name="name" required autocomplete="name" /></label>
+        <label>Email (required)<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Phone, with country code<input type="tel" name="phone" autocomplete="tel" /></label>
+        <label>Tell me more<textarea name="message" rows="6"></textarea></label>
+        <button type="submit" class="btn">Send</button>
+        <p class="fine">Your details will be sent to Kobi’s email. <a href={url('privacy')}>Privacy policy (Hebrew)</a></p>
+      </form>
+      <div id="en-done" role="status" tabindex="-1" hidden>
+        <h2 class="head"></h2><p></p>
+        <div class="alt"><a id="en-wa" class="btn btn-dark" target="_blank" rel="noopener">Send on WhatsApp</a><a id="en-mail" class="btn btn-outline">Send by email</a><button type="button" class="btn btn-outline" id="en-back">Back to the form</button></div>
+      </div>
+    </div>
+    <aside>
+      <h2 class="head">Prefer to write directly?</h2>
+      <a href={wa} target="_blank" rel="noopener" class="solid">WhatsApp +972 54-976-5098<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <a href={`mailto:${contact.email}`}><span class="visually-hidden">Email: </span>{contact.email}</a>
+    </aside>
+  </section>
+</EnPage>
+<style>
+  .hero { padding-top: clamp(32px, 5vw, 64px); }
+  .hero h1 { margin: 0; padding-bottom: 28px; border-bottom: 4px solid var(--ink); font-size: clamp(60px, 10vw, 120px); line-height: .95; }
+  .hero p { margin: 22px 0 0; font-size: 21px; line-height: 1.5; }
+  .grid { padding-block: 44px 88px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px 64px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  [hidden] { display: none !important; }
+  form { display: grid; gap: 20px; }
+  label { display: grid; gap: 6px; font-weight: 700; }
+  input, select, textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 400 17px var(--font-body); }
+  textarea { resize: vertical; }
+  .trap { display: none; }
+  form .btn { justify-self: start; min-height: 56px; padding-inline: 40px; background: var(--link); color: #fff; font-size: 19px; }
+  form .btn:hover { background: var(--link-hover); }
+  form .btn:disabled { opacity: .6; cursor: wait; }
+  .fine { margin: 0; font-size: 15px; color: var(--muted); }
+  .fine a { text-decoration: underline; }
+  #en-done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
+  #en-done h2 { margin: 0; font-size: 44px; line-height: 1.05; }
+  #en-done p { font-size: 20px; line-height: 1.5; }
+  .alt { display: flex; flex-wrap: wrap; gap: 12px; }
+  aside { background: var(--link); color: #fff; padding: 36px 32px; }
+  aside h2 { margin: 0 0 20px; font-size: 32px; line-height: 1.15; }
+  aside a { display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 12px; padding: 6px 10px; border: 2px solid #fff; color: #fff; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+  aside a:hover { color: #fff; background: rgba(255,255,255,.14); }
+  aside .solid { background: #fff; color: var(--ink); }
+  aside .solid:hover { background: var(--bg); color: var(--ink); }
+  aside :focus-visible { outline-color: #fff; }
+</style>
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#en-form');
+  const done = $<HTMLElement>('#en-done');
+  const topic = $<HTMLSelectElement>('#en-form select');
+  const button = $<HTMLButtonElement>('#en-form button');
+  const wa = $<HTMLAnchorElement>('#en-wa');
+  const mail = $<HTMLAnchorElement>('#en-mail');
+  const wanted = new URLSearchParams(location.search).get('topic');
+  const match = [...topic.options].find((o) => wanted && o.dataset.key === wanted);
+  if (match) topic.value = match.value;
+  const track = (by: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: 'צור קשר באנגלית', דרך: by } } }));
+  wa.addEventListener('click', () => track('וואטסאפ'));
+  mail.addEventListener('click', () => track('מייל'));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const picked = topic.selectedOptions[0].text;
+    const subject = `פנייה מהאתר באנגלית: ${get('topic')} – ${get('name')}`;
+    button.disabled = true; button.textContent = 'Sending…';
+    let sent = false;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          access_key: get('access_key'), subject, from_name: 'האתר של קובי פז', email: get('email'), 'נושא הפנייה': get('topic'), 'שם': get('name'),
+          ...(get('phone') && { 'טלפון': get('phone') }), ...(get('message') && { 'הודעה': get('message') }), ...(data.has('botcheck') && { botcheck: 'on' }),
+        }),
+      });
+      sent = res.ok && (await res.json()).success === true;
+    } catch { /* נשארים עם sent=false: הפונה מקבל הודעה מוכנה לוואטסאפ או למייל */ }
+    button.disabled = false; button.textContent = 'Send';
+    const text = ['Message from the website', '', `Subject: ${picked}`, `Name: ${get('name')}`, `Email: ${get('email')}`, `Phone: ${get('phone')}`, `Message: ${get('message')}`].filter((l) => !/^(Phone|Message): $/.test(l)).join('\n');
+    wa.href = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    mail.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(picked + ' – ' + get('name'))}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    done.querySelector<HTMLElement>('.alt')!.hidden = sent;
+    done.querySelector('h2')!.textContent = sent ? 'Thank you, your message was sent' : 'Your message was not sent';
+    done.querySelector('p')!.textContent = sent ? 'I have your details and will get back to you.' : 'Nothing is lost. Send it on WhatsApp or by email instead; the message is ready.';
+    form.hidden = true; done.hidden = false; done.focus();
+    if (sent) { track('טופס'); form.reset(); }
+  });
+  $('#en-back').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
+</script>

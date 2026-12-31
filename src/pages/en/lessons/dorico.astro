@@ -1,0 +1,57 @@
+---
+// קורס דוריקו באנגלית. המקור: src/pages/lessons/dorico.astro. ההזמנה דרך טופס יצירת הקשר באנגלית
+import EnPage from '../../../components/en/EnPage.astro';
+import EnCta from '../../../components/en/EnCta.astro';
+import MiniStaff from '../../../components/music/MiniStaff.astro';
+import MiniRoll from '../../../components/music/MiniRoll.astro';
+import YouTube from '../../../components/YouTube.astro';
+import { enUrl } from '../../../data/en';
+const skills = [['Lead sheets', 'chart'], ['Writing for choir', 'choir'], ['String quartet', 'quartet'], ['Writing for orchestra', 'orchestra'], ['Drums and percussion', 'drums'], ['Creating playback', 'playback']] as const;
+const how = [['6', 'Lessons', 'A complete course, from your first lead sheet to orchestra and playback.'], ['1:1', 'One on one', 'Private lessons, just you and Kobi, at your own pace.'], ['Zoom', 'From anywhere', 'Lessons take place on Zoom, at your own computer.']];
+---
+<EnPage title="Private Dorico course" description="Learn music notation in Steinberg Dorico with Kobi Paz: six private lessons on Zoom covering lead sheets, choir, string quartet, orchestra, percussion and playback.">
+  <section class="wrap hero">
+    <div class="eyebrow">Private course · 6 lessons · one on one · on Zoom</div>
+    <h1 class="head">Music notation <span>in Dorico</span></h1>
+    <p>Everything you need to write a lead sheet, or for choir, string quartet, orchestra and percussion, and even to create a playback. Six private lessons with Kobi Paz.</p>
+    <a href={`${enUrl('contact')}?topic=lessons`} class="btn btn-accent">Ask about the course</a>
+  </section>
+  <section class="white"><div class="wrap">
+    <h2 class="head">What you will learn to write</h2>
+    <ol class="skills">{skills.map(([t, icon], i) => <li><span class="head n">0{i + 1}</span><MiniStaff name={icon} />{icon === 'playback' && <MiniRoll />}<span class="head t">{t}</span></li>)}</ol>
+    <p class="for"><strong>Who it is for:</strong> composers, arrangers, orchestrators, players, songwriters and music teachers.</p>
+  </div></section>
+  <section class="wrap how"><h2 class="head">How it works</h2>
+    <ol>{how.map(([b, t, d]) => <li><span class="head b">{b}</span><h3 class="head">{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+  <section class="on-dark"><div class="wrap listen">
+    <div><h2 class="head">Can’t Help Falling in Love</h2><p>My string quintet arrangement of the much-loved Elvis Presley song.</p></div>
+    <YouTube id="cKe4l2Pyuiw" title="Can’t Help Falling in Love, arranged for string quintet by Kobi Paz" />
+  </div></section>
+  <div class="flush"><EnCta topic="lessons" title="Ready to start writing?" text="Write to me and we will find a time." /></div>
+</EnPage>
+<style>
+  .hero { padding-block: 56px 64px; }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(52px, 9vw, 124px); line-height: .95; letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { max-width: 720px; margin: 28px 0 24px; border-top: 4px solid var(--ink); padding-top: 16px; font-size: 21px; line-height: 1.55; }
+  h2 { margin: 0; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.02; }
+  .white { background: #fff; border-block: 2px solid var(--ink); padding-block: 72px; }
+  .skills { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .skills li { border: 2px solid var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .skills :global(.mini), .skills :global(.roll) { max-width: none; }
+  .n { font-size: 40px; line-height: 1; color: var(--accent); }
+  .t { margin-top: auto; font-size: 28px; line-height: 1.15; }
+  .for { margin: 32px 0 0; font-size: 19px; line-height: 1.6; }
+  .how { padding-block: 80px; }
+  .how ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px 40px; }
+  .how li { border-top: 4px solid var(--ink); padding-top: 16px; }
+  .b { font-size: clamp(60px, 7vw, 84px); line-height: .95; color: var(--accent); }
+  .how h3 { margin: 8px 0 0; font-size: 28px; }
+  .how p { margin: 8px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .listen { padding-block: 72px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 56px; align-items: center; }
+  .listen h2 { font-size: clamp(36px, 4.4vw, 54px); }
+  .listen p { font-size: 20px; line-height: 1.6; color: var(--on-dark-soft); }
+  @media (max-width: 800px) { .listen { grid-template-columns: minmax(0, 1fr); } }
+  .flush :global(.ec) { margin-top: 0; }
+</style>

@@ -2,6 +2,7 @@
 // כפתור "תפריט" שפותח את כל התפריט: בטלפון ובטאבלט בכל האתר, ובאתרים הנפרדים (SiteStrip) גם במחשב.
 // חלון <dialog>: המיקוד נשאר בתוכו, ו-Esc או לחיצה מחוץ לו סוגרים. רק קטגוריה אחת פתוחה בכל רגע.
 import { url } from '../data/routes';
+import { pairOf } from '../data/en';
 import { categoryOf, menu } from '../data/menu';
 import MenuGroup from './MenuGroup.astro';
 
@@ -30,7 +31,7 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
     </nav>
     <div class="md-foot">
       <a href={url('sitemap')}>כל העבודות בתמונות</a>
-      <a href={url('en')} lang="en">EN</a>
+      <a href={pairOf(Astro.url.pathname)?.en ?? url('en')} lang="en">English</a>
       <a href={url('contact')} class="md-contact">צור קשר</a>
     </div>
   </div>

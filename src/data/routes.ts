@@ -23,7 +23,7 @@ export const routes = {
   galleryArtists: { path: '/gallery/artists/', title: 'בין האמנים איתם עבדתי', status: 'built' },
   contact: { path: '/contact/', title: 'צור קשר', status: 'built' },
   apps: { path: '/apps/', title: 'אפליקציות', status: 'soon' },
-  en: { path: '/en/', title: 'English', status: 'soon' },
+  en: { path: '/en/', title: 'English', status: 'built' },
   accessibility: { path: '/accessibility/', title: 'הצהרת נגישות', status: 'soon' },
   privacy: { path: '/privacy/', title: 'מדיניות פרטיות', status: 'built' },
 

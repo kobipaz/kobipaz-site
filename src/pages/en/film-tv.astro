@@ -1,0 +1,58 @@
+---
+// הלחנה לקולנוע וטלוויזיה באנגלית. הסרטים: src/data/films.ts
+import EnPage from '../../components/en/EnPage.astro';
+import EnCta from '../../components/en/EnCta.astro';
+import MediaList from '../../components/compositions/MediaList.astro';
+import { films } from '../../data/films';
+const kinds = ['Short film', 'Animated short', 'Cartoon series'];
+const years = ['2019', '1984 · score 2019', 'since 1940'];
+const tags = ['Jerusalem Jewish Film Festival', 'Animation · new score', 'Cartoon · new score'];
+const items = films.map((f, i) => ({ id: f.id, title: f.title, sub: kinds[i], len: years[i], tag: tags[i] }));
+const steps = [
+  ['Spotting', 'Watching the film and marking the moments where music enters, leaves or changes direction.'],
+  ['Hit points', 'Every cut, step or glance gets a point in time, and the music is built around them.'],
+  ['Scoring', 'Composition, arrangement and production are written together with the picture, through to the final file.'],
+];
+---
+<EnPage title="Film & TV scoring" description="Kobi Paz composes original scores for film, animation and television: music written to picture, timed to every cut, glance and movement.">
+  <section class="wrap hero">
+    <div class="eyebrow">Score · music to picture · film and animation</div>
+    <h1 class="head">Film <span>&amp; TV</span><br />scoring</h1>
+    <p>New scores for existing films: music written to picture, timed to every cut, glance and movement.</p>
+    <a href="#screen" class="btn btn-dark">▶︎ Watch the films</a>
+  </section>
+  <MediaList id="screen" items={items} listLabel="Films" rowHeight={84}>
+    <h2 slot="head" class="head on-screen">On screen</h2>
+    {(_: unknown, i: number) => {
+      const f = films[i];
+      return (
+        <div>
+          <div class="d-k">Film {i + 1} of {films.length} · {kinds[i]}</div>
+          <div class="head d-title">{f.title}</div>
+          {f.en.paras.map((p) => <p class="d-note">{p}</p>)}
+          <p class="d-note"><strong>The score:</strong> {f.en.score}</p>
+          <dl class="d-dl">{f.en.credits.map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}</dl>
+        </div>
+      );
+    }}
+  </MediaList>
+  <section class="wrap how" aria-labelledby="how">
+    <h2 id="how" class="head">Writing to picture</h2>
+    <ol>{steps.map(([t, d], i) => <li><span class="n">0{i + 1}</span><h3 class="head">{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+  <EnCta topic="media" title="Need a score for your film?" text="Short film, animation, series or commercial. Write to me and let’s talk." />
+</EnPage>
+<style>
+  .hero { padding-block: 56px 64px; }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(60px, 11vw, 148px); line-height: .92; letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { max-width: 640px; margin: 28px 0 24px; border-top: 4px solid var(--ink); padding-top: 16px; font-size: 21px; line-height: 1.55; }
+  .on-screen { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+  .how { padding-top: 88px; }
+  .how h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .how ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 40px; }
+  .how li { border-top: 4px solid var(--ink); padding-top: 18px; }
+  .n { font-weight: 700; color: var(--link); }
+  .how h3 { margin: 6px 0 0; font-size: 32px; }
+  .how p { margin: 10px 0 0; font-size: 18px; line-height: 1.6; }
+</style>

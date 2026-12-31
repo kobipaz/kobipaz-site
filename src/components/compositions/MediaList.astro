@@ -29,6 +29,7 @@ interface Props {
   rowHeight?: number;
 }
 const { id, items, listLabel, filters, filterLabel, sticky = false, rowHeight = 64 } = Astro.props;
+const en = Astro.url.pathname.startsWith('/en/');
 const first = items[0];
 const details = await Promise.all(items.map((it, i) => Astro.slots.render('default', [it, i])));
 const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
@@ -71,7 +72,7 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
             <div class="ml-d" data-d={i} hidden={i !== 0}><Fragment set:html={html} /></div>
           ))}
         </div>
-        <a class="ml-yt" data-yt href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener">לצפייה ביוטיוב ←</a>
+        <a class="ml-yt" data-yt href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noopener">{en ? 'Watch on YouTube →' : 'לצפייה ביוטיוב ←'}</a>
       </div>
     </div>
   </div>
@@ -95,7 +96,7 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
   .ml-list li[hidden] { display: none; }
   .ml-list button {
     width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 12px; border: 0;
-    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: var(--row);
+    background: transparent; color: var(--bg); text-align: start; cursor: pointer; min-height: var(--row);
   }
   .ml-list button:hover { background: #1f1f1f; }
   .ml-n { font-size: 22px; width: 32px; flex: none; color: var(--accent-dk); }
@@ -128,6 +129,7 @@ const data = items.map(({ id, title, tag, key }) => ({ id, title, tag, key }));
   .ml-d :global(.d-heb) { font-size: 18px; color: var(--on-dark-muted); margin-top: 4px; }
   .ml-d :global(.d-note) { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #d9d5cc; }
   .ml-d :global(.d-dl) { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 17px; line-height: 1.45; }
+  :global(html[lang='en']) .ml-d :global(.d-dl) { grid-template-columns: fit-content(38%) 1fr; }
   .ml-d :global(.d-dl dt) { color: var(--on-dark-muted); }
   .ml-d :global(.d-dl dd) { margin: 0; }
   .ml-d :global(.d-dl dd.b) { font-weight: 700; }

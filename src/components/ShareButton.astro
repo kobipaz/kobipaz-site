@@ -2,8 +2,11 @@
 // כפתור שיתוף בכל עמודי האתר (קובי, 28.12.2026). נטען מ-Layout.astro, צף בפינה השמאלית התחתונה.
 // תפריט עם אייקונים: וואטסאפ, פייסבוק, מייל, העתקת קישור. בטלפון ובטאבלט גם "עוד" – חלון השיתוף של המכשיר.
 // משתפים את הכתובת הנקייה של העמוד; התמונה והכותרת מגיעות מתגיות ה-Open Graph שב-Layout.
-interface Props { url: string; title: string }
-const { url, title } = Astro.props;
+interface Props { url: string; title: string; lang?: 'he' | 'en' }
+const { url, title, lang = 'he' } = Astro.props;
+const T = lang === 'en'
+  ? { menu: 'Share this page', wa: 'WhatsApp', fb: 'Facebook', mail: 'Email', copy: 'Copy link', more: 'More', share: 'Share', copied: 'Link copied', ask: 'Copy this link:' }
+  : { menu: 'שיתוף העמוד', wa: 'וואטסאפ', fb: 'פייסבוק', mail: 'מייל', copy: 'העתקת קישור', more: 'עוד', share: 'שיתוף', copied: 'הקישור הועתק', ask: 'העתיקו את הקישור:' };
 
 // סמלי וואטסאפ ופייסבוק: simple-icons (24×24). השאר אייקוני קו.
 const brand = {
@@ -11,17 +14,17 @@ const brand = {
   facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
 };
 ---
-<div class="share" data-share data-url={url} data-title={title} data-pagefind-ignore>
-  <div class="share-menu" id="share-menu" role="group" aria-label="שיתוף העמוד" hidden>
-    <button type="button" data-via="וואטסאפ"><span class="ic wa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.whatsapp}></path></svg></span>וואטסאפ</button>
-    <button type="button" data-via="פייסבוק"><span class="ic fb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.facebook}></path></svg></span>פייסבוק</button>
-    <button type="button" data-via="מייל"><span class="ic mail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span>מייל</button>
-    <button type="button" data-via="העתקת קישור"><span class="ic link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"></path></svg></span>העתקת קישור</button>
-    <button type="button" data-via="חלון השיתוף של המכשיר" data-native hidden><span class="ic more"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></span>עוד</button>
+<div class="share" data-share data-url={url} data-title={title} data-share-label={T.share} data-copied={T.copied} data-ask={T.ask} data-pagefind-ignore>
+  <div class="share-menu" id="share-menu" role="group" aria-label={T.menu} hidden>
+    <button type="button" data-via="וואטסאפ"><span class="ic wa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.whatsapp}></path></svg></span>{T.wa}</button>
+    <button type="button" data-via="פייסבוק"><span class="ic fb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={brand.facebook}></path></svg></span>{T.fb}</button>
+    <button type="button" data-via="מייל"><span class="ic mail"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 7 8.5 6 8.5-6"></path></svg></span>{T.mail}</button>
+    <button type="button" data-via="העתקת קישור"><span class="ic link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"></path></svg></span>{T.copy}</button>
+    <button type="button" data-via="חלון השיתוף של המכשיר" data-native hidden><span class="ic more"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg></span>{T.more}</button>
   </div>
   <button type="button" class="share-btn" aria-expanded="false" aria-controls="share-menu">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 10.5 15.4 6.5M8.6 13.5l6.8 4"></path></svg>
-    <span data-label>שיתוף</span>
+    <span data-label>{T.share}</span>
   </button>
   <span class="visually-hidden" role="status" data-status></span>
 </div>
@@ -48,7 +51,7 @@ const brand = {
   .share-menu[hidden], .share-menu button[hidden] { display: none; }
   .share-menu button {
     display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 10px; border-radius: 14px;
-    background: transparent; color: #111; font-size: 17px; text-align: right; transition: background .15s;
+    background: transparent; color: #111; font-size: 17px; text-align: start; transition: background .15s;
   }
   .share-menu button:hover { background: #f2efe8; }
   .ic { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
@@ -82,11 +85,11 @@ const brand = {
     const say = (msg: string) => {
       label.textContent = msg; status.textContent = msg;
       clearTimeout(timer);
-      timer = window.setTimeout(() => { label.textContent = 'שיתוף'; status.textContent = ''; }, 2500);
+      timer = window.setTimeout(() => { label.textContent = root.dataset.shareLabel!; status.textContent = ''; }, 2500);
     };
     async function copy() {
-      try { await navigator.clipboard.writeText(url); say('הקישור הועתק'); }
-      catch { window.prompt('העתיקו את הקישור:', url); }
+      try { await navigator.clipboard.writeText(url); say(root.dataset.copied!); }
+      catch { window.prompt(root.dataset.ask!, url); }
     }
 
     // "עוד" מוצג רק במכשירי מגע שיש בהם חלון שיתוף

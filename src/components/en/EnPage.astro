@@ -1,0 +1,54 @@
+---
+// המעטפת של כל עמודי האנגלית: כותרת, תפריט ותחתית באנגלית, משמאל לימין
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../Logo.astro';
+import { url } from '../../data/routes';
+import { enPages, enUrl, pairOf, type EnKey } from '../../data/en';
+import { site } from '../../data/site';
+interface Props { title: string; description: string; bare?: boolean }
+const props = Astro.props;
+const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const nav: EnKey[] = ['home', 'about', 'film', 'arrangements', 'lessons', 'contact'];
+const on = (k: EnKey) => (k === 'home' ? here === enUrl('home') : here.startsWith(enUrl(k)));
+const he = pairOf(here)?.he ?? url('home');
+---
+<Layout {...props} lang="en">
+  <header slot="header" class="eh">
+    <div class="wrap eh-top">
+      <a href={enUrl('home')}><Logo /><span class="visually-hidden"> – home page</span></a>
+      <a href={he} class="eh-he" lang="he" dir="rtl">עברית</a>
+    </div>
+    <nav aria-label="Main menu" class="eh-nav">
+      <div class="wrap">
+        {nav.map((k) => <a href={enUrl(k)} aria-current={here === enUrl(k) ? 'page' : undefined} class:list={{ on: on(k) }}>{enPages[k].label}</a>)}
+      </div>
+    </nav>
+  </header>
+  <slot />
+  <footer slot="footer" class="ef wrap">
+    <div class="ef-links">
+      <a href={enUrl('contact')}>Contact</a>
+      <a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <div class="ef-legal">
+      <a href={url('home')}>Full site in Hebrew</a> · <a href={url('privacy')}>Privacy policy (Hebrew)</a>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  .eh { background: var(--bg); }
+  .eh-top { padding-block: 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .eh-he { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 2px solid var(--ink); color: var(--ink); font-weight: 700; }
+  .eh-he:hover { background: var(--ink); color: var(--bg); }
+  .eh-nav { border-block: 2px solid var(--ink); }
+  .eh-nav .wrap { display: flex; flex-wrap: wrap; gap: 0 32px; }
+  .eh-nav a { padding-block: 13px 10px; border-bottom: 3px solid transparent; color: var(--ink); font-size: 16px; font-weight: 500; }
+  .eh-nav a:hover { color: var(--link); }
+  .eh-nav a.on { color: var(--link); font-weight: 700; border-color: var(--accent); }
+  @media (max-width: 640px) { .eh-nav .wrap { gap: 0 22px; } .eh-nav a { padding-block: 10px 7px; } }
+  .ef { border-top: 2px solid var(--ink); padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 15px; }
+  .ef-links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .ef-legal, .ef-legal a { color: var(--muted-2); }
+  .ef-legal a:hover { color: var(--link); }
+</style>

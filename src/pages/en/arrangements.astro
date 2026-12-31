@@ -1,0 +1,99 @@
+---
+// עיבודים לתזמורת באנגלית. המקור: src/pages/arrangements.astro
+import EnPage from '../../components/en/EnPage.astro';
+import EnCta from '../../components/en/EnCta.astro';
+import MediaList from '../../components/compositions/MediaList.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+import { enUrl } from '../../data/en';
+const B7 = 'Israel Sinfonietta Beer Sheva', RH = 'Rosh HaAyin Chamber Orchestra', IC = 'Israel Chamber Orchestra';
+type W = { key: string; tag: string; title: string; perf: string; orch?: string; by?: string; role: string; cond?: string; more?: string; year: string; len: string; note: string; id: string };
+const works: W[] = [
+  { key: 'b7', tag: B7, title: 'Shirim Ad Kan (Songs Up to Here)', perf: 'Soloists ensemble of the Jerusalem Academy of Music and Dance', orch: B7, by: 'Lyrics Natan Yonatan · music Nachum Heiman', role: 'Arrangement and vocal coaching', cond: 'Karin Ben-Josef', year: '2021', len: '3:19', note: 'The closing song of a gala concert by singers of the Jerusalem Academy of Music and Dance.', id: '8ciX7dbt2o4' },
+  { key: 'ic', tag: IC, title: 'Bashana Haba’ah (Next Year)', perf: 'Ilanit', orch: IC, by: 'Lyrics Ehud Manor · music Nurit Hirsh', role: 'Arrangement', cond: 'Nir Cohen-Shalit', year: '2017', len: '2:59', note: 'A new performance by Ilanit of the song that was written for her. Arranged for the “Sounds in the Desert” festival, Sde Boker, 15 December 2017.', id: '98aWTrBJ_xo' },
+  { key: 'b7', tag: B7, title: 'Isha Al HaChof (Woman on the Shore)', perf: 'HaParvarim – Uri Harpaz and Kobi Paz', orch: B7, by: 'Music Manos Hadjidakis · Hebrew version Naomi Shemer', role: 'Arrangement', cond: 'Rani Calderon (also musical director)', year: '2024', len: '3:59', note: 'From a gala concert of the best-loved songs of the duo HaParvarim.', id: 'SZvwNUaYWVU' },
+  { key: 'kp', tag: 'Arranged & conducted', title: 'Pana HaGeshem (The Rain Has Gone)', perf: 'Sharon Alon', role: 'Arranged and conducted by', year: '2018', len: '2:19', note: '', id: '9QySK_Jyal0' },
+  { key: 'kp', tag: 'Arranged & conducted', title: 'Mechol HaDayagim (Fishermen’s Dance)', perf: 'Revital Refaeli', role: 'Arranged and conducted by', year: '2018', len: '2:54', note: '', id: 'FG1rsxTUdWk' },
+  { key: 'b7', tag: B7, title: 'Nuweiba', perf: 'Sivan Hadas', orch: B7, by: 'Lyrics Nirit Yaron · music Shlomo Gronich', role: 'Arrangement', year: '2014', len: '3:52', note: 'From a tribute evening to Shlomo Gronich.', id: 'X1VVMzW0KJA' },
+  { key: 'rh', tag: RH, title: 'Kotel HaMizrach (The Eastern Wall)', perf: 'Kobi Paz', orch: RH, by: 'Dudu Barak and Yoni Roeh', role: 'Orchestral arrangement', cond: 'Vladimir Raider', more: 'Filmed by David Lahav · edited at Guitar Studios', year: '2015', len: '3:05', note: 'Kobi Paz sings with the Rosh HaAyin Chamber Orchestra.', id: '12rSTm9OOrk' },
+  { key: 'rh', tag: RH, title: 'Hallelujah', perf: 'Kobi Paz', orch: RH, by: 'Leonard Cohen · Hebrew translation Kobi Meidan', role: 'Orchestral arrangement', cond: 'Vladimir Raider', more: 'Filmed by David Lahav · edited at Guitar Studios', year: '2015', len: '3:03', note: 'Kobi Paz sings Leonard Cohen’s song in Hebrew with the Rosh HaAyin Chamber Orchestra.', id: 'Cl26gKsn1kY' },
+  { key: 'b7', tag: B7, title: 'Mechol HaShomrim (Dance of the Guards)', perf: 'Sigal Chamdias', orch: B7, role: 'Arrangement', cond: 'Doron Salomon', year: '2014', len: '2:59', note: '', id: 'afaea10LxZ4' },
+  { key: 'en', tag: 'Tremolo Ensemble', title: 'Libertango', perf: 'Tremolo Ensemble and pianist Orit Wolf', by: 'Astor Piazzolla', role: 'Arrangement and orchestration', year: '2022', len: '2:58', note: 'The Tremolo Ensemble as guests of the pianist Orit Wolf.', id: 'vXNHQCqkYsQ' },
+];
+const items = works.map((w) => ({ id: w.id, title: w.title, sub: `${w.perf} · ${w.year}`, len: w.len, tag: w.tag, key: w.key }));
+const filters = [['all', 'All'], ['b7', 'Beer Sheva Sinfonietta'], ['rh', 'Rosh HaAyin'], ['ic', 'Israel Chamber Orchestra'], ['kp', 'Arranged & conducted'], ['en', 'Tremolo Ensemble']].map(([key, label]) => ({ key, label }));
+const types = [
+  ['Symphony orchestra', 'Full arrangements for every section, for a soloist or a singer'],
+  ['Chamber orchestra and sinfonietta', 'Medium-sized forces: strings, winds and rhythm section'],
+  ['String ensembles', 'From quartet and quintet to string orchestra'],
+  ['Youth orchestras', 'Arrangements suited to the orchestra’s playing level'],
+  ['Singers and choirs with orchestra', 'Writing for voices and orchestra together, including vocal coaching'],
+  ['Band and orchestra', 'A pop band or an acoustic duo on stage with an orchestra'],
+];
+---
+<EnPage title="Orchestral arrangements" description="Arranging and orchestration by Kobi Paz for symphony, chamber and youth orchestras, strings and choirs. Watch arrangements performed by Israeli orchestras.">
+  <section class="wrap hero">
+    <div class="eyebrow">Arranging · orchestration · conducting</div>
+    <h1 class="head">Orchestral <span>arrangements</span></h1>
+    <p>Arranging and orchestration for orchestras and ensembles of every kind. From Israeli classics to Leonard Cohen, for soloists, singers and bands who share the stage with an orchestra.</p>
+    <a href="#works" class="btn btn-dark">▶︎ Watch the arrangements</a>
+  </section>
+  <MediaList id="works" items={items} filters={filters} filterLabel="Filter by orchestra" listLabel="Arrangements" rowHeight={72} sticky>
+    <h2 slot="head" class="head list-h">The arrangements</h2>
+    {(_: unknown, i: number) => {
+      const w = works[i];
+      return (
+        <div>
+          <div class="d-k">{i + 1} of {works.length} · {w.year}</div>
+          <div class="head d-title">{w.title}</div>
+          {w.note && <p class="d-note">{w.note}</p>}
+          <dl class="d-dl">
+            <dt>Performed by</dt><dd class="b">{w.perf}</dd>
+            {w.orch && <><dt>Orchestra</dt><dd>{w.orch}</dd></>}
+            {w.by && <><dt>Written by</dt><dd>{w.by}</dd></>}
+            <dt>{w.role}</dt><dd>Kobi Paz</dd>
+            {w.cond && <><dt>Conductor</dt><dd>{w.cond}</dd></>}
+            {w.more && <><dt>Video</dt><dd>{w.more}</dd></>}
+          </dl>
+        </div>
+      );
+    }}
+  </MediaList>
+  <section class="wrap sec" aria-labelledby="types">
+    <h2 id="types" class="head">For every kind of ensemble</h2>
+    <p class="lead">Each arrangement is written for the group that will play it: the number of players, the instruments and the soloists.</p>
+    <ul>{types.map(([t, d]) => <li><span class="head">{t}</span><span>{d}</span></li>)}</ul>
+  </section>
+  <section class="wrap sec" aria-labelledby="ov">
+    <h2 id="ov" class="head">Behind the scenes of an arrangement</h2>
+    <div class="ov">
+      <YouTube id="kqV4BGU7FJc" title="Overture for the Rachel Shapira tribute show – the arrangement score" />
+      <div>
+        <h3 class="head">Overture</h3>
+        <p>An instrumental medley of songs by the lyricist and poet Rachel Shapira, arranged and orchestrated by Kobi Paz.</p>
+        <p>The video shows the score, not a live orchestra. It was written in Dorico and played by the computer with NotePerformer.</p>
+        <p class="links"><a href={enUrl('dorico')}>Learn to write scores in Dorico →</a><a href={url('shmeiYamHatichon')}>Youth orchestra: nine arrangements (Hebrew page) →</a></p>
+      </div>
+    </div>
+  </section>
+  <EnCta topic="arranging" title="Looking for an orchestral arrangement?" text="For a concert, a tribute evening or a soloist appearing with an orchestra. Write to me and let’s talk." />
+</EnPage>
+<style>
+  .hero { padding-block: 56px 64px; }
+  .hero h1 { margin: 10px 0 0; font-size: clamp(48px, 9.6vw, 130px); line-height: .95; letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { max-width: 700px; margin: 28px 0 24px; border-top: 4px solid var(--ink); padding-top: 16px; font-size: 21px; line-height: 1.55; }
+  .list-h { margin: 0; font-size: clamp(44px, 5vw, 60px); line-height: 1; }
+  .sec { padding-top: 88px; }
+  .sec h2 { margin: 0; font-size: clamp(38px, 5vw, 56px); line-height: 1.05; }
+  .lead { max-width: 640px; margin: 16px 0 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
+  .sec ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0 40px; }
+  .sec li { border-top: 2px solid var(--ink); padding-block: 16px 24px; }
+  .sec li .head { display: block; font-size: 25px; line-height: 1.2; }
+  .sec li span + span { display: block; margin-top: 4px; color: var(--muted); }
+  .ov { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px 48px; align-items: start; }
+  .ov h3 { margin: 0; font-size: 40px; line-height: 1; color: var(--accent); }
+  .ov p { font-size: 18px; line-height: 1.6; }
+  .links a { display: block; padding-block: 8px; font-weight: 700; }
+  @media (max-width: 800px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+</style>

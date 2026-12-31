@@ -1,0 +1,114 @@
+---
+// עמוד הבית באנגלית
+import EnPage from '../../components/en/EnPage.astro';
+import EnCta from '../../components/en/EnCta.astro';
+import { enArtists, enUrl } from '../../data/en';
+import { url } from '../../data/routes';
+const work = [
+  { t: 'Music for film & TV', d: 'Original scores, written to picture', href: enUrl('film') },
+  { t: 'Arranging & orchestration', d: 'Symphony, chamber and youth orchestras, strings, choirs', href: enUrl('arrangements') },
+  { t: 'Lessons & courses', d: 'Music notation in Dorico, one on one, on Zoom', href: enUrl('lessons') },
+  { t: 'About Kobi', d: 'Education, positions, teachers and projects', href: enUrl('about') },
+];
+const hebrew = [
+  { t: 'Stage productions', href: url('stage') }, { t: 'Studio productions', href: url('studio') }, { t: 'Bands & ensembles', href: url('ensembles') },
+  { t: 'Choirs & orchestras', href: url('conductor') }, { t: 'Singer-songwriter', href: url('songwriter') }, { t: 'Guitar Studios', href: url('guitarStudio') },
+];
+const selected = [
+  { k: 'Studio production', t: 'The Greek Album', d: 'Greek songs in Hebrew versions by Yankele Galpaz', href: url('greekAlbum'), img: '/images/greek-album/collage-2-still.webp' },
+  { k: 'Stage production', t: 'A Tribute to Rachel Shapira', d: 'Con Moto Orchestra · arranged and conducted by Kobi Paz', href: url('rachelShapira'), img: '/images/rachel-shapira/poster-800.webp' },
+  { k: 'Film score', t: 'The Lodz Guide', d: 'Screened at the Jerusalem Jewish Film Festival, 2019', href: enUrl('film'), img: '/images/compositions-ribbon/comp-08-h400.webp' },
+];
+---
+<EnPage title="Kobi Paz – composer, arranger, conductor and music producer" bare
+  description="Kobi Paz is an Israeli composer, arranger, conductor, music producer, sound engineer and educator. Film scores, orchestral arrangements and online lessons.">
+  <section class="hero">
+    <img class="hero-photo" src="/images/kobi/guitar-shoulder-light-2200.webp" srcset="/images/kobi/guitar-shoulder-light-1200.webp 1200w, /images/kobi/guitar-shoulder-light-2200.webp 2200w"
+      sizes="(max-width: 900px) 100vw, 930px" width="2200" height="1650" alt="Kobi Paz with an acoustic guitar on his shoulder" fetchpriority="high" />
+    <div class="wrap"><div class="hero-in">
+      <h1 class="head">Kobi Paz</h1>
+      <p>Composer, arranger and conductor, music producer, sound engineer and educator.<br />Musical director and multidisciplinary artist.</p>
+      <a href="#work" class="btn btn-dark">What I do</a>
+    </div></div>
+  </section>
+
+  <section class="on-dark" aria-labelledby="artists-h">
+    <div class="wrap artists">
+      <h2 id="artists-h">Some of the artists I have worked with</h2>
+      <p class="head">{enArtists.join(' · ')}</p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap sec" aria-labelledby="work-h">
+    <h2 id="work-h" class="head">What I do</h2>
+    <div class="cards">{work.map((w) => <a href={w.href}><span class="head">{w.t}</span><span class="d">{w.d}</span></a>)}</div>
+    <p class="he-links"><strong>On the Hebrew site:</strong> {hebrew.map((h, i) => <>{i > 0 && ' · '}<a href={h.href}>{h.t}</a></>)}</p>
+  </section>
+
+  <section class="wrap path" aria-labelledby="path-h">
+    <div class="side">
+      <div class="eyebrow">My path</div>
+      <h2 id="path-h" class="head">A mosaic of music</h2>
+      <p class="quote head">“First of all, learn the piano.”</p>
+      <p class="note">That was my mother’s answer when I told her, at the age of ten, that I wanted to learn the guitar.</p>
+    </div>
+    <div class="body">
+      <p>My musical path began with classical studies, but long before that I had already met folk music: Ladino songs on one side, Yiddish songs on the other.</p>
+      <p>Alongside classical music I soaked up Brazilian music and Israeli folk, when I started learning the guitar with the man who would one day become my partner in the duo HaParvarim, the singer and guitarist Uri Harpaz.</p>
+      <p>Before long I discovered the Beatles, Elvis Presley and American country music, and later, as a student at the Rimon School of Music, swing and jazz in all their shades.</p>
+      <p>By the time I began studying bouzouki and electric guitar with Haim Romano, Greek music was already running through my veins, and I went deeper and deeper into folk music.</p>
+      <p class="head big">The mosaic of music I absorbed as a young musician made me the artist I am today.</p>
+      <p>From middle school onwards I was involved in all kinds of musical productions, from theatre and song medleys to producing albums for artists both new and established. Stage productions soon followed, as a player and as a musical director.</p>
+      <p>During my many years at Rimon and at the Academy I composed for dance, theatre and film, and I still do so today with great passion.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="sel-h">
+    <h2 id="sel-h" class="head">Selected works</h2>
+    <div class="works">{selected.map((w) => (
+      <a href={w.href}><img src={w.img} alt="" loading="lazy" decoding="async" /><span class="eyebrow">{w.k}</span><span class="head t">{w.t}</span><span class="d">{w.d}</span></a>
+    ))}</div>
+  </section>
+
+  <EnCta title="Have a project in mind? Let’s talk." />
+</EnPage>
+
+<style>
+  .hero { position: relative; display: flex; align-items: center; min-height: min(42vw, 700px); background: linear-gradient(#ececec, #eaecec 50%, #e2e4e3); }
+  .hero > .wrap { position: relative; width: 100%; }
+  .hero-photo { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 5%); mask-image: linear-gradient(to right, transparent, #000 5%); }
+  .hero-in { width: min(480px, 36vw); }
+  .hero h1 { margin: 0; font-size: clamp(60px, 7.6vw, 112px); line-height: .95; letter-spacing: -2px; white-space: nowrap; }
+  .hero p { margin: 28px 0 24px; border-top: 4px solid var(--ink); padding-top: 20px; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; font-weight: 500; }
+  @media (max-width: 900px) {
+    .hero { display: block; min-height: 0; padding-bottom: 40px; }
+    .hero-photo { position: static; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
+    .hero-in { width: auto; }
+    .hero h1 { margin-top: 12px; font-size: clamp(64px, 19vw, 120px); }
+  }
+  .artists { padding-block: 36px 40px; }
+  .artists h2 { margin: 0 0 10px; font-size: 16px; color: #f0a58c; }
+  .artists p { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.6; }
+  .sec { padding-top: 80px; }
+  .sec h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 24px 32px; }
+  .cards a { border-top: 4px solid var(--ink); padding-top: 16px; color: var(--ink); }
+  .cards a:hover { color: var(--link); border-color: var(--accent); }
+  .cards .head { display: block; font-size: 30px; line-height: 1.12; }
+  .d { display: block; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+  .he-links { margin: 40px 0 0; font-size: 17px; line-height: 2; }
+  .he-links a { text-decoration: underline; text-underline-offset: 4px; }
+  .path { padding-top: 88px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .side { flex: 1 1 320px; border-top: 4px solid var(--ink); padding-top: 20px; }
+  .side h2 { margin: 12px 0 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .quote { margin: 32px 0 0; font-size: clamp(28px, 3vw, 34px); line-height: 1.25; color: var(--accent); }
+  .note { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+  .body { flex: 2 1 560px; min-width: 0; font-size: 19px; line-height: 1.7; }
+  .body p { margin: 0 0 18px; }
+  .body .big { font-size: 26px; line-height: 1.4; }
+  .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; }
+  .works a { color: var(--ink); }
+  .works img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--ink); margin-bottom: 14px; }
+  .works .t { display: block; margin-top: 4px; font-size: 30px; line-height: 1.15; }
+  .works a:hover .t { color: var(--link); }
+</style>

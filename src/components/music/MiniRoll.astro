@@ -7,10 +7,11 @@ const y = (m: number) => (HIGH - m) * ROW;
 const x = (beat: number) => 50.2 + beat * 29.9;
 const rows = Array.from({ length: HIGH - LOW + 1 }, (_, i) => LOW + i);
 const black = (m: number) => [1, 3, 6, 8, 10].includes(m % 12);
+const en = Astro.url.pathname.startsWith('/en/');
 const parts = [
-  { name: 'כינור', color: '#d2502d', notes: [[64, 0, 1], [67, 1, 1], [72, 2, 1], [71, 3, 1]] },
-  { name: 'פסנתר', color: '#4f86c6', notes: [[52, 0, 2], [55, 0, 2], [60, 0, 2], [52, 2, 2], [55, 2, 2], [60, 2, 2]] },
-  { name: 'בס', color: '#4c9159', notes: [[48, 0, 4]] },
+  { name: en ? 'Violin' : 'כינור', color: '#d2502d', notes: [[64, 0, 1], [67, 1, 1], [72, 2, 1], [71, 3, 1]] },
+  { name: en ? 'Piano' : 'פסנתר', color: '#4f86c6', notes: [[52, 0, 2], [55, 0, 2], [60, 0, 2], [52, 2, 2], [55, 2, 2], [60, 2, 2]] },
+  { name: en ? 'Bass' : 'בס', color: '#4c9159', notes: [[48, 0, 4]] },
 ];
 ---
 <div class="roll">
