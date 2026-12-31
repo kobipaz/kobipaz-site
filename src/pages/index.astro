@@ -153,8 +153,8 @@ const services = menu.filter((c) => c.id !== 'about');
   .artists { padding-block: 26px 30px; overflow: hidden; }
   .artists .wrap { font-size: clamp(19px, 2vw, 24px); line-height: 1.6; }
   .artists-title { color: #f0a58c; }
-  /* שם עם קו = יש תמונה שלו באלבום */
-  .artists .head a { text-decoration: underline; text-decoration-color: #d2502d; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  /* שם שיש לו תמונה באלבום הוא קישור, בלי קו מתחתיו (קובי, 31.12.2026) */
+  .artists .head a { text-decoration: none; }
   .artists .head a:hover { color: #f0a58c; }
   .artists-go { margin-top: 18px; }
 
