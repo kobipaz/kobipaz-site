@@ -11,21 +11,22 @@ import { url } from '../../data/routes';
 
 type Txt = { paras: string[]; score: string; credits: { role: string; name: string }[] };
 const films: { title: string; heb: string; kind: string; year: string; tag: string; id: string; he: Txt; en: Txt }[] = [
+  // פרטי ההקרנה מהזמנת הפסטיבל (קובי, 31.12.2026)
   {
-    title: 'The Lodz Guide', heb: 'המדריך ללודג׳', kind: 'סרט קצר', year: '2020', tag: 'פסטיבל הקולנוע ירושלים 2020', id: '3vaK0YP9scM',
+    title: 'The Lodz Guide', heb: 'המדריך ללודג׳', kind: 'סרט קצר', year: '2019', tag: 'פסטיבל הקולנוע היהודי ירושלים', id: '3vaK0YP9scM',
     he: {
-      paras: ['הסרט פתח את פסטיבל הקולנוע בירושלים ב־2020.'],
+      paras: ['הסרט הוקרן בפסטיבל הקולנוע היהודי ה־21 בירושלים, בדצמבר 2019, בסינמטק ירושלים, במסגרת ״ירושלים – לודז׳: קצב של שתי ערים״.'],
       score: 'מוזיקה מקורית שכתבתי לסרט.',
       credits: [
-        { role: 'הקרנה', name: 'פסטיבל הקולנוע בירושלים, 2020 – סרט הפתיחה' },
+        { role: 'הקרנה', name: 'פסטיבל הקולנוע היהודי ירושלים · סינמטק ירושלים, 21.12.2019' },
         { role: 'מוזיקה מקורית', name: 'קובי פז' },
       ],
     },
     en: {
-      paras: ['The film opened the Jerusalem Film Festival in 2020.'],
+      paras: ['The film was screened at the 21st Jerusalem Jewish Film Festival in December 2019, at the Jerusalem Cinematheque, as part of “Jerusalem–Lodz: A Rhythm of Two Cities”.'],
       score: 'Original music I wrote for the film.',
       credits: [
-        { role: 'Screening', name: 'Jerusalem Film Festival 2020 – opening film' },
+        { role: 'Screening', name: 'Jerusalem Jewish Film Festival · Jerusalem Cinematheque, 21 December 2019' },
         { role: 'Original music', name: 'Kobi Paz' },
       ],
     },
@@ -85,12 +86,12 @@ const films: { title: string; heb: string; kind: string; year: string; tag: stri
 ];
 const count = films.length;
 
-const band = ['The Lodz Guide', 'Second Class Mail', 'Tom and Jerry', 'Jerusalem Film Festival', 'Annecy'];
+const band = ['The Lodz Guide', 'Second Class Mail', 'Tom and Jerry', 'Jerusalem Jewish Film Festival', 'Annecy'];
 const facts = [
   { role: 'התפקיד שלי', name: 'פסקול מקורי', me: true },
   { role: 'סרטים בעמוד', name: `${count} סרטים` },
   { role: 'סוגה', name: 'סרט קצר, אנימציה וסרטים מצוירים' },
-  { role: 'במסך הגדול', name: 'סרט הפתיחה, פסטיבל ירושלים 2020' },
+  { role: 'במסך הגדול', name: 'פסטיבל הקולנוע היהודי ירושלים 2019' },
 ];
 const steps = [
   { n: '01', en: 'Spotting', title: 'איפה נכנסת מוזיקה', text: 'צפייה בסרט וסימון הרגעים שבהם המוזיקה נכנסת, יוצאת או מחליפה כיוון.' },
@@ -186,7 +187,14 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
             <div lang="en" class="head d-title">{f.title}</div>
             <div class="d-heb">{f.heb}</div>
           </div>
-          <div class="full about-wrap">
+          <div class:list={['full', 'about-wrap', { 'with-poster': i === 0 }]}>
+            {i === 0 && (
+              <a href="/images/lodz/festival-poster-1000.webp" class="fest" aria-label="הגדלת הזמנת הפסטיבל">
+                <img src="/images/lodz/festival-poster-480.webp" width="480" height="746" loading="lazy" decoding="async"
+                  alt="הזמנת פסטיבל הקולנוע היהודי ירושלים, דצמבר 2019: ירושלים – לודז׳, קצב של שתי ערים" />
+                <span class="fest-cap">להגדלה</span>
+              </a>
+            )}
             {langs.map((g) => {
               const T = f[g.key];
               return (
@@ -240,6 +248,11 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
     <p>לסרט קצר, לאנימציה, לסדרה או לפרסומת – פסקול שנכתב לתמונה. כתבו לי ונדבר.</p>
     <p lang="en" dir="ltr" class="en-r">Need a score for your film? Let's talk.</p>
   </CtaBand>
+  <!-- הזמנת הפסטיבל בגדול (קובי, 31.12.2026). בלי JavaScript הקישור פותח את התמונה עצמה -->
+  <dialog id="fest-big" aria-label="הזמנת הפסטיבל בגדול">
+    <button type="button" aria-label="סגירה">✕</button>
+    <img src="/images/lodz/festival-poster-1000.webp" width="1000" height="1554" loading="lazy" alt="הזמנת פסטיבל הקולנוע היהודי ירושלים, 19–26.12.2019: ירושלים – לודז׳, קצב של שתי ערים. שבת 21.12.2019, 20:30, סינמטק ירושלים" />
+  </dialog>
 </Layout>
 
 <style>
@@ -273,6 +286,18 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
   .langs button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
 
   .about-wrap { margin-top: 6px; border-top: 2px solid #3a3a3a; padding-top: 18px; }
+  .with-poster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 24px 32px; align-items: start; }
+  .fest { grid-column: 2; grid-row: 1; }
+  .fest { cursor: zoom-in; color: var(--bg); }
+  .fest:hover { color: var(--bg); }
+  .fest-cap { display: block; margin-top: 8px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  #fest-big { width: min(1000px, calc(100vw - 24px)); max-width: none; max-height: 96vh; margin: auto; padding: 0; border: 0; background: #0b0205; overflow: auto; }
+  #fest-big::backdrop { background: rgba(0,0,0,.85); }
+  #fest-big img { display: block; width: 100%; height: auto; }
+  #fest-big button { position: sticky; top: 10px; float: left; margin: 10px 0 -54px 10px; z-index: 1; width: 44px; height: 44px; border: 2px solid #fff; background: #111; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+  .fest img { display: block; width: 100%; height: auto; }
+  .with-poster .about { grid-column: 1; grid-row: 1; }
+  @media (max-width: 640px) { .with-poster { grid-template-columns: minmax(0, 1fr); } .fest { grid-column: 1; grid-row: 2; max-width: 280px; } }
   .about[data-about='en'] { display: none; }
   :global(#screen[data-lang='en']) .about[data-about='en'] { display: block; }
   :global(#screen[data-lang='en']) .about[data-about='he'] { display: none; }
@@ -310,4 +335,11 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
       btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     }),
   );
+
+  // הזמנת הפסטיבל: לחיצה פותחת בגדול; סגירה בכפתור, ב-Esc או בלחיצה על התמונה או מחוץ לה
+  const big = document.getElementById('fest-big') as HTMLDialogElement;
+  document.addEventListener('click', (e) => {
+    if ((e.target as Element).closest?.('.fest')) { e.preventDefault(); big.showModal(); }
+  });
+  big.addEventListener('click', () => big.close());
 </script>
