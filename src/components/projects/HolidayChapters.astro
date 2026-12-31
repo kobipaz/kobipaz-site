@@ -43,7 +43,8 @@ const ltr = (t: string) => (/^[\x00-\x7f]+$/.test(t) ? 'ltr' : undefined);
             <li data-song>
               <div class="frame"><YouTube id={s.id} title={`${s.title} – ${s.with}`} playSize={72} /></div>
               <h3 class="head" dir={ltr(s.title)}>{s.title}</h3>
-              <p class="with">{s.with}</p>
+              {/* כשמוזכר גם הביצוע המקורי, כתוב במפורש מי מבצע כאן (קובי, 1.1.2027) */}
+              <p class="with">{s.orig.includes('ביצוע מקורי') && 'ביצוע: '}{s.with}</p>
               <p class="when">{when(s)}</p>
               <p class="orig">{s.orig}</p>
               <p class="note">{s.note}</p>
