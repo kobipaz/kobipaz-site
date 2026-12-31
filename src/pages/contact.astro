@@ -1,0 +1,211 @@
+---
+// צור קשר: הדף הכללי של האתר (קובי, 31.12.2026). נושא מרשימה; שם, טלפון ואימייל חובה.
+// הנושאים ופרטי הקשר: src/data/contact.ts. קישור עם ?topic=... פותח את הדף כשהנושא כבר נבחר.
+// השליחה: Web3Forms, כמו בהזמנת הקורס בדוריקו. אם היא נכשלת, הפונה מקבל הודעה מוכנה לוואטסאפ או למייל.
+import Layout from '../layouts/Layout.astro';
+import { url } from '../data/routes';
+import { waLink } from '../data/site';
+import { contact, accessKey, contactTopics, otherTopic } from '../data/contact';
+
+const wa = `${waLink(contact.whatsapp)}?text=${encodeURIComponent('שלום קובי, הגעתי מהאתר ואשמח לדבר.')}`;
+// פניות שיש להן דף משלהן
+const direct = [
+  { label: 'הזמנת מופע של הפרברים', href: url('haparvarimBooking') },
+  { label: 'הזמנת מופע של יושבים על הגדר', href: url('yoshvimBooking') },
+  { label: 'הזמנת קורס תיווי בדוריקו', href: url('doricoBooking') },
+  { label: 'הצטרפות לחבורת הזמר אקורד חדש', href: url('akordJoin') },
+  { label: 'הקלטות וקליפ בוטיק באולפני גיטר', href: url('guitarStudio') },
+];
+---
+<Layout title="צור קשר" description="יצירת קשר עם קובי פז: הופעות, הפקה מוזיקלית, עיבודים, הלחנה, שיעורים וקורסים. בוחרים נושא, ממלאים פרטים ושולחים.">
+
+  <section class="wrap hero">
+    <h1 class="head">צור קשר</h1>
+    <p>בחרו נושא, השאירו פרטים, ואחזור אליכם.</p>
+  </section>
+
+  <section id="form" class="wrap contact">
+    <div class="form-col">
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-wa={waLink(contact.whatsapp)} data-mail={contact.email}>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="פנייה מהאתר" />
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="details">
+          <label class="field full">נושא הפנייה (חובה)
+            <select id="topic" name="נושא" required>
+              <option value="">בחרו נושא</option>
+              {Object.entries(contactTopics).map(([key, name]) => <option value={name} data-key={key}>{name}</option>)}
+              <option value={otherTopic}>{otherTopic}</option>
+            </select>
+          </label>
+          <label id="other-field" class="field full" hidden>מה הנושא?<input id="other-text" type="text" name="נושא אחר" disabled /></label>
+          <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
+          <label class="field">טלפון (חובה)<input id="phone" type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
+          <label class="field">אימייל (חובה)<input type="email" name="email" required autocomplete="email" dir="ltr" /></label>
+          <label class="field full">ספרו לי עוד<textarea name="הודעה" rows="5"></textarea></label>
+        </div>
+
+        <div class="send">
+          <button type="submit" class="btn">שליחת הפנייה</button>
+          <span class="fine">הפרטים יישלחו למייל של קובי. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+        </div>
+      </form>
+
+      <div id="contact-done" class="done" role="status" tabindex="-1" hidden>
+        <h2 class="head"></h2>
+        <p></p>
+        <div class="send">
+          <a id="to-wa" class="btn" target="_blank" rel="noopener"></a>
+          <a id="to-mail" class="btn alt">שליחה במייל</a>
+          <button type="button" class="back">חזרה לטופס</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="talk">
+        <h2 class="head">מעדיפים לכתוב ישירות?</h2>
+        <p>אני זמין בוואטסאפ ובמייל.</p>
+        <a href={wa} target="_blank" rel="noopener" class="talk-btn solid">וואטסאפ <span dir="ltr">{contact.whatsappLabel}</span><span class="visually-hidden"> – נפתח בלשונית חדשה</span></a>
+        <a href={`mailto:${contact.email}`} class="talk-btn"><span class="visually-hidden">מייל: </span><span dir="ltr">{contact.email}</span></a>
+      </div>
+      <nav class="direct" aria-labelledby="direct-title">
+        <h2 id="direct-title" class="head">להזמנות ולהצטרפות</h2>
+        {direct.map((d) => <a href={d.href}>{d.label} ←</a>)}
+      </nav>
+    </aside>
+  </section>
+</Layout>
+
+<style>
+  .hero { padding-top: clamp(32px, 5vw, 64px); }
+  .hero h1 { margin: 0; padding-bottom: 28px; border-bottom: 4px solid var(--ink); font-size: clamp(56px, 10vw, 120px); line-height: .95; }
+  .hero p { margin: 22px 0 0; max-width: 620px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; }
+
+  .contact { padding-block: clamp(36px, 4vw, 56px) clamp(56px, 7vw, 96px); display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+  .form-col { flex: 999 1 560px; min-width: 0; }
+  .side { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 640px) { .form-col, .side { flex-basis: 100%; } }
+  [hidden] { display: none !important; }
+
+
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 16px; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font: 400 17px var(--font-body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0;
+    padding: 12px 14px; min-height: 50px; width: 100%; text-align: right;
+  }
+  .field textarea { resize: vertical; }
+
+  .send { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .send .btn { background: var(--link); color: #fff; min-height: 56px; padding-inline: 32px; font-size: 19px; }
+  .send .btn:hover { background: var(--link-hover); }
+  .send .alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .send .alt:hover { background: var(--ink); color: var(--bg); }
+  .send .btn:disabled { opacity: .6; cursor: wait; }
+  .trap { display: none; }
+  .fine { flex-basis: 100%; font-size: 15px; color: var(--muted); }
+  .fine a { text-decoration: underline; }
+  .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px var(--font-body); text-decoration: underline; cursor: pointer; }
+
+  .done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
+  .done h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); line-height: 1.05; }
+  .done p { margin: 16px 0 0; font-size: 20px; line-height: 1.55; }
+
+  .talk { background: var(--link); color: #fff; padding: 36px 32px; }
+  .talk h2 { margin: 0; font-size: 32px; line-height: 1.15; }
+  .talk p { margin: 12px 0 24px; font-size: 18px; }
+  .talk-btn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; min-height: 54px; margin-top: 12px; border: 2px solid #fff; color: #fff; font-size: 17px; font-weight: 700; }
+  .talk-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .talk-btn.solid { background: #fff; color: var(--ink); font-size: 19px; }
+  .talk-btn.solid:hover { background: var(--bg); color: var(--ink); }
+  .talk .more { display: inline-block; margin-top: 24px; padding-block: 8px; color: #fff; font-size: 17px; font-weight: 700; text-decoration: underline; }
+  .talk :focus-visible { outline-color: #fff; }
+
+  .direct { margin-top: 32px; border-top: 4px solid var(--ink); padding-top: 18px; }
+  .direct h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.15; }
+  .direct a { display: block; padding-block: 12px; border-bottom: 1px solid #a8a296; color: var(--ink); font-size: 17px; font-weight: 700; }
+  .direct a:hover { color: var(--link); }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#contact-form');
+  const done = $<HTMLElement>('#contact-done');
+  const topic = $<HTMLSelectElement>('#topic');
+  const phone = $<HTMLInputElement>('#phone');
+  const otherText = $<HTMLInputElement>('#other-text');
+  const button = $<HTMLButtonElement>('#contact-form button[type=submit]');
+  const toWa = $<HTMLAnchorElement>('#to-wa');
+  const toMail = $<HTMLAnchorElement>('#to-mail');
+
+  function showOther() { otherText.disabled = $<HTMLElement>('#other-field').hidden = topic.value !== 'נושא אחר'; }
+  // הנושא מהקישור שממנו הגיעו (?topic=lessons)
+  const wanted = new URLSearchParams(location.search).get('topic');
+  const match = [...topic.options].find((o) => wanted && o.dataset.key === wanted);
+  if (match) topic.value = match.value;
+  topic.addEventListener('change', showOther);
+  showOther();
+
+  // לפחות 9 ספרות, בכל צורת כתיבה (054-1234567, ‎+972...)
+  const checkPhone = () => phone.setCustomValidity(!phone.value || phone.value.replace(/\D/g, '').length >= 9 ? '' : 'כתבו מספר טלפון מלא');
+  phone.addEventListener('input', checkPhone);
+  checkPhone();
+
+  const track = (by: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: 'צור קשר', דרך: by } } }));
+  toWa.addEventListener('click', () => track('וואטסאפ'));
+  toMail.addEventListener('click', () => track('מייל'));
+
+  // מחזיר true רק אם השירות אישר שקיבל
+  async function send(fields: Record<string, string>) {
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields),
+        signal: AbortSignal.timeout(15000),
+      });
+      return res.ok && (await res.json()).success === true;
+    } catch { return false; }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const about = get('נושא אחר') ? `${get('נושא')}: ${get('נושא אחר')}` : get('נושא');
+    // שדה נפרד לכל פרט: במייל כל אחד מופיע תחת כותרת משלו, והעברית נקראת נכון
+    const fields: Record<string, string> = { 'נושא הפנייה': about, 'שם': get('שם'), 'טלפון': get('טלפון') };
+    if (get('הודעה')) fields['הודעה'] = get('הודעה').replace(/\r\n/g, '\n');
+    const subject = `פנייה מהאתר: ${about} – ${get('שם')}`;
+    const text = ['פנייה מהאתר', '', ...Object.entries({ ...fields, 'אימייל': get('email') }).map(([k, v]) => `${k}: ${v}`)].join('\n');
+
+    button.disabled = true;
+    button.textContent = 'שולח…';
+    const sent = await send({
+      access_key: get('access_key'), subject, from_name: 'האתר של קובי פז', ...fields,
+      email: get('email'), // מאפשר לקובי ללחוץ "השב" ולענות לפונה
+      ...(data.has('botcheck') && { botcheck: 'on' }),
+    });
+    button.disabled = false;
+    button.textContent = 'שליחת הפנייה';
+
+    toWa.href = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    toMail.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    toWa.textContent = sent ? 'לשלוח גם בוואטסאפ' : 'שליחה בוואטסאפ';
+    toMail.hidden = sent;
+    $<HTMLElement>('.back').hidden = sent;
+    done.querySelector('h2')!.textContent = sent ? 'תודה, הפנייה נשלחה' : 'השליחה לא הושלמה';
+    done.querySelector('p')!.textContent = sent
+      ? 'הפרטים הגיעו אליי, ואחזור אליכם.'
+      : 'הפרטים שלכם לא אבדו. שלחו אותם בוואטסאפ או במייל, ההודעה כבר מוכנה.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'center' });
+    if (sent) { track('טופס'); form.reset(); showOther(); }
+  });
+  $('.back').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
+</script>

@@ -7,6 +7,7 @@ import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro
 import LiveAlbum from '../../components/songwriter/LiveAlbum.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import { site } from '../../data/site';
 
 type Credit = { role: string; name: string; me?: boolean };
@@ -233,7 +234,7 @@ const youtube = site.social.youtube;
     <div class="own">
       <h2 class="head">ערב משלכם?</h2>
       <p>ערב השקה לספר, ערב משוררים או הופעה אינטימית בסלון – קובי מגיע עם הגיטרה, השירים והנגנים.</p>
-      <a href={url('contact')} class="btn btn-dark">להזמנת הופעה</a>
+      <a href={contactUrl('show')} class="btn btn-dark">להזמנת הופעה</a>
     </div>
   </section>
 </Layout>

@@ -1,8 +1,8 @@
 ---
 // פס כתום "צרו קשר" בתחתית עמודי היצירה
-import { url } from '../../data/routes';
-interface Props { title: string }
-const { title } = Astro.props;
+import { contactUrl, type ContactTopic } from '../../data/contact';
+interface Props { title: string; topic?: ContactTopic }
+const { title, topic } = Astro.props;
 ---
 <section class="cta">
   <div class="wrap cta-inner">
@@ -10,7 +10,7 @@ const { title } = Astro.props;
       <h2 class="head">{title}</h2>
       <slot />
     </div>
-    <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+    <a href={contactUrl(topic)} class="btn btn-dark">ליצירת קשר</a>
   </div>
 </section>
 

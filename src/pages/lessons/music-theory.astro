@@ -5,6 +5,7 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import { clef, head, staffLines } from '../../components/music/notation';
 
 // סולם דו מז׳ור על החמשה: משמאל לימין, מפתח סול, דו אמצעי (קו עזר) עד דו שמעליו
@@ -248,7 +249,7 @@ const more = [
         <h2 class="head">מתכוננים לבגרות או לבחינת קבלה?</h2>
         <p>שיעורים פרטיים בתאוריה, בפיתוח שמיעה ובהרמוניה – באולפן או אונליין, לפי הקצב שלכם.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark cta-btn">ליצירת קשר</a>
+      <a href={contactUrl('lessons')} class="btn btn-dark cta-btn">ליצירת קשר</a>
     </div>
   </section>
 </Layout>

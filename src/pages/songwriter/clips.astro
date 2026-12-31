@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import SongwriterHeader from '../../components/songwriter/SongwriterHeader.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import { site } from '../../data/site';
 
 type Credit = { role: string; name: string; me?: boolean };
@@ -113,7 +114,7 @@ const youtube = site.social.youtube;
     </div>
     <div class="btns">
       <a href={url('songwriter', 'songs')} class="btn btn-dark">▶︎ לשירים</a>
-      <a href={url('contact')} class="btn btn-accent">להזמנת הופעה</a>
+      <a href={contactUrl('show')} class="btn btn-accent">להזמנת הופעה</a>
     </div>
   </section>
 </Layout>

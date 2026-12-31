@@ -6,6 +6,7 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import { clef, head } from '../../components/music/notation';
 
 // הפרטיטורה: כל כרטיס הוא תיבה של 4/4 עם תו שלם, במפתח סול, והתיבות מתקדמות משמאל לימין.
@@ -164,7 +165,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
         <h2 class="head">רוצים לדעת עוד?</h2>
         <p>שיעורים בתאוריה מוזיקלית, בהפקה וביצירה מוזיקלית.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark cta-btn">לתיאום שיעור</a>
+      <a href={contactUrl('lessons')} class="btn btn-dark cta-btn">לתיאום שיעור</a>
     </div>
   </section>
 

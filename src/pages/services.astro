@@ -3,12 +3,13 @@
 // קישורי "לפרטים" (בעיצוב: href="#") מובילים לעמוד המתאים באתר, ואם אין כזה – לעמוד צור קשר.
 import Layout from '../layouts/Layout.astro';
 import { url } from '../data/routes';
+import { contactUrl } from '../data/contact';
 
 const groups = [
   { num: '01', title: 'הפקה באולפן', items: [
     { name: 'הפקה מוזיקלית לאלבום', desc: 'עיבוד, הקלטה, ניהול מוזיקלי ומיקס', href: url('guitarStudio') },
     { name: 'מיקס ומאסטרינג', desc: 'כטכנאי מיקס ומאסטרינג – גם להקלטות שנעשו במקום אחר', href: url('guitarStudio') },
-    { name: 'בניית אולפנים', desc: 'אולפנים ביתיים, חדרי הקלטה ופודקאסט – תכנון, רכישת ציוד וחיווט', href: url('contact') },
+    { name: 'בניית אולפנים', desc: 'אולפנים ביתיים, חדרי הקלטה ופודקאסט – תכנון, רכישת ציוד וחיווט', href: contactUrl('build') },
   ] },
   { num: '02', title: 'הפקות במה', items: [
     { name: 'עיבודים וניהול מוזיקלי למופע', desc: 'למי שמפיק מופע משלו – מהעיבודים, דרך החזרות ועד הבמה', href: url('stage') },
@@ -33,12 +34,12 @@ const software = [
 
 const courses = [
   { name: 'תיווי ב-Dorico', href: url('dorico') },
-  { name: 'Cubase', href: url('contact') },
-  { name: 'מיקס', href: url('contact') },
-  { name: 'עריכה דיגיטלית', href: url('contact') },
-  { name: 'הפקת שיר באולפן', href: url('contact') },
-  { name: 'הפקה והקלטת גיטרות לגיטריסטים', href: url('contact') },
-  { name: 'פודקאסט', href: url('contact') },
+  { name: 'Cubase', href: contactUrl('lessons') },
+  { name: 'מיקס', href: contactUrl('lessons') },
+  { name: 'עריכה דיגיטלית', href: contactUrl('lessons') },
+  { name: 'הפקת שיר באולפן', href: contactUrl('lessons') },
+  { name: 'הפקה והקלטת גיטרות לגיטריסטים', href: contactUrl('lessons') },
+  { name: 'פודקאסט', href: contactUrl('lessons') },
 ];
 ---
 <Layout title="שירותים" active="more"
@@ -77,7 +78,7 @@ const courses = [
         </div>
       ))}
     </div>
-    <a href={url('contact')} class="sw-cta">לתיאום שיעור ←</a>
+    <a href={contactUrl('lessons')} class="sw-cta">לתיאום שיעור ←</a>
   </section>
 
   <section class="wrap group courses">

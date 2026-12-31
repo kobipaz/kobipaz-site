@@ -4,6 +4,7 @@
 import Layout from '../../layouts/Layout.astro';
 import PhotoRibbon from '../../components/theatre/PhotoRibbon.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 const credits = [
   { role: 'מאת', name: 'בני ברבש' },
@@ -105,7 +106,7 @@ const cast = [
         <h2 class="head">מעלים הצגה?</h2>
         <p>מוזיקה מקורית לתיאטרון: שירים, פסקול ומעברים.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+      <a href={contactUrl('media')} class="btn btn-dark">לפרטים וליצירת קשר</a>
     </div>
   </section>
 

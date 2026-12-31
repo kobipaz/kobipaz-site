@@ -2,6 +2,7 @@
 // הכותרת של תת־האתר "קובי פז, זמר־יוצר" – לפי design/Songwriter.dc.html, Clips.dc.html ועוד.
 // פס "חזרה לאתר הראשי" + תפריט על רקע כתום. העמוד ממשיך את הרקע הכתום בראש העמוד שלו.
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import Search from '../Search.astro';
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
   cta?: boolean; // כפתור "להזמנת הופעה". בעמוד הראשי של הזמר־יוצר מוסתר (קובי, 29.12.2026)
   bookingHref?: string; // ברירת מחדל: צור קשר. בעמוד ההופעות: #booking
 }
-const { current, cta = true, bookingHref = url('contact') } = Astro.props;
+const { current, cta = true, bookingHref = contactUrl('show') } = Astro.props;
 
 const items = [
   { id: 'songs', label: 'שירים', href: url('songwriter', 'songs') },

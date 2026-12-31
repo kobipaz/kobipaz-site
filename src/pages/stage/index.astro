@@ -2,6 +2,7 @@
 // הפקות במה – עמוד הקטגוריה, לפי design/Stage.dc.html
 import Layout from '../../layouts/Layout.astro';
 import { url, type RouteKey } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 const shows: { kind: string; name: string; desc: string; role: string; page: RouteKey }[] = [
   { kind: 'מחול', name: 'להקת המחול ״גוונים״', desc: 'מופע הבכורה 2026, ובקרוב מופע 2027. בניהול אומנותי של אילנה שגב', role: 'עיבודים וניהול מוזיקלי', page: 'gvanim' },
@@ -75,7 +76,7 @@ const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת
         <h2 class="head">מפיקים מופע משלכם?</h2>
         <p>עיבודים, ניהול מוזיקלי, חזרות וליווי עד הבמה.</p>
       </div>
-      <a href={url('contact')} class="btn btn-accent">לפרטים וליצירת קשר</a>
+      <a href={contactUrl('direction')} class="btn btn-accent">לפרטים וליצירת קשר</a>
     </div>
   </section>
 </Layout>

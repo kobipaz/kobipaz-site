@@ -3,6 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 const credits = [
   { role: 'ניהול אומנותי וכוריאוגרפיה', name: 'אילנה שגב' },
@@ -132,7 +133,7 @@ const first = program[0];
         <h2 class="head">מעלים מופע מחול או במה?</h2>
         <p>עיבודים, מחרוזות ופסקול מותאמים לכוריאוגרפיה, וניהול מוזיקלי עד הבכורה.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+      <a href={contactUrl('direction')} class="btn btn-dark">לפרטים וליצירת קשר</a>
     </div>
   </section>
 

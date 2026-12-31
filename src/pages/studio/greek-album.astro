@@ -6,6 +6,7 @@ import YouTube from '../../components/YouTube.astro';
 import GreekRibbon from '../../components/greek/GreekRibbon.astro';
 import GreekAlbum from '../../components/greek/GreekAlbum.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE44Xd1m66XZId6-SZvvxk5M5';
 
@@ -161,7 +162,7 @@ const team = [
         <h2 class="head">יש לכם אלבום בראש?</h2>
         <p>עיבודים, הפקה מוזיקלית, הקלטות ועריכה, מהשיר הראשון ועד המאסטר.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark">לפרטים וליצירת קשר</a>
+      <a href={contactUrl('production')} class="btn btn-dark">לפרטים וליצירת קשר</a>
     </div>
   </section>
 

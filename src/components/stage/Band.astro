@@ -1,6 +1,7 @@
 ---
 // פס הנעה לפעולה בסוף העמוד, ומתחתיו "לכל הפקות הבמה"
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 interface Props {
   title: string;
@@ -9,7 +10,7 @@ interface Props {
   href?: string;
   back?: boolean;
 }
-const { title, text, cta = 'לפרטים וליצירת קשר', href = url('contact'), back = true } = Astro.props;
+const { title, text, cta = 'לפרטים וליצירת קשר', href = contactUrl('direction'), back = true } = Astro.props;
 ---
 <section class="band">
   <div class="wrap band-inner">

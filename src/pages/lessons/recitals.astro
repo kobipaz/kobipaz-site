@@ -6,6 +6,7 @@
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 import { recitals as all } from '../../data/recitals';
 
 const n = all.length;
@@ -146,7 +147,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
         <h2 class="head">הדרכת הרכבים והכנה לבגרות בביצוע</h2>
         <p>למגמות מוזיקה, לקונסרבטוריונים ולהרכבים שמתכוננים להופעה או לבגרות.</p>
       </div>
-      <a href={url('contact')} class="btn btn-dark cta-btn">לפרטים וליצירת קשר</a>
+      <a href={contactUrl('coaching')} class="btn btn-dark cta-btn">לפרטים וליצירת קשר</a>
     </div>
   </section>
 

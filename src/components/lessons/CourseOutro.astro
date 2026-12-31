@@ -1,6 +1,7 @@
 ---
 // סוף עמוד קורס: "על המרצה" ופס כתום ליצירת קשר לשיעורים פרטיים.
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 interface Props {
   bio: string;
@@ -8,7 +9,7 @@ interface Props {
   ctaText: string;
   ctaHref?: string; // לאן מוביל "ליצירת קשר". בלי: עמוד צור קשר
 }
-const { bio, ctaTitle, ctaText, ctaHref = url('contact') } = Astro.props;
+const { bio, ctaTitle, ctaText, ctaHref = contactUrl('lessons') } = Astro.props;
 ---
 <section class="wrap teacher">
   <h2 class="head">על המרצה</h2>

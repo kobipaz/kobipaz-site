@@ -7,6 +7,7 @@ import YouTube from '../../components/YouTube.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
 import ribbonShots from '../../data/compositionsRibbon.json';
 import { url } from '../../data/routes';
+import { contactUrl } from '../../data/contact';
 
 const FULL = 'לחן, עיבוד והפקה מוזיקלית';
 type Song = { title: string; singer: string; lyrics: string; role: string; id: string; arr?: string; cond?: string; ens?: string; prem?: string };
@@ -126,7 +127,7 @@ const first = songs[0];
       <p>כותבים, זמרות וזמרים שרוצים לעבוד יחד על שיר חדש מוזמנים לכתוב לי.</p>
     </div>
     <div class="btns">
-      <a href={url('contact')} class="btn btn-dark">ליצירת קשר</a>
+      <a href={contactUrl('song')} class="btn btn-dark">ליצירת קשר</a>
       <a href={url('clips')} class="btn btn-accent">לקליפים</a>
     </div>
   </section>

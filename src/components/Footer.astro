@@ -9,7 +9,7 @@ const social = [
   { label: 'אינסטגרם', href: site.social.instagram },
   { label: 'פייסבוק', href: site.social.facebook },
 ].filter((s) => s.href);
-const { links = social, note } = Astro.props;
+const { links = [{ label: 'צור קשר', href: url('contact') }, ...social], note } = Astro.props;
 ---
 <footer class="site-footer wrap">
   <div class="links">
