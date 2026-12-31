@@ -3,7 +3,7 @@
 // הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי).
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
-import PhotoRibbon from '../../components/theatre/PhotoRibbon.astro';
+import SpotlightStrip from '../../components/theatre/SpotlightStrip.astro';
 import { url } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
 
@@ -11,6 +11,28 @@ import { contactUrl } from '../../data/contact';
 const music = [
   { title: 'קטע ראשון', id: 'Q1tC4_bUgwU' },
   { title: 'קטע שני', id: 'm9U7ziwGr5M' },
+];
+
+// סדר התמונות: סצנות בתאורה חמה בין סצנות בתאורה סגולה
+const scenes = [
+  { src: '/images/echad-mishelanu/scene-10.webp', alt: 'שני קצינים חבוקים' },
+  { src: '/images/echad-mishelanu/scene-27.webp', alt: 'שני חיילים אוחזים זה בזה בעימות' },
+  { src: '/images/echad-mishelanu/scene-01.webp', alt: 'חיילת רוכנת מעל שולחנו של המפקד' },
+  { src: '/images/echad-mishelanu/scene-22.webp', alt: 'שתי נשים ליד שולחן המשרד' },
+  { src: '/images/echad-mishelanu/scene-15.webp', alt: 'חייל מכוון אקדח וחברו עוצר בעדו' },
+  { src: '/images/echad-mishelanu/scene-03.webp', alt: 'חייל פורש ידיים בכעס' },
+  { src: '/images/echad-mishelanu/scene-18.webp', alt: 'שני חיילים אוחזים זה בזה בבהלה' },
+  { src: '/images/echad-mishelanu/scene-14.webp', alt: 'שני חיילים כורעים ליד תיק החקירה' },
+  { src: '/images/echad-mishelanu/scene-05.webp', alt: 'קצין וחיילת פנים אל פנים' },
+  { src: '/images/echad-mishelanu/scene-12.webp', alt: 'חייל עם תיק החקירה וחיילת לצידו' },
+  { src: '/images/echad-mishelanu/scene-17.webp', alt: 'ארבעה חיילים בתאורה סגולה' },
+  { src: '/images/echad-mishelanu/scene-16.webp', alt: 'שלושה חיילים בחדר, אחד מהם על הרצפה' },
+  { src: '/images/echad-mishelanu/scene-21.webp', alt: 'חייל וחיילת בוויכוח' },
+  { src: '/images/echad-mishelanu/scene-23.webp', alt: 'שני חיילים יושבים על הרצפה וקוראים מסמך' },
+  { src: '/images/echad-mishelanu/scene-04.webp', alt: 'שתי חיילות בטלפון' },
+  { src: '/images/echad-mishelanu/scene-07.webp', alt: 'שני חיילים עומדים זה מול זה והמפקד ביניהם' },
+  { src: '/images/echad-mishelanu/scene-26.webp', alt: 'ארבעה חיילים סביב שולחן המפקד' },
+  { src: '/images/echad-mishelanu/scene-20.webp', alt: 'שלושה חיילים נפגשים' },
 ];
 
 const credits = [
@@ -60,10 +82,9 @@ const cast = [
     </div>
   </section>
 
-  <!-- תמונות: סצנות מתוך "אחד משלנו" בבית צבי (18 תמונות, ראו IMAGES-TODO.md) -->
-  <PhotoRibbon count={18} seconds={120} label="תמונות מההצגה" shots={{ 18: { src: '/images/echad-mishelanu/echad-18', w: 540, h: 360 } }}>
+  <SpotlightStrip photos={scenes} words={['גאוות יחידה', 'סוד גדול', 'מתח']} label="תמונות מההצגה">
     מתוך ההצגה בבית צבי
-  </PhotoRibbon>
+  </SpotlightStrip>
 
   <section id="about" class="wrap about">
     <div class="about-text">
@@ -103,7 +124,7 @@ const cast = [
 
   <section class="wrap quote-wrap">
     <figure class="quote">
-      <blockquote class="head"><span class="accent">״</span>דרמה מעולה שמסתיימת בקרשנדו שמטלטל את הצופה. לרוץ לראות.<span class="accent">״</span></blockquote>
+      <blockquote class="head"><span class="accent">״</span>דרמה מעולה שמסתיימת בקרשצ׳נדו שמטלטל את הצופה. לרוץ לראות.<span class="accent">״</span></blockquote>
       <figcaption>עליס בליטנטל, <a href="http://cafe.themarker.com/review/2019777/" target="_blank" rel="noopener">ביקורת בקפה דה מרקר</a></figcaption>
     </figure>
   </section>

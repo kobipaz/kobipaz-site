@@ -1,0 +1,81 @@
+---
+// באנר "אחד משלנו" (קובי, 31.12.2026: תאטרון, דרמה, צבאי).
+// במה חשוכה: התמונות חולפות בחושך, ומקבלות את הצבע המלא רק באלומת הזרקור שבאמצע. למעלה ולמטה חגורת בד צבאית.
+// התמונות בלי חיתוך (700×467).
+interface Props { photos: { src: string; alt: string }[]; words: string[]; label: string; seconds?: number }
+const { photos, words, label, seconds = 110 } = Astro.props;
+---
+<section class="spot" aria-label={label}>
+  <div class="belt" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="track" style={`--dur:${seconds}s`}>
+      {[...photos, ...photos].map((p, i) => (
+        <img src={p.src} width="700" height="467" alt={i < photos.length ? p.alt : ''} decoding="async" />
+      ))}
+    </div>
+    <div class="dark" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+  </div>
+  <p class="head words">{words.map((w) => <span>{w}</span>)}</p>
+  <p class="note"><slot /></p>
+  <div class="belt" aria-hidden="true"></div>
+</section>
+
+<style>
+  .spot { --h: 420px; --stage: #0b0c08; background: var(--stage); color: var(--bg); overflow: hidden; }
+
+  /* חגורת בד: אריג אלכסוני ולולאות מתכת */
+  .belt {
+    height: 34px; border-block: 2px solid #2b2e18;
+    background:
+      radial-gradient(circle at 50% 50%, #0b0c08 0 4px, #a59a6a 4.5px 6.5px, transparent 7px) 50% 50% / 56px 100%,
+      repeating-linear-gradient(60deg, rgba(0,0,0,.28) 0 2px, transparent 2px 5px),
+      repeating-linear-gradient(-60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 5px),
+      linear-gradient(#5d6134, #474b27);
+  }
+
+  .stage { position: relative; padding-block: 56px 40px; }
+  .track { display: flex; width: max-content; animation: spot-run var(--dur) linear infinite; }
+  @keyframes spot-run { to { transform: translateX(50%); } }
+  .track img { display: block; flex: none; height: var(--h); width: auto; max-width: none; margin-inline-start: 20px; }
+
+  /* החושך: הכול כהה וכמעט בלי צבע, חוץ מהעיגול שבאמצע */
+  .dark {
+    position: absolute; inset: 0; pointer-events: none; background: rgba(11,12,8,.4);
+    -webkit-backdrop-filter: grayscale(.85) brightness(.6); backdrop-filter: grayscale(.85) brightness(.6);
+    -webkit-mask-image: radial-gradient(ellipse calc(var(--h) * 1.12) calc(var(--h) * .82) at 50% 54%, transparent 62%, #000 100%);
+    mask-image: radial-gradient(ellipse calc(var(--h) * 1.12) calc(var(--h) * .82) at 50% 54%, transparent 62%, #000 100%);
+  }
+  /* האלומה עצמה, מלמעלה */
+  .beam {
+    position: absolute; inset: 0 auto 0 50%; width: calc(var(--h) * 2.2); transform: translateX(-50%); pointer-events: none;
+    filter: blur(16px); mix-blend-mode: screen;
+  }
+  .beam::before {
+    content: ''; position: absolute; inset: -20px 0 0; clip-path: polygon(47% 0, 53% 0, 92% 100%, 8% 100%);
+    background: linear-gradient(rgba(255,238,196,.42), rgba(255,238,196,.1) 45%, transparent 92%);
+  }
+
+  .words {
+    margin: 0; padding-inline: var(--pad); display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    font-size: clamp(30px, 4.6vw, 60px); line-height: 1.15; color: #c9c08f;
+  }
+  .words span { display: flex; align-items: center; }
+  .words span + span::before { content: ''; width: .34em; height: .34em; margin-inline: .6em; background: #b3202c; transform: rotate(45deg); }
+  .note { margin: 14px 0 30px; text-align: center; font-size: 14px; color: var(--on-dark-muted); }
+
+  @media (hover: hover) and (pointer: fine) { .stage:hover .track { animation-play-state: paused; } }
+  @media (max-width: 640px) {
+    .spot { --h: 218px; }
+    .belt { height: 24px; background-size: 40px 100%, auto, auto, auto; }
+    .stage { padding-block: 34px 26px; }
+    .track img { margin-inline-start: 12px; }
+    .words { font-size: min(5vw, 25px); flex-wrap: nowrap; white-space: nowrap; }
+    .note { margin-bottom: 22px; }
+  }
+  /* בלי תנועה: גוללים ביד, וכל התמונות מוארות */
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; width: auto; overflow-x: auto; }
+    .dark { display: none; }
+  }
+</style>
