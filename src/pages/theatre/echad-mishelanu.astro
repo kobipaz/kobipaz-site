@@ -2,9 +2,16 @@
 // אחד משלנו – מוזיקה לתיאטרון – לפי design/EchadMishelanu.dc.html
 // הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי).
 import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
 import PhotoRibbon from '../../components/theatre/PhotoRibbon.astro';
 import { url } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
+
+// שני קטעים מתוך המוזיקה להצגה (קובי, 31.12.2026)
+const music = [
+  { title: 'קטע ראשון', id: 'Q1tC4_bUgwU' },
+  { title: 'קטע שני', id: 'm9U7ziwGr5M' },
+];
 
 const credits = [
   { role: 'מאת', name: 'בני ברבש' },
@@ -45,7 +52,8 @@ const cast = [
           <div class="head role-name">מוזיקה מקורית</div>
         </div>
         <div class="btns">
-          <a href="#about" class="btn btn-dark">על ההצגה</a>
+          <a href="#music" class="btn btn-dark">▶︎ להאזנה למוזיקה מההצגה</a>
+          <a href="#about" class="btn btn-outline">על ההצגה</a>
           <a href="https://www.beit-zvi.com/?CategoryID=10&ArticleID=475" target="_blank" rel="noopener" class="btn btn-outline">ההצגה באתר בית צבי</a>
         </div>
       </div>
@@ -75,6 +83,21 @@ const cast = [
           </div>
         ))}
       </dl>
+    </div>
+  </section>
+
+  <section id="music" class="on-dark music">
+    <div class="wrap music-inner">
+      <h2 class="head">המוזיקה של ההצגה</h2>
+      <div class="hint">שני קטעים מתוך המוזיקה שהלחנתי להצגה</div>
+      <ul>
+        {music.map((m) => (
+          <li>
+            <YouTube id={m.id} title={`אחד משלנו – ${m.title}`} />
+            <h3 class="head">{m.title}</h3>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -144,6 +167,13 @@ const cast = [
   .makers dt { font-size: 16px; color: var(--muted); }
   .makers dd { margin: 0; font-size: 22px; text-align: left; }
   .makers dd.me { font-size: 26px; color: var(--link); }
+
+  .music { margin-top: 80px; }
+  .music-inner { padding-block: 72px; }
+  .music h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .music .hint { margin-top: 12px; font-size: 18px; color: var(--on-dark-soft); }
+  .music ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px; }
+  .music h3 { margin: 14px 0 0; font-size: 26px; line-height: 1.1; }
 
   .quote-wrap { padding-top: 72px; }
   .quote { margin: 0; border-block: 4px solid var(--ink); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; }
