@@ -55,7 +55,7 @@ const direct = [
         <h2 class="head"></h2>
         <p></p>
         <div class="send">
-          <a id="to-wa" class="btn" target="_blank" rel="noopener"></a>
+          <a id="to-wa" class="btn" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
           <a id="to-mail" class="btn alt">שליחה במייל</a>
           <button type="button" class="back">חזרה לטופס</button>
         </div>
@@ -194,9 +194,8 @@ const direct = [
 
     toWa.href = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
     toMail.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
-    toWa.textContent = sent ? 'לשלוח גם בוואטסאפ' : 'שליחה בוואטסאפ';
-    toMail.hidden = sent;
-    $<HTMLElement>('.back').hidden = sent;
+    // הכפתורים רק כשהשליחה נכשלה. אחרי שליחה מוצלחת לא מציעים וואטסאפ (קובי, 31.12.2026)
+    done.querySelector<HTMLElement>('.send')!.hidden = sent;
     done.querySelector('h2')!.textContent = sent ? 'תודה, הפנייה נשלחה' : 'השליחה לא הושלמה';
     done.querySelector('p')!.textContent = sent
       ? 'הפרטים הגיעו אליי, ואחזור אליכם.'
