@@ -15,12 +15,12 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
 ---
 <header class="site-header">
   <div class="wrap top">
-    <a href={url('home')} aria-label="קובי פז – עמוד הבית" class="logo-link"><Logo /></a>
+    <a href={url('home')} aria-label="KOBI PAZ Music &amp; Sound Production – עמוד הבית" class="logo-link"><Logo /></a>
     <div class="header-actions">
       <Search />
       {isEn
         ? <a href={url('home')} class="lang lang-he" lang="he" data-back-he>עברית</a>
-        : <a href={url('en')} class="lang" lang="en" aria-label="English">EN</a>}
+        : <a href={url('en')} class="lang" lang="en" aria-label="EN – English">EN</a>}
       <a href={url('contact')} class="btn btn-dark contact-btn">צור קשר</a>
       <div class="small-only"><MenuDrawer /></div>
     </div>
