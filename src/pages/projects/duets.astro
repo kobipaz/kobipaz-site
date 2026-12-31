@@ -1,41 +1,88 @@
 ---
-// דואטים מוזיקליים – קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא
+// דואטים מוזיקליים – שני קולות, שני סרטים שנפגשים בכל שיר (עיצוב חדש, 31.12.2026)
 import Layout from '../../layouts/Layout.astro';
-import ProjectHero from '../../components/projects/ProjectHero.astro';
+import TwoVoices, { type Partner } from '../../components/projects/TwoVoices.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
-import ProductionList from '../../components/ProductionList.astro';
 import { duets } from '../../data/productions';
+import { url } from '../../data/routes';
 
-const filters = [
-  { key: 'all', label: 'הכול' },
-  { key: 'nirit', label: 'נירית מיליס' },
-  { key: 'adi', label: 'עדי אברהמי' },
-  { key: 'chen', label: 'חן בר' },
-  { key: 'gila', label: 'גילה חסיד' },
-  { key: 'inbar', label: 'ענבר קדם' },
-  { key: 'isabelle', label: 'איזבל בן גיא' },
+const partners: Partner[] = [
+  { key: 'nirit', name: 'נירית מיליס', color: '#12908a', ink: '#0b6b67' },
+  { key: 'adi', name: 'עדי אברהמי', color: '#2f7fd6', ink: '#1d5da6' },
+  { key: 'chen', name: 'חן בר', color: '#e0457f', ink: '#b3215a' },
+  { key: 'gila', name: 'גילה חסיד', color: '#5f9e2f', ink: '#3f701b' },
+  { key: 'inbar', name: 'ענבר קדם', color: '#f4b61a', ink: '#815600' },
+  { key: 'isabelle', name: 'איזבל בן גיא', color: '#2c4486' },
 ];
 ---
-<Layout title="דואטים מוזיקליים"
+<Layout title="דואטים מוזיקליים" image="/og/duets.jpg"
   description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא.">
 
-  <ProjectHero crumb="דואטים מוזיקליים" eyebrow={`${duets.length} שירים · 2013–2018`}>
-    <Fragment slot="title">דואטים <span class="accent">מוזיקליים</span></Fragment>
-    <p slot="lead" class="head lead-big">קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא</p>
-    <a slot="actions" href="#songs" class="btn btn-dark">▶︎ להאזנה לדואטים</a>
-  </ProjectHero>
+  <div class="page">
+    <div class="wrap">
+      <section class="hero">
+        <div class="intro">
+          <nav aria-label="פירורי לחם" class="crumbs">
+            <a href={url('projects')}>פרויקטים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">דואטים מוזיקליים</span>
+          </nav>
+          <h1 class="head"><span>דואטים</span> <span>מוזיקליים</span></h1>
+          <p class="head with">קובי פז עם</p>
+          <ul class="head names">
+            {partners.map((p) => <li><a href={`#${p.key}`} style={`--c:${p.ink ?? p.color};--u:${p.color}`}>{p.name}</a></li>)}
+          </ul>
+          <p class="count">{duets.length} שירים · 2013–2018</p>
+        </div>
+        <div class="stage">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M82 -1C82 45 65 60 65 90" stroke={partners[0].color} />
+            <path class="kobi" d="M18 -1C18 45 32 60 32 90" />
+          </svg>
+          <div class="photo">
+            <img src="/images/works/duets-960.webp" srcset="/images/works/duets-600.webp 600w, /images/works/duets-960.webp 960w" sizes="(max-width: 860px) 92vw, 690px"
+              width="960" height="640" alt="קובי פז מנגן בקלידים ושר, ולצידו זמרת מול מיקרופון, בהופעה באוויר הפתוח" />
+          </div>
+        </div>
+      </section>
 
-  <ProductionList id="songs" heading="הדואטים" items={duets} filters={filters} filterLabel="סינון לפי אמנית" />
+      <TwoVoices items={duets} partners={partners} />
+    </div>
 
-  <MoreProjects links={[
-    { key: 'livingRoomSongs', label: 'שירים בסלון' },
-    { key: 'balcony', label: 'שירים במרפסת' },
-    { key: 'shirLeCholChag', label: 'שיר לכל חג' },
-  ]} />
-
+    <MoreProjects links={[
+      { key: 'livingRoomSongs', label: 'שירים בסלון' },
+      { key: 'balcony', label: 'שירים במרפסת' },
+      { key: 'shirLeCholChag', label: 'שיר לכל חג' },
+    ]} />
+  </div>
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .lead-big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
+  .page { --kobi: #f2683c; --kobi-ink: #b23a14; --page-card: #fff6ec; --ribbon: 34px; --ink: #2a1a17; --link: #a83612; background: #ffe6d1; color: var(--ink); overflow-x: clip; }
+  .page :global(.more) { padding-top: 0; }
+
+  .hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+  .intro { padding: 24px 0 0 clamp(28px, 4vw, 56px); align-self: center; }
+  h1 { margin: 34px 0 0; font-size: clamp(56px, 7.6vw, 108px); line-height: .94; letter-spacing: -1px; }
+  h1 span { display: block; }
+  .with { margin: 26px 0 0; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; color: var(--kobi-ink); }
+  .names { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: clamp(24px, 2.3vw, 30px); }
+  .names a { display: block; padding-block: 7px; color: var(--c); text-decoration: underline 4px var(--u); text-underline-offset: 7px; white-space: nowrap; }
+  .names a:hover { color: var(--ink); }
+  .count { margin: 16px 0 0; font-size: 17px; font-weight: 700; }
+
+  .stage { position: relative; padding-top: 110px; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; isolation: isolate; }
+  .stage path { fill: none; stroke-width: var(--ribbon); vector-effect: non-scaling-stroke; mix-blend-mode: multiply; }
+  .stage .kobi { stroke: var(--kobi); }
+  .photo { position: relative; box-shadow: 14px -14px 0 #12908a, -14px 14px 0 var(--kobi); }
+  .photo img { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 860px) {
+    .page { --ribbon: 20px; }
+    .hero { display: block; }
+    .intro { padding-left: 0; }
+    h1 { margin-top: 22px; font-size: clamp(56px, 18vw, 110px); }
+    .stage { margin-top: 26px; padding-top: 76px; }
+    .stage path { stroke-linecap: round; }
+    .photo { box-shadow: 7px -7px 0 #12908a, -7px 7px 0 var(--kobi); }
+  }
 </style>

@@ -14,6 +14,7 @@ const items = [
   // JPG רגיל ולא progressive, כמו שאר תמונות השיתוף (וואטסאפ). top: ממלא את כל המסגרת לרוחב, וחותך רק למעלה ולמטה, החל מהגובה הזה (px, אחרי הקטנה ל-1200)
   { name: 'gvanim-3', src: 'public/images/gvanim/gvanim-cover-2560.webp', top: 90 },
   { name: 'rabinovich-sisters-2', src: 'public/images/rabinovich/rabinovich-04-h760.webp', top: 0 },
+  { name: 'duets', src: 'public/images/works/duets-960.webp', top: 40 },
   { name: 'greek-album-2', src: 'public/images/greek-album/collage-2-still.webp', top: 0 },
   // og/projects.jpg (פרויקטים מוזיקליים): מקבץ של שש תמונות מהסרטונים, הורכב ידנית (29.12.2026)
   { name: 'noches-de-ladino', src: 'public/images/ladino/art/poster-1800.webp', bg: '#000' },
