@@ -13,7 +13,7 @@ import coaching from './coachingPhotos.json';
 import { general, IMG_BASE } from '../components/guitar-studio/galleryData';
 
 export interface APhoto { id: string; thumb: string; large: string; w: number; h: number; alt: string; cap?: string }
-export interface Album { id: string; name: string; text: string; photos: APhoto[]; more?: { href: string; label: string }; /** קישור ליוטיוב, מתחת לכותרת */ video?: { href: string; label: string }; /** סכום היחסים הרצוי בשורה במחשב. 5.4 = שלוש תמונות רחבות */ row?: number; /** מסגרת לבנה דקה סביב כל תמונה */ framed?: boolean }
+export interface Album { id: string; name: string; text: string; photos: APhoto[]; more?: { href: string; label: string }; /** קישור ליוטיוב, מתחת לכותרת */ video?: { href: string; label: string }; /** סכום היחסים הרצוי בשורה במחשב. 5.4 = שלוש תמונות רחבות */ row?: number; /** מסגרת לבנה דקה סביב כל תמונה */ framed?: boolean; /** תמונת שיתוף, JPG 1200x630 ב-public/og */ og?: string }
 
 // האמנים: שם הקובץ ב-public/images/artists (<id>-400.webp, <id>-800.webp), מידות, והשם שמוצג.
 // הסדר קובע את השורות. homeNames: השמות בעמוד הבית שמובילים לתמונה הזאת. בסוף, אם צריך: תיאור לקוראי מסך במקום "קובי פז עם …".
@@ -70,7 +70,7 @@ export const albums: Album[] = [
   },
   { id: 'greek', name: 'הקלטות האלבום היווני', text: 'הנגנים והזמרים, מאחורי המיקרופון.', photos: from(greek.photos, '', '-h420.webp', '-l.webp'),  more: { href: url('greekAlbum'), label: 'לעמוד האלבום היווני' } },
   {
-    id: 'shchuna', name: 'הקלטות לקליפ - בשכונת הילדות', text: 'שירה, נגינה ועבודה באולפן.', row: 5.4, framed: true, photos: from(shchuna, '', '-h420.webp', '-l.webp'),
+    id: 'shchuna', name: 'הקלטות לקליפ - בשכונת הילדות', text: 'שירה, נגינה ועבודה באולפן.', row: 5.4, framed: true, og: '/og/shchuna.jpg', photos: from(shchuna, '', '-h420.webp', '-l.webp'),
     video: { href: 'https://www.youtube.com/watch?v=VzoGfjcidaQ', label: 'לצפייה בקליפ ביוטיוב ←' }, more: { href: url('bikzeHabdidut'), label: 'לעמוד האלבום ״בקצה הבדידות״' },
   },
   { id: 'launch', name: 'השקת ״בקצה הבדידות״', text: 'ערב ההשקה של האלבום.', photos: from(launch, '/images/bikze-launch/', '-t.webp', '-l.webp'),  more: { href: url('bikzeHabdidut'), label: 'לעמוד האלבום' } },

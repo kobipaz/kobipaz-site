@@ -60,4 +60,12 @@ for i, (f, alt) in enumerate(SHOTS, 1):
     im.resize((round(im.width * 420 / im.height), 420), Image.LANCZOS).save(out / f'shchuna-{i:02d}-h420.webp', quality=80, method=6)
     im.save(out / f'shchuna-{i:02d}-l.webp', quality=84, method=6)
     data.append({'src': f'/images/shchuna/shchuna-{i:02d}', 'w': im.width, 'h': im.height, 'alt': alt})
+# תמונת השיתוף (בחירת קובי): תמונה 22 עם מסגרת לבנה, 1200x630. ההתאמה לגובה יורדת רק מלמטה, מעל הראש לא נחתך כלום
+B = 8
+im = ImageOps.exif_transpose(Image.open(next(p for p in files if p.name.startswith(SHOTS[21][0])))).convert('RGB').crop(FRAME[22])
+iw, ih = 1200 - 2 * B, 630 - 2 * B
+im = im.crop((0, 0, im.width, round(im.width * ih / iw))).resize((iw, ih), Image.LANCZOS)
+card = Image.new('RGB', (1200, 630), '#fff')
+card.paste(im, (B, B))
+card.save(root / 'public/og/shchuna.jpg', quality=88)
 (root / 'src/data/shchunaPhotos.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
