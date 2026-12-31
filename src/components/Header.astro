@@ -15,7 +15,7 @@ const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === 
 ---
 <header class="site-header">
   <div class="wrap top">
-    <a href={url('home')} aria-label="KOBI PAZ Music &amp; Sound Production – עמוד הבית" class="logo-link"><Logo /></a>
+    <a href={url('home')} class="logo-link"><Logo /><span class="visually-hidden"> – קובי פז, עמוד הבית</span></a>
     <div class="header-actions">
       <Search />
       {isEn
