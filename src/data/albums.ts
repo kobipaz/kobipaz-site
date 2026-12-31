@@ -6,6 +6,7 @@ import live from './liveAlbum.json';
 import launch from './launchShow.json';
 import greek from './greekPhotos.json';
 import tropical from './tropicalPhotos.json';
+import samba from './sambaPhotos.json';
 import dolev from './dolevPhotos.json';
 import coaching from './coachingPhotos.json';
 import { general, IMG_BASE } from '../components/guitar-studio/galleryData';
@@ -70,6 +71,7 @@ export const albums: Album[] = [
   { id: 'launch', name: 'השקת ״בקצה הבדידות״', text: 'ערב ההשקה של האלבום.', photos: from(launch, '/images/bikze-launch/', '-t.webp', '-l.webp'),  more: { href: url('bikzeHabdidut'), label: 'לעמוד האלבום' } },
   { id: 'coaching', name: 'הדרכת הרכבים', text: 'חזרות והופעות עם נגנים וזמרים צעירים.', photos: coaching.map((p) => ({ id: p.src.split('/').pop()!, thumb: `${p.src}-h400.webp`, large: `${p.src}-h800.webp`, w: p.w * 2, h: 800, alt: p.alt })),  more: { href: url('coaching'), label: 'לעמוד הדרכת ההרכבים' } },
   { id: 'tropical', name: 'ארץ טרופית יפה', text: 'ערב המחווה, בצבעים מלאים.', photos: from(tropical, '', '-h420.webp', '-l.webp'),  more: { href: url('tropicalTribute'), label: 'לעמוד המופע' } },
+  { id: 'samba', name: 'אין כמו הסמבה', text: 'גיטרה, סקסופון ושירה באורות הבמה.', photos: from(samba, '', '-h420.webp', '-l.webp'), more: { href: url('einKmoHasamba'), label: 'לעמוד המופע' } },
   { id: 'dolev', name: 'זוכרים את דולב', text: 'ערב לזכרו של דולב, כפר סבא.', photos: from(dolev, '', '-h420.webp', '-l.webp'),  more: { href: url('zochrimEtDolev'), label: 'לעמוד המופע' } },
 ];
 
@@ -81,6 +83,7 @@ const COVERS: Record<string, string[]> = {
   launch: ['launch-23', 'launch-06', 'launch-02', 'launch-14'],
   coaching: ['coaching-01', 'coaching-04', 'coaching-07', 'coaching-12'],
   tropical: ['show-12', 'show-03', 'show-02', 'show-18'],
+  samba: ['samba-01', 'samba-02', 'samba-03', 'samba-04'],
   dolev: ['dolev-73', 'dolev-113', 'dolev-139', 'dolev-60'],
 };
 export const coversOf = (a: Album) => {

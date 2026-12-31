@@ -108,7 +108,7 @@ export const routes = {
   // --- group C ---
   // --- end C ---
   // --- group D ---
-  einKmoHasamba: { path: '/stage/ein-kmo-hasamba/', title: 'אין כמו הסמבה', status: 'soon' },
+  einKmoHasamba: { path: '/stage/ein-kmo-hasamba/', title: 'אין כמו הסמבה', status: 'built' },
   sharimLeshuvam: { path: '/stage/sharim-leshuvam/', title: 'שרים לשובם', status: 'built' },
   rachelShapira: { path: '/stage/rachel-shapira/', title: 'ערב מחווה לרחל שפירא', status: 'built' },
   emanuelZamir: { path: '/stage/emanuel-zamir/', title: 'מחווה לעמנואל זמיר וחבורת האש', status: 'built' },

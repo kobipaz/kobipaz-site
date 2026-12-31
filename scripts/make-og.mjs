@@ -22,6 +22,7 @@ const items = [
   { name: 'ahava-meever-layam', src: 'public/images/ahava/poster-2400.webp' },
   { name: 'hi-vehu-vehahi', src: 'public/images/hi-vehu-vehahi/poster-2048.webp' },
   { name: 'shlomo-beshnayim', src: 'public/images/shlomo/cover-2563.webp' },
+  { name: 'ein-kmo-hasamba', src: 'public/images/samba/show/samba-04-l.webp', top: 60 },
   { name: 'tropical-tribute', src: 'public/images/tropical/tropical-cover-1720.webp' },
   // שם קובץ חדש בכל החלפת תמונה, כדי שוואטסאפ ופייסבוק לא יציגו את הישנה מהזיכרון
   { name: 'yoshvim-al-hagader-2', src: 'public/images/yoshvim/poster-1254.webp', blur: true }, // ריבועית: הצדדים מולאו באותה תמונה, מטושטשת וכהה

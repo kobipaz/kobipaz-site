@@ -24,7 +24,7 @@ export const menu: Category[] = [
       key: 'stage', title: 'כל הפקות הבמה', prefix: ['/stage/'],
       pages: [
         { key: 'gvanim' }, { key: 'nochesDeLadino' }, { key: 'naomi', label: 'נעמי' }, { key: 'rachelShapira' }, { key: 'emanuelZamir' },
-        { key: 'tropicalTribute' }, { key: 'shlomoBeShnayim' }, { key: 'ahavaMeeverLayam' }, { key: 'sharimLeshuvam' },
+        { key: 'einKmoHasamba' }, { key: 'tropicalTribute' }, { key: 'shlomoBeShnayim' }, { key: 'ahavaMeeverLayam' }, { key: 'sharimLeshuvam' },
         { key: 'zochrimEtDolev' }, { key: 'hiVehuVehahi' },
       ],
     }],

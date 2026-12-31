@@ -1,0 +1,51 @@
+---
+// הבאנר של "אין כמו הסמבה": התמונות הנבחרות רוקדות בגל בין שני פסי מדרכה גליים, וביניהן תופי פנדיירו מסתובבים.
+// נעצר במעבר עכבר; לחיצה על תמונה פותחת אותה באלבום (SambaAlbum). התמונות: banner ב-src/data/sambaPhotos.json.
+import photos from '../../data/sambaPhotos.json';
+
+const shots = photos.map((p, i) => ({ ...p, i })).filter((p) => p.banner);
+const BEAT = 4.8; // שניות לגל שלם
+const wave = (n: number) => `--d:${(-(n % 6) * BEAT / 6).toFixed(2)}s`;
+---
+<section class="samba" aria-label="תמונות מהמופע">
+  <div class="waves" aria-hidden="true"></div>
+  <div class="view">
+    <div class="track">
+      {[0, 1].map((copy) => shots.map((p, n) => (
+        <Fragment>
+          <button type="button" class="shot" style={wave(n)} data-album-open={p.i} aria-label={`פתיחה בגדול: ${p.alt}`} tabindex={copy ? -1 : undefined} aria-hidden={copy ? 'true' : undefined}>
+            <img src={`${p.src}-h420.webp`} srcset={`${p.src}-h420.webp 1x, ${p.src}-h840.webp 2x`} width={Math.round((p.w / p.h) * 420)} height="420" alt="" loading={!copy && n < 3 ? 'eager' : 'lazy'} decoding="async" />
+          </button>
+          {n % 4 === 1 && <img class="drum" src={`/images/samba/art/pandeiro-${n === 5 ? 2 : 1}.svg`} width="410" height="410" alt="" decoding="async" />}
+          {n % 4 === 3 && <span class:list={['head', 'word', { alt: n === 7 }]} style={wave(n)} aria-hidden="true">אין<br />כמו<br />הסמבה</span>}
+        </Fragment>
+      )))}
+    </div>
+  </div>
+  <div class="waves back" aria-hidden="true"></div>
+</section>
+
+<style>
+  .samba { background: #2a0f8f; --h: clamp(230px, 32vw, 400px); --w: 56px; margin-bottom: 40px; overflow: hidden; }
+  .waves { height: var(--w); background: url('/images/samba/art/waves.svg') 0 0 / auto 100% repeat-x; animation: roll 9s linear infinite; }
+  .waves { --step: calc(var(--w) * 2.5); } /* רוחב אריח אחד: 240/96 */
+  .back { animation-direction: reverse; }
+  @keyframes roll { to { background-position-x: var(--step); } }
+  .view { overflow: hidden; padding-block: 44px; }
+  .track { display: flex; align-items: center; width: max-content; animation: samba-run 110s linear infinite; }
+  @keyframes samba-run { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  .shot { flex: none; margin-left: 26px; padding: 0; border: 7px solid #f5efe0; background: #120a24; cursor: zoom-in; }
+  .shot, .word { animation: sway 4.8s ease-in-out var(--d) infinite; }
+  .shot:hover { border-color: #cdf23a; }
+  .shot:focus-visible { outline: 4px solid #cdf23a; outline-offset: 2px; }
+  .shot img { display: block; height: var(--h); width: auto; max-width: none; }
+  @keyframes sway { 0%, 100% { transform: translateY(-20px) rotate(-1.3deg); } 50% { transform: translateY(20px) rotate(1.3deg); } }
+  .drum { flex: none; margin-left: 26px; height: calc(var(--h) * .62); width: auto; animation: spin 14s linear infinite; }
+  @keyframes spin { to { transform: rotate(-360deg); } }
+  .word { flex: none; margin-inline: 14px 40px; font-size: calc(var(--h) * .27); line-height: .95; color: #cdf23a; }
+  .word.alt { color: #ff8fd3; }
+  .samba:has(:focus-visible) :is(.track, .shot, .word, .drum) { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { .view:hover :is(.track, .shot, .word, .drum) { animation-play-state: paused; } }
+  @media (max-width: 640px) { .samba { --w: 38px; } .view { padding-block: 34px; } .shot { border-width: 5px; margin-left: 18px; } .track { animation-duration: 80s; } }
+  @media (prefers-reduced-motion: reduce) { .waves, .track, .shot, .word, .drum { animation: none; } .view { overflow-x: auto; } }
+</style>

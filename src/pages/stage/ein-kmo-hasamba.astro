@@ -1,0 +1,44 @@
+---
+// אין כמו הסמבה – מחווה לג׳ובים ול"ארץ טרופית יפה". השירים יתווספו כשקובי ישלח אותם (31.12.2026).
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import SambaBanner from '../../components/stage/SambaBanner.astro';
+import SambaAlbum from '../../components/stage/SambaAlbum.astro';
+import { url } from '../../data/routes';
+
+const credits = [
+  { role: 'עיבוד, ניהול מוזיקלי, גיטרה קלאסית ושירה', name: 'קובי פז', me: true },
+  { role: 'מקום', name: 'בית הקשת' },
+  { role: 'שנה', name: '2017' },
+];
+---
+<Layout image="/og/ein-kmo-hasamba.jpg" title="אין כמו הסמבה"
+  description="אין כמו הסמבה – מחווה לאנטוניו קרלוס ג׳ובים ולתוכנית ״ארץ טרופית יפה״. עיבוד וניהול מוזיקלי: קובי פז.">
+
+  <Hero current="אין כמו הסמבה" eyebrow="מופע מחווה" role="עיבוד וניהול מוזיקלי">
+    <Fragment slot="title">אין כמו <span class="accent">הסמבה</span></Fragment>
+    <div class="h-sub">מחווה לאנטוניו קרלוס ג׳ובים ולתוכנית ״ארץ טרופית יפה״</div>
+    <Fragment slot="buttons">
+      <a href="#photos" class="btn btn-dark">לאלבום התמונות</a>
+    </Fragment>
+  </Hero>
+
+  <SambaBanner />
+
+  <section class="wrap cover">
+    <Credits credits={credits} />
+  </section>
+
+  <SambaAlbum />
+
+  <section class="wrap back">
+    <a href={url('stage')}>→ לכל הפקות הבמה</a>
+  </section>
+</Layout>
+
+<style>
+  .cover { padding-bottom: 72px; }
+  .back { padding-block: 64px 56px; }
+  .back a { font-weight: 700; font-size: 17px; }
+</style>
