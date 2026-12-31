@@ -5,7 +5,7 @@
 // (ראו todo). אין בעיצוב פרטי קשר, לכן "לפרטים וליצירת קשר" מוביל לעמוד "צור קשר".
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
-import Ribbon from '../../components/stage/Ribbon.astro';
+import GigStrip from '../../components/lessons/GigStrip.astro';
 import photos from '../../data/recitalPhotos.json';
 import { url } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
@@ -52,8 +52,8 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE45ZjmKCiegkaa
     </div>
   </section>
 
-  <!-- פס תמונות רץ (קובי, 31.12.2026): מ-Dropbox, אתר אינטרנט - קובי פז/הדרכת הרכבים. בלי חיתוך -->
-  <Ribbon shots={photos} h={400} gap={0} duration={photos.length * 9} label="תמונות מההופעות של ההרכבים" />
+  <!-- באנר ההופעה (קובי, 31.12.2026): התמונות מ-Dropbox, אתר אינטרנט - קובי פז/הדרכת הרכבים -->
+  <GigStrip photos={photos} songs={all.map((r) => r.title)} />
 
   <section id="program" class="wrap program-wrap" data-recitals={JSON.stringify(all)}>
     <div class="program">

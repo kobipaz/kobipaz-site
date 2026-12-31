@@ -1,0 +1,60 @@
+---
+// באנר ההופעה של דף הרסיטלים (קובי, 31.12.2026: "מגניב וצעיר").
+// תמונות מוטות במסגרות רצות על רקע במה, ומעליהן ומתחתיהן שני סרטים עם שמות השירים מהתוכנייה, כל אחד לכיוון אחר.
+// התמונות בלי חיתוך. src = נתיב בסיס; הקבצים: <src>-h400.webp ו-<src>-h800.webp
+interface Props { photos: { src: string; w: number; alt: string }[]; songs: string[] }
+const { photos, songs } = Astro.props;
+const half = Math.ceil(songs.length / 2);
+const tapes = [songs, [...songs.slice(half), ...songs.slice(0, half)]];
+---
+<section class="gig" aria-label="תמונות מההופעות של ההרכבים">
+  {tapes.map((list, t) => (
+    <div class:list={['tape', t ? 'low' : 'top']} aria-hidden="true">
+      <div class="run">{[...list, ...list].map((s) => <span class="head"><bdi>{s}</bdi><i>✶</i></span>)}</div>
+    </div>
+  ))}
+  <div class="shots run">
+    {[...photos, ...photos].map((p, i) => (
+      <img src={`${p.src}-h400.webp`} srcset={`${p.src}-h400.webp ${p.w}w, ${p.src}-h800.webp ${p.w * 2}w`} sizes="(max-width: 640px) 375px, 640px"
+        width={p.w} height="400" alt={i < photos.length ? p.alt : ''} decoding="async" />
+    ))}
+  </div>
+</section>
+
+<style>
+  .gig {
+    --h: 360px; position: relative; display: flex; flex-direction: column; overflow: hidden; padding-block: 34px;
+    background: radial-gradient(60% 90% at 18% 0, #5a2bd6 0, transparent 70%), radial-gradient(55% 90% at 85% 100%, #c21f62 0, transparent 70%), #120c20;
+  }
+  .run { display: flex; width: max-content; animation: gig 40s linear infinite; }
+  @keyframes gig { to { transform: translateX(50%); } }
+
+  .tape { position: relative; z-index: 1; width: 104%; margin-inline: -2%; padding-block: 9px 11px; }
+  .top { order: 0; background: #d8ff3c; color: #111; transform: rotate(-1.4deg); }
+  .low { order: 2; background: #ff3d7f; color: #111; transform: rotate(1.1deg); }
+  .low .run { animation-direction: reverse; animation-duration: 52s; }
+  .tape span { display: flex; align-items: center; white-space: nowrap; font-size: 32px; line-height: 1.1; }
+  .tape i { margin-inline: 22px; font-size: 20px; font-style: normal; }
+
+  .shots { order: 1; align-items: center; padding-block: 44px; }
+  .shots img {
+    display: block; flex: none; width: auto; height: var(--h); margin-inline: 17px; border: 9px solid #fff;
+    box-shadow: 0 14px 34px rgba(0,0,0,.5); transform: rotate(-2.2deg); transition: transform .25s ease-out;
+  }
+  .shots img:nth-child(4n+2) { transform: rotate(1.7deg) translateY(8px); }
+  .shots img:nth-child(4n+3) { transform: rotate(-1.2deg) translateY(-6px); }
+  .shots img:nth-child(4n) { transform: rotate(2.4deg); }
+  @media (hover: hover) and (pointer: fine) {
+    .gig:hover .run { animation-play-state: paused; }
+    .shots img:hover { transform: rotate(0) scale(1.05); }
+  }
+  @media (max-width: 640px) {
+    .gig { --h: 214px; padding-block: 24px; }
+    .tape { padding-block: 6px 8px; }
+    .tape span { font-size: 22px; }
+    .tape i { margin-inline: 14px; font-size: 15px; }
+    .shots { padding-block: 30px; }
+    .shots img { border-width: 6px; margin-inline: 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .run { animation: none; } .shots img { transition: none; } }
+</style>
