@@ -1,0 +1,157 @@
+---
+// "שיר לכל חג": כל מועד הוא דף נייר בצבע שלו, עם מגזרת, והשירים מתנגנים במקום.
+// ימי זיכרון (quiet): רקע שחור אחד רציף, קו ישר בלי תחרה, בלי צבעי חג ובלי תנועה.
+import YouTube from '../YouTube.astro';
+import Papercut, { type Motif } from './Papercut.astro';
+export interface HolidaySong { g: string; title: string; occ: string; year: string; with: string; orig: string; note: string; id: string }
+export interface Holiday { k: string; label: string; short: string; month: string; motif: Motif; quiet?: boolean }
+interface Props { holidays: Holiday[]; items: HolidaySong[] }
+const { holidays, items } = Astro.props;
+const chapters = holidays.map((h, i) => ({ ...h, songs: items.filter((s) => s.g === h.k), lace: !h.quiet && !holidays[i - 1]?.quiet }));
+const count = (n: number) => (n === 1 ? 'שיר אחד' : `${n} שירים`);
+const when = (s: HolidaySong) => (s.occ.includes(s.year) ? s.occ : `${s.occ} · ${s.year}`);
+const ltr = (t: string) => (/^[\x00-\x7f]+$/.test(t) ? 'ltr' : undefined);
+---
+<div class="book" data-book>
+  <nav class="tabs" aria-label="מעבר בין המועדים">
+    <ul>{chapters.map((c) => <li><a href={`#${c.k}`} data-tab={c.k}>{c.short}</a></li>)}</ul>
+  </nav>
+
+  {chapters.map((c, i) => (
+    <section id={c.k} aria-labelledby={`${c.k}-h`} class:list={['chapter', `t-${c.k}`, { quiet: c.quiet }]} data-chapter>
+      {c.lace && i > 0 && (
+        <svg class:list={['edge', `t-${chapters[i - 1].k}`]} width="100%" height="40" aria-hidden="true">
+          <defs>
+            <pattern id={`edge-${c.k}`} width="56" height="40" patternUnits="userSpaceOnUse">
+              <path fill-rule="evenodd" d="M0 0H56V8A28 28 0 0 1 0 8ZM28 10C35 16 35 23 28 29C21 23 21 16 28 10ZM12 6a4 4 0 1 0 .1 0ZM44 6a4 4 0 1 0 .1 0Z" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="40" fill={`url(#edge-${c.k})`} />
+        </svg>
+      )}
+      <div class="wrap inner">
+        <header>
+          <div class="art"><Papercut name={c.motif} /></div>
+          <div>
+            {c.month && <p class="month">{c.month}</p>}
+            <h2 id={`${c.k}-h`} class="head">{c.label}</h2>
+            <p class="count">{count(c.songs.length)}</p>
+          </div>
+        </header>
+        <ol class="songs">
+          {c.songs.map((s) => (
+            <li data-song>
+              <div class="frame"><YouTube id={s.id} title={`${s.title} – ${s.with}`} playSize={72} /></div>
+              <h3 class="head" dir={ltr(s.title)}>{s.title}</h3>
+              <p class="with">{s.with}</p>
+              <p class="when">{when(s)}</p>
+              <p class="orig">{s.orig}</p>
+              <p class="note">{s.note}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .tabs { position: sticky; top: 0; z-index: 20; background: var(--ink); }
+  .tabs ul {
+    list-style: none; margin: 0 auto; padding: 0 calc(var(--pad) - 14px); max-width: 1280px; display: flex; justify-content: space-between;
+    overflow-x: auto; scrollbar-width: none; position: relative;
+  }
+  .tabs a { display: flex; align-items: center; min-height: 52px; padding: 0 14px; white-space: nowrap; font-size: 16px; font-weight: 700; color: var(--on-dark-soft); border-bottom: 4px solid transparent; border-top: 4px solid transparent; }
+  .tabs a:hover { color: #fff; }
+  .tabs a:focus-visible { outline-offset: -4px; }
+  .tabs a[aria-current] { color: #fff; border-bottom-color: #fff; }
+
+  .chapter { position: relative; background: var(--cut); color: var(--on); scroll-margin-top: 58px; }
+  .edge { position: absolute; top: -1px; left: 0; display: block; fill: var(--cut); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3)); }
+  .inner { padding-block: clamp(84px, 9vw, 128px) clamp(72px, 8vw, 112px); display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 88px); }
+  header { align-self: start; position: sticky; top: 96px; }
+  .art { width: min(100%, 270px); color: var(--art); filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .28)); }
+  header p { margin: 0; }
+  .month { font-size: 18px; font-weight: 700; color: var(--art); margin-top: 28px !important; }
+  h2 { margin: 2px 0 0; font-size: clamp(40px, 4.3vw, 58px); line-height: 1.02; }
+  .count { font-size: 17px; margin-top: 12px !important; }
+
+  .songs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 36px; }
+  /* מספר אי־זוגי של שירים: הראשון נפרס לכל הרוחב */
+  .songs li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .frame { padding: 10px; background: #fffdf6; box-shadow: 0 2px 3px rgba(0, 0, 0, .3), 0 12px 22px -8px rgba(0, 0, 0, .45); transition: box-shadow .4s; }
+  .on .frame { box-shadow: 0 0 0 5px var(--art), 0 12px 22px -8px rgba(0, 0, 0, .45); }
+  h3 { margin: 20px 0 0; font-size: clamp(27px, 2.4vw, 33px); line-height: 1.12; text-align: right; }
+  li:first-child:nth-last-child(odd) h3 { font-size: clamp(32px, 3.6vw, 48px); }
+  .songs p { margin: 0; text-wrap: pretty; font-size: 16px; line-height: 1.55; }
+  .songs .with { font-size: 18px; font-weight: 700; margin-top: 6px; }
+  .songs .when { font-weight: 700; color: var(--art); }
+  .songs .orig { margin-top: 10px; }
+  .songs .note { max-width: 62ch; }
+
+  /* ימי זיכרון */
+  .quiet .inner { display: block; max-width: 1020px; padding-block: clamp(88px, 10vw, 136px); }
+  .quiet header { position: static; text-align: center; margin-bottom: 64px; }
+  .quiet .art { width: 148px; margin-inline: auto; filter: none; }
+  .quiet .month { color: var(--on-dark-muted); font-weight: 400; }
+  .quiet .count { color: var(--on-dark-muted); }
+  .quiet .frame { padding: 0; background: none; box-shadow: 0 0 0 1px #45433e; }
+  .quiet .on .frame { box-shadow: 0 0 0 2px #eee9de; }
+  .quiet .songs .when { color: var(--on-dark-soft); font-weight: 400; }
+  .quiet .songs .note { color: var(--on-dark-soft); }
+  .quiet :global(.lyt-play) { background: rgba(20, 20, 20, .72); box-shadow: 0 0 0 2px #eee9de; }
+  .quiet + .quiet { scroll-margin-top: 44px; }
+  .quiet + .quiet .inner { padding-top: 0; }
+  .quiet + .quiet .inner::before { content: ''; display: block; width: 72px; height: 1px; background: #6a675f; margin: 0 auto clamp(72px, 8vw, 104px); }
+
+  @media (max-width: 960px) {
+    .inner { grid-template-columns: minmax(0, 1fr); }
+    header { position: static; }
+    .chapter:not(.quiet) header { display: flex; align-items: center; gap: 22px; }
+    .chapter:not(.quiet) .art { width: 132px; flex: none; }
+    .month { margin-top: 0 !important; }
+    .quiet .month { margin-top: 24px !important; }
+  }
+  @media (max-width: 640px) {
+    .songs { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .chapter:not(.quiet) .art { width: 112px; }
+    h2 { font-size: 36px; }
+    .frame { padding: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .frame { transition: none; } }
+</style>
+
+<script>
+  const book = document.querySelector<HTMLElement>('[data-book]');
+  if (book) {
+    // הלשונית של המועד שמוצג עכשיו מסומנת, ונשארת בתוך המסך גם בטלפון
+    const strip = book.querySelector<HTMLElement>('.tabs ul')!;
+    const tabs = [...book.querySelectorAll<HTMLElement>('[data-tab]')];
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const tab = tabs.find((t) => t.dataset.tab === e.target.id)!;
+      if (!e.isIntersecting) return tab.removeAttribute('aria-current');
+      tabs.forEach((t) => t.removeAttribute('aria-current'));
+      tab.setAttribute('aria-current', 'true');
+      const a = tab.getBoundingClientRect(), b = strip.getBoundingClientRect();
+      strip.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+    }), { rootMargin: '-35% 0px -64% 0px' });
+    book.querySelectorAll('[data-chapter]').forEach((c) => seen.observe(c));
+
+    // הנגן מדווח על מצבו (YouTube.astro מבקש זאת): שיר שמתחיל מסומן, והקודם נעצר
+    const cells = [...book.querySelectorAll<HTMLElement>('[data-song]')];
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://www.youtube-nocookie.com') return;
+      const cell = cells.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+      if (!cell) return;
+      let m: { event?: string; info?: unknown };
+      try { m = JSON.parse(e.data); } catch { return; }
+      const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+      if (state === 1 && !cell.classList.contains('on')) {
+        cells.forEach((c) => {
+          c.classList.toggle('on', c === cell);
+          if (c !== cell) c.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), e.origin);
+        });
+      } else if (state === 0 || state === 2) cell.classList.remove('on');
+    });
+  }
+</script>

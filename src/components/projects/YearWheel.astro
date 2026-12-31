@@ -1,0 +1,80 @@
+---
+// גלגל השנה של "שיר לכל חג": מגזרת נייר עגולה, ובמרכזה תיבת תהודה של גיטרה.
+// כל מדליון הוא מועד, וקישור לפרק שלו. הסדר: מלמעלה, נגד כיוון השעון (כמו קריאה בעברית).
+import Papercut, { type Motif } from './Papercut.astro';
+interface Item { k: string; short: string; motif: Motif; quiet?: boolean }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+const n = items.length, step = 360 / n;
+const pos = items.map((_, i) => {
+  const a = ((-90 - i * step) * Math.PI) / 180;
+  return { left: 50 + 35.6 * Math.cos(a), top: 50 + 35.6 * Math.sin(a) };
+});
+const ring = (m: number, off = 0) => Array.from({ length: m }, (_, i) => off + (360 / m) * i);
+---
+<nav class="wheel" aria-label="מועדי השנה">
+  <svg class="lace" viewBox="-320 -320 640 640" aria-hidden="true">
+    <defs>
+      <mask id="lace-cuts">
+        <rect x="-320" y="-320" width="640" height="640" fill="#000" />
+        <circle r="296" fill="#fff" />
+        {ring(54).map((a) => <circle cy="-296" r="17" fill="#fff" transform={`rotate(${a})`} />)}
+        {ring(54).map((a) => <circle cy="-297" r="6" fill="#000" transform={`rotate(${a})`} />)}
+        {/* בין המדליונים: עלים וטיפות */}
+        {ring(n, step / 2).map((a) => (
+          <g transform={`rotate(${a})`} fill="#000">
+            <path d="M0 -276C14 -262 14 -246 0 -232C-14 -246 -14 -262 0 -276Z" />
+            <path d="M-12 -274C-34 -272 -42 -262 -44 -252C-28 -252 -18 -260 -12 -274ZM12 -274C34 -272 42 -262 44 -252C28 -252 18 -260 12 -274Z" />
+            <path d="M0 -176C10 -164 10 -152 0 -140C-10 -152 -10 -164 0 -176Z" />
+            <circle cy="-188" r="4.500" />
+          </g>
+        ))}
+        {ring(n).map((a) => <path d="M0 -146C18 -136 22 -124 0 -112C-22 -124 -18 -136 0 -146Z" fill="#000" transform={`rotate(${a})`} />)}
+        {ring(36).map((a) => <circle cy="-101" r="3.600" fill="#000" transform={`rotate(${a})`} />)}
+        {/* שושנת תיבת התהודה */}
+        <circle r="88" fill="#000" />
+        <circle r="82" fill="none" stroke="#fff" stroke-width="3" />
+        {ring(12).map((a) => <path d="M0 -16C22 -34 22 -62 0 -82C-22 -62 -22 -34 0 -16Z" fill="none" stroke="#fff" stroke-width="5" transform={`rotate(${a})`} />)}
+        <circle r="19" fill="#fff" /><circle r="9" fill="#000" />
+      </mask>
+    </defs>
+    <circle r="287" class="under" />
+    <circle r="90" class="hole" />
+    <g class="paper"><rect x="-320" y="-320" width="640" height="640" mask="url(#lace-cuts)" /></g>
+  </svg>
+  <ol>
+    {items.map((m, i) => (
+      <li style={`left:${pos[i].left}%;top:${pos[i].top}%`}>
+        <a href={`#${m.k}`} class:list={['medal', `t-${m.k}`, { quiet: m.quiet }]}>
+          <span class="art"><Papercut name={m.motif} /></span>
+          <span class="name">{m.short}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .wheel { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+  .lace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .under { fill: #a81e32; }
+  .hole { fill: #1a1210; }
+  .paper { fill: #fffdf6; filter: drop-shadow(0 4px 4px rgba(50, 10, 10, .38)); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { position: absolute; width: 22.6%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .medal {
+    width: 100%; height: 100%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--cut); color: var(--art); border: .8cqw solid #fffdf6;
+    box-shadow: 0 3px 7px rgba(50, 10, 10, .42); transition: transform .25s;
+  }
+  .medal:hover { transform: scale(1.09); color: var(--art); }
+  .medal.quiet:hover { transform: none; box-shadow: 0 0 0 3px #fffdf6, 0 3px 7px rgba(50, 10, 10, .42); }
+  .medal:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+  .art { width: 54%; }
+  .name { font-size: max(13px, 2.75cqw); font-weight: 700; line-height: 1.1; color: var(--on); margin-top: .5cqw; white-space: nowrap; }
+  @container (max-width: 480px) {
+    .art { width: 72%; }
+    .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .medal { transition: none; } }
+</style>
