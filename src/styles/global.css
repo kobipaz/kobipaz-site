@@ -2,7 +2,9 @@
 :root {
   --bg: #f2efe8;
   --ink: #111111;
-  --accent: #d2502d;
+  /* --accent: רקע לטקסט לבן, וכותרות גדולות. טקסט כתום קטן על רקע כהה: --accent-dk. על רקע בהיר: --link (ניגודיות 4.5, נגישות) */
+  --accent: #cc4b29;
+  --accent-dk: #e0603c;
   --link: #b8401f;
   --link-hover: #8a2e14;
   --muted: #4a4a4a;
@@ -56,6 +58,7 @@ button { font-family: inherit; }
 .btn-dark { background: var(--ink); color: var(--bg); }
 .btn-dark:hover { background: #2b2b2b; color: var(--bg); }
 .btn-accent { background: var(--accent); color: #fff; }
+.on-dark .btn-accent { color: #fff; }
 .btn-accent:hover { background: var(--link); color: #fff; }
 .btn-outline { border-color: var(--ink); color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--bg); }

@@ -189,7 +189,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   .staff-bg { position: absolute; top: 34px; left: 0; right: 0; opacity: .22; }
   .staff-clef { position: absolute; top: 0; left: 0; opacity: .22; }
   @media (max-width: 700px) { .staff-clef { display: none; } }
-  .kicker { position: relative; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 2px; }
+  .kicker { position: relative; font-size: 16px; font-weight: 700; color: var(--accent-dk); letter-spacing: 2px; }
   .top h1 { position: relative; margin: 8px 0 0; font-size: clamp(64px, 14vw, 200px); line-height: .9; letter-spacing: -2px; }
   .top-row { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; margin-top: 36px; }
   .lead { flex: 1 1 520px; min-width: 0; margin: 0; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.3; }
@@ -228,7 +228,8 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   .bar button:hover .bar-title { color: var(--link); }
   .bar button[aria-pressed='true']:hover .bar-title { color: inherit; }
   .bar-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 0; font-size: 14px; font-weight: 700; }
-  .bar-num { font-size: 22px; color: var(--accent); }
+  .bar-num { font-size: 22px; color: var(--link); }
+  .bar button[aria-pressed='true'] .bar-num { color: var(--accent-dk); }
   .bar-badge { opacity: .75; }
   .bar-staff { display: block; margin-top: 2px; direction: ltr; }
   .bar-staff .lines { stroke: #9a968e; }
@@ -251,7 +252,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   :global(.phone-video:has(iframe)) .phone-overlay { display: none; }
   :global(.phone-video iframe) { z-index: 3; }
   .notch { position: absolute; top: 14px; left: 50%; width: 90px; height: 24px; margin-left: -45px; border-radius: 12px; background: var(--ink); }
-  .ph-count { position: absolute; top: 56px; right: 18px; left: 18px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 2px; }
+  .ph-count { position: absolute; top: 56px; right: 18px; left: 18px; font-size: 13px; font-weight: 700; color: var(--accent-dk); letter-spacing: 2px; }
   .ph-info { position: absolute; bottom: 22px; right: 18px; left: 18px; }
   .ph-title { font-size: 26px; line-height: 1.15; }
   .ph-time { font-size: 14px; color: var(--on-dark-muted); margin-top: 6px; }
@@ -268,6 +269,7 @@ const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE47AFVgb5QBhKO
   /* איך מתרגלים */
   .practice { background: #ebe6db; border-block: 3px solid var(--ink); }
   .practice-inner { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .practice-title .eyebrow { color: var(--link-hover); }
   .practice-title { flex: 1 1 300px; min-width: 0; }
   .practice h2 { margin: 8px 0 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .practice-list { flex: 2 1 560px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 28px; }
