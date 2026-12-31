@@ -91,6 +91,7 @@ const clips = [
       <div class="hero-main">
         <div class="hero-eyebrow">זמר־יוצר</div>
         <h1 class="head">קובי פז</h1>
+        <div class="head hero-en" lang="en" dir="ltr">Singer Songwriter</div>
         <div class="btns">
           <a href="#songs" class="btn btn-white">▶︎ להאזנה</a>
           {spotify && <a href={spotify} target="_blank" rel="noopener" class="btn btn-line">ספוטיפיי</a>}
@@ -98,7 +99,8 @@ const clips = [
         </div>
       </div>
     </div>
-    <img class="hero-photo" src="/images/kobi/guitar-shoulder-2000.webp" width="2000" height="1125" alt="קובי פז עם גיטרה על הכתפיים, על רקע קיר אפור בהיר" fetchpriority="high" />
+    <img class="hero-photo" src="/images/kobi/guitar-behind-2400.webp" srcset="/images/kobi/guitar-behind-1200.webp 1200w, /images/kobi/guitar-behind-2400.webp 2400w"
+      sizes="(max-width: 900px) 100vw, 63vw" width="2400" height="1600" alt="קובי פז מהצד, עם הגיטרה על הכתפיים, על רקע כהה" fetchpriority="high" />
   </section>
 
   <!-- השירים. הסדר (קובי, 29.12.2026): ביני לבין עצמי, בקצה הבדידות (על שחור עם העטיפה), שירי משוררים -->
@@ -313,17 +315,18 @@ const clips = [
   .no-shows a { font-weight: 700; font-size: 15px; }
   .me { flex: 1 1 380px; }
 
-  .hero { position: relative; overflow: hidden; background: linear-gradient(#cacaca, #bebebe 30%, #b8b8b8 70%, #a9a9a8); color: var(--ink); min-height: min(41.7vw, 760px); display: flex; align-items: center; }
+  /* ראש העמוד בצבע הרקע הכהה של התמונה, והצד הימני שלה נמס לתוכו (קובי, 31.12.2026) */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(#0c0e13, #11151b 45%, #0b0d11); color: #f2efe8; min-height: min(41.7vw, 760px); display: flex; align-items: center; }
   .hero-row { position: relative; z-index: 1; width: 100%; padding-block: 24px; }
-  .hero-main { flex: 0 0 auto; width: 23vw; }
-  .hero h1 { font-size: clamp(80px, 11vw, 165px); }
-  .hero-eyebrow { color: var(--link); font-size: 22px; }
+  .hero-main { flex: 0 0 auto; }
+  .hero h1 { font-size: clamp(76px, 8.6vw, 140px); white-space: nowrap; }
+  .hero-en { margin-top: 14px; font-size: clamp(26px, 2.9vw, 46px); line-height: 1.1; text-align: right; white-space: nowrap; }
+  .hero-eyebrow { color: #ee7250; font-size: 22px; }
   .hero .btn-white { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .hero .btn-line { border-color: var(--ink); color: var(--ink); }
-  .hero-photo { position: absolute; left: max(-4vw, -72px); bottom: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(to right, #000 95%, transparent); mask-image: linear-gradient(to right, #000 95%, transparent); }
+  .hero-photo { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
   @media (max-width: 900px) {
-    .hero { display: block; min-height: 0; background: #d6d6d5; }
-    .hero-row { padding-block: 28px 4px; }
+    .hero { display: block; min-height: 0; background: #0e1116; }
+    .hero-row { padding-block: 28px 0; }
     .hero-main { flex: 1 1 100%; width: auto; }
     .hero-photo { position: static; display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
   }
