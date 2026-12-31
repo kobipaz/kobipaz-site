@@ -14,8 +14,8 @@ export interface APhoto { id: string; thumb: string; large: string; w: number; h
 export interface Album { id: string; name: string; text: string; photos: APhoto[]; more?: { href: string; label: string } }
 
 // האמנים: שם הקובץ ב-public/images/artists (<id>-400.webp, <id>-800.webp), מידות, והשם שמוצג.
-// הסדר קובע את השורות. homeNames: השמות בעמוד הבית שמובילים לתמונה הזאת.
-const artistRows: [string, number, number, string, string[]?][] = [
+// הסדר קובע את השורות. homeNames: השמות בעמוד הבית שמובילים לתמונה הזאת. בסוף, אם צריך: תיאור לקוראי מסך במקום "קובי פז עם …".
+const artistRows: [string, number, number, string, string[]?, string?][] = [
   ['gabi-berlin', 800, 600, 'גבי ברלין', ['גבי ברלין']],
   ['israel-gurion', 800, 1207, 'ישראל גוריון', ['ישראל גוריון']],
   ['ran-eliran-shuli-natan-1', 800, 533, 'רן אלירן ושולי נתן', ['שולי נתן']],
@@ -34,6 +34,14 @@ const artistRows: [string, number, number, string, string[]?][] = [
   ['ran-eliran-shuli-natan-2', 800, 450, 'רן אלירן ושולי נתן'],
   ['efi-netzer-ran-eliran', 800, 1422, 'אפי נצר ורן אלירן', ['אפי נצר']],
   ['sarale-sharon', 800, 450, 'שרה׳לה שרון', ['שרה׳לה שרון']],
+  ['noam-gilor', 800, 1067, 'נועם גילאור', ['נועם גילאור']],
+  ['irit-dotan', 800, 1200, 'עירית דותן', ['עירית דותן']],
+  ['rachel-shapira', 800, 600, 'רחל שפירא', ['רחל שפירא']],
+  ['yoram-rotem', 800, 450, 'יורם רותם', ['יורם רותם']],
+  ['hani-dinur', 800, 1067, 'חני דינור', ['חני דינור']],
+  ['micha-biton', 800, 470, 'מיכה ביטון', ['מיכה ביטון'], 'קובי פז בגיטרה על הבמה עם מיכה ביטון, זמרת וקלידן'],
+  ['leah-shabat-dafna-armoni', 720, 540, 'לאה שבת ודפנה ארמוני', ['לאה שבת', 'דפנה ארמוני'], 'לאה שבת ודפנה ארמוני באולפן ההקלטות, ליד המיקרופון'],
+  ['alona-alexander', 800, 1225, 'אלונה אלכסנדר', ['אלונה אלכסנדר']],
 ];
 /** שם אמן בעמוד הבית → קישור לתמונה שלו באלבום (נפתחת בגדול) */
 export const artistPhoto = new Map(artistRows.flatMap(([id, , , , names]) => (names ?? []).map((n) => [n, `${url('galleryArtists')}#${id}`] as const)));
@@ -45,7 +53,7 @@ const from = (list: Raw[], base: string, t: string, l: string): APhoto[] =>
 export const albums: Album[] = [
   {
     id: 'artists', name: 'בין האמנים איתם עבדתי', text: 'על הבמה, באולפן ובין לבין.',
-    photos: artistRows.map(([id, w, h, cap]) => ({ id, thumb: `/images/artists/${id}-800.webp`, large: `/images/artists/${id}-800.webp`, w, h, cap, alt: `קובי פז עם ${cap}` })),
+    photos: artistRows.map(([id, w, h, cap, , alt]) => ({ id, thumb: `/images/artists/${id}-800.webp`, large: `/images/artists/${id}-800.webp`, w, h, cap, alt: alt ?? `קובי פז עם ${cap}` })),
     
   },
   { id: 'live', name: 'הופעות חיות', text: 'גיטרה, קלידים ושירה מול קהל.', photos: from(live, '/images/live/', '-t.webp', '-l.webp'),  more: { href: url('liveShows'), label: 'לעמוד ההופעות' } },
