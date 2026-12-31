@@ -2,7 +2,7 @@
 // אחד משלנו – מוזיקה לתיאטרון – לפי design/EchadMishelanu.dc.html
 // הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי).
 import Layout from '../../layouts/Layout.astro';
-import YouTube from '../../components/YouTube.astro';
+import FieldRadio from '../../components/theatre/FieldRadio.astro';
 import SpotlightStrip from '../../components/theatre/SpotlightStrip.astro';
 import { url } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
@@ -113,10 +113,7 @@ const cast = [
       <div class="hint">שני קטעים מתוך המוזיקה שהלחנתי להצגה</div>
       <ul>
         {music.map((m) => (
-          <li>
-            <YouTube id={m.id} title={`אחד משלנו – ${m.title}`} />
-            <h3 class="head">{m.title}</h3>
-          </li>
+          <li><FieldRadio id={m.id} title={m.title} videoTitle={`אחד משלנו – ${m.title}`} /></li>
         ))}
       </ul>
     </div>
@@ -189,12 +186,12 @@ const cast = [
   .makers dd { margin: 0; font-size: 22px; text-align: left; }
   .makers dd.me { font-size: 26px; color: var(--link); }
 
-  .music { margin-top: 80px; }
+  /* כתמי הסוואה כהים */
+  .music { margin-top: 80px; background: #15170d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360' viewBox='0 0 520 360'%3E%3Cg fill='%23262a15'%3E%3Cpath d='M40 30c50-28 92 8 128-6s70 20 42 48-78 12-108 34-92-4-88-34 4-30 26-42zM330 190c40-30 74 6 112-8s60 30 30 54-70 8-96 34-84 2-78-32 12-34 32-48z'/%3E%3C/g%3E%3Cg fill='%231f1a10'%3E%3Cpath d='M300 40c34-26 80-2 110-10s56 26 26 44-60 6-88 26-74-4-70-28 6-20 22-32zM70 220c30-24 66 6 98-6s62 20 36 46-66 6-92 28-76-6-68-34 10-22 26-34z'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 370px; }
   .music-inner { padding-block: 72px; }
-  .music h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .music h2 { margin: 0; color: #d9cf9c; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .music .hint { margin-top: 12px; font-size: 18px; color: var(--on-dark-soft); }
-  .music ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px; }
-  .music h3 { margin: 14px 0 0; font-size: 26px; line-height: 1.1; }
+  .music ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; }
 
   .quote-wrap { padding-top: 72px; }
   .quote { margin: 0; border-block: 4px solid var(--ink); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; }

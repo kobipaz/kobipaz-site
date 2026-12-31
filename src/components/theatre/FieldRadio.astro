@@ -1,0 +1,107 @@
+---
+// סרטון בתוך מכשיר קשר צבאי (אחד משלנו; קובי, 31.12.2026: "משהו צבאי ומגניב").
+// כשהסרטון מתנגן הנורית נדלקת ומחוג העוצמה זז. הכפתורים והרמקול לקישוט בלבד.
+import YouTube from '../YouTube.astro';
+interface Props { id: string; title: string; videoTitle: string }
+const { id, title, videoTitle } = Astro.props;
+const ticks = [-48, -32, -16, 0, 16, 32, 48];
+---
+<div class="radio" data-radio>
+  <div class="antenna" aria-hidden="true"></div>
+  <div class="case">
+    <i class="bolt" aria-hidden="true"></i><i class="bolt" aria-hidden="true"></i><i class="bolt" aria-hidden="true"></i><i class="bolt" aria-hidden="true"></i>
+    <div class="screen"><YouTube id={id} title={videoTitle} /></div>
+    <div class="panel">
+      <h3 class="head plate"><i class="lamp" aria-hidden="true"></i>{title}</h3>
+      <svg class="meter" viewBox="0 0 120 66" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="117" height="63" rx="5" fill="#e9dfb6" stroke="#15170c" stroke-width="3" />
+        <path d="M21 34 A52 52 0 0 1 76 19" fill="none" stroke="#24260f" stroke-width="2.5" />
+        <path d="M76 19 A52 52 0 0 1 99 34" fill="none" stroke="#b3202c" stroke-width="5" />
+        {ticks.map((t) => <line x1="60" y1="15" x2="60" y2="22" stroke="#24260f" stroke-width="2" transform={`rotate(${t} 60 68)`} />)}
+        <line class="needle" x1="60" y1="68" x2="60" y2="20" stroke="#15170c" stroke-width="2.4" />
+        <path d="M46 63 A14 14 0 0 1 74 63 Z" fill="#15170c" />
+      </svg>
+      <div class="grille" aria-hidden="true"></div>
+      <div class="knob" aria-hidden="true"></div>
+      <div class="knob two" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .radio { position: relative; padding-top: 74px; }
+  .antenna {
+    position: absolute; top: 0; right: 46px; width: 5px; height: 78px; border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, #15170c, #6d7048 45%, #15170c);
+  }
+  .antenna::before { content: ''; position: absolute; top: -4px; left: -3px; width: 11px; height: 11px; border-radius: 50%; background: #2a2c18; }
+  .antenna::after { content: ''; position: absolute; bottom: 0; left: -9px; width: 23px; height: 18px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #15170c, #3c3f24 50%, #15170c); }
+
+  .case {
+    position: relative; padding: 30px 30px 24px; border-radius: 14px; border: 2px solid #1b1d10;
+    background:
+      radial-gradient(120% 90% at 20% 0, rgba(255,255,220,.13), transparent 55%),
+      linear-gradient(#5f6338, #484b29 60%, #3b3e21);
+    box-shadow: inset 0 2px 0 rgba(255,255,220,.22), inset 0 -4px 0 rgba(0,0,0,.35), 0 18px 34px rgba(0,0,0,.55);
+  }
+  .bolt {
+    position: absolute; width: 13px; height: 13px; border-radius: 50%;
+    background: linear-gradient(45deg, transparent 42%, #15170c 42% 58%, transparent 58%), radial-gradient(circle at 35% 30%, #b5ad80, #57532f 75%);
+    box-shadow: 0 1px 2px rgba(0,0,0,.6);
+  }
+  .bolt:nth-child(1) { top: 9px; right: 9px; } .bolt:nth-child(2) { top: 9px; left: 9px; rotate: 40deg; }
+  .bolt:nth-child(3) { bottom: 9px; right: 9px; rotate: 75deg; } .bolt:nth-child(4) { bottom: 9px; left: 9px; rotate: 15deg; }
+
+  .screen { padding: 10px; border-radius: 8px; background: #0f100a; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,220,.25); }
+
+  .panel { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .plate {
+    display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 16px 11px; white-space: nowrap; font-size: 25px; line-height: 1.1;
+    color: #e4daa8; background: #15170c; border: 2px solid #8d8658; border-radius: 4px;
+  }
+  .lamp { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a3434a, #4a0f14 70%); transition: background .2s, box-shadow .2s; }
+  .meter { flex: none; width: 112px; height: auto; display: block; }
+  .needle { transform-origin: 60px 68px; transform: rotate(-50deg); transition: transform .3s; }
+  .grille { flex: 1; min-width: 30px; height: 56px; border-radius: 6px; background: radial-gradient(circle, #15170c 0 2.6px, transparent 3.1px) 50% 50% / 11px 11px round; }
+  .knob {
+    flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px dashed #0f100a;
+    background: linear-gradient(#e4daa8, #e4daa8) 50% 5px / 3px 13px no-repeat, radial-gradient(circle at 38% 30%, #4a4b3c, #17180f 70%);
+    box-shadow: 0 4px 7px rgba(0,0,0,.5); rotate: -38deg;
+  }
+  .knob.two { rotate: 52deg; }
+
+  .radio.on .lamp { background: radial-gradient(circle at 40% 35%, #ffd7c9, #ff3b2f 60%); box-shadow: 0 0 14px 3px rgba(255,59,47,.75); }
+  .radio.on .needle { animation: vu 1.7s ease-in-out infinite; }
+  @keyframes vu {
+    0% { transform: rotate(-22deg); } 14% { transform: rotate(14deg); } 27% { transform: rotate(-6deg); } 41% { transform: rotate(31deg); }
+    56% { transform: rotate(2deg); } 70% { transform: rotate(22deg); } 84% { transform: rotate(-14deg); } 100% { transform: rotate(-22deg); }
+  }
+
+  @media (max-width: 1100px) { .knob.two { display: none; } }
+  @media (max-width: 640px) {
+    .radio { padding-top: 52px; }
+    .antenna { height: 56px; right: 34px; }
+    .case { padding: 24px 14px 22px; border-radius: 11px; }
+    .screen { padding: 7px; }
+    .panel { gap: 10px; margin-top: 14px; }
+    .plate { font-size: 20px; padding: 7px 11px 9px; gap: 9px; }
+    .meter { width: 84px; }
+    .grille { min-width: 20px; height: 44px; }
+    .knob { width: 38px; height: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .radio.on .needle { animation: none; transform: rotate(12deg); } }
+</style>
+
+<script>
+  // הנגן של יוטיוב מדווח על מצבו (YouTube.astro מבקש ממנו): 1 = מתנגן, 3 = טוען
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.youtube-nocookie.com' || typeof e.data !== 'string') return;
+    const radio = [...document.querySelectorAll('[data-radio]')].find((r) => r.querySelector('iframe')?.contentWindow === e.source);
+    if (!radio) return;
+    try {
+      const d = JSON.parse(e.data);
+      const state = d.event === 'onStateChange' ? d.info : d.info?.playerState;
+      if (typeof state === 'number' && state !== 3) radio.classList.toggle('on', state === 1);
+    } catch { /* הודעה שאינה JSON */ }
+  });
+</script>
