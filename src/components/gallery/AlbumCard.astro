@@ -1,0 +1,30 @@
+---
+// כרטיס אלבום: תמונה גדולה, ומתחתיה שלוש קטנות. בלי חיתוך: הרוחב של כל תמונה לפי היחס שלה
+import { coversOf, type Album } from '../../data/albums';
+interface Props { album: Album }
+const { album } = Astro.props;
+const [main, ...rest] = coversOf(album);
+const r = (p: { w: number; h: number }) => `--r:${(p.w / p.h).toFixed(4)}`;
+---
+<a href={`/gallery/${album.id}/`} class="card">
+  <span class="pics">
+    <img src={main.large} style={r(main)} width={main.w} height={main.h} alt="" loading="lazy" decoding="async" />
+    <span class="strip">{rest.map((p) => <img src={p.thumb} style={r(p)} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />)}</span>
+  </span>
+  <span class="row"><span class="head name">{album.name}</span><span class="count">{album.photos.length} תמונות</span></span>
+  <span class="text">{album.text}</span>
+</a>
+<style>
+  .card, .card:hover { display: block; color: var(--ink); }
+  .pics { display: block; background: var(--ink); padding: 8px; transition: transform .25s, box-shadow .25s; }
+  .pics img { display: block; aspect-ratio: var(--r); width: 100%; height: auto; }
+  .strip { display: flex; gap: 8px; margin-top: 8px; }
+  .strip img { flex: var(--r) 1 0; min-width: 0; }
+  .card:hover .pics { transform: translate(4px, -4px); box-shadow: -8px 8px 0 var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
+  .name { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+  .card:hover .name { color: var(--link); }
+  .count { white-space: nowrap; font-weight: 700; font-size: 15px; color: var(--link); }
+  .text { display: block; margin-top: 4px; font-size: 17px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .pics { transition: none; } }
+</style>

@@ -20,6 +20,7 @@ export const routes = {
   about: { path: '/about/', title: 'אודות', status: 'built', design: 'About.dc.html' },
   services: { path: '/services/', title: 'שירותים', status: 'built', design: 'Services.dc.html' },
   gallery: { path: '/gallery/', title: 'גלריה', status: 'built', design: 'Gallery.dc.html' },
+  galleryArtists: { path: '/gallery/artists/', title: 'בין האמנים איתם עבדתי', status: 'built' },
   contact: { path: '/contact/', title: 'צור קשר', status: 'soon' },
   apps: { path: '/apps/', title: 'אפליקציות', status: 'soon' },
   en: { path: '/en/', title: 'English', status: 'soon' },

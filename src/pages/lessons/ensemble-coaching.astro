@@ -2,6 +2,7 @@
 // הדרכת הרכבי נוער ומבוגרים (קובי, 30.12.2026). פתח הדבר: הטקסט של קובי, בנוסח שאישר.
 // העיצוב: חדר החזרות. הכותרת על רצועות גאפר טייפ, והצבעים (אפור, אדום ועץ OSB) מחדר החזרות שרואים בסרטונים.
 // הפרטים על כל סרטון מהתיאורים שלו ביוטיוב. השנים לפי תאריכי ההעלאה, חוץ מ"בגין" (כתוב על המסך בסרטון) ובת ים (חגיגות ה־70).
+import photos from '../../data/coachingPhotos.json';
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
@@ -9,23 +10,7 @@ import { url } from '../../data/routes';
 import { recitals } from '../../data/recitals';
 
 // פס התמונות הרץ בסוף הדף, מהעבודה עם ההרכבים (קובי, 30.12.2026). 14 תמונות מ-Dropbox: אתר אינטרנט - קובי פז/הרכבים מוזיקליים, בלי חיתוך; אין שתי תמונות ברצף מאותו אירוע. גובה אחיד, בלי רווחים. תיקוני אור וצבע: scripts/make-coaching-ribbon.py.
-// להוספה: { src: '/images/coaching/coaching-01', w: <רוחב בגובה 400>, alt: '…' }, והקבצים coaching-01-h400.webp ו-coaching-01-h800.webp
-const photos: { src: string; w: number; alt: string }[] = [
-  { src: '/images/coaching/coaching-01', w: 600, alt: 'מקהלת תיכון ״בגין״ שרה בכנס מקהלות בראש העין' },
-  { src: '/images/coaching/coaching-02', w: 533, alt: 'קובי פז מנצח בחזרה של נגנים וזמרים צעירים' },
-  { src: '/images/coaching/coaching-03', w: 710, alt: 'קובי פז מנצח על תזמורת וזמרת על הבמה' },
-  { src: '/images/coaching/coaching-04', w: 712, alt: 'קובי פז עם גיטרה בס בחדר החזרות, ומאחוריו מתופף' },
-  { src: '/images/coaching/coaching-05', w: 533, alt: 'קובי פז מנצח בחזרה של כלי קשת, גיטרה וכלי הקשה' },
-  { src: '/images/coaching/coaching-06', w: 533, alt: 'קובי פז מנצח על תזמורת ומקהלת ילדים בהופעת ערב בבת ים' },
-  { src: '/images/coaching/coaching-07', w: 600, alt: 'קובי פז מנגן בפסנתר כנף על הבמה' },
-  { src: '/images/coaching/coaching-08', w: 1084, alt: 'קובי פז מנצח על הרכב בהופעה באוהל אירועים' },
-  { src: '/images/coaching/coaching-09', w: 535, alt: 'חבורת זמר שרה ברחבת עץ, קובי פז בקלידים' },
-  { src: '/images/coaching/coaching-10', w: 858, alt: 'הרכב נגנים צעירים בהופעה באולם ספורט' },
-  { src: '/images/coaching/coaching-11', w: 711, alt: 'קובי פז מנצח על תזמורת וזמרים מול קהל' },
-  { src: '/images/coaching/coaching-12', w: 533, alt: 'שרביט ניצוח על דף תווים' },
-  { src: '/images/coaching/coaching-13', w: 731, alt: 'מקהלה ופסנתר על במת אולם מלא' },
-  { src: '/images/coaching/coaching-14', w: 823, alt: 'קובי פז מנצח על קבוצת זמרות מול קהל' },
-];
+// להוספה, ב-src/data/coachingPhotos.json (משמש גם את הגלריה): { src: '/images/coaching/coaching-01', w: <רוחב בגובה 400>, alt: '…' }, והקבצים coaching-01-h400.webp ו-coaching-01-h800.webp
 
 interface Credit { role: string; name: string }
 interface Video { id: string; title: string; en?: boolean; band: string; note?: string; time: string; credits: Credit[] }

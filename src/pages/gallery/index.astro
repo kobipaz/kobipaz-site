@@ -1,0 +1,60 @@
+---
+// גלריה: אלבום האמנים בראש, ואחריו קיר האלבומים (קובי ביקש שהעמוד יהיה יפה ומזמין, 31.12.2026).
+// האלבומים והתמונות: src/data/albums.ts. עמוד של אלבום: [album].astro
+import Layout from '../../layouts/Layout.astro';
+import AlbumCard from '../../components/gallery/AlbumCard.astro';
+import { albums, artistSpread } from '../../data/albums';
+import { url } from '../../data/routes';
+const [artists, ...rest] = albums;
+---
+<Layout title="גלריה" active="gallery" image="/og/gallery.jpg" description="גלריית התמונות של קובי פז: האמנים איתם עבדתי, הופעות חיות, אולפן והדרכת הרכבים.">
+  <section class="wrap intro">
+    <h1 class="head">גלריה</h1>
+    <p>רגעים מהבמה, מהאולפן ומהדרך.</p>
+  </section>
+
+  <section class="on-dark feature" aria-labelledby="artists-h">
+    <div class="wrap">
+      <a href={url('galleryArtists')} class="spread" tabindex="-1" aria-hidden="true">
+        {artistSpread.map((row) => (
+          <span class="line">{row.map((p) => <img src={p.thumb} style={`--r:${(p.w / p.h).toFixed(4)}`} width={p.w} height={p.h} alt="" decoding="async" />)}</span>
+        ))}
+      </a>
+      <div class="f-text">
+        <h2 id="artists-h" class="head">{artists.name}</h2>
+        <a href={url('galleryArtists')} class="btn btn-accent">לאלבום · {artists.photos.length} תמונות</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap wall" aria-label="עוד אלבומים">
+    {rest.map((a) => <AlbumCard album={a} />)}
+  </section>
+</Layout>
+<style>
+  .intro { padding-block: 32px 36px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
+  .intro h1 { margin: 0; font-size: clamp(72px, 11vw, 136px); line-height: .95; }
+  .intro p { margin: 0; font-size: clamp(19px, 2vw, 24px); font-weight: 500; }
+  .feature { padding-block: 32px 40px; }
+  .spread { display: grid; gap: 8px; }
+  .line { display: flex; gap: 8px; }
+  .line img { display: block; flex: var(--r) 1 0; min-width: 0; width: 100%; height: auto; aspect-ratio: var(--r); }
+  .spread:hover img { filter: brightness(1.08); }
+  .f-text { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: 28px; }
+  .f-text h2 { margin: 0; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; }
+  .wall { padding-block: 72px 88px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 56px 36px; align-items: start; }
+  /* שבעה אלבומים: שניים גדולים, שלושה, ושוב שניים גדולים */
+  @media (min-width: 1000px) {
+    .wall { grid-template-columns: repeat(6, 1fr); }
+    .wall > :global(*) { grid-column: span 2; }
+    .wall > :global(:is(:nth-child(1), :nth-child(2), :nth-child(6), :nth-child(7))) { grid-column: span 3; }
+  }
+  @media (max-width: 640px) {
+    .feature .wrap { padding-inline: 10px; }
+    .f-text { padding-inline: 10px; }
+    .line, .spread { gap: 5px; }
+    .line { flex-wrap: wrap; }
+    .line img { flex-basis: calc(var(--r) * 110px); }
+    .wall { padding-block: 48px 64px; gap: 44px; }
+  }
+</style>
