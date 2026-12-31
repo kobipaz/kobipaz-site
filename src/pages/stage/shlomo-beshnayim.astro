@@ -56,6 +56,12 @@ const program = [
 
   <Program items={program} hint={`${program.length} סרטונים · בחרו קטע מהרשימה`} unit="קטע" playlist={playlist} />
 
+  <!-- תמונה מההופעה, מתחת לסרטונים, לפני "על המופע" (קובי, 31.12.2026) -->
+  <div class="wrap live">
+    <img src="/images/shlomo/live-1080.webp" srcset="/images/shlomo/live-720.webp 720w, /images/shlomo/live-1080.webp 1080w"
+      sizes="(max-width: 1216px) 100vw, 1216px" width="1080" height="552" alt="הטריו שר ומנגן על הבמה מול וילון אדום: כלי הקשה ושתי גיטרות, והקהל לידם" loading="lazy" decoding="async" />
+  </div>
+
   <Prose title="על המופע" first>
     <p>טריו מוזיקלי משיריו של שלמה ארצי. שלושה נגנים וזמרים – ענבר קדם, יואב פינקלמן וקובי פז – בגרסאות אינטימיות לשירים המוכרים והאהובים, ובין השירים גם הסיפורים שמאחוריהם.</p>
   </Prose>
@@ -73,6 +79,8 @@ const program = [
 <style>
   .poster { background: #000; }
   .poster-img { display: block; width: 100%; max-width: 1440px; height: auto; margin-inline: auto; }
+  .live { padding-top: 72px; }
+  .live img { display: block; width: 100%; height: auto; }
   .back { padding-block: 64px 56px; }
   .back a { font-weight: 700; font-size: 17px; }
   .credits-wrap { padding-bottom: 72px; }
