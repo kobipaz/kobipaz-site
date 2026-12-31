@@ -1,51 +1,59 @@
 ---
-// האחיות רבינוביץ׳ – לפי design/RabinovichSisters.dc.html
+// האחיות רבינוביץ׳ – שלושה קולות, שלושה פסים, ושלושה תקליטים (עיצוב חדש, 31.12.2026)
 import Layout from '../../layouts/Layout.astro';
-import ProjectHero from '../../components/projects/ProjectHero.astro';
-import Facts from '../../components/projects/Facts.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
 import shots from '../../data/rabinovichRibbon.json';
-import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
+import SisterRecords, { type SisterSong } from '../../components/projects/SisterRecords.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
+import { url } from '../../data/routes';
 
-const W = 'הדסה, גליה ונירה רבינוביץ׳';
-const raw = [
-  { title: 'מחרוזת חסידית', occ: 'שירים מבית אבא', year: '2008', orig: 'שלום עליכם · איי די די די דיי · כן בקודש · יברכך · והאר עינינו · ישראל ישראל', note: 'שלוש האחיות נאספו יחדיו באולפן להקלטת מחרוזת חסידית השוזרת בתוכה שירים מבית אביהן.', credits: 'עיבוד והפקה מוזיקלית: קובי פז · גיטרות, קווקיניו: אורי הרפז · אקורדיון: יונה גרשפלד, חיים חדד · קלרינט: קובי גיא · פסנתר, קלידים ותכנותים: קובי פז · הוקלט באולפני גיטר, 2008 · מיקס ומאסטרינג: אריאל אשכנזי, אולפן נטו', id: 'mZIKdyxQq_4' },
-  { title: 'מי האיש', occ: 'ראש השנה', year: '2013', orig: 'לחן: ברוך חייט · מילים: מתוך תהילים ל״ד', note: '„מי האיש החפץ חיים״ בעיבוד חדש של קובי פז, שנכתב לכבוד ראש השנה 2013.', credits: 'עיבוד והפקה מוזיקלית: קובי פז · אקורדיון: עוזי רוזנבלט · פסנתר, גיטרות, בס, תופים: קובי פז', id: 'oeRZDCNbNBI' },
-  { title: 'דיינו', occ: 'פסח', year: '2013', orig: 'מן ההגדה', note: 'לפני 40 שנה הקליטו נירה רבינוביץ׳ ושלמה ניצן תקליט עם שירי פסח, ואל „דיינו״ הצטרפו שתי אחיותיה של נירה, הדסה וגליה. לכבוד פסח 2013 נאספו שוב שלוש האחיות באולפן והקליטו מחדש את השיר בעיבודו של קובי פז.', credits: 'פסנתר: גילה חסיד · חצוצרה: יוסי פרי · קלרינט: קובי גיא · גיטרה בס, גיטרה חשמלית, קלידים ותופים: קובי פז · הוקלט באולפני גיטר', id: 'rj779bThBVI' },
-];
-
-const songs: Song[] = raw.map((v) => ({
-  id: v.id, title: v.title, line: `${v.occ} · ${v.year}`, badge: v.occ,
-  meta: ' · ' + v.year, with: W, orig: v.orig, note: v.note, credits: v.credits,
-}));
-
-const facts = [
-  { role: 'עיבוד והפקה מוזיקלית', name: 'קובי פז', me: true },
-  { role: 'שירה', name: W },
-  { role: 'שנים', name: '2008 – 2013' },
-  { role: 'הקלטה', name: 'אולפני גיטר' },
+const songs: SisterSong[] = [
+  {
+    title: 'מחרוזת חסידית', occ: 'שירים מבית אבא', year: '2008', id: 'mZIKdyxQq_4',
+    string: ['שלום עליכם', 'איי די די די דיי', 'כן בקודש', 'יברכך', 'והאר עינינו', 'ישראל ישראל'],
+    note: 'שלוש האחיות נאספו יחדיו באולפן להקלטת מחרוזת חסידית השוזרת בתוכה שירים מבית אביהן.',
+    credits: [
+      ['עיבוד והפקה מוזיקלית', 'קובי פז'], ['גיטרות, קווקיניו', 'אורי הרפז'], ['אקורדיון', 'יונה גרשפלד, חיים חדד'], ['קלרינט', 'קובי גיא'],
+      ['פסנתר, קלידים ותכנותים', 'קובי פז'], ['הקלטה', 'אולפני גיטר, 2008'], ['מיקס ומאסטרינג', 'אריאל אשכנזי, אולפן נטו'],
+    ],
+  },
+  {
+    title: 'מי האיש', occ: 'ראש השנה', year: '2013', id: 'oeRZDCNbNBI',
+    orig: 'לחן: ברוך חייט · מילים: מתוך תהילים ל״ד',
+    note: '„מי האיש החפץ חיים״ בעיבוד חדש של קובי פז, שנכתב לכבוד ראש השנה 2013.',
+    credits: [['עיבוד והפקה מוזיקלית', 'קובי פז'], ['אקורדיון', 'עוזי רוזנבלט'], ['פסנתר, גיטרות, בס, תופים', 'קובי פז']],
+  },
+  {
+    title: 'דיינו', occ: 'פסח', year: '2013', id: 'rj779bThBVI', orig: 'מן ההגדה',
+    note: 'לפני 40 שנה הקליטו נירה רבינוביץ׳ ושלמה ניצן תקליט עם שירי פסח, ואל „דיינו״ הצטרפו שתי אחיותיה של נירה, הדסה וגליה. לכבוד פסח 2013 נאספו שוב שלוש האחיות באולפן והקליטו מחדש את השיר בעיבודו של קובי פז.',
+    credits: [
+      ['פסנתר', 'גילה חסיד'], ['חצוצרה', 'יוסי פרי'], ['קלרינט', 'קובי גיא'],
+      ['גיטרה בס, גיטרה חשמלית, קלידים ותופים', 'קובי פז'], ['הקלטה', 'אולפני גיטר'],
+    ],
+  },
 ];
 ---
 <Layout image="/og/rabinovich-sisters-2.jpg" title="האחיות רבינוביץ׳"
   description="האחיות רבינוביץ׳ – הדסה, גליה ונירה רבינוביץ׳ חוזרות אל האולפן לאחר 40 שנה, בעיבודים חדשים של קובי פז לשירים מבית אביהן.">
 
-  <ProjectHero crumb="האחיות רבינוביץ׳" eyebrow="פרויקט · 2008–2013" size={130}>
-    <Fragment slot="title">האחיות <span class="accent">רבינוביץ׳</span></Fragment>
-    <div slot="under" class="head names">{W}</div>
-    <p slot="lead" class="head lead-big"><span>שלוש האחיות חוזרות אל האולפן לאחר 40&nbsp;שנה</span> <span>בעיבודים חדשים של קובי פז</span> <span>לשירים מבית אביהן</span></p>
-    <a slot="actions" href="#songs" class="btn btn-dark">▶︎ לצפייה בשירים</a>
-  </ProjectHero>
-
-  <Ribbon shots={shots} h={380} duration={75} dark label="תמונות מההופעה המשותפת" />
-
-  <Facts facts={facts} />
-
-  <section id="songs" class="on-dark">
-    <div class="wrap songs-inner">
-      <SongPlayer items={songs} heading="השירים" />
+  <section class="hero">
+    {/* שלושה פסים, שלושה קולות, מתעקלים סביב התקליט */}
+    <div class="stripes" aria-hidden="true"><div><div><div class="disc"><div class="label head"><span>הדסה</span><span>גליה</span><span>נירה</span></div></div></div></div></div>
+    <div class="wrap hero-inner">
+      <nav aria-label="פירורי לחם" class="crumbs">
+        <a href={url('projects')}>פרויקטים מוזיקליים</a><span aria-hidden="true">/</span><span aria-current="page">האחיות רבינוביץ׳</span>
+      </nav>
+      <h1 class="head">האחיות <span>רבינוביץ׳</span></h1>
+      <p class="head names">הדסה, גליה ונירה רבינוביץ׳</p>
+      <p class="lead"><span>שלוש האחיות חוזרות אל האולפן לאחר 40&nbsp;שנה</span> <span>בעיבודים חדשים של קובי פז</span> <span>לשירים מבית אביהן</span></p>
+      <p class="made">עיבוד והפקה מוזיקלית: <b>קובי פז</b><br />הקלטה: <b>אולפני גיטר, 2008–2013</b></p>
+      <a href="#songs" class="btn">▶︎ לצפייה בשירים</a>
     </div>
   </section>
+
+  <div class="photos"><Ribbon shots={shots} h={380} duration={75} dark label="תמונות מההופעה המשותפת" /></div>
+
+  <section id="songs"><SisterRecords items={songs} /></section>
 
   <MoreProjects links={[
     { key: 'shirLeCholChag', label: 'שיר לכל חג' },
@@ -55,9 +63,47 @@ const facts = [
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .names { margin-top: 14px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
-  .lead-big { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; }
-  .lead-big span { display: block; text-wrap: balance; }
-  .songs-inner { padding-block: 80px; }
+  .hero { --d: clamp(300px, 35vw, 500px); --s: clamp(14px, 1.7vw, 26px); --gap: 22px; position: relative; overflow: hidden; background: #3a1533; color: #fff3e6; }
+  .hero-inner { position: relative; padding-block: 32px calc(var(--s) * 3 + 56px); min-height: calc(var(--d) + var(--s) * 3 + 100px); padding-left: calc(var(--d) + var(--s) * 3 + 90px); }
+  .crumbs, .crumbs [aria-current] { color: #fff3e6; }
+  .crumbs a { color: #f4b740; }
+  h1 { margin: 40px 0 0; font-size: clamp(60px, 9vw, 136px); line-height: .92; letter-spacing: -1px; }
+  h1 span { display: block; }
+  .names { margin: 20px 0 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; color: #f4b740; }
+  .lead { margin: 18px 0 0; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; }
+  .lead span { display: block; text-wrap: balance; }
+  .made { margin: 18px 0 0; font-size: 16px; line-height: 1.6; }
+  .btn { margin-top: 28px; background: #ef7350; color: #3a1533; }
+  .btn:hover { background: #f4b740; color: #3a1533; }
+
+  .stripes, .stripes div:not(.disc, .label) { border: solid; border-width: 0 0 var(--s) var(--s); height: 100%; }
+  .stripes { position: absolute; inset: 0 0 0 max(28px, calc(50vw - 640px)); border-color: #ef7350; border-bottom-left-radius: calc(var(--d) / 2 + var(--gap) + var(--s) * 3); }
+  .stripes > div { border-color: #f4b740 !important; border-bottom-left-radius: calc(var(--d) / 2 + var(--gap) + var(--s) * 2); }
+  .stripes > div > div { position: relative; border-color: #f3b4c0 !important; border-bottom-left-radius: calc(var(--d) / 2 + var(--gap) + var(--s)); }
+  .disc {
+    position: absolute; left: var(--gap); bottom: var(--gap); width: var(--d); height: var(--d); border-radius: 50%;
+    background:
+      conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .2) 13%, transparent 19% 50%, rgba(255, 255, 255, .16) 63%, transparent 70%),
+      radial-gradient(circle, transparent 0 46%, #120a11 46% 46.6%, transparent 46.6% 57%, #120a11 57% 57.6%, transparent 57.6%),
+      repeating-radial-gradient(circle, #1b1019 0 3px, #2c1d29 3px 4px);
+  }
+  .label {
+    position: absolute; inset: 31%; border-radius: 50%; overflow: hidden; display: grid; grid-template-rows: repeat(3, 1fr); color: #3a1533;
+    text-align: center; font-size: calc(var(--d) * .062); line-height: 1; animation: spin 16s linear infinite;
+  }
+  .label span { display: grid; place-items: center; background: #ef7350; }
+  .label span:nth-child(2) { background: #f4b740; justify-content: space-around; padding-left: 50%; }
+  .label span:nth-child(3) { background: #f3b4c0; }
+  .label::after { content: ''; position: absolute; inset: 46.5%; border-radius: 50%; background: #120a11; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+
+  .photos { --ink: #3a1533; }
+
+  @media (max-width: 860px) {
+    .hero { --d: min(66vw, 340px); --s: 11px; --gap: 14px; }
+    .stripes { left: 10px; }
+    .hero-inner { padding-left: 58px; padding-bottom: calc(var(--d) + var(--s) * 3 + var(--gap) + 36px); }
+    h1 { margin-top: 28px; font-size: clamp(52px, 17vw, 110px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .label { animation: none; } }
 </style>
