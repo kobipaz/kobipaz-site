@@ -1,8 +1,9 @@
 ---
 // הכותרת של תת־האתר "אקורד חדש" – לפי design/AkordHadash.dc.html
-// פס צהוב "חזרה לאתר של קובי פז", ומתחתיו פס כחול עם שם החבורה, תפריט העמוד וכפתור "הצטרפו אלינו".
+// פס צהוב עם התפריט הראשי (SiteStrip), ומתחתיו פס כחול עם שם החבורה, תפריט העמוד וכפתור "הצטרפו אלינו".
 import { url } from '../../data/routes';
 import Search from '../Search.astro';
+import SiteStrip from '../SiteStrip.astro';
 
 // base: בדף ההצטרפות הקישורים חוזרים לעמוד החבורה
 interface Props { base?: string }
@@ -17,7 +18,7 @@ const items = [
   { href: '#booking', label: 'להזמנת הופעה' },
 ];
 ---
-<div class="ah-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+<SiteStrip bg="#f4c430" ink="#111" />
 
 <header class="ah-header">
   <div class="wrap ah-inner">
@@ -39,9 +40,6 @@ const items = [
 </header>
 
 <style>
-  .ah-back { background: #f4c430; font-size: 14px; padding: 8px var(--pad); text-align: center; }
-  .ah-back a { color: var(--ink); font-weight: 700; }
-  .ah-back a:hover { text-decoration: underline; }
 
   .ah-header { background: #1f3c7a; color: #fff; }
   .ah-inner {

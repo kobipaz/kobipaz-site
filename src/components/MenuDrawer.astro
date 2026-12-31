@@ -1,0 +1,86 @@
+---
+// כפתור "תפריט" שפותח את כל התפריט: בטלפון ובטאבלט בכל האתר, ובאתרים הנפרדים (SiteStrip) גם במחשב.
+// חלון <dialog>: המיקוד נשאר בתוכו, ו-Esc או לחיצה מחוץ לו סוגרים. רק קטגוריה אחת פתוחה בכל רגע.
+import { url } from '../data/routes';
+import { categoryOf, menu } from '../data/menu';
+import MenuGroup from './MenuGroup.astro';
+
+interface Props { label?: string }
+const { label = 'תפריט' } = Astro.props;
+const current = categoryOf(Astro.url.pathname);
+const hasLanding = (c: (typeof menu)[number]) => c.groups.some((g) => g.key === c.key);
+---
+<button type="button" class="md-open" aria-haspopup="dialog" data-menu-open><span aria-hidden="true">☰</span> {label}</button>
+<dialog class="md" aria-label="תפריט האתר" data-menu>
+  <div class="md-in">
+    <div class="md-top">
+      <a href={url('home')} class="head md-name">קובי פז</a>
+      <button type="button" class="md-close" data-menu-close><span aria-hidden="true">✕</span> סגירה</button>
+    </div>
+    <nav aria-label="תפריט ראשי" class="md-nav">
+      {menu.map((c) => (
+        <details name="kp-menu" open={c.id === current}>
+          <summary><span class="head md-t">{c.title}</span><span class="md-s">{c.sub}</span></summary>
+          <div class="md-g">
+            {!hasLanding(c) && <a href={url(c.key)} class="md-all">לעמוד ״{c.title}״ ←</a>}
+            {c.groups.map((g) => <MenuGroup group={g} />)}
+          </div>
+        </details>
+      ))}
+    </nav>
+    <div class="md-foot">
+      <a href={url('sitemap')}>כל העבודות בתמונות</a>
+      <a href={url('en')} lang="en">EN</a>
+      <a href={url('contact')} class="md-contact">צור קשר</a>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .md-open, .md-close {
+    display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 8px 14px; white-space: nowrap;
+    background: transparent; border: 2px solid currentColor; color: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  }
+  .md {
+    position: fixed; inset: 0 0 0 auto; width: min(100%, 460px); max-width: none; height: 100dvh; max-height: none;
+    margin: 0; padding: 0; border: 0; background: #f2efe8; color: #111; font-size: 16px; font-weight: 400; text-align: start;
+  }
+  .md::backdrop { background: rgba(17,17,17,.6); }
+  .md-in { display: flex; flex-direction: column; height: 100%; }
+  .md-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 2px solid #111; }
+  .md a { color: #111; }
+  .md-name { font-size: 28px; line-height: 1; }
+  .md-nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 20px; }
+  details { border-bottom: 1px solid #cfc9bb; }
+  summary { position: relative; display: block; padding: 13px 0 13px 36px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; left: 2px; top: 10px; font-size: 28px; line-height: 1; color: #b8401f; }
+  details[open] > summary::after { content: '−'; }
+  .md-t { display: block; font-size: 23px; line-height: 1.2; }
+  .md-s { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: #555; }
+  details[open] .md-s { display: none; }
+  .md-g { display: grid; gap: 20px; padding: 6px 14px 22px 0; border-right: 3px solid #d2502d; margin-bottom: 16px; }
+  .md-g :global(li a) { padding-block: 9px; }
+  .md-g :global(li .mg-b) { padding-block: 2px 9px; font-size: 15px; }
+  .md-g :global(.mg.wide ul) { columns: 1; }
+  .md .md-all { font-weight: 700; color: #b8401f; }
+  .md-foot { display: flex; align-items: center; gap: 18px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid #111; font-weight: 700; }
+  .md-foot a { padding-block: 10px; }
+  .md-foot .md-contact { margin-inline-start: auto; padding-inline: 20px; background: #111; color: #f2efe8; }
+  .md :focus-visible { outline-offset: -3px; }
+  :global(html:has(dialog.md[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const items = [...(dialog?.querySelectorAll('details') ?? [])];
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+  dialog?.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  // דפדפנים ישנים שלא מכירים name ב-details, והבאת הקטגוריה שנפתחה לתוך המסך
+  items.forEach((d) => d.addEventListener('toggle', () => {
+    if (!d.open || !dialog!.open) return;
+    items.forEach((o) => { if (o !== d) o.open = false; });
+    d.scrollIntoView({ block: 'nearest' });
+  }));
+</script>

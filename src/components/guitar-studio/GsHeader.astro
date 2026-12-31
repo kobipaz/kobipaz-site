@@ -1,9 +1,10 @@
 ---
 // כותרת משותפת לתת־האתר "אולפני גיטר" – לפי GuitarStudio / StudioGallery / BoutiqueClip.dc.html
-// כוללת את פס "חזרה לאתר" וגם את צבעי הרקע הכהה של תת־האתר (style is:global למטה).
+// כוללת את הפס עם התפריט הראשי (SiteStrip) וגם את צבעי הרקע הכהה של תת־האתר (style is:global למטה).
 import { url } from '../../data/routes';
 import { gsWhatsapp } from './contact';
 import Search from '../Search.astro';
+import SiteStrip from '../SiteStrip.astro';
 
 interface Props { active?: 'gallery' | 'clip' }
 const { active } = Astro.props;
@@ -17,7 +18,7 @@ const items = [
   { id: 'clip', label: 'קליפ בוטיק', href: url('boutiqueClip') },
 ];
 ---
-<div class="gs-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+<SiteStrip bg="#474558" ink="#fff" />
 
 <header class="gs-header gs-light"><div class="wrap gs-bar">
   <a href={url('guitarStudio')} class="gs-brand">
@@ -37,9 +38,6 @@ const items = [
 </div></header>
 
 <style>
-  .gs-back { background: var(--gs-slate); color: #fff; font-size: 14px; padding: 8px var(--pad); text-align: center; }
-  .gs-back a { color: #fff; font-weight: 700; }
-  .gs-back a:hover { color: #fff; text-decoration: underline; }
 
   .gs-header { background: var(--gs-yellow); }
   .gs-bar {

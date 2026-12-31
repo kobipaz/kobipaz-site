@@ -12,15 +12,12 @@ const albums = [
   { name: 'One more soul', lang: 'en', desc: 'אלבום הבכורה של מאיה רוז', href: url('oneMoreSoul') },
 ];
 ---
-<Layout title="הפקות אולפן" active="studio"
+<Layout title="הפקות אולפן"
   description="הפקות אולפן של קובי פז: עיבוד והפקה מוזיקלית לעוזי פוקס, יוסי לומניצקי, חיים ברליאה, יהודה הוכמן, גדי בן אהרון, האלבום היווני ועוד.">
 
   <!-- פתיח עם תמונה: הטקסט מימין על רקע בצבע קיר האולפן, והתמונה משמאל נמסה לתוכו, בלי חיתוך. בטלפון: התמונה מתחת לטקסט -->
   <section class="hero">
     <div class="hero-text">
-      <nav aria-label="פירורי לחם" class="crumbs">
-        <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">הפקות אולפן</span>
-      </nav>
       <div class="eyebrow">סינגלים ואלבומים</div>
       <h1 class="head">הפקות <span class="accent">אולפן</span></h1>
       <p class="head lead-big">עיבוד והפקה מוזיקלית לזמרים וליוצרים, מההקלטה ועד המיקס</p>
@@ -57,7 +54,6 @@ const albums = [
   .hero-text { position: relative; z-index: 1; width: calc(max(var(--pad), (100vw - 1216px) / 2) + min(480px, 36vw)); padding-block: 24px; padding-inline-start: max(var(--pad), calc((100vw - 1216px) / 2)); }
   .hero .eyebrow { margin-top: 20px; font-size: 16px; color: var(--ink); }
   .hero h1 .accent { color: var(--link); }
-  .hero .crumbs a { color: var(--ink); text-decoration: underline; }
   .hero h1 { margin: 6px 0 20px; font-size: clamp(64px, 8.2vw, 136px); line-height: .92; letter-spacing: -1px; }
   .hero img {
     position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; display: block;

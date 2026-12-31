@@ -3,6 +3,7 @@
 import Layout from '../layouts/Layout.astro';
 import PressClip from '../components/press/PressClip.astro';
 import { url } from '../data/routes';
+import { menu } from '../data/menu';
 import { site, waLink } from '../data/site';
 import { artistPhoto } from '../data/albums';
 
@@ -20,18 +21,8 @@ const works = [
   { n: '03', kind: 'הלחנה לקולנוע', title: 'המדריך ללודג׳', en: 'The Lodz Guide', sub: 'הוקרן בפסטיבל הקולנוע היהודי ירושלים, 2019', href: 'https://youtu.be/3vaK0YP9scM' },
 ];
 
-const services = [
-  { label: 'הפקות אולפן', href: url('studio') },
-  { label: 'הפקות במה', href: url('stage') },
-  { label: 'עיבודים ותזמורים', href: url('arrangements') },
-  { label: 'שירים שהלחנתי לאחרים', href: url('compositions') },
-  { label: 'יצירות והלחנה למדיה', href: url('media') },
-  { label: 'חבורות זמר והרכבים קוליים', href: url('choirs') },
-  { label: 'הרכבים מוזיקליים', href: url('ensembles') },
-  { label: 'שיעורים וקורסים', href: url('lessons') },
-  { label: 'הדרכת הרכבי נוער ומבוגרים', href: url('coaching') },
-  { label: 'פרויקטים מוזיקליים', href: url('projects') },
-];
+// "מה אני עושה": אותן קטגוריות כמו בתפריט, מ-src/data/menu.ts
+const services = menu.filter((c) => c.id !== 'about');
 ---
 <Layout title="קובי פז – מלחין, מעבד, מנצח ומפיק מוזיקלי" bare>
   <section class="hero">
@@ -62,9 +53,10 @@ const services = [
   <section class="services wrap" aria-labelledby="services-title">
     <h2 id="services-title" class="head sec-title">מה אני עושה</h2>
     <div class="services-grid">
-      {services.map((s, i) => (
-        <a href={s.href}><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="head">{s.label}</span></a>
+      {services.map((c) => (
+        <a href={url(c.key)}><span class="head">{c.title}</span><span class="svc-sub">{c.sub}</span></a>
       ))}
+      <a href={url('sitemap')} class="svc-all"><span class="head">כל העבודות</span><span class="svc-sub">קיר תמונות: בוחרים תמונה ונכנסים ←</span></a>
     </div>
   </section>
 
@@ -190,11 +182,14 @@ const services = [
 
   .services { padding-block: 88px 0; }
   .services .sec-title { margin-bottom: 12px; }
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); column-gap: 40px; }
-  .services-grid a { display: flex; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 2px solid var(--ink); color: var(--ink); }
-  .services-grid a:hover { color: var(--link); }
-  .services-grid .num { font-size: 15px; font-weight: 700; color: var(--link); }
-  .services-grid .head { font-size: 28px; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
+  .services-grid a { display: block; padding: 22px 0 24px; border-bottom: 2px solid var(--ink); color: var(--ink); }
+  .services-grid a:hover .head { color: var(--link); }
+  .services-grid .head { display: block; font-size: 27px; line-height: 1.15; }
+  .svc-sub { display: block; margin-top: 8px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+  .svc-all .head { color: var(--link); }
+  @media (max-width: 1000px) { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .services-grid { grid-template-columns: minmax(0, 1fr); } .services-grid a { padding-block: 16px 18px; } }
 
   .subsites { display: flex; flex-wrap: wrap; }
   .sub { flex: 1 1 360px; padding: 64px 48px; display: flex; flex-direction: column; gap: 10px; }

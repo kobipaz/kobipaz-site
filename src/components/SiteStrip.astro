@@ -1,0 +1,23 @@
+---
+// הפס העליון באתרים הנפרדים (זמר־יוצר, אולפני גיטר, אקורד חדש, שרים בגבעה):
+// שם קובי פז שמחזיר לעמוד הבית, ואותו תפריט ראשי כמו בשאר האתר. bg ו-ink: הצבעים של האתר הנפרד.
+import { url } from '../data/routes';
+import MenuDrawer from './MenuDrawer.astro';
+
+interface Props { bg: string; ink: string }
+const { bg, ink } = Astro.props;
+---
+<div class="strip" style={`background:${bg};color:${ink}`}>
+  <div class="wrap">
+    <a href={url('home')} class="strip-home"><span class="head">קובי פז</span> <span class="strip-to">לעמוד הבית</span></a>
+    <MenuDrawer label="התפריט הראשי" />
+  </div>
+</div>
+
+<style>
+  .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 6px; }
+  .strip-home, .strip-home:hover { color: inherit; display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; line-height: 44px; }
+  .strip-home .head { font-size: 23px; }
+  .strip-to { font-size: 15px; font-weight: 700; }
+  .strip-home:hover .strip-to { text-decoration: underline; }
+</style>

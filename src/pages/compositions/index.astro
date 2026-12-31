@@ -50,12 +50,12 @@ const facts = [
 
 const items = songs.map((s) => ({ id: s.id, title: s.title, sub: `ביצוע: ${s.singer}` }));
 ---
-<Layout title="הלחנה – שירים שהלחנתי לאמנים שונים" active="compositions"
+<Layout title="הלחנה – שירים שהלחנתי לאמנים שונים"
   description="שירים שהלחין קובי פז לאמנים שונים – לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלו.">
 
   <section class="wrap hero">
     <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">הלחנה</span>
+      <a href={url('creation')}>יצירה</a><span aria-hidden="true">/</span><span aria-current="page">שירים שהלחנתי לאחרים</span>
     </nav>
     <div class="hero-row">
       <div class="hero-main">

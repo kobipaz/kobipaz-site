@@ -1,7 +1,8 @@
 ---
-// הכותרת של עמוד "שרים בגבעה": פס בהיר "חזרה לאתר של קובי פז", ומתחתיו פס ירוק עם שם החבורה ותפריט העמוד.
+// הכותרת של עמוד "שרים בגבעה": פס בהיר עם התפריט הראשי (SiteStrip), ומתחתיו פס ירוק עם שם החבורה ותפריט העמוד.
 import { url } from '../../data/routes';
 import Search from '../Search.astro';
+import SiteStrip from '../SiteStrip.astro';
 
 const items = [
   { href: '#videos', label: 'סרטונים' },
@@ -11,7 +12,7 @@ const items = [
   { href: '#events', label: 'הופעות' },
 ];
 ---
-<div class="sb-back"><a href={url('home')}>← חזרה לאתר של קובי פז</a></div>
+<SiteStrip bg="#d9ee8c" ink="#111" />
 
 <header class="sb-header">
   <div class="wrap sb-inner">
@@ -32,9 +33,6 @@ const items = [
 </header>
 
 <style>
-  .sb-back { background: #d9ee8c; font-size: 14px; padding: 8px var(--pad); text-align: center; }
-  .sb-back a { color: var(--ink); font-weight: 700; }
-  .sb-back a:hover { text-decoration: underline; }
 
   .sb-header { background: #2f5208; color: #fff; }
   .sb-inner {

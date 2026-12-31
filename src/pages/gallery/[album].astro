@@ -35,7 +35,7 @@ const wide = split(named ? 3.5 : 4.4);
 const phone = split(named ? 1.5 : 2);
 const others = albums.filter((a) => a.id !== album.id).slice(0, 3);
 ---
-<Layout title={album.name} active="gallery" image={named ? '/og/gallery.jpg' : undefined} description={`${album.name}: אלבום תמונות של קובי פז. ${album.text}`}>
+<Layout title={album.name} image={named ? '/og/gallery.jpg' : undefined} description={`${album.name}: אלבום תמונות של קובי פז. ${album.text}`}>
   <div class="on-dark page" data-album data-photos={JSON.stringify(photos.map((p) => [p.id, p.large, p.alt, p.cap ?? '']))}>
     <header class="wrap top">
       <a href={url('gallery')} class="back">לכל האלבומים</a>

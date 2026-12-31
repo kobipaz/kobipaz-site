@@ -1,0 +1,63 @@
+---
+// יצירה – העמוד הראשי של הקטגוריה (31.12.2026). הקבוצות והעמודים: src/data/menu.ts
+import Layout from '../layouts/Layout.astro';
+import { url, type RouteKey } from '../data/routes';
+import { isSoon, label, menu } from '../data/menu';
+
+const groups = menu.find((c) => c.id === 'creation')!.groups;
+// תמונה לכל כרטיס, בלי חיתוך: [קובץ קטן, רוחב, קובץ גדול, רוחב, יחס]
+const I = '/images/';
+const pics: Partial<Record<RouteKey, [string, number, string, number, number]>> = {
+  compositions: [I + 'compositions-ribbon/comp-08-h400.webp', 711, I + 'compositions-ribbon/comp-08-h800.webp', 1422, 1422 / 800],
+  media: [I + 'mikve/mikve-01-h360.webp', 549, I + 'mikve/mikve-01-h720.webp', 1024, 1024 / 671],
+  arrangements: [I + 'shmei-yam-hatichon/poster-400.webp', 400, I + 'shmei-yam-hatichon/poster-800.webp', 800, 800 / 417],
+  songwriter: [I + 'kobi/guitar-dark-600.webp', 600, I + 'kobi/guitar-dark-1200.webp', 1200, 1.5],
+};
+const descs: Partial<Record<RouteKey, string>> = {
+  compositions: 'לחנים למילים של כותבות וכותבים שונים, בביצוע זמרות וזמרים.',
+  media: 'מוזיקה מקורית לתיאטרון, לקולנוע ולסרטים מצוירים, ויצירות אלקטרוניות.',
+  arrangements: 'עיבוד ותזמור לכל סוגי התזמורות וההרכבים.',
+  songwriter: 'השירים, האלבומים, הקליפים וההופעות שלי.',
+};
+---
+<Layout title="יצירה" description="יצירה של קובי פז: שירים שהלחין לאחרים, מוזיקה לתיאטרון ולקולנוע, עיבודים ותזמורים, והשירים שלו כזמר־יוצר.">
+  <section class="wrap intro">
+    <h1 class="head">יצירה</h1>
+    <p>מה שאני כותב: לחנים, מוזיקה לבמה ולמסך, עיבודים ותזמורים, והשירים שלי.</p>
+  </section>
+
+  <div class="wrap list">
+    {groups.map((g) => {
+      const p = pics[g.key]!;
+      return (
+        <section>
+          <a href={url(g.key)} class="pic" style={`--r:${p[4].toFixed(3)}`} tabindex="-1" aria-hidden="true">
+            <img src={p[0]} srcset={`${p[0]} ${p[1]}w, ${p[2]} ${p[3]}w`} sizes="(max-width: 760px) 92vw, 600px" alt="" decoding="async" />
+          </a>
+          <div>
+            <h2 class="head"><a href={url(g.key)}>{g.title}</a></h2>
+            <p>{descs[g.key]}</p>
+            {g.pages.length > 0 && <ul>{g.pages.filter((x) => !isSoon(x.key)).map((x) => <li><a href={url(x.key)}>{label(x)}</a></li>)}</ul>}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Layout>
+
+<style>
+  .intro { padding-block: 40px 44px; }
+  h1 { margin: 0 0 16px; font-size: clamp(72px, 13vw, 160px); line-height: .92; }
+  .intro p { margin: 0; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.45; max-width: 720px; }
+  .list { padding-bottom: 80px; }
+  .list section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: center; padding-block: 36px; border-top: 4px solid var(--ink); }
+  .pic { display: block; aspect-ratio: var(--r); }
+  .pic img { display: block; width: 100%; height: 100%; }
+  h2 { margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.05; }
+  h2 a { color: var(--ink); }
+  .list p { margin: 12px 0 0; font-size: 19px; line-height: 1.55; }
+  ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 24px; }
+  li a { display: inline-block; padding-block: 8px; font-size: 18px; font-weight: 700; }
+  li a:hover { text-decoration: underline; }
+  @media (max-width: 760px) { .list section { grid-template-columns: minmax(0, 1fr); padding-block: 24px 28px; } }
+</style>

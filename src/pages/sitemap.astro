@@ -2,152 +2,41 @@
 // כל העבודות – קיר תמונות לפי קטגוריות (קובי ביקש שהעמוד יהיה מזמין יותר, 30.12.2026).
 // התמונות: האובייקט pics למטה. עמוד בלי תמונה מקבל אריח עם השם שלו.
 // כלל: התמונות לא נחתכות. הרוחב של כל אריח נקבע לפי היחס של התמונה שלו (--r), ולכן כל שורה יוצאת בגובה אחד.
-// הרשימה נבנית מ-src/data/routes.ts: עמוד שהסטטוס שלו 'soon' מוצג בשורת "בקרוב" בסוף הקטגוריה (בלי קישור).
-// עמודים שאינם בעיצוב נוספו לקטגוריה המתאימה, וכל כתובת חדשה שתתווסף ל-routes.ts
-// ולא שובצה כאן – משובצת אוטומטית לפי תחילת הכתובת שלה.
-// כלל: דף הזמנה (כתובת של עמוד + booking/) לא מקבל שורה משלו ולא נרשם ב-sections.
-// הוא מוצג אוטומטית כשורה קטנה ומוזחת מתחת לעמוד שהוא שייך אליו.
+// הקטגוריות, הסדר והעמודים: src/data/menu.ts, כמו בתפריט. עמוד שהסטטוס שלו 'soon' מוצג בשורת "בקרוב" בסוף הקטגוריה.
+// כלל: דף הזמנה (כתובת של עמוד + booking/) לא מקבל שורה משלו. הוא מוצג אוטומטית כשורה קטנה מתחת לעמוד שלו.
 import Layout from '../layouts/Layout.astro';
-import { routes, url, type RouteKey } from '../data/routes';
+import { url, type RouteKey } from '../data/routes';
+import { bookingLabel, bookingOf, isSoon, label as menuLabel, menu, type Page } from '../data/menu';
 
-type Item = { key: RouteKey; label?: string };
-type Section = { id: string; title: string; all?: { key: RouteKey; label: string }; items: Item[] };
+// שמות ארוכים יותר מאלה שבתפריט
+const long: Partial<Record<RouteKey, string>> = {
+  gvanim: 'להקת המחול ״גוונים״ – 2026, ובקרוב 2027',
+  naomi: 'נעמי – מחווה לנעמי פולני',
+  mikve: 'מוזיקה לתיאטרון: ״מקווה״',
+  echadMishelanu: 'מוזיקה לתיאטרון: ״אחד משלנו״',
+  filmTv: 'הלחנה לקולנוע וטלוויזיה',
+  shmeiYamHatichon: 'שמי ים התיכון – תזמורת כפר הנוער ״עתיד רזיאל״',
+  dorico: 'קורס תיווי ממוחשב בדוריקו (אישי, בזום)',
+  livingRoomSongs: 'שירים בסלון – Living Room Songs',
+};
+const label = (p: Page) => long[p.key] ?? menuLabel(p);
 
-const sections: Section[] = [
-  {
-    id: 'stage', title: 'הפקות במה', all: { key: 'stage', label: 'כל הפקות הבמה ←' },
-    items: [
-      { key: 'gvanim', label: 'להקת המחול ״גוונים״ – 2026, ובקרוב 2027' },
-      { key: 'nochesDeLadino' },
-      { key: 'naomi' },
-      { key: 'rachelShapira' },
-      { key: 'emanuelZamir' },
-      { key: 'tropicalTribute' },
-      { key: 'shlomoBeShnayim' },
-      { key: 'ahavaMeeverLayam' },
-      { key: 'sharimLeshuvam' },
-      { key: 'zochrimEtDolev' },
-      { key: 'hiVehuVehahi' },
-    ],
-  },
-  {
-    id: 'studio', title: 'הפקות אולפן', all: { key: 'studio', label: 'כל הפקות האולפן ←' },
-    items: [{ key: 'greekAlbum' }, { key: 'oneMoreSoul' }],
-  },
-  {
-    id: 'songs', title: 'שירים שהלחנתי לאחרים', 
-    items: [{ key: 'compositions', label: 'לכל השירים' }],
-  },
-  {
-    id: 'media', title: 'יצירות והלחנה למדיה', all: { key: 'media', label: 'לכל היצירות ←' },
-    items: [
-      { key: 'mikve', label: 'מוזיקה לתיאטרון: ״מקווה״' },
-      { key: 'echadMishelanu', label: 'מוזיקה לתיאטרון: ״אחד משלנו״' },
-      { key: 'filmTv' },
-    ],
-  },
-  {
-    id: 'arranging', title: 'עיבודים וניצוח',
-    items: [{ key: 'arrangements' }, { key: 'shmeiYamHatichon', label: 'שמי ים התיכון – תזמורת כפר הנוער ״עתיד רזיאל״' }, { key: 'conductor' }],
-  },
-  {
-    id: 'ensembles', title: 'הרכבים מוזיקליים', all: { key: 'ensembles', label: 'כל ההרכבים ←' },
-    items: [{ key: 'haparvarim' }, { key: 'yoshvim' }, { key: 'magicDays' }],
-  },
-  {
-    id: 'choirs', title: 'חבורות זמר והרכבים קוליים', all: { key: 'choirs', label: 'כל החבורות ←' },
-    items: [{ key: 'akordHadash' }, { key: 'sharimBagiva' }],
-  },
-  {
-    id: 'projects', title: 'פרויקטים מוזיקליים', all: { key: 'projects', label: 'כל הפרויקטים ←' },
-    items: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs' }, { key: 'balcony' }, { key: 'duets' }, { key: 'rabinovichSisters' }],
-  },
-  {
-    id: 'lessons', title: 'קורסים ושיעורים', all: { key: 'lessons', label: 'לעמוד השיעורים והקורסים ←' },
-    items: [
-      { key: 'cubaseNotation' },
-      { key: 'studioOnePrime' },
-      { key: 'musicProduction' },
-      { key: 'dorico', label: 'קורס תיווי ממוחשב בדוריקו (אישי, בזום)' },
-      { key: 'musicTheory' },
-      { key: 'theoryOnTheBar' },
-      { key: 'coaching' },
-      { key: 'recitals' },
-      { key: 'graduates' },
-    ],
-  },
-  {
-    id: 'about', title: 'על קובי',
-    items: [
-      { key: 'home' },
-      { key: 'about' },
-      { key: 'services' },
-      { key: 'gallery' },
-      { key: 'apps' },
-      { key: 'contact' },
-      { key: 'en' },
-      { key: 'accessibility' },
-      { key: 'privacy' },
-    ],
-  },
-];
+// הקטגוריות והסדר: כמו בתפריט. הזמר־יוצר ואולפני גיטר נמצאים ברצועה העליונה, ולכן לא חוזרים בקיר
+const strip: RouteKey[] = ['songwriter', 'guitarStudio'];
+const sections = menu.map((c) => ({
+  ...c,
+  items: c.groups.filter((g) => !strip.includes(g.key)).flatMap((g): Page[] =>
+    // קבוצה שהעמוד שלה הוא עבודה בפני עצמה מקבלת אריח משלה
+    ['compositions', 'arrangements', 'conductor', 'akordHadash', 'coaching'].includes(g.key) ? [{ key: g.key, label: g.title }, ...g.pages] : g.pages),
+}));
 
 // הרצועה העליונה: שלושת האתרים הנוספים, ומתחת לכל אחד העמודים שלו
-type Site = { key: RouteKey; name: string; en: string; enColor?: string; desc: string; subs: Item[] };
-const sites: Site[] = [
-  {
-    key: 'songwriter', name: 'קובי פז', en: 'Singer Songwriter', desc: 'זמר יוצר',
-    subs: [{ key: 'clips' }, { key: 'liveShows' }, { key: 'songwriterCompositions' }, { key: 'beiniLveinAtzmi' }, { key: 'bikzeHabdidut' }],
-  },
-  {
-    key: 'guitarStudio', name: 'אולפני גיטר', en: 'Guitar Studios',
-    desc: 'אולפני הקלטה והפקה מוזיקלית, עיצוב גרפי, צילום ועריכת וידאו',
-    subs: [{ key: 'studioGallery', label: 'גלריה' }, { key: 'boutiqueClip' }],
-  },
-  {
-    key: 'akordHadash', name: 'אקורד חדש', en: 'Accord Hadash', enColor: '#f4c430',
-    desc: 'חבורת הזמר מיהוד מונוסון, בניצוחו של קובי פז', subs: [],
-  },
-];
-
-// שיבוץ אוטומטי של כתובות שלא מופיעות למעלה (למשל עמודי "בקרוב" חדשים)
-const placed = new Set<string>(['sitemap']);
-for (const s of sections) {
-  if (s.all) placed.add(s.all.key);
-  s.items.forEach((i) => placed.add(i.key));
-}
-for (const s of sites) {
-  placed.add(s.key);
-  s.subs.forEach((i) => placed.add(i.key));
-}
-const bySection = (id: string) => sections.find((s) => s.id === id)!;
-const bySite = (key: RouteKey) => sites.find((s) => s.key === key)!;
-const prefixes: [RegExp, () => Item[]][] = [
-  [/^\/stage\//, () => bySection('stage').items],
-  [/^\/studio\//, () => bySection('studio').items],
-  [/^\/(compositions|theatre)\//, () => bySection('media').items],
-  [/^\/(arrangements|conductor)\//, () => bySection('arranging').items],
-  [/^\/ensembles\//, () => bySection('ensembles').items],
-  [/^\/choirs\//, () => bySection('choirs').items],
-  [/^\/projects\//, () => bySection('projects').items],
-  [/^\/lessons\//, () => bySection('lessons').items],
-  [/^\/songwriter\//, () => bySite('songwriter').subs],
-  [/^\/guitar-studio\//, () => bySite('guitarStudio').subs],
-];
-const allKeys = Object.keys(routes) as RouteKey[];
-const bookingOf = (key: RouteKey) => allKeys.find((k) => [routes[key].path + 'booking/', routes[key].path + 'join/'].includes(routes[k].path));
-const bookingLabel = (key: RouteKey) => (routes[key].path.endsWith('/join/') ? 'הצטרפות ותיאום חזרת ניסיון' : routes[key].path.startsWith('/lessons/') ? 'הזמנת הקורס' : 'הזמנת מופע');
-const isBooking = (key: RouteKey) => /^\/(stage|ensembles|choirs|lessons)\/.+\/(booking|join)\/$/.test(routes[key].path)
-  && allKeys.some((k) => bookingOf(k) === key);
-for (const key of allKeys) {
-  if (placed.has(key) || isBooking(key)) continue;
-  const path = routes[key].path;
-  const list = prefixes.find(([re]) => re.test(path))?.[1]() ?? bySection('about').items;
-  list.push({ key });
-}
-
-const isSoon = (key: RouteKey) => (routes[key].status as string) === 'soon';
-const label = (i: Item) => i.label ?? routes[i.key].title;
+const group = (key: RouteKey) => menu.flatMap((c) => c.groups).find((g) => g.key === key)!;
+const sites = [
+  { key: 'songwriter', name: 'קובי פז', en: 'Singer Songwriter', enColor: undefined, desc: 'זמר יוצר' },
+  { key: 'guitarStudio', name: 'אולפני גיטר', en: 'Guitar Studios', enColor: undefined, desc: 'אולפני הקלטה והפקה מוזיקלית, עיצוב גרפי, צילום ועריכת וידאו' },
+  { key: 'akordHadash', name: 'אקורד חדש', en: 'Accord Hadash', enColor: '#f4c430', desc: 'חבורת הזמר מיהוד מונוסון, בניצוחו של קובי פז' },
+].map((s) => ({ ...s, key: s.key as RouteKey, subs: group(s.key as RouteKey).pages }));
 
 // תמונה לכל עמוד. קובץ באתר: [קטן, רוחב הקטן, גדול, רוחב הגדול, יחס רוחב/גובה]. סרטון: מזהה יוטיוב (16:9)
 type Pic = string | [string, number, string, number, number];
@@ -204,14 +93,18 @@ const pic = (key: RouteKey) => {
 const ratio = (key: RouteKey) => `--r:${(pic(key)?.r ?? 1.5).toFixed(3)}`;
 
 const works = sections.filter((s) => s.id !== 'about');
-const about = bySection('about');
-// שמות קצרים לשורת הקפיצה, כדי שכולם ייכנסו בשורה אחת
-const short: Record<string, string> = { songs: 'שירים לאחרים', media: 'יצירות למדיה', ensembles: 'הרכבים', choirs: 'חבורות זמר', projects: 'פרויקטים' };
-const live = (items: Item[]) => items.filter((i) => !isSoon(i.key));
-const soon = (items: Item[]) => items.filter((i) => isSoon(i.key));
+// "על קובי": העמודים הכלליים
+const about: Page[] = [
+  { key: 'home' }, { key: 'about' }, ...sections.find((s) => s.id === 'about')!.items,
+  { key: 'contact' }, { key: 'en' }, { key: 'accessibility' }, { key: 'privacy' },
+];
+// שם קצר לשורת הקפיצה, כדי שכולם ייכנסו בשורה אחת
+const short: Record<string, string> = { conducting: 'בניצוחי' };
+const live = (items: Page[]) => items.filter((i) => !isSoon(i.key));
+const soon = (items: Page[]) => items.filter((i) => isSoon(i.key));
 ---
-<Layout title="כל העבודות" active="more"
-  description="כל העבודות של קובי פז במקום אחד: הפקות במה, הפקות אולפן, שירים שהלחנתי לאחרים, יצירות והלחנה למדיה, הרכבים, חבורות זמר, פרויקטים, קורסים ושיעורים.">
+<Layout title="כל העבודות"
+  description="כל העבודות של קובי פז במקום אחד: הפקות במה, הפקות אולפן, יצירה, הרכבים מוזיקליים, מקהלות ותזמורות, פרויקטים, שיעורים וקורסים.">
 
   <section class="wrap intro">
     <h1 class="head">כל <span class="accent">העבודות</span></h1>
@@ -254,7 +147,7 @@ const soon = (items: Item[]) => items.filter((i) => isSoon(i.key));
       <section id={s.id} class="cat" aria-labelledby={`${s.id}-h`}>
         <div class="cat-head">
           <h2 class="head" id={`${s.id}-h`}>{s.title}</h2>
-          {s.all && <a href={url(s.all.key)} class="all">{s.all.label}</a>}
+          <a href={url(s.key)} class="all">לעמוד הקטגוריה ←</a>
         </div>
         <div class="cat-body">
           <ul class="wall">
@@ -284,13 +177,13 @@ const soon = (items: Item[]) => items.filter((i) => isSoon(i.key));
     ))}
 
     <section id="about" class="cat" aria-labelledby="about-h">
-      <div class="cat-head"><h2 class="head" id="about-h">{about.title}</h2></div>
+      <div class="cat-head"><h2 class="head" id="about-h">על קובי</h2></div>
       <div class="cat-body">
         <ul class="links">
-          {live(about.items).map((i) => <li><a href={url(i.key)}>{label(i)}</a></li>)}
+          {live(about).map((i) => <li><a href={url(i.key)}>{label(i)}</a></li>)}
         </ul>
-        {soon(about.items).length > 0 && (
-          <p class="soon"><strong>בקרוב:</strong> {soon(about.items).map(label).join(' · ')}</p>
+        {soon(about).length > 0 && (
+          <p class="soon"><strong>בקרוב:</strong> {soon(about).map(label).join(' · ')}</p>
         )}
       </div>
     </section>

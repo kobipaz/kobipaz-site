@@ -42,12 +42,13 @@ export const routes = {
   oneMoreSoul: { path: '/studio/one-more-soul/', title: 'One more soul – מאיה רוז', status: 'built' },
 
   // יצירה
+  creation: { path: '/creation/', title: 'יצירה', status: 'built' },
   compositions: { path: '/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'Compositions.dc.html' },
   media: { path: '/media/', title: 'יצירות והלחנה למדיה', status: 'built' },
   filmTv: { path: '/compositions/film-tv/', title: 'הלחנה לקולנוע וטלוויזיה', status: 'built', design: 'FilmTV.dc.html' },
   arrangements: { path: '/arrangements/', title: 'עיבודים ותזמורים', status: 'built', design: 'Arrangements.dc.html' },
   shmeiYamHatichon: { path: '/arrangements/shmei-yam-hatichon/', title: 'שמי ים התיכון', status: 'built' },
-  conductor: { path: '/conductor/', title: 'מנצח', status: 'built', design: 'Conductor.dc.html' },
+  conductor: { path: '/conductor/', title: 'שרביט המנצח', status: 'built', design: 'Conductor.dc.html' },
   mikve: { path: '/theatre/mikve/', title: 'מקווה – מוזיקה לתיאטרון', status: 'built', design: 'Mikve.dc.html' },
   echadMishelanu: { path: '/theatre/echad-mishelanu/', title: 'אחד משלנו – מוזיקה לתיאטרון', status: 'built', design: 'EchadMishelanu.dc.html' },
 
@@ -90,7 +91,6 @@ export const routes = {
   songwriter: { path: '/songwriter/', title: 'קובי פז, זמר־יוצר', status: 'built', design: 'Songwriter.dc.html' },
   clips: { path: '/songwriter/clips/', title: 'קליפים', status: 'built', design: 'Clips.dc.html' },
   liveShows: { path: '/songwriter/shows/', title: 'הופעות', status: 'built', design: 'LiveShows.dc.html' },
-  songwriterCompositions: { path: '/songwriter/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'SongwriterCompositions.dc.html' },
   beiniLveinAtzmi: { path: '/songwriter/beini-lvein-atzmi/', title: 'ביני לבין עצמי', status: 'built' },
   bikzeHabdidut: { path: '/songwriter/bikze-habdidut/', title: 'בקצה הבדידות', status: 'built', design: 'AlbumBikzeHabdidut.dc.html' },
 

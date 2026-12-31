@@ -20,6 +20,12 @@ const pieces: { key: string; tag: string; title: string; perf: string; orch: str
 ];
 const count = pieces.length;
 
+// חבורות הזמר – הכניסה לעמודים שלהן (קובי, 31.12.2026: מקהלות ותזמורות יחד, תחת "בניצוחי")
+const choirs = [
+  { name: 'אקורד חדש', sub: 'חבורת הזמר מיהוד מונוסון', href: url('akordHadash'), img: '/images/akord/akord-main', w: 1400, h: 933 },
+  { name: 'שרים בגבעה', sub: 'חבורת זמר, ראש העין · 2017–2020', href: url('sharimBagiva'), img: '/images/sharim/group', w: 1400, h: 719 },
+];
+
 const filters = [
   { key: 'all', label: 'הכל' },
   { key: 'rs', label: 'ערב מחווה לרחל שפירא' },
@@ -34,29 +40,26 @@ const facts = [
 ];
 const links = [
   { name: 'עיבודים לתזמורת', href: url('arrangements'), desc: 'עיבודים לסינפונייטה באר שבע, לתזמורת הקאמרית של ראש העין ועוד' },
-  { name: 'חבורות זמר והרכבים קוליים', href: url('choirs'), desc: 'שרים בגבעה ואקורד חדש – ניהול מוזיקלי, ניצוח ועיבודים' },
   { name: 'הפקות במה', href: url('stage'), desc: 'מופעים וערבי מחווה – עיבודים וניהול מוזיקלי' },
 ];
 
 const items = pieces.map((p) => ({ id: p.id, title: p.title, sub: p.perf ? `${p.perf} · ${p.year}` : p.year, len: p.len, tag: p.tag, key: p.key }));
 ---
-<Layout title="קובי פז – מנצח" bare active="compositions"
-  description="קובי פז – מעבד ומנצח על תזמורות והרכבים קאמריים: מהחזרה הראשונה עם הנגנים והזמרים ועד ערב ההופעה.">
+<Layout title="שרביט המנצח"
+  description="קובי פז, מנצח – חבורות זמר, מקהלות, תזמורות והרכבים קאמריים: מהחזרה הראשונה עם הנגנים והזמרים ועד ערב ההופעה.">
 
   <section class="wrap hero">
-    <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('home')}>ראשי</a><span aria-hidden="true">/</span><span aria-current="page">מנצח</span>
-    </nav>
     <div class="hero-row">
       <div class="hero-main">
-        <div class="eyebrow">עיבוד · ניצוח · תזמורות והרכבים קאמריים</div>
-        <h1 class="head">קובי פז<br /><span class="accent">מנצח</span></h1>
+        <div class="eyebrow">בניצוחי: מקהלות ותזמורות</div>
+        <h1 class="head">שרביט<br /><span class="accent">המנצח</span></h1>
         <div class="lead">
-          <p class="head lead-big">מעבד ומנצח על תזמורות והרכבים קאמריים</p>
+          <p class="head lead-big">חבורות זמר, מקהלות, תזמורות והרכבים קאמריים</p>
           <p class="lead-small">העיבוד נכתב ליד השולחן, והניצוח מביא אותו לבמה – מהחזרה הראשונה עם הנגנים והזמרים ועד ערב ההופעה.</p>
         </div>
         <div class="btns">
-          <a href="#podium" class="btn btn-dark">▶︎ לצפייה בקטעים</a>
+          <a href="#choirs" class="btn btn-dark">חבורות הזמר</a>
+          <a href="#podium" class="btn btn-dark">▶︎ התזמורות</a>
           <a href={url('arrangements')} class="btn btn-outline">לכל העיבודים לתזמורת</a>
         </div>
       </div>
@@ -70,6 +73,22 @@ const items = pieces.map((p) => ({ id: p.id, title: p.title, sub: p.perf ? `${p.
 </svg>
         <figcaption><span>תבנית הניצוח ב־4/4</span><span class="cap-b">1 · 2 · 3 · 4</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="choirs" aria-labelledby="choirs-h" class="wrap choirs">
+    <div class="choirs-head">
+      <h2 id="choirs-h" class="head">חבורות <span class="accent">הזמר</span></h2>
+      <a href={url('choirs')}>לעמוד חבורות הזמר ←</a>
+    </div>
+    <div class="choirs-row">
+      {choirs.map((c) => (
+        <a href={c.href} style={`--r:${(c.w / c.h).toFixed(3)}`}>
+          <img src={`${c.img}-800.webp`} srcset={`${c.img}-800.webp 800w, ${c.img}-1400.webp 1400w`} sizes="(max-width: 760px) 92vw, 640px" width={c.w} height={c.h} alt="" decoding="async" />
+          <span class="head c-name">{c.name}</span>
+          <span class="c-sub">{c.sub}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -156,6 +175,19 @@ const items = pieces.map((p) => ({ id: p.id, title: p.title, sub: p.perf ? `${p.
   .art svg { width: 100%; height: auto; display: block; background: #e8e3d8; }
   .art figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
   .cap-b { font-weight: 700; color: var(--link); }
+
+  /* התמונות בלי חיתוך: הרוחב לפי היחס, ולכן הגובה אחיד */
+  .choirs { padding-block: 8px 80px; scroll-margin-top: 20px; }
+  .choirs-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; border-top: 4px solid var(--ink); padding-top: 18px; }
+  .choirs h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
+  .choirs-head a { font-size: 17px; font-weight: 700; }
+  .choirs-row { display: flex; gap: 28px; margin-top: 26px; }
+  .choirs-row a { flex: var(--r) 1 0; min-width: 0; color: var(--ink); }
+  .choirs-row img { display: block; width: 100%; height: auto; }
+  .c-name { display: block; margin-top: 14px; font-size: 32px; line-height: 1.1; }
+  .choirs-row a:hover .c-name { color: var(--link); }
+  .c-sub { display: block; margin-top: 4px; font-size: 17px; color: var(--muted); }
+  @media (max-width: 760px) { .choirs-row { flex-direction: column; } .choirs-row a { flex: none; } }
 
   .two { padding-bottom: 88px; }
   .two h2, .more h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }

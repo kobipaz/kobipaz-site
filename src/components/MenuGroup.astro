@@ -1,0 +1,52 @@
+---
+// קבוצה אחת בתפריט: כותרת מקושרת והעמודים שתחתיה. משמש את התפריט העליון ואת תפריט הצד.
+import { url } from '../data/routes';
+import { bookingLabel, bookingOf, isSoon, label, type Group } from '../data/menu';
+
+interface Props { group: Group }
+const { group } = Astro.props;
+const here = (key: Parameters<typeof url>[0]) => (Astro.url.pathname === url(key) ? 'page' : undefined);
+const booking = (key: Parameters<typeof url>[0]) => {
+  const b = bookingOf(key);
+  return b && !isSoon(b) ? b : undefined;
+};
+const pages = group.pages.filter((p) => !isSoon(p.key));
+const own = booking(group.key);
+---
+<div class:list={['mg', { site: group.site, wide: pages.length > 5 }]} style={group.site && `background:${group.site}`}>
+  <a href={url(group.key)} aria-current={here(group.key)} class="head mg-t">{group.title} <span aria-hidden="true">←</span></a>
+  {group.note && <p>{group.note}</p>}
+  {(pages.length > 0 || own) && (
+    <ul>
+      {own && <li><a href={url(own)} aria-current={here(own)}>{bookingLabel(own)}</a></li>}
+      {pages.map((p) => {
+        const b = booking(p.key);
+        return (
+          <li>
+            <a href={url(p.key)} aria-current={here(p.key)}>{label(p)}</a>
+            {b && <a href={url(b)} class="mg-b" aria-label={`${bookingLabel(b)} – ${label(p)}`}>{bookingLabel(b)} ←</a>}
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</div>
+
+<style>
+  /* צבעים קבועים: התפריט נראה אותו דבר גם באתרים הנפרדים, שמשנים את משתני הצבע */
+  .mg { flex: 1 1 0; min-width: 0; color: #111; }
+  .mg.wide { flex-grow: 2; }
+  .mg-t { display: block; font-size: 21px; line-height: 1.2; padding-bottom: 9px; border-bottom: 2px solid #111; color: #111; }
+  .mg a:hover { color: #b8401f; }
+  p { margin: 10px 0 0; font-size: 15px; color: #4a4a4a; }
+  ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .wide ul { columns: 2; column-gap: 28px; }
+  li { break-inside: avoid; }
+  li a { display: block; padding: 6px 0; font-size: 16px; line-height: 1.35; font-weight: 500; color: #111; }
+  a[aria-current] { color: #b8401f; font-weight: 700; }
+  li .mg-b { padding: 0 0 8px; font-size: 14px; color: #b8401f; }
+  .site { padding: 14px 16px 12px; }
+  .site, .site a, .site a:hover, .site a[aria-current], .site p { color: #fff; }
+  .site .mg-t { border-color: rgba(255,255,255,.7); }
+  .site a:hover { text-decoration: underline; }
+</style>
