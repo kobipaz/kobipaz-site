@@ -1,8 +1,8 @@
 ---
 // טופס הזמנת מופע וקבלת פרטים, משותף לעמודי ההזמנה של ההרכבים.
 // שתי דרכי שליחה, לפי booking.accessKey בקובץ הנתונים של ההרכב:
-// - יש מפתח של Web3Forms: כפתור אחד, הפרטים נשלחים לבד למייל שמוגדר לטופס בחשבון Web3Forms. אחרי השליחה מוצע
-//   לשלוח גם בוואטסאפ. אם השליחה נכשלת, הפונה מקבל הודעה מוכנה לוואטסאפ או למייל.
+// - יש מפתח של Web3Forms: כפתור אחד, הפרטים נשלחים לבד למייל שמוגדר לטופס בחשבון Web3Forms.
+//   אם השליחה נכשלת, הפונה מקבל הודעה מוכנה לוואטסאפ או למייל.
 // - אין מפתח: הטופס מכין הודעה מוכנה בוואטסאפ או במייל, והפונה לוחץ שם על שליחה.
 // (FormSubmit נוסה ב-27.12.2026 והוסר: השירות לא ענה, ויש לו תקלות חוזרות.)
 // צבע ההרכב (לא חובה): להגדיר --band בעמוד.
@@ -294,11 +294,11 @@ const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום, ה�
 
       lastWhat = what;
       main.href = waLink;
-      main.textContent = sent ? 'לשלוח גם בוואטסאפ' : 'שליחה בוואטסאפ';
+      main.textContent = 'שליחה בוואטסאפ';
       const mail = $<HTMLAnchorElement>('#done-mail');
       mail.href = mailLink;
-      mail.hidden = sent;
-      done.querySelector('button')!.hidden = sent;
+      // הכפתורים רק כשהשליחה נכשלה. אחרי שליחה מוצלחת לא מציעים וואטסאפ (קובי, 31.12.2026)
+      done.querySelector<HTMLElement>('.send')!.hidden = sent;
       done.querySelector('h2')!.textContent = sent ? 'תודה, הפנייה נשלחה' : 'השליחה לא הושלמה';
       done.querySelector('p')!.textContent = sent
         ? 'הפרטים נשלחו לקום הפקות, ויחזרו אליכם.'
