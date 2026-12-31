@@ -67,5 +67,11 @@ const imageUrl = image ? new URL(image, siteUrl).href : undefined;
     <slot name="after" />
     <ShareButton url={pageUrl} title={fullTitle} />
     <Analytics />
-  </body>
+    <script>
+    // סימון מיקוד על אזורי הדפדוף בתמונות: רק למי שעובר עם Tab (global.css, .turn-zone)
+    const root = document.documentElement;
+    addEventListener('keydown', (e) => { if (e.key === 'Tab') root.dataset.tab = ''; else if (e.key.startsWith('Arrow') || e.key === 'Escape') delete root.dataset.tab; }, true);
+    addEventListener('pointerdown', () => { delete root.dataset.tab; }, true);
+  </script>
+</body>
 </html>

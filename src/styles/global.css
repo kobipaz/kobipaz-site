@@ -104,3 +104,5 @@ section.poster:not(:has(img)),
 .turn-prev { right: 0; }
 .turn-next { left: 0; }
 .turn-zone:focus-visible { outline-offset: -6px; }
+/* המסגרת על חצי התמונה מופיעה רק במעבר עם Tab (data-tab מ-Layout), לא בלחיצה או בחיצים (קובי, 31.12.2026) */
+html:not([data-tab]) :is(.turn-zone, .turn):focus-visible { outline: none; }
