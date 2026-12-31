@@ -38,7 +38,7 @@ const sites = [
   { key: 'akordHadash', name: 'אקורד חדש', en: 'Accord Hadash', enColor: '#f4c430', desc: 'חבורת הזמר מיהוד מונוסון, בניצוחו של קובי פז' },
 ].map((s) => ({ ...s, key: s.key as RouteKey, subs: group(s.key as RouteKey).pages }));
 
-// תמונה לכל עמוד. התמונות ב-images/works: קובי בחר לכל דף (31.12.2026). קובי לא רוצה כאן תמונות מיוטיוב, והוא בוחר גם את השאר.
+// תמונה לכל עמוד. התמונות ב-images/works: קובי בחר לכל דף (31.12.2026). קובי לא רוצה כאן תמונות מיוטיוב, והוא בוחר את התמונות בעצמו.
 // קובץ באתר: [קטן, רוחב הקטן, גדול, רוחב הגדול, יחס רוחב/גובה]. סרטון: מזהה יוטיוב (16:9)
 type Pic = string | [string, number, string, number, number];
 const I = '/images/';
@@ -62,22 +62,22 @@ const pics: Partial<Record<RouteKey, Pic>> = {
   filmTv: [I + 'compositions-ribbon/comp-08-h400.webp', 711, I + 'compositions-ribbon/comp-08-h800.webp', 1422, 1422 / 800],
   arrangements: [I + 'works/arrangements-600.webp', 600, I + 'works/arrangements-1200.webp', 1200, 1200 / 899],
   shmeiYamHatichon: [I + 'shmei-yam-hatichon/poster-400.webp', 400, I + 'shmei-yam-hatichon/poster-800.webp', 800, 800 / 417],
-  conductor: 'BlZsSAhXsnU',
+  conductor: [I + 'works/conductor-600.webp', 600, I + 'works/conductor-1200.webp', 1200, 1200 / 900],
   haparvarim: [I + 'parvarim/parvarim-24-h300.webp', 437, I + 'parvarim/parvarim-24-h600.webp', 873, 873 / 600],
   yoshvim: [I + 'yoshvim/yoshvim-card-400.webp', 400, I + 'yoshvim/yoshvim-card-800.webp', 800, 4 / 3],
   magicDays: [I + 'magic-days/cover-768.webp', 768, I + 'magic-days/cover-1536.webp', 1536, 1.5],
   akordHadash: [I + 'akord/akord-main-800.webp', 800, I + 'akord/akord-main-1400.webp', 1400, 800 / 533],
   sharimBagiva: [I + 'sharim/group-800.webp', 800, I + 'sharim/group-1400.webp', 1400, 1400 / 719],
-  shirLeCholChag: 'EmwnlHMdct4',
-  livingRoomSongs: 'fzcFt5dF5bc',
-  balcony: '3cVz1viR9K4',
+  shirLeCholChag: [I + 'works/shir-lechol-chag-600.webp', 600, I + 'works/shir-lechol-chag-1200.webp', 1200, 1200 / 646],
+  livingRoomSongs: [I + 'works/living-room-songs-600.webp', 600, I + 'works/living-room-songs-1200.webp', 1200, 1200 / 675],
+  balcony: [I + 'works/balcony-600.webp', 600, I + 'works/balcony-1200.webp', 1200, 1200 / 900],
   duets: [I + 'works/duets-600.webp', 600, I + 'works/duets-960.webp', 960, 960 / 640],
   rabinovichSisters: [I + 'rabinovich/rabinovich-02-h380.webp', 570, I + 'rabinovich/rabinovich-02-h760.webp', 1140, 1.5],
   cubaseNotation: [I + 'works/cubase-notation-600.webp', 600, I + 'works/cubase-notation-1080.webp', 1080, 1080 / 608],
-  studioOnePrime: 'g5oqP0zBgNc',
+  studioOnePrime: [I + 'works/studio-one-prime-600.webp', 600, I + 'works/studio-one-prime-1080.webp', 1080, 1080 / 720],
   musicProduction: [I + 'works/music-production-600.webp', 600, I + 'works/music-production-1200.webp', 1200, 1200 / 638],
   dorico: [I + 'works/dorico-600.webp', 600, I + 'works/dorico-1200.webp', 1200, 1200 / 675],
-  musicTheory: 'mqj2jrQfn3w',
+  musicTheory: [I + 'works/music-theory-600.webp', 600, I + 'works/music-theory-1024.webp', 1024, 1024 / 681],
   theoryOnTheBar: [I + 'works/theory-on-the-bar-600.webp', 600, I + 'works/theory-on-the-bar-1200.webp', 1200, 1200 / 674],
   recitals: [I + 'works/recitals-600.webp', 600, I + 'works/recitals-1080.webp', 1080, 1080 / 811],
   coaching: [I + 'works/coaching-600.webp', 600, I + 'works/coaching-1200.webp', 1200, 1200 / 656],
