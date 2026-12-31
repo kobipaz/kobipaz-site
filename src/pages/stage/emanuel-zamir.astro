@@ -1,0 +1,58 @@
+---
+// מחווה לעמנואל זמיר וחבורת האש. התמונה, הטקסט והפרטים מקובי (31.12.2026).
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/stage/Hero.astro';
+import Credits from '../../components/stage/Credits.astro';
+import Program from '../../components/stage/Program.astro';
+import Prose from '../../components/stage/Prose.astro';
+import Band from '../../components/stage/Band.astro';
+import { url } from '../../data/routes';
+
+const credits = [
+  { role: 'מעבד ומנצח', name: 'קובי פז', me: true },
+  { role: 'בהשתתפות', name: 'סולני האקדמיה למוזיקה ולמחול בירושלים' },
+  { role: 'תזמורת', name: 'קון מוטו' },
+  { role: 'מתי', name: '4 באפריל 2018' },
+  { role: 'איפה', name: 'מתחם התחנה, ירושלים' },
+];
+
+const program = [
+  { title: 'מחול הדייגים', note: 'רויטל רפאלי · עיבוד וניצוח: קובי פז', time: '2:54', id: 'FG1rsxTUdWk' },
+  { title: 'פנה הגשם', note: 'שרון אלון · עיבוד וניצוח: קובי פז', time: '2:19', id: '9QySK_Jyal0' },
+];
+---
+<Layout image="/og/emanuel-zamir.jpg" title="מחווה לעמנואל זמיר וחבורת האש" active="stage" keywords="עמנואל זמיר, חבורת האש"
+  description="בוקר מחווה לעמנואל זמיר ולחבורת האש, עם סולני האקדמיה למוזיקה ולמחול בירושלים ותזמורת קון מוטו, בעיבודו ובניצוחו של קובי פז. מתחם התחנה, ירושלים, 2018.">
+
+  <Hero current="מחווה לעמנואל זמיר" eyebrow="הפקת במה · תזמורת · 2018" role="עיבוד וניצוח" h1Max={128}>
+    <Fragment slot="title">עמנואל <span class="accent">זמיר</span></Fragment>
+    <div class="h-sub">בוקר מחווה לעמנואל זמיר ול<span class="accent">חבורת האש</span></div>
+    <div class="h-line">תזמורת קון מוטו בניצוחו של קובי פז · מתחם התחנה, ירושלים</div>
+    <Fragment slot="buttons">
+      <a href="#program" class="btn btn-dark">▶︎ לצפייה בשירים מהמופע</a>
+      <a href={url('conductor')} class="btn btn-outline">קובי פז, מנצח</a>
+    </Fragment>
+  </Hero>
+
+  <img class="photo" src="/images/zamir/stage-1580.webp" srcset="/images/zamir/stage-800.webp 800w, /images/zamir/stage-1580.webp 1580w"
+    sizes="100vw" width="1580" height="583" alt="קובי פז מנצח על האנסמבל, וזמרת לצידו, על במה באוהל גדול מול קהל" decoding="async" />
+
+  <section class="wrap credits-wrap">
+    <Credits credits={credits} />
+  </section>
+
+  <Program items={program} heading="מהמופע" hint={`${program.length} סרטונים · בחרו שיר מהרשימה`} />
+
+  <Prose title="על המופע" first>
+    <p>בוקר מוזיקלי המוקדש ליצירתו של המלחין והמשורר עמנואל זמיר (1925–1962), מאבות הזמר העברי ומי שהטביע את חותמו על הצליל הישראלי בשנותיה הראשונות של המדינה. שיריו, ששאבו השראה מנופי הארץ, מהזמר המזרחי וממסורות מוזיקליות מקומיות, הפכו לחלק בלתי נפרד מהזמר העברי.</p>
+    <p>לצדו נצדיע ל״חבורת האש״ – חבורת זמר ייחודית שנוסדה בראשית ימי המדינה, וחברו בה אנשי פלמ״ח, זמרים ומוזיקאים, אשר טיפחו סגנון ישראלי מקורי המשלב שירה, מחול והווי ארץ־ישראלי.</p>
+    <p>בהשתתפות סולני האקדמיה למוזיקה ולמחול בירושלים, בליווי תזמורת קון מוטו.</p>
+  </Prose>
+
+  <Band title="מפיקים מופע עם תזמורת?" text="עיבודים, ניצוח וניהול מוזיקלי, מהתווים הראשונים ועד ערב ההופעה." />
+</Layout>
+
+<style>
+  .photo { display: block; width: 100%; height: auto; margin-bottom: 28px; }
+  .credits-wrap { padding-bottom: 72px; }
+</style>

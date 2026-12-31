@@ -50,6 +50,8 @@ const { tone = 'light' } = Astro.props;
   }
   .site-search .pagefind-ui__result-link { color: var(--ink); font-family: var(--font-head); font-weight: 400; font-size: 22px; }
   .site-search .pagefind-ui__result-link:hover { color: var(--link); }
+  .site-search .pagefind-ui__result-link { scroll-margin-block: 90px; }
+  dialog.site-search .pagefind-ui__result-link:focus { outline: 3px solid var(--link); outline-offset: 4px; color: var(--link); }
   .site-search .pagefind-ui__result-excerpt mark { background: #f6d3c6; color: inherit; }
   .site-search .pagefind-ui__button { font-weight: 700; }
   /* RTL: האייקון וכפתור הניקוי בצד הנכון.
@@ -82,7 +84,25 @@ const { tone = 'light' } = Astro.props;
     dialog.querySelector('.site-search-close')!.addEventListener('click', () => dialog!.close());
     // לחיצה על הרקע שמחוץ לחלון סוגרת אותו
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog!.close(); });
+    dialog.addEventListener('keydown', arrows);
     document.body.append(dialog);
+  }
+
+  // חיצים למעלה ולמטה: מעבר בין שדה החיפוש לתוצאות. Enter פותח את התוצאה המסומנת
+  function arrows(e: KeyboardEvent) {
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+    const input = dialog!.querySelector<HTMLElement>('.pagefind-ui__search-input');
+    if (!input) return;
+    const stops = [input, ...dialog!.querySelectorAll<HTMLElement>('.pagefind-ui__result-link, .pagefind-ui__drawer .pagefind-ui__button')]
+      .filter((el) => el.offsetParent !== null);
+    const at = Math.max(0, stops.indexOf(document.activeElement as HTMLElement));
+    const next = stops[at + (e.key === 'ArrowDown' ? 1 : -1)];
+    e.preventDefault();
+    e.stopPropagation();
+    if (!next) return;
+    next.focus({ preventScroll: true });
+    if (next === input) dialog!.scrollTo({ top: 0 });
+    else next.scrollIntoView({ block: 'nearest' });
   }
 
   async function load() {

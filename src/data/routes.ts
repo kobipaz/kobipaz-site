@@ -110,7 +110,7 @@ export const routes = {
   einKmoHasamba: { path: '/stage/ein-kmo-hasamba/', title: 'אין כמו הסמבה', status: 'soon' },
   sharimLeshuvam: { path: '/stage/sharim-leshuvam/', title: 'שרים לשובם', status: 'built' },
   rachelShapira: { path: '/stage/rachel-shapira/', title: 'ערב מחווה לרחל שפירא', status: 'built' },
-  emanuelZamir: { path: '/stage/emanuel-zamir/', title: 'מחווה לעמנואל זמיר וחבורת האש', status: 'soon' },
+  emanuelZamir: { path: '/stage/emanuel-zamir/', title: 'מחווה לעמנואל זמיר וחבורת האש', status: 'built' },
   shuliNatanRanEliran: { path: '/stage/shuli-natan-ran-eliran/', title: 'שולי נתן ורן אלירן', status: 'soon' },
   hiVehuVehahi: { path: '/stage/hi-vehu-vehahi/', title: 'היא והוא וההיא', status: 'built' },
   zochrimEtDolev: { path: '/stage/zochrim-et-dolev/', title: 'זוכרים את דולב', status: 'built' },
