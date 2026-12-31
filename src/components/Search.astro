@@ -34,6 +34,11 @@ const { tone = 'light' } = Astro.props;
   }
   .site-search-close:hover { background: var(--ink); color: var(--bg); }
   .site-search-body { padding: 16px 24px 24px; }
+  .site-search-first {
+    display: block; width: 100%; height: 58px; padding: 0 49px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink);
+    font: 700 19px var(--font-body); -webkit-appearance: none; appearance: none;
+  }
+  .site-search-first::placeholder { color: var(--ink); opacity: .2; }
   .site-search-msg { font-size: 16px; color: var(--muted); }
 
   /* התאמת Pagefind UI לעיצוב האתר */
@@ -67,7 +72,7 @@ const { tone = 'light' } = Astro.props;
 
 <script>
   let dialog: HTMLDialogElement | null = null;
-  let loaded = false;
+  let loading: Promise<void> | null = null;
 
   function build() {
     dialog = document.createElement('dialog');
@@ -80,7 +85,7 @@ const { tone = 'light' } = Astro.props;
         <h2 id="site-search-title">חיפוש באתר</h2>
         <button type="button" class="site-search-close" aria-label="סגירת החיפוש">✕</button>
       </div>
-      <div class="site-search-body"><div id="site-search-ui"></div></div>`;
+      <div class="site-search-body"><div id="site-search-ui"><input type="text" class="site-search-first" placeholder="מה מחפשים?" aria-label="מה מחפשים?" autocomplete="off" autocapitalize="none" enterkeyhint="search" autofocus></div></div>`;
     dialog.querySelector('.site-search-close')!.addEventListener('click', () => dialog!.close());
     // לחיצה על הרקע שמחוץ לחלון סוגרת אותו
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog!.close(); });
@@ -106,8 +111,6 @@ const { tone = 'light' } = Astro.props;
   }
 
   async function load() {
-    if (loaded) return;
-    loaded = true;
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = '/pagefind/pagefind-ui.css';
@@ -126,21 +129,40 @@ const { tone = 'light' } = Astro.props;
         showSubResults: true,
         showImages: false,
         resetStyles: false,
-        autofocus: true,
+        autofocus: false,
         translations: { placeholder: 'מה מחפשים?', zero_results: 'לא נמצאו תוצאות עבור [SEARCH_TERM]' },
       });
+      handOver();
     } catch {
-      loaded = false;
+      loading = null;
       dialog!.querySelector('#site-search-ui')!.innerHTML =
         '<p class="site-search-msg">החיפוש עוד לא זמין בתצוגה הזו.</p>';
     }
   }
 
-  async function open() {
+  // שדה זמני עד שמנוע החיפוש נטען: מה שהוקלד בו עובר לשדה האמיתי, והמקלדת נשארת פתוחה
+  function handOver() {
+    const first = dialog!.querySelector<HTMLInputElement>('.site-search-first');
+    const input = dialog!.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+    if (!first || !input) return;
+    const focused = document.activeElement === first;
+    if (first.value) {
+      input.value = first.value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (focused) {
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    first.remove();
+  }
+
+  function open() {
     if (!dialog) build();
-    dialog!.showModal();
-    await load();
-    dialog!.querySelector<HTMLInputElement>('.pagefind-ui__search-input')?.focus();
+    if (!dialog!.open) dialog!.showModal();
+    // חייב לקרות מיד בתוך הלחיצה, בלי await לפני: אחרת האייפון לא פותח את המקלדת (קובי, 31.12.2026)
+    dialog!.querySelector<HTMLInputElement>('.pagefind-ui__search-input, .site-search-first')?.focus();
+    loading ??= load();
   }
 
   document.addEventListener('click', (e) => {
