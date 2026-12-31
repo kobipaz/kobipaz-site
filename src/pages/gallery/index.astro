@@ -43,11 +43,11 @@ const [artists, ...rest] = albums;
   .f-text { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; margin-top: 28px; }
   .f-text h2 { margin: 0; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; }
   .wall { padding-block: 72px 88px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 56px 36px; align-items: start; }
-  /* שבעה אלבומים: שניים גדולים, שלושה, ושוב שניים גדולים */
+  /* תשעה אלבומים: שניים גדולים, שלושה, ועוד שתי שורות של שניים גדולים */
   @media (min-width: 1000px) {
     .wall { grid-template-columns: repeat(6, 1fr); }
     .wall > :global(*) { grid-column: span 2; }
-    .wall > :global(:is(:nth-child(1), :nth-child(2), :nth-child(6), :nth-child(7))) { grid-column: span 3; }
+    .wall > :global(:is(:nth-child(1), :nth-child(2), :nth-child(n + 6))) { grid-column: span 3; }
   }
   @media (max-width: 640px) {
     .feature .wrap { padding-inline: 10px; }

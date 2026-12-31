@@ -31,7 +31,7 @@ const split = (target: number) => {
   const count = (k: number) => rowOf.filter((x) => x === rowOf[k]).length;
   return photos.map((_, k) => ({ share: r[k] / sums[k], gaps: count(k) - 1 }));
 };
-const wide = split(named ? 3.5 : 4.4);
+const wide = split(album.row ?? (named ? 3.5 : 4.4));
 const phone = split(named ? 1.5 : 2);
 const others = albums.filter((a) => a.id !== album.id).slice(0, 3);
 ---
@@ -41,8 +41,9 @@ const others = albums.filter((a) => a.id !== album.id).slice(0, 3);
       <a href={url('gallery')} class="back">לכל האלבומים</a>
       <h1 class="head">{album.name}</h1>
       <p>{album.text} <span>{photos.length} תמונות</span></p>
+      {album.video && <a href={album.video.href} target="_blank" rel="noopener" class="btn btn-accent video">{album.video.label}</a>}
     </header>
-    <ul class:list={['wrap', 'rows', { named }]}>
+    <ul class:list={['wrap', 'rows', { named, framed: album.framed }]}>
       {photos.map((p, i) => (
         <li id={p.id} style={`--s:${wide[i].share.toFixed(5)};--n:${wide[i].gaps};--ms:${phone[i].share.toFixed(5)};--mn:${phone[i].gaps}`}>
           <button type="button" data-i={i} aria-label={`הגדלה: ${p.alt}`}>
@@ -74,11 +75,14 @@ const others = albums.filter((a) => a.id !== album.id).slice(0, 3);
   .top h1 { margin: 12px 0 14px; font-size: clamp(48px, 8.4vw, 112px); line-height: .98; text-wrap: balance; }
   .top p { margin: 0; font-size: clamp(18px, 2vw, 22px); color: var(--on-dark-soft); }
   .top p span { color: #f0a58c; font-weight: 700; margin-inline-start: 10px; white-space: nowrap; }
+  .video { margin-top: 24px; }
   .rows { --g: 10px; list-style: none; margin-block: 0; padding-block: 0 64px; display: flex; flex-wrap: wrap; gap: var(--g); }
   .rows.named { --g: 18px; row-gap: 32px; }
   li { width: calc((100% - var(--n) * var(--g)) * var(--s) - .02px); scroll-margin-top: 24px; }
   li button { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: start; cursor: zoom-in; }
   li img { display: block; width: 100%; height: auto; background: #222; transition: filter .2s; }
+  .framed { --g: 14px; }
+  .framed img { outline: 2px solid #fff; }
   li button:hover img { filter: brightness(1.12); }
   .cap { display: block; margin-top: 10px; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.15; }
   li button:hover .cap { color: #f0a58c; }
@@ -98,6 +102,7 @@ const others = albums.filter((a) => a.id !== album.id).slice(0, 3);
   @media (max-width: 640px) {
     .rows { --g: 6px; padding-inline: 10px; }
     .rows.named { --g: 10px; row-gap: 24px; }
+    .rows.framed { --g: 9px; }
     li { width: calc((100% - var(--mn) * var(--g)) * var(--ms) - .02px); }
     dialog img { inset: 0 0 84px; width: 100%; height: calc(100% - 84px); }
   }
