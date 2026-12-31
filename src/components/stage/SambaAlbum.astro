@@ -10,7 +10,7 @@ const ar = (p: { w: number; h: number }) => p.w / p.h;
   <div class="inner">
     <div class="top">
       <h2 id="photos-h" class="head">אלבום התמונות</h2>
-      <p>רוב התמונות: צילום <span lang="en" dir="ltr">David Granot</span></p>
+      <p>צילום סטילס: דוד גרנות</p>
     </div>
     <div class="few">
       {PICKS.map((i) => (
@@ -102,7 +102,7 @@ const ar = (p: { w: number; h: number }) => p.w / p.h;
       img.src = `${photos[big][0]}-l.webp`;
       img.alt = photos[big][1];
       title.textContent = `${big + 1} מתוך ${n}`;
-      by.textContent = photos[big][2] ? `צילום: ${photos[big][2]}` : '';
+      by.textContent = photos[big][2] ? `צילום סטילס: ${photos[big][2]}` : '';
       one.hidden = false;
       grid.hidden = true;
       back.style.visibility = '';

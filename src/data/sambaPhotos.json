@@ -5,7 +5,7 @@
   "h": 1267,
   "alt": "קובי פז שר ומנגן בגיטרה קלאסית, מקרוב, באור כחול וסגול",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-02",
@@ -13,14 +13,15 @@
   "h": 1267,
   "alt": "ההרכב על הבמה באלומות אור סגולות וצהובות, זמרת בשמלה אדומה במרכז",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-03",
   "w": 803,
   "h": 960,
   "alt": "זמרת ליד המיקרופון, על רקע אור ורוד",
-  "banner": true
+  "banner": true,
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-04",
@@ -28,14 +29,15 @@
   "h": 1267,
   "alt": "קובי פז בגיטרה, סקסופוניסט וזמרת, מזווית נמוכה",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-05",
   "w": 1900,
   "h": 1108,
   "alt": "הקהל ממלא את המדשאה והטריבונות",
-  "banner": true
+  "banner": true,
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-06",
@@ -43,14 +45,15 @@
   "h": 1267,
   "alt": "סקסופוניסט וזמרת בשמלה אדומה, וקובי פז בגיטרה לצידם",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-07",
   "w": 1900,
   "h": 1111,
   "alt": "זמרת וסקסופוניסט באור אדום וכחול",
-  "banner": true
+  "banner": true,
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-08",
@@ -58,7 +61,7 @@
   "h": 1267,
   "alt": "ההרכב על הבמה באלומות אור לבנות, והקהל מקדימה",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-09",
@@ -66,7 +69,7 @@
   "h": 1267,
   "alt": "קובי פז שר ומנגן בגיטרה קלאסית",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-10",
@@ -74,14 +77,15 @@
   "h": 1266,
   "alt": "ההרכב על הבמה ושלוש זמרות, מתחת לשלט בית הקשת",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-11",
   "w": 1900,
   "h": 1424,
   "alt": "סקסופוניסט וזמרת באור לבן וסגול",
-  "banner": true
+  "banner": true,
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-12",
@@ -89,14 +93,15 @@
   "h": 1267,
   "alt": "ארבעה מחברי ההרכב על הבמה, באלומות אור כחולות",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-13",
   "w": 1900,
   "h": 1270,
   "alt": "קובי פז שר ומנגן בגיטרה, ומאחוריו נגן נוסף",
-  "banner": false
+  "banner": false,
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-14",
@@ -104,7 +109,7 @@
   "h": 1267,
   "alt": "הבמה כולה מרחוק, באור לבן וכחול",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-15",
@@ -112,7 +117,7 @@
   "h": 1267,
   "alt": "סקסופוניסט במרכז הבמה, פנסים כתומים וכחולים",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-16",
@@ -120,7 +125,7 @@
   "h": 1267,
   "alt": "קובי פז בגיטרה, גיטריסט, סקסופוניסט וזמרת",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-17",
@@ -128,7 +133,7 @@
   "h": 1267,
   "alt": "ההרכב על הבמה באור לבן, וראשי הקהל בחזית",
   "banner": false,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  },
  {
   "src": "/images/samba/show/samba-18",
@@ -136,6 +141,6 @@
   "h": 1267,
   "alt": "שישה מחברי ההרכב מאחורי הקלעים, מחובקים",
   "banner": true,
-  "by": "David Granot"
+  "by": "דוד גרנות"
  }
 ]

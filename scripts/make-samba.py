@@ -2,7 +2,7 @@
 """אין כמו הסמבה: תמונות הבאנר והאלבום, והאיורים (גלי מדרכה, תוף פנדיירו).
 הרצה: python3 scripts/make-samba.py <תיקיית התמונות>   (Dropbox: אתר אינטרנט - קובי פז/גלריה/אין כמו הסמבה)
 הפלט: public/images/samba/show, public/images/samba/art, src/data/sambaPhotos.json. בלי חיתוך ובלי תיקוני צבע.
-banner: true = התמונה גם בבאנר. by: הצלם, לפי סימן המים שעל התמונה."""
+banner: true = התמונה גם בבאנר. by: הצלם (קובי, 31.12.2026)."""
 import json, math, sys
 from pathlib import Path
 
@@ -29,7 +29,7 @@ pandeiro('pandeiro-2', MAG, LIME, CRM)
 
 if len(sys.argv) < 2: sys.exit()
 from PIL import Image, ImageOps
-G = 'David Granot'
+G = 'דוד גרנות'
 SHOTS = [
     ('2017080017.jpg', 'קובי פז שר ומנגן בגיטרה קלאסית, מקרוב, באור כחול וסגול', True),
     ('2017080026.jpg', 'ההרכב על הבמה באלומות אור סגולות וצהובות, זמרת בשמלה אדומה במרכז', True),
@@ -59,5 +59,5 @@ for i, (f, alt, ban) in enumerate(SHOTS, 1):
         im.resize((round(im.width * h / im.height), h), Image.LANCZOS).save(out / f'samba-{i:02d}-h{h}.webp', quality=80, method=6)
     v = im.copy(); v.thumbnail((1900, 1900), Image.LANCZOS)
     v.save(out / f'samba-{i:02d}-l.webp', quality=82, method=6)
-    data.append({'src': f'/images/samba/show/samba-{i:02d}', 'w': v.width, 'h': v.height, 'alt': alt, 'banner': ban, **({'by': G} if f.startswith('2017') else {})})
+    data.append({'src': f'/images/samba/show/samba-{i:02d}', 'w': v.width, 'h': v.height, 'alt': alt, 'banner': ban, 'by': G})
 (root / 'src/data/sambaPhotos.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
