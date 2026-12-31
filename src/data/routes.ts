@@ -39,7 +39,7 @@ export const routes = {
   // הפקות אולפן
   studio: { path: '/studio/', title: 'הפקות אולפן', status: 'built' },
   greekAlbum: { path: '/studio/greek-album/', title: 'האלבום היווני', status: 'built', design: 'GreekAlbum.dc.html' },
-  oneMoreSoul: { path: '/studio/one-more-soul/', title: 'One more soul – מאיה רוז', status: 'built' },
+  oneMoreSoul: { path: '/studio/one-more-soul/', title: 'Maya Roz – One more soul', status: 'built' },
 
   // יצירה
   creation: { path: '/creation/', title: 'יצירה', status: 'built' },
