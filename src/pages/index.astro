@@ -53,7 +53,7 @@ const services = menu.filter((c) => c.id !== 'about');
         return <> · {p ? <a href={artistPhoto.get(a)} data-photo={p.large} data-alt={p.alt} data-cap={p.cap}>{a}</a> : a}</>;
       })}
     </div>
-    <div class="wrap artists-go"><a href={url('galleryArtists')} class="btn btn-accent">לאלבום התמונות עם האמנים</a></div>
+    <div class="wrap artists-go"><a href={url('galleryArtists')} class="btn btn-accent">לאלבום המלא</a></div>
     <!-- התמונה נפתחת כאן, וביציאה ממנה נשארים בעמוד הבית (קובי, 31.12.2026) -->
     <dialog class="artist-box" aria-label="תמונה עם האמן">
       <img alt="" />
