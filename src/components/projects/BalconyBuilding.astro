@@ -1,0 +1,104 @@
+---
+// "שירים במרפסת": בניין בלילה, וכל שיר הוא מרפסת. הסרטון מתנגן במקום; המרפסת המנגנת נדלקת והאחרות מתעממות.
+// שיר חדש = שורה נוספת ב-raw שבעמוד. מספר אי־זוגי: המרפסת האחרונה נפרסת לכל רוחב הבניין.
+import YouTube from '../YouTube.astro';
+export interface BalconySong { id: string; title: string; with: string; occ: string; year: string; orig: string; note: string }
+interface Props { items: BalconySong[] }
+const { items } = Astro.props;
+---
+<ol class="building" data-building aria-label="השירים בפרויקט">
+  {items.map((s, i) => (
+    <li class="balcony" data-balcony>
+      <span class="lamp" aria-hidden="true"></span>
+      <div class="opening"><YouTube id={s.id} title={`${s.title} – ${s.with}`} playSize={80} /></div>
+      <div class="rail">
+        <svg class:list={['plant', { flip: i % 2 }]} viewBox="0 0 90 120" aria-hidden="true">
+          <g fill="none" stroke="#5f9168" stroke-width="4" stroke-linecap="round">
+            <path d="M45 82C44 58 40 38 28 20M45 82c1-26 5-44 18-58M45 82C40 64 28 52 12 48M45 82c5-18 17-28 33-31M45 82V14" />
+          </g>
+          <g fill="#79ad7f">
+            <ellipse cx="27" cy="18" rx="7" ry="14" transform="rotate(-28 27 18)" /><ellipse cx="64" cy="22" rx="7" ry="14" transform="rotate(34 64 22)" />
+            <ellipse cx="12" cy="47" rx="7" ry="13" transform="rotate(-66 12 47)" /><ellipse cx="78" cy="50" rx="7" ry="13" transform="rotate(68 78 50)" />
+            <ellipse cx="45" cy="13" rx="7" ry="13" /><ellipse cx="33" cy="46" rx="6" ry="11" transform="rotate(-34 33 46)" /><ellipse cx="58" cy="49" rx="6" ry="11" transform="rotate(36 58 49)" />
+          </g>
+          <path d="M22 80h46l-6 40H28z" fill="#c4643f" /><path d="M18 76h54v11H18z" fill="#d97a50" />
+        </svg>
+        <div class="glass">
+          <h2 class="head">{s.title}</h2>
+          <p class="with">{s.with}</p>
+          <p class="when">{s.occ} · {s.year}</p>
+          <p class="orig">{s.orig}</p>
+          <p class="note">{s.note}</p>
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .building {
+    list-style: none; margin: 0; padding: clamp(40px, 5vw, 72px) clamp(16px, 4vw, 56px) 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 84px) clamp(24px, 4vw, 56px);
+    background: #2b3654; color: #f5efe0;
+  }
+  .balcony { position: relative; display: flex; flex-direction: column; transition: opacity .6s; }
+  .balcony:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* מנורת קיר, והאור שהיא שופכת על הקיר */
+  .lamp { position: absolute; top: -26px; left: 50%; width: 44px; height: 14px; margin-left: -22px; background: #11182c; border-radius: 22px 22px 0 0; z-index: 2; }
+  .lamp::after { content: ''; position: absolute; top: 14px; left: 8px; right: 8px; height: 5px; background: #ffce7a; border-radius: 0 0 14px 14px; }
+  .balcony::before {
+    content: ''; position: absolute; inset: -46px -28px 30%; pointer-events: none; opacity: .4; transition: opacity .6s;
+    background: radial-gradient(closest-side, rgba(255, 196, 107, .75), rgba(255, 196, 107, 0));
+  }
+  .balcony:hover::before { opacity: .7; }
+  .balcony.on::before { opacity: 1; }
+
+  .opening { position: relative; border: 8px solid #11182c; border-bottom: 0; background: #0a0f1d; }
+  .opening, .glass { transition: box-shadow .6s, filter .6s; }
+  .on .opening { box-shadow: 0 0 0 3px #ffce7a, 0 0 60px 14px rgba(255, 196, 107, .6); }
+  .on .glass { filter: brightness(1.12); }
+  .rail { position: relative; flex: 1; margin-inline: -12px; border-top: 9px solid #c9ced8; border-bottom: 14px solid #11182c; }
+  .glass { height: 100%; padding: 22px 28px 26px; background: linear-gradient(115deg, #40507a 0 32%, #4a5b87 32% 46%, #40507a 46%); }
+  .glass p { margin: 0; }
+  .glass h2 { margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; padding-left: 76px; }
+  .with { font-size: 20px; font-weight: 700; margin-top: 6px !important; padding-left: 76px; }
+  .when { font-size: 16px; font-weight: 700; color: #ffce7a; margin-top: 4px !important; }
+  .orig { font-size: 16px; margin-top: 14px !important; }
+  .note { font-size: 16px; color: #dfe3ee; margin-top: 2px !important; }
+  .plant { position: absolute; z-index: 1; left: 14px; top: 8px; width: 66px; height: 88px; pointer-events: none; }
+  .plant.flip { transform: scaleX(-1); }
+
+  .building:has(.on) .balcony:not(.on) { opacity: .5; }
+  .building:has(.on) .balcony:not(.on):is(:hover, :focus-within) { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .building { grid-template-columns: minmax(0, 1fr); padding-inline: 12px; margin-inline: calc(var(--pad) * -1 + 10px); }
+    .rail { margin-inline: -6px; }
+    .opening { border-width: 5px; border-bottom: 0; }
+    .glass { padding: 18px 18px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .balcony, .balcony::before, .opening, .glass { transition: none; } }
+</style>
+
+<script>
+  // הנגן מדווח על מצבו (YouTube.astro מבקש זאת): מנגן = המרפסת נדלקת, ושאר הסרטונים נעצרים
+  const root = document.querySelector<HTMLElement>('[data-building]');
+  if (root) {
+    const cells = [...root.querySelectorAll<HTMLElement>('[data-balcony]')];
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://www.youtube-nocookie.com') return;
+      const cell = cells.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+      if (!cell) return;
+      let m: { event?: string; info?: unknown };
+      try { m = JSON.parse(e.data); } catch { return; }
+      const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+      if (state === 1 && !cell.classList.contains('on')) {
+        cells.forEach((c) => {
+          c.classList.toggle('on', c === cell);
+          if (c !== cell) c.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), e.origin);
+        });
+      } else if (state === 0 || state === 2) cell.classList.remove('on');
+    });
+  }
+</script>
