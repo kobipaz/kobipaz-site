@@ -1,0 +1,40 @@
+---
+// כפתור חזרה למעלה בכל עמודי האתר (קובי, 2.1.2027). נטען מ-Layout.astro, צף מעל כפתור השיתוף ובאותו עיצוב.
+// מופיע רק אחרי שגוללים בערך מסך אחד. המילה נפתחת במעבר עכבר או במקלדת.
+---
+<button type="button" class="go-top" data-go-top data-pagefind-ignore hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path></svg>
+  <span>חזרה למעלה</span>
+</button>
+
+<style>
+  .go-top {
+    position: fixed; z-index: 38; left: calc(16px + env(safe-area-inset-left)); bottom: calc(70px + env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 22px;
+    font-size: 15px; font-weight: 700; color: #fff; background: #1b1b1b; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 4px 14px rgba(0,0,0,.2);
+    cursor: pointer; transition: background .2s; animation: top-in .2s ease-out;
+  }
+  .go-top[hidden] { display: none; }
+  .go-top svg { width: 20px; height: 20px; flex: none; }
+  .go-top span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .25s ease, margin .25s ease, opacity .2s; }
+  .go-top:focus-visible span { max-width: 130px; margin-inline-start: 9px; opacity: 1; }
+  @media (hover: hover) { .go-top:hover span { max-width: 130px; margin-inline-start: 9px; opacity: 1; } .go-top:hover { background: #000; } }
+  @keyframes top-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .go-top { animation: none; } .go-top, .go-top span { transition: none; } }
+  @media print { .go-top { display: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-go-top]');
+  if (btn) {
+    const show = () => { btn.hidden = scrollY < Math.max(500, innerHeight * .8); };
+    addEventListener('scroll', show, { passive: true });
+    addEventListener('resize', show);
+    show();
+    btn.addEventListener('click', (e) => {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      // במקלדת: גם המיקוד חוזר לראש העמוד, כדי שה-Tab הבא ימשיך משם
+      if (e.detail === 0) document.querySelector<HTMLElement>('.skip-link')?.focus({ preventScroll: true });
+    });
+  }
+</script>
