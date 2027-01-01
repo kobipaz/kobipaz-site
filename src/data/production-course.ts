@@ -7,6 +7,7 @@ export interface Track {
   line: string; learn: string[]; img?: { src: string; w: number; h: number; alt: string };
   clips: [string, string, number][];
   shorts?: [string, string, number][]; // קליפים לאורך, מוצגים זה לצד זה במסגרת של סרט צילום
+  tall?: [string, string, number]; // סרטון אחד לאורך, במסגרת של ערוץ במיקסר
 }
 
 export const promo = { id: 'HbaS-Ze9C4M', title: 'בואו ללמוד להפיק מוזיקלית את השירים שלכם' };
@@ -64,6 +65,7 @@ export const tracks: Track[] = [
     id: 'mix', name: 'מיקס, פלאגינים ואוטומציה', color: '#49b8d8', ink: '#111', draw: 'auto',
     line: 'נותנים לכל צליל מקום משלו. ובדרך לומדים לשמוע אחרת גם את השירים שאתם אוהבים.',
     learn: ['איזון עוצמות ופנורמה', 'אקולייזר, קומפרסור ו־Side Chain', 'ריוורב, דיליי ואפקטים', 'אוטומציה שמזיזה את השיר'],
+    tall: ['VNXZTv3a4mY', 'מיקס ופלאגינים של Universal Audio', 34], // קובי, 1.1.2027
     clips: [['brH_lV7VPFg', 'מיקס לכל מוזיקאי', 2156], ['Q3xhUQar0Ic', 'אפקטים במיקס', 873], ['A81ARuZYNhY', 'קומפרסור כפול על שירה', 341], ['DNfqzmwFllA', 'Side Chain', 424]],
   },
   {

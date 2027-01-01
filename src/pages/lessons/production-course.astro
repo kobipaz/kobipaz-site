@@ -10,7 +10,7 @@ import { contact, accessKey, contactUrl } from '../../data/contact';
 import { tracks, promo, type Draw } from '../../data/production-course';
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-const total = tracks.reduce((n, t) => n + t.clips.length + (t.shorts?.length ?? 0), 0);
+const total = tracks.reduce((n, t) => n + t.clips.length + (t.shorts?.length ?? 0) + (t.tall ? 1 : 0), 0);
 // מספרים קבועים לכל קטע, כדי שהציור לא ישתנה בין בנייה לבנייה
 const rand = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 function art(draw: Draw, seed: number) {
@@ -85,7 +85,7 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
             <button type="button" class="arm" data-arm={t.name} aria-pressed="false" aria-label={`מעניין אותי: ${t.name}`} title="מעניין אותי"><i></i></button>
             <div class="lane">
               {t.clips.length
-                ? [...(t.shorts ?? []), ...t.clips].map(([id, name, sec], k) => <button type="button" class="rg" data-clip={id} style={`flex-grow:${Math.round(Math.sqrt(sec))}`} tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none" set:html={art(t.draw, i * 9 + k + 1)} /><b dir="rtl">{name}</b></button>)
+                ? [...(t.shorts ?? []), ...t.clips, ...(t.tall ? [t.tall] : [])].map(([id, name, sec], k) => <button type="button" class="rg" data-clip={id} style={`flex-grow:${Math.max(13, Math.round(Math.sqrt(sec)))}`} tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none" set:html={art(t.draw, i * 9 + k + 1)} /><b dir="rtl">{name}</b></button>)
                 : t.learn.slice(0, 3).map((name, k) => <button type="button" class="rg" style={`flex-grow:${20 + ((i + k) * 7) % 15}`} tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none" set:html={art(t.draw, i * 9 + k + 1)} /><b dir="rtl">{name}</b></button>)}
             </div>
           </div>
@@ -108,6 +108,7 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
                   {t.clips.length > 1 && <div class="ls" style={`--n:${t.clips.length}`}>{t.clips.map(([id, name, sec], k) => <button type="button" data-play={id} data-title={name} aria-pressed={k === 0 ? 'true' : 'false'}><img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} width="320" height="180" alt="" loading="lazy" /><span>{name} <small dir="ltr">{time(sec)}</small></span></button>)}</div>}</>
                 : t.img && <img src={t.img.src} width={t.img.w} height={t.img.h} alt={t.img.alt} loading="lazy" />)}
             </div>
+            {t.tall && <div class="strip"><i aria-hidden="true" style="--v:78%"></i><YouTube id={t.tall[0]} title={t.tall[1]} class="tall" playSize={72} /><i aria-hidden="true" style="--v:64%"></i><p>{t.tall[1]}</p></div>}
             {t.shorts && <div class="under"><YouTube id={t.clips[0][0]} title={t.clips[0][1]} /><p>{t.clips[0][1]}</p></div>}
           </div>
         </article>
@@ -240,9 +241,16 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
     --holes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect x='8' y='7' width='14' height='17' rx='3.5' fill='%23e9c9ab'/%3E%3C/svg%3E");
     background: var(--holes) left top / var(--p) var(--p) repeat-y, var(--holes) center top / var(--p) var(--p) repeat-y, var(--holes) right top / var(--p) var(--p) repeat-y; }
   .reel > div { background: #0e0f12; min-width: 0; }
-  .reel :global(.lyt.tall) { aspect-ratio: 9 / 16; }
+  .pn :global(.lyt.tall) { aspect-ratio: 9 / 16; }
   .reel p { padding: 10px 4px 12px; font-size: 17px; font-weight: 700; text-align: center; }
   .film > svg { display: block; width: 100%; height: 46px; padding: 4px 0; fill: #f3a25e; }
+  /* ערוץ במיקסר: סרטון לאורך בין שני מדי עוצמה */
+  .strip { display: grid; grid-template-columns: 12px minmax(0, 1fr) 12px; gap: 0 12px; padding: 14px; background: #111; color: #fff; min-width: 0; }
+  .strip i { --led: repeating-linear-gradient(0deg, transparent 0 3px, #111 3px 6px);
+    background: var(--led), linear-gradient(0deg, transparent var(--v), #333 var(--v)), linear-gradient(0deg, #3ecb62 0 62%, #f2c230 62% 84%, #ff3b28 84%); }
+  .strip p { grid-column: 1 / -1; margin-top: 12px; padding: 9px 10px; background: #f2efe8; color: #111; font-size: 17px; line-height: 1.3; font-weight: 700; text-align: center; }
+  @media (min-width: 1151px) { .pn:has(.strip) { grid-template-columns: .95fr 1.2fr minmax(240px, .55fr); column-gap: 40px; } }
+  @media (min-width: 861px) and (max-width: 1150px) { .pn:has(.strip) .md { grid-row: 1 / span 2; grid-column: 2; } .strip { max-width: 290px; } }
   .pn:has(.film) .md { grid-row: 1 / span 2; grid-column: 2; }
   .under { min-width: 0; } .under p { padding: 10px 14px; background: #111; color: #fff; font-size: 17px; font-weight: 700; }
   .tk.last { display: grid; --c: #ff3b28; color: #fff; align-items: stretch; } .last:hover { color: #fff; }
@@ -303,6 +311,7 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
     .lane { grid-column: 1 / -1; height: 34px; padding: 3px; } .rg { min-height: 0; } .rg b { display: none; } .rg svg { inset: 2px 0; height: calc(100% - 4px); opacity: .5; }
     .tk.last { grid-template-columns: minmax(0, 1fr); } .rec { min-height: 60px; }
     .ph-line { display: none; }
+    .strip { width: min(300px, 100%); margin-inline: auto; }
     .pn:has(.film) .md { grid-row: auto; grid-column: auto; }
     .led { width: 100%; }
     .ls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -345,7 +354,7 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
     $$<HTMLButtonElement>('.rg', tk).forEach((r) => r.addEventListener('click', () => { if (!isOpen()) open(tk); if (r.dataset.clip) play(tk, r.dataset.clip, false); }));
     $$<HTMLButtonElement>('[data-play]', tk).forEach((b) => b.addEventListener('click', () => play(tk, b.dataset.play!, true)));
   });
-  const fromHash = () => { const tk = tks.find((t) => `#${t.id}` === location.hash); if (tk) { open(tk); tk.scrollIntoView(); } };
+  const fromHash = () => { const tk = tks.find((t) => `#${t.id}` === location.hash); if (tk) { open(tk); tk.scrollIntoView({ behavior: 'instant' }); } };
   addEventListener('hashchange', fromHash);
   fromHash();
 
