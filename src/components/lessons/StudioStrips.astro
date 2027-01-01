@@ -1,0 +1,103 @@
+---
+// שישה סרטונים לאורך מהאולפן, שניים בשורה, בסדר של קובי (2.1.2027). כל סרטון שלם, בלי חיתוך, ולידו משטח צבע עם השם.
+// התמונה היפה מונחת מעל הנגן של יוטיוב ולא תופסת לחיצות, כך שלחיצה אחת מגיעה ישר לנגן (גם בספארי). כשהסרטון מתחיל היא נעלמת.
+import YouTube from '../YouTube.astro';
+const clips = [
+  { id: 'vw6eliBlJog', img: 'hammond', name: 'המונד', text: 'אורגן המונד לסינגל של עוזי פוקס', time: '0:47', color: '#b8401f', ink: '#fff' },
+  { id: '4536bRPuWmU', img: 'congas', name: 'קונגס', text: 'איך מקליטים קונגס בשני מיקרופונים', time: '0:22', color: '#f2b90c', ink: '#111' },
+  { id: 'yF3MTqTNywc', img: 'vocals', name: 'שירה', text: 'בר דמתי מקליטה שלושה קולות: אמצעי, גבוה ונמוך', time: '0:24', color: '#e889ad', ink: '#111' },
+  { id: 'givCGVcLkuA', img: 'bass', name: 'בס', text: 'הקלטת בס, מהכלי ועד הפלאגינים', time: '0:55', color: '#2f6fd0', ink: '#fff' },
+  { id: 'M1hKZxiKjB4', img: 'choir', name: 'חבורת זמר', text: 'קולות לזמרים של בארות יצחק, לקראת 80 שנה לקיבוץ', time: '0:46', color: '#157a63', ink: '#fff' },
+  { id: '7KBg9oRJjn0', img: 'guitars', name: 'מיקס גיטרות', text: 'הפלאגינים על הגיטרות האקוסטיות', time: '0:35', color: '#49b8d8', ink: '#111' },
+];
+// גל קול לקישוט, שונה בכל משטח וקבוע בין בנייה לבנייה
+const wave = (n: number) => Array.from({ length: 30 }, (_, i) => {
+  const a = 8 + 40 * Math.abs(Math.sin(i * .37 + n * 1.7) * Math.sin(i * .91 + n));
+  return `<rect x="${i * 10}" y="${(50 - a).toFixed(1)}" width="5" height="${(a * 2).toFixed(1)}"/>`;
+}).join('');
+---
+<section class="ss" aria-labelledby="ss-title">
+  <div class="ss-top">
+    <h2 id="ss-title" class="head">רגע, מקליטים</h2>
+    <p>שישה רגעים קצרים מהאולפן, כלי אחרי כלי.</p>
+  </div>
+  <div class="ss-grid" data-shorts>
+    {clips.map((c, i) => (
+      <article class="ch" style={`--c:${c.color};--i:${c.ink}`}>
+        <div class="ch-v">
+          <YouTube id={c.id} title={`${c.name}: ${c.text}`} class="tall" playSize={76} />
+          <div class="ch-p" aria-hidden="true">
+            <img src={`/images/lessons/short-${c.img}.webp`} width="720" height="1280" alt="" loading="lazy" decoding="async" />
+            <i></i>
+          </div>
+        </div>
+        <div class="ch-l">
+          <h3 class="head">{c.name}</h3>
+          <p>{c.text}</p>
+          <span dir="ltr">{c.time}</span>
+          <svg viewBox="0 0 295 100" preserveAspectRatio="none" aria-hidden="true" set:html={wave(i + 1)} />
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .ss { background: #0e0f12; color: #f2efe8; padding-top: clamp(48px, 6vw, 88px); }
+  .ss h2, .ss h3, .ss p { margin: 0; font-weight: 400; }
+  .ss-top { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 48px; padding: 0 var(--pad) clamp(24px, 3vw, 40px); }
+  .ss h2 { font-size: clamp(50px, 7.4vw, 108px); line-height: .96; }
+  .ss-top p { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.5; padding-bottom: 8px; }
+  .ss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--c); color: var(--i); }
+  /* השורה האמצעית הפוכה, כדי שהסרטונים והצבעים ייצרו לוח שחמט */
+  .ch:nth-child(4n + 3) .ch-v, .ch:nth-child(4n + 4) .ch-v { order: 2; }
+  .ch-v { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #000; }
+  .ch-v :global(.lyt.tall) { width: 100%; height: 100%; aspect-ratio: auto; }
+  .ch-p { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .25s; }
+  .ch-p img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .ch-p i { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; transition: transform .2s;
+    background: var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23111'/%3E%3Cpath d='M6.2 4.6 11.6 8l-5.4 3.4Z' fill='%23fff'/%3E%3C/svg%3E") center / 64px no-repeat; }
+  .ch-v:hover .ch-p img { transform: scale(1.035); }
+  .ch-v:hover .ch-p i { transform: scale(1.12); }
+  .ch-v.live .ch-p { opacity: 0; visibility: hidden; }
+  .ch-v:focus-within { outline: 3px solid #fff; outline-offset: -3px; }
+  .ch-l { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2.4vw, 40px) clamp(14px, 2vw, 32px) 0; overflow: hidden; }
+  .ch-l h3 { font-size: clamp(34px, 5vw, 80px); line-height: .95; }
+  .ch-l p { margin-top: clamp(12px, 1.4vw, 22px); font-size: clamp(17px, 1.55vw, 23px); line-height: 1.4; text-wrap: balance; }
+  .ch-l span { margin-top: 10px; font-size: 17px; font-weight: 700; }
+  .ch-l svg { display: block; width: calc(100% + 2 * clamp(14px, 2vw, 32px)); margin: auto calc(-1 * clamp(14px, 2vw, 32px)) clamp(18px, 2.4vw, 40px); height: 22%; fill: currentColor; opacity: .3; }
+  /* טאבלט וטלפון: עדיין שניים בשורה, והשם מתחת לסרטון */
+  @media (max-width: 900px) {
+    .ch { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .ch .ch-v { order: 0 !important; }
+    .ch-l { padding: 14px 12px 20px; }
+    .ch-l h3 { font-size: clamp(25px, 6.6vw, 46px); line-height: 1.05; }
+    .ch-l p { margin-top: 6px; font-size: 16px; line-height: 1.35; text-wrap: wrap; }
+    .ch-l span { margin-top: 4px; font-size: 16px; }
+    .ch-l svg { display: none; }
+    .ch-p i { width: 60px; height: 60px; margin: -30px 0 0 -30px; background-size: 50px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ch-p, .ch-p img, .ch-p i { transition: none; } }
+</style>
+
+<script>
+  const ORIGIN = 'https://www.youtube-nocookie.com';
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-shorts] .ch-v')];
+  const frame = (b: HTMLElement) => b.querySelector('iframe')?.contentWindow;
+  // לחיצה לפני שהנגן נטען, או מהמקלדת: התמונה יורדת מיד
+  boxes.forEach((b) => b.querySelector('.lyt-btn')!.addEventListener('click', () => b.classList.add('live')));
+  window.addEventListener('message', (e) => {
+    if (e.origin !== ORIGIN) return;
+    const box = boxes.find((b) => e.source && frame(b) === e.source);
+    if (!box) return;
+    let m: { event?: string; info?: unknown };
+    try { m = JSON.parse(e.data); } catch { return; }
+    const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+    if (state === 0) box.classList.remove('live'); // נגמר: התמונה חוזרת
+    if ((state !== 1 && state !== 3) || box.classList.contains('live')) return;
+    box.classList.add('live');
+    // סרטון אחד בכל פעם
+    boxes.forEach((b) => b !== box && frame(b)?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), ORIGIN));
+  });
+</script>

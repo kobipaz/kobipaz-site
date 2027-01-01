@@ -4,6 +4,7 @@
 // כפתור ההקלטה בכל ערוץ מסמן את הנושא בטופס. השליחה: Web3Forms, כמו בצור קשר.
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
+import StudioStrips from '../../components/lessons/StudioStrips.astro';
 import { url } from '../../data/routes';
 import { waLink } from '../../data/site';
 import { contact, accessKey, contactUrl } from '../../data/contact';
@@ -118,6 +119,8 @@ const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באו�
     </div>
     <p class="note">{total} הסרטונים הם טעימה ממה שלומדים. בשיעור עצמו עובדים על המוזיקה שלכם.</p>
   </section>
+
+  <StudioStrips />
 
   <section class="who">
     <div class="wrap">
