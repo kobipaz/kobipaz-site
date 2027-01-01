@@ -6,6 +6,7 @@ export interface Track {
   id: string; name: string; en?: boolean; color: string; ink: string; draw: Draw;
   line: string; learn: string[]; img?: { src: string; w: number; h: number; alt: string };
   clips: [string, string, number][];
+  shorts?: [string, string, number][]; // קליפים לאורך, מוצגים זה לצד זה במסגרת של סרט צילום
 }
 
 export const promo = { id: 'HbaS-Ze9C4M', title: 'בואו ללמוד להפיק מוזיקלית את השירים שלכם' };
@@ -75,6 +76,7 @@ export const tracks: Track[] = [
     id: 'video', name: 'וידאו למוזיקאים', color: '#7a4a2a', ink: '#fff', draw: 'film',
     line: 'השיר מוכן, ועכשיו שיראו אתכם. מצלמים, מסנכרנים ועורכים קליפ לפי המוזיקה.',
     learn: ['צילום, תאורה וזוויות, גם בטלפון', 'סנכרון הצילום לסאונד', 'עריכה לפי המוזיקה', 'טיפול בסאונד של הווידאו'],
+    shorts: [['ZDD0CzY7tSk', 'והיא שעמדה, פסח 2026', 101], ['zu-047w4fYs', 'Como la Luna', 158]], // קובי, 1.1.2027: דוגמאות לקליפים
     clips: [['oKK-wqkgeq8', 'טיפול בסאונד לווידאו', 599]],
   },
 ];
