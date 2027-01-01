@@ -13,6 +13,9 @@ const songs = [
   { title: 'הסתיו בלעדיו', with: 'בר דמתי וקובי פז', occ: 'יום הזיכרון לרבין', year: '2024', orig: 'מילים: נתן יונתן · לחן: אחינועם ניני וגיל דור', note: 'נכתב לזכר יצחק רבין, ומקבל משמעות חדשה בימי המלחמה.', id: '9zJ-uI9_hgE' },
 ];
 
+// מוצג לפי האלף־בית (קובי, 1.1.2027)
+const guests = ['אופיר דליגדיש', 'נוף צחייק', 'בר דמתי'].sort((a, b) => a.localeCompare(b, 'he'));
+
 // שרשרת נורות: קשתות תלויות, ונורה בכל נקודה לאורך הקשת
 const SPAN = 480, SAG = 62, TOP = 6;
 const spans = [0, 1, 2, 3, 4];
@@ -46,6 +49,7 @@ const stars = [[3, 34], [8, 72], [17, 80], [26, 27], [35, 76], [41, 25], [47, 84
         </nav>
         <h1 class="head">שירים <span>במרפסת</span></h1>
         <p class="head lead">גרסאות חדשות לשירים מוכרים ואהובים, בביצועים חיים</p>
+        <p class="guests"><span>אורחות ואורחים בפרויקט</span> <b class="head">{guests.join(' · ')}</b></p>
       </div>
 
       {/* הגג: דודי שמש ואנטנה */}
@@ -78,7 +82,7 @@ const stars = [[3, 34], [8, 72], [17, 80], [26, 27], [35, 76], [41, 25], [47, 84
       <p>׳שירים במרפסת׳ הוא פרויקט המשך לפרויקט <a href={url('livingRoomSongs')}>׳שירים בסלון׳</a> של המוזיקאי קובי פז, בו מארח פז אמנים שונים לדואטים אקוסטיים במרפסת ביתו.</p>
       <dl>
         <div><dt>עיבוד, נגינה והפקה</dt><dd class="head">קובי פז</dd></div>
-        <div><dt>מבצעים אורחים</dt><dd class="head">אופיר דליגדיש<br />נוף צחייק<br />בר דמתי</dd></div>
+        <div><dt>מבצעים אורחים</dt><dd class="head">{guests.map((g) => <>{g}<br /></>)}</dd></div>
       </dl>
     </div>
   </section>
@@ -106,6 +110,9 @@ const stars = [[3, 34], [8, 72], [17, 80], [26, 27], [35, 76], [41, 25], [47, 84
   h1 { margin: 18px 0 0; font-size: clamp(60px, 13vw, 184px); line-height: .92; letter-spacing: -1px; }
   h1 span { color: #ffc46b; text-shadow: 0 0 46px rgba(255, 196, 107, .45); }
   .lead { margin: 20px 0 0; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.3; }
+
+  .guests { margin: 22px 0 0; font-size: 16px; }
+  .guests b { display: block; margin-top: 2px; font-size: clamp(21px, 2.4vw, 30px); line-height: 1.35; color: #ffc46b; }
 
   .roof-wrap { margin-top: 12px; }
   .roof { display: block; width: 100%; height: 110px; }

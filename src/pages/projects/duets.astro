@@ -15,9 +15,11 @@ const partners: Partner[] = [
   { key: 'inbar', name: 'ענבר קדם', color: '#f4b61a', ink: '#815600' },
   { key: 'isabelle', name: 'איזבל בן גיא', color: '#2c4486' },
 ];
+// השמות בראש העמוד לפי האלף־בית, בלי קו מתחתיהם (קובי, 1.1.2027)
+const byName = [...partners].sort((a, b) => a.name.localeCompare(b.name, 'he'));
 ---
 <Layout title="דואטים מוזיקליים" image="/og/duets.jpg"
-  description="דואטים מוזיקליים של קובי פז עם נירית מיליס, עדי אברהמי, חן בר, גילה חסיד, ענבר קדם ואיזבל בן גיא.">
+  description="דואטים מוזיקליים של קובי פז עם איזבל בן גיא, גילה חסיד, חן בר, נירית מיליס, עדי אברהמי וענבר קדם.">
 
   <div class="page">
     <div class="wrap">
@@ -29,7 +31,7 @@ const partners: Partner[] = [
           <h1 class="head"><span>דואטים</span> <span>מוזיקליים</span></h1>
           <p class="head with">קובי פז עם</p>
           <ul class="head names">
-            {partners.map((p) => <li><a href={`#${p.key}`} style={`--c:${p.ink ?? p.color};--u:${p.color}`}>{p.name}</a></li>)}
+            {byName.map((p) => <li><a href={`#${p.key}`} style={`--c:${p.ink ?? p.color}`}>{p.name}</a></li>)}
           </ul>
           <p class="count">{duets.length} שירים · 2013–2018</p>
         </div>
@@ -67,7 +69,7 @@ const partners: Partner[] = [
   h1 span { display: block; }
   .with { margin: 26px 0 0; font-size: clamp(24px, 2.3vw, 30px); line-height: 1.2; color: var(--kobi-ink); }
   .names { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; font-size: clamp(24px, 2.3vw, 30px); }
-  .names a { display: block; padding-block: 7px; color: var(--c); text-decoration: underline 4px var(--u); text-underline-offset: 7px; white-space: nowrap; }
+  .names a { display: block; padding-block: 7px; color: var(--c); white-space: nowrap; }
   .names a:hover { color: var(--ink); }
   .count { margin: 16px 0 0; font-size: 17px; font-weight: 700; }
 
