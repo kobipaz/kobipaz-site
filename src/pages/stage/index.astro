@@ -1,6 +1,7 @@
 ---
 // הפקות במה – עמוד הקטגוריה, לפי design/Stage.dc.html
 import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
 import { url, type RouteKey } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
 
@@ -70,6 +71,34 @@ const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת
     ))}
   </section>
 
+  <!-- ניהול מוזיקלי: אותו קטע בחזרה ועל הבמה. הקו המתפצל הוא ההנחיה של קובי לנגנים בסרטון; הזמן רץ משמאל לימין, כמו בתווים -->
+  <section class="direction" id="direction">
+    <div class="wrap dir-grid">
+      <div class="dir-text">
+        <h2 class="head">ניהול מוזיקלי</h2>
+        <p>אני כותב את העיבוד, ואז עובד עליו עם הנגנים עד שהוא נשמע כמו שדמיינתי. כאן רואים את זה קורה: חזרה על הפינאלה של ״גוונים״, והתווים של אותו קטע מעל הנגנים.</p>
+      </div>
+      <figure class="dir-reh">
+        <YouTube id="WLQmqwSlqqM" title="חזרה על הפינאלה, עם תווי העיבוד" class="tall" playSize={84} />
+        <figcaption><b>בחזרה</b> 0:38</figcaption>
+      </figure>
+      <div class="dir-side">
+        <figure class="split">
+          <svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 75H210C270 75 270 22 330 22H600M210 75H600M210 75C270 75 270 128 330 128H600" />
+          </svg>
+          <span class="uni">יוניסון</span>
+          <ul><li>חליל עליון</li><li>סקסופון באמצע</li><li>חצוצרה תחתון</li></ul>
+          <figcaption>״ואז מתפצלים״: ההנחיה שלי לנגנים, מתוך הסרטון</figcaption>
+        </figure>
+        <figure class="dir-stage">
+          <YouTube id="XZYeCCShQwc" title="פינאלה – להקת המחול ״גוונים״" playSize={84} />
+          <figcaption><b>על הבמה</b> 1:33 <a href={url('gvanim')}>לכל הקטעים מ״גוונים״ ←</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="on-dark band">
     <div class="wrap band-inner">
       <div>
@@ -105,6 +134,33 @@ const kinds = ['הכל', 'מופעי מחווה', 'ערב זמר', 'תזמורת
   .name { font-size: 28px; line-height: 1.1; }
   .desc { font-size: 16px; line-height: 1.5; color: var(--muted); }
   .role { font-size: 14px; border-top: 1px solid #c9c3b6; padding-top: 8px; margin-top: auto; }
+
+  .direction { background: #e4dfd4; border-top: 4px solid var(--ink); scroll-margin-top: 80px; }
+  .dir-grid { padding-block: 64px 72px; display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 57fr); grid-template-rows: auto 1fr; gap: 28px clamp(32px, 5vw, 72px); }
+  .dir-reh { grid-column: 1; grid-row: 1 / span 2; }
+  .dir-text { grid-column: 2; }
+  .dir-side { grid-column: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .direction figure { margin: 0; }
+  .direction h2 { margin: 0 0 12px; font-size: clamp(44px, 6vw, 76px); line-height: 1; }
+  .dir-text p { margin: 0; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.55; max-width: 62ch; }
+  .direction :global(.lyt.tall) { aspect-ratio: 9 / 16; }
+  .dir-reh figcaption, .dir-stage figcaption { margin-top: 10px; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .dir-stage figcaption a { margin-inline-start: auto; font-weight: 700; }
+  .split { position: relative; direction: ltr; }
+  .split svg { display: block; width: 72%; height: 130px; fill: none; stroke: var(--accent); stroke-width: 5; }
+  .split path { vector-effect: non-scaling-stroke; }
+  .split .uni { position: absolute; left: 0; top: 28px; font-weight: 700; font-size: 18px; }
+  .split ul { position: absolute; left: 74%; right: 0; top: 0; height: 130px; margin: 0; padding: 0; list-style: none; font-weight: 700; font-size: 18px; line-height: 1.1; }
+  .split li { position: absolute; left: 0; transform: translateY(-50%); white-space: nowrap; direction: rtl; }
+  .split li:nth-child(1) { top: 14.7%; } .split li:nth-child(2) { top: 50%; } .split li:nth-child(3) { top: 85.3%; }
+  .split figcaption { direction: rtl; margin-top: 8px; font-size: 16px; color: var(--muted); }
+  @media (max-width: 1100px) { .split svg { width: 60%; } .split ul { left: 62%; } .split ul, .split .uni { font-size: 16px; } }
+  @media (max-width: 860px) {
+    .dir-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-block: 48px 56px; }
+    .dir-text, .dir-reh, .dir-side { grid-column: 1; grid-row: auto; }
+    .dir-reh { width: min(100%, 360px); margin-inline: auto !important; }
+    .split svg { width: 62%; } .split ul { left: 64%; } .split ul, .split .uni { font-size: 16px; }
+  }
 
   .band-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
   .band h2 { margin: 0; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.05; }
