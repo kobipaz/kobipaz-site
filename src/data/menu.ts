@@ -76,7 +76,7 @@ export const menu: Category[] = [
       {
         key: 'lessons', title: 'כל השיעורים והקורסים', prefix: ['/lessons/'],
         pages: [
-          { key: 'dorico', label: 'תיווי בדוריקו' }, { key: 'cubaseNotation', label: 'תיווי בקיובייס' }, { key: 'studioOnePrime', label: 'הפקה ב־Studio One Prime' },
+          { key: 'productionCourse' }, { key: 'dorico', label: 'תיווי בדוריקו' }, { key: 'cubaseNotation', label: 'תיווי בקיובייס' }, { key: 'studioOnePrime', label: 'הפקה ב־Studio One Prime' },
           { key: 'musicProduction' }, { key: 'musicTheory' }, { key: 'theoryOnTheBar' },
         ],
       },

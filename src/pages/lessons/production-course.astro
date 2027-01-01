@@ -1,0 +1,396 @@
+---
+// קורס הפקה מוזיקלית אישי (קובי, 1.1.2027). סרטון הקידום ראשון ובפני עצמו, ומתחתיו חלון של תוכנת הקלטה: כל נושא הוא ערוץ שנפתח.
+// הנושאים והסרטונים: src/data/production-course.ts. העיקר הוא ההזמנה ללמוד והטופס; הסרטונים הם טעימות.
+// כפתור ההקלטה בכל ערוץ מסמן את הנושא בטופס. השליחה: Web3Forms, כמו בצור קשר.
+import Layout from '../../layouts/Layout.astro';
+import YouTube from '../../components/YouTube.astro';
+import { url } from '../../data/routes';
+import { waLink } from '../../data/site';
+import { contact, accessKey, contactUrl } from '../../data/contact';
+import { tracks, promo, type Draw } from '../../data/production-course';
+
+const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const total = tracks.reduce((n, t) => n + t.clips.length, 0);
+// מספרים קבועים לכל קטע, כדי שהציור לא ישתנה בין בנייה לבנייה
+const rand = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+function art(draw: Draw, seed: number) {
+  const r = rand(seed * 7919 + 13);
+  for (let i = 0; i < 5; i++) r();
+  if (draw === 'wave') {
+    let up = '', down = '';
+    for (let x = 0; x <= 240; x += 2) {
+      const a = (4 + 15 * Math.abs(Math.sin(x / (17 + (seed % 7)) + seed))) * (.35 + .65 * r());
+      up += `L${x} ${(20 - a).toFixed(1)}`; down = `L${x} ${(20 + a).toFixed(1)}` + down;
+    }
+    return `<path d="M0 20${up}${down}Z"/>`;
+  }
+  if (draw === 'midi') {
+    let o = '', y = 20;
+    for (let x = 2; x < 236;) { const w = [6, 10, 10, 20][Math.floor(r() * 4)]; y = Math.min(34, Math.max(4, y + Math.round(r() * 6 - 3) * 4)); o += `<rect x="${x}" y="${y}" width="${w - 2}" height="3"/>`; if (r() > .6) o += `<rect x="${x}" y="${Math.max(2, y - 12)}" width="${w - 2}" height="3"/>`; x += w; }
+    return o;
+  }
+  if (draw === 'film') return Array.from({ length: 12 }, (_, i) => `<rect x="${i * 20 + 1}" y="6" width="17" height="28"/>`).join('');
+  let d = 'M0 30', y = 30;
+  for (let x = 24; x <= 240; x += 24) { y = 6 + r() * 28; d += `L${x} ${y.toFixed(1)}`; }
+  return `<path class="ln" d="${d}"/>`;
+}
+const parts = ['פתיחה', 'בית', 'פזמון', 'בית', 'פזמון', 'סיום'];
+const people = [
+  ['בתחילת הדרך', 'יש לכם ביטים בטלפון ושירים בפתקים. כאן הם הופכים להפקה שאפשר להשמיע לחברים.'],
+  ['באמצע החיים', 'הגיטרה חיכתה בארון והשירים חיכו במגירה. זה הזמן שלכם, ובסופו יש שיר מוקלט.'],
+  ['עם הרבה ניסיון', 'יש סוף סוף זמן, וכל השירים כבר בראש. לומדים בקצב שלכם, צעד אחרי צעד, ואין שאלה שלא שואלים.'],
+];
+// בטופס התוכנות בשורה משלהן, כל אחת בפני עצמה (קובי, 1.1.2027)
+const isApp = (id: string) => ['cubase', 'fender-studio', 'pro-tools', 'luna'].includes(id);
+const groups = [
+  { title: 'מה מעניין אתכם?', items: tracks.filter((t) => !isApp(t.id)) },
+  { title: 'תוכנת הפקה', items: tracks.filter((t) => isApp(t.id)) },
+];
+const label = (t: (typeof tracks)[number]) => (t.id === 'home' ? 'הקמת אולפן ביתי' : t.name);
+const levels = ['מתחילים מאפס', 'מנגנים או שרים', 'כבר מקליטים בבית'];
+const places = ['באולפן שלי Guitar Studios', 'אונליין', 'באולפן הביתי שלכם']; // הניסוח של קובי, 1.1.2027
+---
+<Layout title="קורס הפקה מוזיקלית אישי" keywords="קורס הפקה מוזיקלית אולפן ביתי הקלטה מיקרופונים ציוד קיובייס Cubase Steinberg Pro Tools פרו טולס Fender Studio פנדר סטודיו Studio One LUNA לונה Universal Audio פלאגינים VST MIDI מידי כלים וירטואליים הלחנה עיבוד תזמור תיווי עריכה זיופים קולות מיקס אוטומציה מאסטרינג וידאו"
+  description="לומדים להפיק את השירים שלכם, אחד על אחד עם קובי פז: אולפן ביתי, Cubase, Pro Tools, Fender Studio ו־LUNA, עיבוד ותזמור, עריכת קולות, מיקס ומאסטרינג. באולפן, בזום או אצלכם.">
+<div class="pc">
+
+  <section class="promo">
+    <YouTube id={promo.id} title={promo.title} playSize={120} />
+  </section>
+
+  <section class="wrap hi">
+    <h1 class="head">בואו ללמוד להפיק את השירים שלכם</h1>
+    <div>
+      <p class="lead">מפיקים יחד שיר שלכם, ולומדים תוך כדי: לכתוב צ׳ארט, לעבד, לתזמר, להקליט, לערוך ולמקסס. אחד על אחד, באולפן שלי, בזום או באולפן הביתי שלכם.</p>
+      <a href="#join" class="btn hot">בואו ללמוד</a>
+    </div>
+  </section>
+
+  <section id="topics" class="daw" aria-labelledby="daw-title">
+    <div class="bar">
+      <h2 id="daw-title" class="head">מה לומדים?</h2>
+      <p>פותחים ערוץ ורואים מה יש בו. הכפתור העגול מסמן נושא שמעניין אתכם.</p>
+      <output class="led" data-led>עוד לא סימנתם נושא</output>
+    </div>
+    <div class="ruler" aria-hidden="true"><i></i><div>{parts.map((p) => <span>{p}</span>)}</div></div>
+    <div class="rows">
+      {tracks.map((t, i) => (
+        <article class="tk" id={t.id} style={`--c:${t.color};--i:${t.ink}`}>
+          <div class="row">
+            <h3>
+              <button type="button" class="nm head" aria-expanded="false" aria-controls={`p-${t.id}`}>
+                <span lang={t.en ? 'en' : undefined}>{t.name}</span>
+              </button>
+            </h3>
+            <button type="button" class="arm" data-arm={t.name} aria-pressed="false" aria-label={`מעניין אותי: ${t.name}`} title="מעניין אותי"><i></i></button>
+            <div class="lane">
+              {t.clips.length
+                ? t.clips.map(([id, name, sec], k) => <button type="button" class="rg" data-clip={id} style={`flex-grow:${Math.round(Math.sqrt(sec))}`} tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none" set:html={art(t.draw, i * 9 + k + 1)} /><b dir="rtl">{name}</b></button>)
+                : t.learn.slice(0, 3).map((name, k) => <button type="button" class="rg" style={`flex-grow:${20 + ((i + k) * 7) % 15}`} tabindex="-1" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none" set:html={art(t.draw, i * 9 + k + 1)} /><b dir="rtl">{name}</b></button>)}
+            </div>
+          </div>
+          <div class="pn" id={`p-${t.id}`} role="region" aria-label={t.name} hidden>
+            <div class="tx">
+              <p class="big head">{t.line}</p>
+              <ul>{t.learn.map((l) => <li>{l}</li>)}</ul>
+              <button type="button" class="want" data-arm={t.name} aria-pressed="false"><i aria-hidden="true"></i><span>אני רוצה ללמוד את זה</span></button>
+            </div>
+            <div class="md">
+              {t.clips.length > 0
+                ? <><YouTube id={t.clips[0][0]} title={t.clips[0][1]} />
+                  {t.clips.length > 1 && <div class="ls" style={`--n:${t.clips.length}`}>{t.clips.map(([id, name, sec], k) => <button type="button" data-play={id} data-title={name} aria-pressed={k === 0 ? 'true' : 'false'}><img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} width="320" height="180" alt="" loading="lazy" /><span>{name} <small dir="ltr">{time(sec)}</small></span></button>)}</div>}</>
+                : t.img && <img src={t.img.src} width={t.img.w} height={t.img.h} alt={t.img.alt} loading="lazy" />}
+            </div>
+          </div>
+        </article>
+      ))}
+      <a class="tk last" href="#join"><span class="nm head">הערוץ שלכם</span><span class="rec"><i></i>מוכן להקלטה. חסרים רק אתם.</span></a>
+      <u class="ph-line" aria-hidden="true"></u>
+    </div>
+    <p class="note">{total} הסרטונים הם טעימה ממה שלומדים. בשיעור עצמו עובדים על המוזיקה שלכם.</p>
+  </section>
+
+  <section class="who">
+    <div class="wrap">
+      <h2 class="head">אין גיל לזה</h2>
+      <div>{people.map(([h, p]) => <article><h3 class="head">{h}</h3><p>{p}</p></article>)}</div>
+    </div>
+  </section>
+
+  <section class="kobi">
+    <img src="/images/kobi/studio-lesson-2000.webp" width="2000" height="1386" alt="קובי פז באולפן ליד תלמידה, ושניהם מחייכים מול המסך" loading="lazy" />
+    <div>
+      <h2 class="head">אני יושב לידכם</h2>
+      <p class="lead">אני קובי פז, מלחין, מעבד ומפיק מוזיקלי. אני אוהב ללמד בדיוק כמו שאני עובד: שיר אמיתי פתוח על המסך, ואנחנו מקבלים החלטות יחד.</p>
+      <p class="lead">גם את התוכנה נבחר יחד, לפי מה שמתאים לכם.</p>
+      <p><a href={url('studio')}>להפקות האולפן שלי ←</a></p>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <div class="top"><h2 class="head">בואו ללמוד</h2><p class="lead">השאירו פרטים, ואחזור אליכם כדי לתאם.</p></div>
+      <form id="join-form" action="https://api.web3forms.com/submit" method="POST" data-wa={waLink(contact.whatsapp)} data-mail={contact.email}>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        {groups.map((g) => <fieldset class="tp"><legend>{g.title}</legend>{g.items.map((t) => <label style={`--c:${t.color};--i:${t.ink}`}><input type="checkbox" name="topic" value={label(t)} data-track={t.name} /><span>{label(t)}</span></label>)}</fieldset>)}
+        <fieldset><legend>איפה אתם היום?</legend>{levels.map((t) => <label><input type="radio" name="level" value={t} /><span>{t}</span></label>)}</fieldset>
+        <fieldset><legend>איפה נוח לכם ללמוד?</legend>{places.map((t) => <label><input type="radio" name="place" value={t} /><span>{t}</span></label>)}</fieldset>
+        <div class="fl">
+          <label>שם מלא (חובה)<input type="text" name="name" required autocomplete="name" /></label>
+          <label>טלפון (חובה)<input id="phone" type="tel" name="phone" required autocomplete="tel" dir="ltr" /></label>
+          <label>אימייל (חובה)<input type="email" name="email" required autocomplete="email" dir="ltr" /></label>
+          <label class="full">ספרו לי קצת על עצמכם ועל המוזיקה/הפרויקט שלכם<textarea name="msg" rows="4"></textarea></label>
+        </div>
+        <div class="go">
+          <button type="submit" class="btn hot">שליחה</button>
+          <p>או ישירות: <a href={`${waLink(contact.whatsapp)}?text=${encodeURIComponent('היי קובי, הגעתי מהאתר ואשמח לשמוע על קורס ההפקה המוזיקלית האישי')}`} target="_blank" rel="noopener">וואטסאפ <span dir="ltr">{contact.whatsappLabel}</span></a></p>
+          <p class="fine">הפרטים יישלחו למייל של קובי. <a href={url('privacy')}>מדיניות הפרטיות</a></p>
+        </div>
+      </form>
+      <div id="join-done" class="done" role="status" tabindex="-1" hidden>
+        <h3 class="head"></h3><p class="lead"></p>
+        <div class="go"><a class="btn hot" data-wa target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn btn-outline-light" data-mail>שליחה במייל</a><button type="button" class="back">חזרה לטופס</button></div>
+      </div>
+    </div>
+  </section>
+
+  {/* מיקס ומאסטר לערוצים שהוקלטו בבית. הטקסט והתמונה של קובי (1.1.2027) */}
+  <section id="send-tracks" class="send">
+    <div>
+      <h2 class="head">הקלטתם אצלכם בבית ויש לכם ערוצים שמחכים למיקס?</h2>
+      <p class="lead">שלחו אליי את הערוצים לקבלת מיקס ומאסטר שמוכן לכל הפלטפורמות</p>
+      <a href={contactUrl('mix')} class="btn">לתיאום מיקס ומאסטר</a>
+    </div>
+    <img src="/images/lessons/mix-master-1600.webp" srcset="/images/lessons/mix-master-900.webp 900w, /images/lessons/mix-master-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw" width="1600" height="1066" alt="איש סאונד עם אוזניות עובד על מיקס מול שלושה מסכים באולפן" loading="lazy" />
+  </section>
+
+  <a href="#join" class="cta" data-cta data-away><b>בואו ללמוד</b><span data-n hidden></span></a>
+</div>
+</Layout>
+
+<style>
+  .pc { background: #0e0f12; color: #f2efe8; --line: #2e3037; }
+  h1, h2, h3, p, ul { margin: 0; font-weight: 400; } ul { list-style: none; padding: 0; }
+  [hidden] { display: none !important; }
+  .pc :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .lead { font-size: clamp(19px, 1.8vw, 24px); line-height: 1.55; max-width: 33em; }
+  .pc .btn { min-height: 62px; padding-inline: 34px; font-size: 21px; }
+  .hot { background: var(--link); color: #fff; } .hot:hover { background: var(--accent); color: #fff; }
+
+  .promo { background: #000; }
+  .promo :global(.lyt) { width: min(100%, calc(60vh * 16 / 9)); margin-inline: auto; }
+  .promo :global(.lyt-thumb) { object-fit: cover; }
+
+  .hi { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px 64px; align-items: end; padding-block: clamp(36px, 5vw, 72px) clamp(56px, 7vw, 100px); }
+  .hi h1 { font-size: clamp(50px, 8vw, 118px); line-height: .96; text-wrap: balance; }
+  .hi .btn { margin-top: 26px; }
+
+  /* חלון התוכנה: משמאל לימין, כמו בתוכנות עצמן. הטקסטים בתוכו מימין לשמאל */
+  .daw { background: #17181c; border-block: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding: 26px var(--pad); background: #24262c; }
+  .bar h2 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1; }
+  .bar p { flex: 1 1 300px; font-size: 18px; color: var(--on-dark-soft); }
+  .led { background: #07110b; color: #7ff0a0; padding: 12px 20px; font-size: 18px; font-weight: 700; min-width: 230px; text-align: center; }
+  .ruler, .row, .last { display: grid; grid-template-columns: minmax(300px, 25vw) minmax(0, 1fr); direction: ltr; }
+  .ruler > div { display: grid; grid-template-columns: .7fr 1.2fr 1fr 1.2fr 1fr .8fr; }
+  .ruler span { padding: 7px 10px; border-left: 1px solid #50535d; font-size: 15px; color: var(--on-dark-soft); background: #1d1f24; }
+  .rows { position: relative; }
+  .tk { display: block; border-top: 1px solid #08090a; }
+  .row { grid-template-columns: minmax(244px, calc(25vw - 56px)) 56px minmax(0, 1fr); }
+  .nm { all: unset; box-sizing: border-box; display: flex; align-items: center; width: 100%; height: 100%; min-height: 76px; padding: 8px 18px; direction: rtl; cursor: pointer; background: #2b2d34; border-left: 10px solid var(--c); font-family: var(--font-head); font-size: clamp(21px, 1.75vw, 27px); line-height: 1.12; color: #fff; }
+  .row:hover .nm { background: #393c45; }
+  .nm[aria-expanded='true'] { background: var(--c) !important; color: var(--i); }
+  .arm { border: 0; background: #2b2d34; cursor: pointer; display: grid; place-items: center; padding: 0; min-height: 56px; }
+  .arm i, .want i, .rec i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid #b9bbc2; flex: none; }
+  .arm:hover i { border-color: #ff6b57; }
+  [data-arm][aria-pressed='true'] i, .rec i { background: #ff3b28; border-color: #ff3b28; box-shadow: 0 0 0 5px rgba(255,59,40,.28); }
+  .lane { display: flex; gap: 3px; padding: 4px; background: #1b1d22; }
+  .rg { position: relative; flex: 1 1 0; min-width: 0; border: 0; padding: 0; background: var(--c); color: var(--i); cursor: pointer; overflow: hidden; min-height: 68px; }
+  .rg svg { position: absolute; inset: 26px 0 3px; width: 100%; height: calc(100% - 29px); fill: currentColor; opacity: .42; }
+  .rg :global(.ln) { fill: none; stroke: currentColor; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .rg b { position: absolute; inset: 3px 9px auto; font-size: 15px; line-height: 1.4; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rg:hover { filter: brightness(1.13); }
+  .ph-line { position: absolute; inset-block: 0; left: 0; width: 2px; background: #fff; pointer-events: none; opacity: 0; }
+
+  .pn { background: var(--c); color: var(--i); display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 56px; padding: clamp(28px, 4vw, 60px) var(--pad); align-items: start; }
+  .big { font-size: clamp(27px, 2.9vw, 44px); line-height: 1.2; text-wrap: balance; }
+  .pn li { padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); font-size: 19px; font-weight: 700; }
+  .pn ul { margin-top: 26px; }
+  .want { margin-top: 20px; min-height: 60px; padding: 0 24px; border: 0; background: #111; color: #fff; font: 700 19px var(--font-body); display: inline-flex; align-items: center; gap: 14px; cursor: pointer; }
+  .want:hover { background: #2b2b2b; }
+  .md { min-width: 0; } .md > img { display: block; width: 100%; height: auto; }
+  .ls { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+  .ls button { display: flex; flex-direction: column; padding: 0; border: 0; background: #111; color: #fff; font: 700 17px/1.3 var(--font-body); text-align: right; cursor: pointer; }
+  .ls img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .ls span { padding: 10px 12px 12px; } .ls small { font-size: 15px; font-weight: 400; white-space: nowrap; }
+  .ls button:hover { background: #333; } .ls button[aria-pressed='true'] { background: #fff; color: #111; }
+  .tk.last { display: grid; --c: #ff3b28; color: #fff; align-items: stretch; } .last:hover { color: #fff; }
+  .last .nm { background: #101114; } .rec { direction: rtl; display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #2a0f0b; font-size: clamp(18px, 1.8vw, 23px); font-weight: 700; }
+  .last:hover .rec { background: #451710; }
+  @media (prefers-reduced-motion: no-preference) { .rec i { animation: blink 1.6s ease-in-out infinite; } @keyframes blink { 50% { opacity: .35; } } }
+  .note { padding: 22px var(--pad); font-size: 17px; color: var(--on-dark-soft); }
+
+  .who { background: #f2efe8; color: #111; }
+  .who .wrap { padding-block: clamp(56px, 7vw, 104px); }
+  .who h2 { font-size: clamp(44px, 6.4vw, 92px); line-height: 1; }
+  .who .wrap > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 40px; }
+  .who h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 10px; } .who article p { font-size: 19px; }
+
+  .kobi { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .kobi img { display: block; width: 100%; height: auto; }
+  .kobi > div { padding: 48px clamp(20px, 5vw, 76px); }
+  .kobi h2 { font-size: clamp(40px, 5vw, 74px); line-height: 1; margin-bottom: 20px; } .kobi p + p { margin-top: 14px; }
+  .pc a:not(.btn, .cta, .tk) { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  .join { background: #17181c; }
+  .join .wrap { padding-block: clamp(56px, 7vw, 104px); }
+  .top { margin-bottom: 36px; } .top h2 { font-size: clamp(52px, 8.4vw, 124px); line-height: .96; margin-bottom: 16px; }
+  fieldset { border: 0; margin: 0 0 30px; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  legend { padding: 0; margin-bottom: 12px; font-size: 20px; font-weight: 700; }
+  fieldset label { position: relative; }
+  fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset span { display: flex; align-items: center; min-height: 54px; padding: 0 20px; background: #2c2e36; font-size: 18px; font-weight: 700; }
+  .tp span { border-bottom: 5px solid var(--c); font: 400 clamp(19px, 1.8vw, 24px) var(--font-head); min-height: 64px; }
+  fieldset label:hover span { background: #40434e; }
+  fieldset input:checked + span { background: var(--c, #f2efe8); color: var(--i, #111); }
+  fieldset input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+  .fl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .full { grid-column: 1 / -1; }
+  .fl label { display: grid; gap: 6px; font-size: 17px; font-weight: 700; }
+  .fl input, .fl textarea { width: 100%; min-height: 56px; padding: 12px 14px; border: 0; border-radius: 0; background: #fff; color: #111; font: 400 18px var(--font-body); text-align: right; resize: vertical; }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; font-size: 18px; } .fine { flex-basis: 100%; font-size: 16px; color: var(--on-dark-soft); }
+  .go .btn:disabled { opacity: .6; cursor: wait; }
+  .trap { display: none; }
+  .done h3 { font-size: clamp(34px, 4.4vw, 60px); margin-bottom: 12px; }
+  .back { min-height: 44px; border: 0; padding: 0; background: none; color: inherit; font: 700 18px var(--font-body); text-decoration: underline; cursor: pointer; }
+
+  .send { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; background: #1f4f95; color: #fff; }
+  .send img { display: block; width: 100%; height: auto; }
+  .send > div { padding: 48px var(--pad); padding-inline-start: max(var(--pad), calc((100vw - 1280px) / 2 + var(--pad))); }
+  .send h2 { font-size: clamp(34px, 3.9vw, 60px); line-height: 1.08; text-wrap: balance; } .send .lead { margin-top: 20px; }
+  .pc .send .btn { margin-top: 30px; background: #fff; color: #111; } .pc .send .btn:hover { background: #f2efe8; color: #111; }
+
+  .cta { position: fixed; z-index: 20; bottom: 16px; left: 76px; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 28px; background: #ff3b28; background: var(--link); color: #fff; font-size: 21px; box-shadow: 0 6px 26px rgba(0,0,0,.5); transition: translate .25s; }
+  .cta:hover { background: var(--accent); color: #fff; } .cta span { background: #fff; color: #111; font-size: 17px; font-weight: 700; padding: 2px 11px; }
+  .cta[data-away] { translate: 0 120px; visibility: hidden; }
+
+  @media (max-width: 860px) {
+    .hi, .kobi, .send, .pn, .who .wrap > div, .fl { grid-template-columns: minmax(0, 1fr); }
+    .hi h1 { font-size: clamp(46px, 14vw, 92px); }
+    .ruler { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) 60px; }
+    .nm { min-height: 64px; font-size: 24px; }
+    .lane { grid-column: 1 / -1; height: 34px; padding: 3px; } .rg { min-height: 0; } .rg b { display: none; } .rg svg { inset: 2px 0; height: calc(100% - 4px); opacity: .5; }
+    .tk.last { grid-template-columns: minmax(0, 1fr); } .rec { min-height: 60px; }
+    .ph-line { display: none; }
+    .led { width: 100%; }
+    .ls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cta { left: 72px; right: 12px; bottom: 12px; justify-content: center; }
+    .go .btn { width: 100%; }
+    fieldset span { padding-inline: 15px; }
+  }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
+  const $$ = <T extends Element>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+  const ev = (name: string, data: Record<string, string>) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name, data } }));
+  type Lyt = HTMLElement & { setVideo(id: string, title: string, play?: boolean): void; unmount(): void };
+
+  // ערוצים: אחד פתוח בכל פעם. השורה שלחצו עליה נשארת במקומה על המסך גם כשערוץ שמעליה נסגר
+  const tks = $$<HTMLElement>('article.tk');
+  function open(tk: HTMLElement | null) {
+    const before = tk?.getBoundingClientRect().top ?? 0;
+    for (const t of tks) {
+      const on = t === tk;
+      $('.nm', t).setAttribute('aria-expanded', String(on));
+      if (!on) $$<Lyt>('lite-youtube', t).forEach((y) => y.unmount()); // עוצר סרטון בערוץ שנסגר
+      $<HTMLElement>('.pn', t).hidden = !on;
+    }
+    if (!tk) return;
+    const html = document.documentElement;
+    html.style.scrollBehavior = 'auto';
+    scrollBy(0, tk.getBoundingClientRect().top - before);
+    html.style.scrollBehavior = '';
+  }
+  function play(tk: HTMLElement, id: string, start: boolean) {
+    const list = $$<HTMLButtonElement>('[data-play]', tk), b = list.find((x) => x.dataset.play === id);
+    list.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (b) $<Lyt>('lite-youtube', tk).setVideo(id, b.dataset.title!, start);
+  }
+  tks.forEach((tk) => {
+    const nm = $<HTMLButtonElement>('.nm', tk), isOpen = () => nm.getAttribute('aria-expanded') === 'true';
+    nm.addEventListener('click', () => { const o = isOpen(); open(o ? null : tk); if (!o) ev('פתיחת נושא בקורס ההפקה', { נושא: nm.textContent!.trim() }); });
+    $$<HTMLButtonElement>('.rg', tk).forEach((r) => r.addEventListener('click', () => { if (!isOpen()) open(tk); if (r.dataset.clip) play(tk, r.dataset.clip, false); }));
+    $$<HTMLButtonElement>('[data-play]', tk).forEach((b) => b.addEventListener('click', () => play(tk, b.dataset.play!, true)));
+  });
+  const fromHash = () => { const tk = tks.find((t) => `#${t.id}` === location.hash); if (tk) { open(tk); tk.scrollIntoView(); } };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // קו הניגון עוקב אחרי העכבר
+  const rows = $<HTMLElement>('.rows'), ph = $<HTMLElement>('.ph-line');
+  rows.addEventListener('pointermove', (e) => {
+    const lane = (e.target as Element).closest('.lane');
+    ph.style.opacity = lane && e.pointerType === 'mouse' ? '1' : '0';
+    if (lane) ph.style.left = `${e.clientX - rows.getBoundingClientRect().left}px`;
+  });
+  rows.addEventListener('pointerleave', () => { ph.style.opacity = '0'; });
+
+  // סימון נושאים: הכפתור העגול, הכפתור בתוך הערוץ והתיבה בטופס תמיד זהים
+  const form = $<HTMLFormElement>('#join-form');
+  const boxes = $$<HTMLInputElement>('[name=topic]', form);
+  const led = $<HTMLElement>('[data-led]'), num = $<HTMLElement>('[data-n]');
+  function sync() {
+    for (const b of boxes) $$(`[data-arm="${CSS.escape(b.dataset.track!)}"]`).forEach((a) => a.setAttribute('aria-pressed', String(b.checked)));
+    const n = boxes.filter((b) => b.checked).length, text = n === 1 ? 'נושא אחד' : `${n} נושאים`;
+    led.textContent = n ? `סימנתם ${text}` : 'עוד לא סימנתם נושא';
+    num.textContent = text; num.hidden = !n;
+  }
+  $$<HTMLButtonElement>('[data-arm]').forEach((a) => a.addEventListener('click', () => { const b = boxes.find((x) => x.dataset.track === a.dataset.arm)!; b.checked = !b.checked; sync(); }));
+  form.addEventListener('change', sync);
+  sync();
+
+  const cta = $<HTMLElement>('[data-cta]');
+  // הכפתור הקבוע נכנס אחרי שכפתור הפתיחה יוצא מהמסך, ויוצא כשמגיעים לטופס
+  let past = false, atForm = false;
+  const showCta = () => cta.toggleAttribute('data-away', !past || atForm);
+  new IntersectionObserver(([e]) => { past = e.boundingClientRect.bottom < 0; showCta(); }).observe($('.hi .btn'));
+  new IntersectionObserver(([e]) => { atForm = e.isIntersecting || e.boundingClientRect.top < 0; showCta(); }, { rootMargin: '0px 0px -25% 0px' }).observe($('#join'));
+
+  // שליחה, כמו בדף צור קשר: שדה נפרד לכל פרט. אם נכשלה, הודעה מוכנה לוואטסאפ או למייל
+  const done = $<HTMLElement>('#join-done'), button = $<HTMLButtonElement>('[type=submit]', form), phone = $<HTMLInputElement>('#phone');
+  const checkPhone = () => phone.setCustomValidity(!phone.value || phone.value.replace(/\D/g, '').length >= 9 ? '' : 'כתבו מספר טלפון מלא');
+  phone.addEventListener('input', checkPhone);
+  checkPhone();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const d = new FormData(form), get = (k: string) => String(d.get(k) ?? '').trim();
+    const fields: Record<string, string> = { 'נושא הפנייה': 'קורס הפקה מוזיקלית אישי', 'שם': get('name'), 'טלפון': get('phone') };
+    if (d.has('topic')) fields['מה מעניין'] = d.getAll('topic').join(' · ');
+    if (get('level')) fields['רמה'] = get('level');
+    if (get('place')) fields['איפה ללמוד'] = get('place');
+    if (get('msg')) fields['הודעה'] = get('msg').replace(/\r\n/g, '\n');
+    const subject = `קורס הפקה מוזיקלית אישי – ${get('name')}`;
+    const text = [...Object.entries({ ...fields, 'אימייל': get('email') }).map(([k, v]) => `${k}: ${v}`)].join('\n');
+    button.disabled = true; button.textContent = 'שולח…';
+    let sent = false;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ access_key: get('access_key'), subject, from_name: 'האתר של קובי פז', ...fields, email: get('email'), ...(d.has('botcheck') && { botcheck: 'on' }) }),
+      });
+      sent = res.ok && (await res.json()).success === true;
+    } catch { /* נשאר false */ }
+    button.disabled = false; button.textContent = 'שליחה';
+    $<HTMLAnchorElement>('[data-wa]', done).href = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    $<HTMLAnchorElement>('[data-mail]', done).href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    $<HTMLElement>('.go', done).hidden = sent;
+    $('h3', done).textContent = sent ? 'תודה, קיבלתי' : 'השליחה לא הושלמה';
+    $('p', done).textContent = sent ? 'הפרטים הגיעו אליי, ואחזור אליכם.' : 'הפרטים שלכם לא אבדו. שלחו אותם בוואטסאפ או במייל, ההודעה כבר מוכנה.';
+    form.hidden = true; done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
+    if (sent) { ev('שליחת טופס', { טופס: 'קורס הפקה מוזיקלית אישי', דרך: 'טופס' }); form.reset(); sync(); }
+  });
+  $('.back').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
+</script>

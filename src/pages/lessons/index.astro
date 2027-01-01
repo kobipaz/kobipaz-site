@@ -199,7 +199,7 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
         <h2 class="head">רק אתם וקובי</h2>
         <p class="lead">שיעור פרטי באולפן או אונליין, על מה שמעניין אתכם:</p>
         <ul>{topics.map((t) => <li>{t}</li>)}</ul>
-        <div class="btns"><a href={wa} target="_blank" rel="noopener" class="btn btn-accent">לתיאום שיעור בוואטסאפ</a></div>
+        <div class="btns"><a href={wa} target="_blank" rel="noopener" class="btn btn-accent">לתיאום שיעור בוואטסאפ</a><a href={url('productionCourse')} class="btn btn-outline-light">לקורס ההפקה האישי</a></div>
         <p class="gear">רוצים להקים אולפן בבית? קובי עוזר גם בתכנון, ברכישת הציוד ובחיווט. <a href={url('services')}>לשירותים</a></p>
       </div>
     </div>
