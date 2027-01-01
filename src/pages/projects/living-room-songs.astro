@@ -3,6 +3,8 @@
 import Layout from '../../layouts/Layout.astro';
 import ProjectHero from '../../components/projects/ProjectHero.astro';
 import Facts from '../../components/projects/Facts.astro';
+import Guests from '../../components/projects/Guests.astro';
+import PlayAll from '../../components/projects/PlayAll.astro';
 import SongPlayer, { type Song } from '../../components/projects/SongPlayer.astro';
 
 const playlist = 'https://www.youtube.com/playlist?list=PLfwcUB3zQE46RH_JMn8Bf9Bx1vgCcwujN';
@@ -30,6 +32,11 @@ const songs: Song[] = raw.map((v) => ({
   meta: v.year ? ' · ' + v.year : '', with: v.with, orig: v.orig, note: v.note,
 }));
 
+const guests = [
+  'טל זהר דוד', 'נעמה נחום', 'בר דמתי', 'עדי יונתן', 'גיא עמית', 'נוף צחייק', 'מור בוני', 'עינת בירון',
+  'ג׳ני צ׳רנובילסקי', 'שיר טל עזר', 'יובל שלזינגר', 'גלעד שפירא',
+];
+
 const facts = [
   { role: 'מארח, נגן ומפיק', name: 'קובי פז', me: true },
   { role: 'שירים בפרויקט', name: raw.length + ' שירים' },
@@ -45,7 +52,6 @@ const facts = [
     <div slot="under" lang="en" dir="ltr" class="en-sub">Living Room Songs</div>
     <Fragment slot="lead">
       <p class="head lead-big">קובי פז מארח בסלון ביתו אמנים צעירים לדואטים לשירים מוכרים ואהובים</p>
-      <p lang="en" dir="ltr" class="lead-en">In his living room, Kobi Paz hosts young artists for duets of well-known, well-loved songs.</p>
     </Fragment>
     <Fragment slot="actions">
       <a href="#songs" class="btn btn-dark">▶︎ לצפייה בשירים</a>
@@ -59,6 +65,8 @@ const facts = [
       <div class="ph logo-ph" aria-hidden="true"></div>
     </div>
   </section>
+
+  <Guests names={guests} />
 
   <Facts facts={facts} />
 
@@ -78,13 +86,13 @@ const facts = [
     <p>הכול בלייב, בסלון. בשירי 2018 הקול והכלים נכנסו להקלטה במכשיר Zoom R24, משם למיקסר Roland GO:MIXER ומשם ישר לטלפון שצילם את הווידאו. את המיקס והמאסטרינג קובי עשה אחר כך ב־Pro Tools וב־Cubase. בשירים החדשים ההקלטה, המיקס, הצילום והעריכה נעשו באולפני גיטר.</p>
   </section>
 
+  <PlayAll items={songs} />
 </Layout>
 
 <style>
   .accent { color: var(--accent); }
   .en-sub { margin-top: 14px; font-size: 22px; font-weight: 500; color: var(--muted); text-align: right; }
   .lead-big { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
-  .lead-en { margin-top: 12px !important; font-size: 18px; line-height: 1.5; color: var(--muted); text-align: left; }
 
   .logo-band { background: #fff; border-block: 2px solid var(--ink); }
   .logo-inner { padding-block: 40px; }

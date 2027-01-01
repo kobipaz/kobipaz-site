@@ -2,6 +2,7 @@
 // שירים במרפסת – לילה, בניין, וכל שיר הוא מרפסת (עיצוב חדש, 31.12.2026)
 import Layout from '../../layouts/Layout.astro';
 import BalconyBuilding from '../../components/projects/BalconyBuilding.astro';
+import PlayAll from '../../components/projects/PlayAll.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
 import { url } from '../../data/routes';
 
@@ -87,6 +88,7 @@ const stars = [[3, 34], [8, 72], [17, 80], [26, 27], [35, 76], [41, 25], [47, 84
     { key: 'shirLeCholChag', label: 'שיר לכל חג' },
   ]} />
 
+  <PlayAll items={songs} />
 </Layout>
 
 <style>

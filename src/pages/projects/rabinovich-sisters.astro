@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Ribbon from '../../components/stage/Ribbon.astro';
 import shots from '../../data/rabinovichRibbon.json';
 import SisterRecords, { type SisterSong } from '../../components/projects/SisterRecords.astro';
+import PlayAll from '../../components/projects/PlayAll.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
 import { url } from '../../data/routes';
 
@@ -60,6 +61,7 @@ const songs: SisterSong[] = [
     { key: 'livingRoomSongs', label: 'שירים בסלון' },
     { key: 'balcony', label: 'שירים במרפסת' },
   ]} />
+  <PlayAll items={songs} />
 </Layout>
 
 <style>

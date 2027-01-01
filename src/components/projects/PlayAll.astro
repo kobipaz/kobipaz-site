@@ -1,0 +1,203 @@
+---
+// "נגן הכול ברצף" (קובי, 1.1.2027): כפתור קטן בפינה הימנית התחתונה, שמנגן את כל שירי העמוד בזה אחר זה.
+// השירים נמצאים ביוטיוב, ויוטיוב דורש שהנגן ייראה ושלא יהיה קטן מ-200x200, ולכן יש חלון קטן ולא שמע בלבד.
+// נגן אחד לכל השירים: אחרי הלחיצה הראשונה הדפדפן מרשה לעבור לשיר הבא לבד.
+// בלי חיצי הקודם / הבא (כללי האתר): עוברים שיר דרך הרשימה.
+interface Props { items: { id: string; title: string; with?: string }[] }
+const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, by }));
+---
+<div class="pa" data-play-all={JSON.stringify(items)} data-pagefind-ignore>
+  <button type="button" class="pa-open" data-open>
+    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 2 14 8 4 14Z" fill="currentColor"></path></svg>
+    נגן הכול ברצף
+  </button>
+
+  <section class="pa-card" aria-label="ניגון כל השירים ברצף" data-card hidden>
+    <div class="pa-video" data-video></div>
+    <p class="pa-hint" data-hint hidden>לחצו על הסרטון כדי להתחיל</p>
+    <div class="pa-now" aria-live="polite">
+      <span class="pa-n" data-n></span>
+      <span class="head pa-title" data-title dir="auto"></span>
+    </div>
+    <ol class="pa-list" id="pa-list" aria-label="בחירת שיר" data-list hidden>
+      {items.map((s, i) => (
+        <li><button type="button" data-i={i}><b dir="auto">{s.title}</b>{s.by && <span>{s.by}</span>}</button></li>
+      ))}
+    </ol>
+    <div class="pa-bar">
+      <button type="button" data-toggle aria-label="השהיה">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"></path><path class="i-play" d="M4 2 14 8 4 14Z" fill="currentColor"></path></svg>
+      </button>
+      <button type="button" data-more aria-expanded="false" aria-controls="pa-list">רשימת השירים</button>
+      <button type="button" data-close aria-label="סגירת הנגן">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2"></path></svg>
+      </button>
+    </div>
+  </section>
+</div>
+
+<style>
+  .pa { position: fixed; z-index: 39; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .pa button { border: 0; font-weight: 700; cursor: pointer; }
+  .pa [hidden] { display: none; }
+  .pa-open {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 20px; border-radius: 999px;
+    font-size: 16px; color: #fff; background: var(--link); box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.28);
+  }
+  .pa-open:hover { background: var(--link-hover); }
+  .pa svg { width: 16px; height: 16px; flex: none; }
+
+  .pa-card {
+    width: 248px; max-height: calc(100dvh - 32px); display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;
+    background: #111; color: #fff; box-shadow: 0 0 0 1.5px rgba(255,255,255,.35), 0 16px 48px rgba(0,0,0,.4);
+  }
+  .pa-video { height: 200px; flex: none; background: #000; }
+  .pa-video :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  .pa-hint { margin: 0; padding: 8px 14px; background: var(--link); font-size: 14px; font-weight: 700; }
+  .pa-now { padding: 10px 14px 4px; }
+  .pa-n { display: block; font-size: 13px; color: var(--on-dark-muted); }
+  .pa-title { display: block; font-size: 18px; line-height: 1.25; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pa-bar { display: flex; align-items: center; padding: 2px 6px 6px; }
+  .pa-bar button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 10px; background: transparent; color: #fff; font-size: 15px; }
+  .pa-bar [data-more] { flex: 1; }
+  .pa-bar button:hover, .pa-bar [aria-expanded='true'] { background: #2b2b2b; }
+  .pa .i-play, .pa [data-paused] .i-pause { display: none; }
+  .pa [data-paused] .i-play { display: inline; }
+
+  .pa-list { margin: 6px 0 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 240px; border-block: 1px solid #3a3a3a; }
+  .pa-list button { width: 100%; min-height: 44px; padding: 7px 14px; background: transparent; color: #fff; text-align: right; font-size: 15px; line-height: 1.3; }
+  .pa-list b { display: block; text-align: right; }
+  .pa-list span { display: block; font-size: 13px; font-weight: 400; color: var(--on-dark-muted); }
+  .pa-list button:hover { background: #2b2b2b; }
+  .pa-list [aria-current] { background: var(--bg); color: var(--ink); }
+  .pa-list [aria-current] span { color: var(--muted); }
+  .pa button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  .pa .pa-open:focus-visible { outline-offset: 2px; outline-color: var(--accent); }
+  /* בטלפון החלון עומד מעל כפתור השיתוף ולא נוגע בו */
+  @media (max-width: 480px) {
+    .pa-card { margin-bottom: 64px; max-height: calc(100dvh - 96px); }
+  }
+  @media print { .pa { display: none; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-play-all]');
+  if (root) {
+    const ORIGIN = 'https://www.youtube-nocookie.com';
+    const items: { id: string; title: string }[] = JSON.parse(root.dataset.playAll!);
+    const $ = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const open = $<HTMLButtonElement>('open'), card = $('card'), list = $('list'), more = $('more'), toggle = $('toggle'), hint = $('hint');
+    const rows = [...list.querySelectorAll<HTMLElement>('[data-i]')];
+
+    let frame: HTMLIFrameElement | null = null;
+    let now = 0;
+    let playing = false;
+    let heard = false;   // השיר הנוכחי התחיל להתנגן. יוטיוב מודיע לפעמים פעמיים על הסוף, וכך לא מדלגים על שיר
+    let hintTimer = 0;
+    const others = new WeakMap<object, number>(); // המצב האחרון של כל סרטון אחר בעמוד
+
+    const command = (win: Window | null | undefined, func: string, args: unknown[] = []) =>
+      win?.postMessage(JSON.stringify({ event: 'command', func, args }), ORIGIN);
+
+    function paint() {
+      $('n').textContent = `שיר ${now + 1} מתוך ${items.length}`;
+      $('title').textContent = items[now].title;
+      rows.forEach((r, i) => (i === now ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')));
+    }
+    function setPlaying(on: boolean) {
+      playing = on;
+      toggle.toggleAttribute('data-paused', !on);
+      toggle.setAttribute('aria-label', on ? 'השהיה' : 'ניגון');
+    }
+    function waitForSound() { // דפדפן שחוסם ניגון אוטומטי (ספארי): מבקשים לחיצה אחת על הסרטון
+      clearTimeout(hintTimer);
+      hint.hidden = true;
+      hintTimer = window.setTimeout(() => { hint.hidden = heard || card.hidden; }, 4000);
+    }
+    function mount() {
+      const f = document.createElement('iframe');
+      const q = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1', origin: location.origin });
+      f.src = `${ORIGIN}/embed/${encodeURIComponent(items[now].id)}?${q}`;
+      f.title = 'כל השירים ברצף';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.addEventListener('load', () => {
+        f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 2, channel: 'widget' }), ORIGIN);
+        command(f.contentWindow, 'addEventListener', ['onError']);
+      });
+      $('video').replaceChildren(f);
+      frame = f;
+    }
+    function go(i: number) {
+      now = i;
+      heard = false;
+      paint();
+      if (frame) command(frame.contentWindow, 'loadVideoById', [items[now].id]);
+      else mount();
+      setPlaying(true);
+      waitForSound();
+    }
+    function next() {
+      if (now + 1 < items.length) return go(now + 1);
+      heard = false; // סוף הרשימה: כפתור הניגון מתחיל מההתחלה
+      setPlaying(false);
+    }
+    function showList(on: boolean) {
+      list.hidden = !on;
+      more.setAttribute('aria-expanded', String(on));
+      if (on) list.scrollTop = rows[now].offsetTop - list.offsetTop - 60;
+    }
+    function close() {
+      if (!playing && !heard && now === items.length - 1) now = 0; // הרצף הסתיים
+      clearTimeout(hintTimer);
+      frame?.remove();
+      frame = null;
+      hint.hidden = true;
+      setPlaying(false);
+      showList(false);
+      card.hidden = true;
+      open.hidden = false;
+      open.focus();
+    }
+
+    open.addEventListener('click', () => {
+      open.hidden = true;
+      card.hidden = false;
+      go(now);
+      toggle.focus();
+      document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'ניגון ברצף', data: { עמוד: document.title } } }));
+    });
+    toggle.addEventListener('click', () => {
+      if (!playing && !heard && now === items.length - 1) return go(0);
+      command(frame?.contentWindow, playing ? 'pauseVideo' : 'playVideo');
+      setPlaying(!playing);
+    });
+    more.addEventListener('click', () => showList(list.hidden));
+    $('close').addEventListener('click', close);
+    rows.forEach((r, i) => r.addEventListener('click', () => { go(i); showList(false); more.focus(); }));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (list.hidden) close(); else { showList(false); more.focus(); } } });
+
+    window.addEventListener('message', (e) => {
+      if (e.origin !== ORIGIN || !e.source) return;
+      let m: { event?: string; info?: unknown };
+      try { m = JSON.parse(e.data); } catch { return; }
+      const mine = e.source === frame?.contentWindow;
+      if (mine && m.event === 'onError') return next(); // שיר שהוסר או נחסם: ממשיכים הלאה
+      const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+      if (typeof state !== 'number') return;
+
+      if (!mine) { // סרטון אחר בעמוד התחיל: הרצף מושהה
+        if (state === 1 && others.get(e.source) !== 1 && playing) { command(frame?.contentWindow, 'pauseVideo'); setPlaying(false); }
+        others.set(e.source, state);
+        return;
+      }
+      if (state === 1) {
+        if (!playing || !heard) document.querySelectorAll<HTMLIFrameElement>('lite-youtube iframe').forEach((f) => command(f.contentWindow, 'pauseVideo'));
+        heard = true;
+        hint.hidden = true;
+        setPlaying(true);
+      } else if (state === 2) setPlaying(false);
+      else if (state === 0 && heard) next();
+    });
+  }
+</script>

@@ -2,6 +2,7 @@
 // דואטים מוזיקליים – שני קולות, שני סרטים שנפגשים בכל שיר (עיצוב חדש, 31.12.2026)
 import Layout from '../../layouts/Layout.astro';
 import TwoVoices, { type Partner } from '../../components/projects/TwoVoices.astro';
+import PlayAll from '../../components/projects/PlayAll.astro';
 import MoreProjects from '../../components/projects/MoreProjects.astro';
 import { duets } from '../../data/productions';
 import { url } from '../../data/routes';
@@ -53,6 +54,7 @@ const partners: Partner[] = [
       { key: 'shirLeCholChag', label: 'שיר לכל חג' },
     ]} />
   </div>
+  <PlayAll items={duets.map((d) => ({ ...d, with: d.by }))} />
 </Layout>
 
 <style>

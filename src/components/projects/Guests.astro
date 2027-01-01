@@ -1,0 +1,24 @@
+---
+// "אורחות ואורחים בפרויקט": פס כהה עם השמות, תמיד לפי האלף־בית של השם הפרטי (קובי, 1.1.2027)
+interface Props { names: string[] }
+const plain = (n: string) => n.replace(/[׳'״"]/g, ''); // הגרש לא משפיע על הסדר: ג׳ני אחרי גלעד
+const names = [...Astro.props.names].sort((a, b) => plain(a).localeCompare(plain(b), 'he'));
+---
+<section aria-labelledby="guests-h" class="guests">
+  <div class="wrap guests-inner">
+    <h2 id="guests-h" class="head">אורחות ואורחים בפרויקט</h2>
+    <ul class="head">
+      {names.map((g) => <li>{g}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .guests { background: var(--ink); color: var(--bg); }
+  .guests-inner { padding-block: 44px 52px; }
+  .guests h2 { margin: 0; font-size: clamp(20px, 2vw, 24px); color: #f2b632; }
+  .guests ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; font-size: clamp(25px, 3.5vw, 46px); line-height: 1.3; }
+  /* כל שם נשאר שלם בשורה אחת, והנקודה צמודה אליו */
+  .guests li { white-space: nowrap; }
+  .guests li:not(:last-child)::after { content: ''; display: inline-block; width: .2em; height: .2em; margin-inline: .38em; border-radius: 50%; background: #f2b632; vertical-align: .2em; }
+</style>
