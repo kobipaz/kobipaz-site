@@ -14,12 +14,13 @@ const partners: Partner[] = [
   { key: 'gila', name: 'גילה חסיד', color: '#5f9e2f', ink: '#3f701b' },
   { key: 'inbar', name: 'ענבר קדם', color: '#f4b61a', ink: '#815600' },
   { key: 'isabelle', name: 'איזבל בן גיא', color: '#2c4486' },
+  { key: 'mor', name: 'מור בוני', color: '#8a4fbf', ink: '#6a3399' },
 ];
 // השמות בראש העמוד לפי האלף־בית, בלי קו מתחתיהם (קובי, 1.1.2027)
 const byName = [...partners].sort((a, b) => a.name.localeCompare(b.name, 'he'));
 ---
 <Layout title="דואטים מוזיקליים" image="/og/duets.jpg"
-  description="דואטים מוזיקליים של קובי פז עם איזבל בן גיא, גילה חסיד, חן בר, נירית מיליס, עדי אברהמי וענבר קדם.">
+  description="דואטים מוזיקליים של קובי פז עם איזבל בן גיא, גילה חסיד, חן בר, נירית מיליס, עדי אברהמי, ענבר קדם ומור בוני.">
 
   <div class="page">
     <div class="wrap">
@@ -33,7 +34,7 @@ const byName = [...partners].sort((a, b) => a.name.localeCompare(b.name, 'he'));
           <ul class="head names">
             {byName.map((p) => <li><a href={`#${p.key}`} style={`--c:${p.ink ?? p.color}`}>{p.name}</a></li>)}
           </ul>
-          <p class="count">{duets.length} שירים · 2013–2018</p>
+          <p class="count">{duets.length} שירים · 2013–2022</p>
         </div>
         <div class="stage">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
