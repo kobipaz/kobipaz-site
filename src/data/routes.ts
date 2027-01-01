@@ -41,6 +41,9 @@ export const routes = {
   greekAlbum: { path: '/studio/greek-album/', title: 'האלבום היווני', status: 'built', design: 'GreekAlbum.dc.html' },
   oneMoreSoul: { path: '/studio/one-more-soul/', title: 'Maya Roz – One more soul', status: 'built' },
 
+  // בשלוש קטגוריות בתפריט: הפקות אולפן, פרויקטים מוזיקליים, שיעורים וקורסים (קובי, 2.1.2027)
+  behindTheScenes: { path: '/behind-the-scenes/', title: 'הצצה אל מאחורי הקלעים', status: 'built' },
+
   // יצירה
   creation: { path: '/creation/', title: 'יצירה', status: 'built' },
   compositions: { path: '/compositions/', title: 'שירים שהלחנתי לאחרים', status: 'built', design: 'Compositions.dc.html' },

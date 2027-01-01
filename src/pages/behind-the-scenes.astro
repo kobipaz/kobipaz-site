@@ -1,0 +1,25 @@
+---
+// הצצה אל מאחורי הקלעים: ששת הסרטונים לאורך מהאולפן כדף בפני עצמו (קובי, 2.1.2027).
+// אותם סרטונים נשארים גם בקורס ההפקה האישי. התוכן והעיצוב במקום אחד: components/lessons/StudioStrips.astro
+import Layout from '../layouts/Layout.astro';
+import StudioStrips from '../components/lessons/StudioStrips.astro';
+import { url } from '../data/routes';
+import { contactUrl } from '../data/contact';
+---
+<Layout title="הצצה אל מאחורי הקלעים" image="/og/behind-the-scenes.jpg"
+  keywords="מאחורי הקלעים אולפן הקלטה הקלטות המונד אורגן קונגס שירה קולות בס גיטרות מיקס פלאגינים עוזי פוקס בר דמתי בארות יצחק"
+  description="שישה רגעים קצרים מהאולפן של קובי פז: הקלטת המונד, קונגס, שירה, בס וקולות, ומיקס של גיטרות.">
+  <StudioStrips page title="הצצה אל מאחורי הקלעים" />
+  <section class="next" aria-label="להמשך">
+    <a href={url('productionCourse')}><span class="head">רוצים ללמוד לעשות את זה?</span><span>לקורס ההפקה המוזיקלית האישי ←</span></a>
+    <a href={contactUrl('production')}><span class="head">יש לכם שיר שמחכה להקלטה?</span><span>ליצירת קשר ←</span></a>
+  </section>
+</Layout>
+
+<style>
+  .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); background: #0e0f12; }
+  .next a { display: flex; flex-direction: column; gap: 14px; padding: clamp(36px, 5vw, 76px) var(--pad); background: #0e0f12; color: #f2efe8; font-size: 20px; font-weight: 700; }
+  .next a + a { background: var(--bg); color: var(--ink); }
+  .next .head { font-size: clamp(32px, 3.6vw, 54px); line-height: 1.05; }
+  .next a:hover span:last-child { text-decoration: underline; }
+</style>

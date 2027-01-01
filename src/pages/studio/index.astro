@@ -2,6 +2,7 @@
 // הפקות אולפן – העמוד הראשי של הקטגוריה.
 // לפי החלטת קובי, הקליפים של "מיקה, גלעד וקובי" נמצאים רק בדף אולפני גיטר ולא כאן.
 import Layout from '../../layouts/Layout.astro';
+import BehindBand from '../../components/BehindBand.astro';
 import CtaBand from '../../components/projects/CtaBand.astro';
 import ProductionList from '../../components/ProductionList.astro';
 import { studio } from '../../data/productions';
@@ -44,6 +45,8 @@ const albums = [
       ))}
     </div>
   </section>
+
+  <BehindBand />
 
   <CtaBand topic="production" title="יש לכם שיר שמחכה להפקה?" text="עיבוד, הפקה מוזיקלית, הקלטות, עריכה ומיקס." />
 </Layout>

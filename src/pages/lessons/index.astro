@@ -3,6 +3,7 @@
 // האווירה: חלון פרויקט של תוכנת הקלטה (רקע שחור, ערוצים צבעוניים), ולידה נייר תווים.
 // מכונת הקצב מנגנת בדפדפן (Web Audio), בלי קובצי שמע. הסקריפט בתחתית.
 import Layout from '../../layouts/Layout.astro';
+import BehindBand from '../../components/BehindBand.astro';
 import { url, routes, type RouteKey } from '../../data/routes';
 import { waLink } from '../../data/site';
 import { score, QUARTET } from '../../components/music/notation';
@@ -191,6 +192,8 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
       </a>
     </section>
   </div>
+
+  <BehindBand />
 
   <section id="private" class="private">
     <img src="/images/kobi/studio-lesson-2000.webp" width="2000" height="1386" alt="קובי פז יושב באולפן ליד בחורה, ושניהם מחייכים מול המסך" loading="lazy" />

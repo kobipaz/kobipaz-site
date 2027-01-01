@@ -1,0 +1,26 @@
+---
+// רצועה שמובילה לדף "הצצה אל מאחורי הקלעים", בדפים של שלוש הקטגוריות שלו (קובי, 2.1.2027)
+import { url } from '../data/routes';
+const shots = ['hammond', 'congas', 'vocals', 'bass', 'choir', 'guitars'];
+---
+<a href={url('behindTheScenes')} class="bb">
+  <span class="bb-t">
+    <span class="head bb-n">הצצה אל מאחורי הקלעים</span>
+    <span class="bb-d">שישה רגעים קצרים מהאולפן, כלי אחרי כלי.</span>
+    <span class="bb-g">לצפייה ←</span>
+  </span>
+  <span class="bb-p" aria-hidden="true">{shots.map((s) => <img src={`/images/lessons/short-${s}-360.webp`} width="360" height="640" alt="" loading="lazy" decoding="async" />)}</span>
+</a>
+
+<style>
+  .bb { display: grid; grid-template-columns: minmax(300px, 1fr) 2.1fr; background: #0e0f12; color: #f2efe8; }
+  .bb:hover { color: #f2efe8; }
+  .bb-t { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 32px var(--pad); }
+  .bb-n { font-size: clamp(36px, 4.2vw, 64px); line-height: 1; }
+  .bb-d { font-size: 19px; line-height: 1.45; }
+  .bb-g { background: #f2b90c; color: #111; font-size: 18px; font-weight: 700; padding: 12px 24px; }
+  .bb:hover .bb-g { background: #fff; }
+  .bb-p { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bb-p img { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .bb { grid-template-columns: minmax(0, 1fr); } .bb-p { grid-template-columns: repeat(3, minmax(0, 1fr)); order: -1; } .bb-p img:nth-child(n + 4) { display: none; } }
+</style>

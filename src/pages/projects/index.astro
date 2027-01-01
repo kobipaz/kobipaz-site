@@ -1,6 +1,7 @@
 ---
 // פרויקטים מוזיקליים – לפי design/Projects.dc.html
 import Layout from '../../layouts/Layout.astro';
+import BehindBand from '../../components/BehindBand.astro';
 import { url, type RouteKey } from '../../data/routes';
 
 // מקבץ תמונות מהשירים של כל פרויקט (קובי, 28.12.2026): מזהי סרטונים ביוטיוב, נבחרו תמונות עם אנשים.
@@ -57,6 +58,7 @@ const projects: { key: RouteKey; name: string; kicker: string; count: string; de
       );
     })}
   </section>
+  <BehindBand />
 </Layout>
 
 <style>

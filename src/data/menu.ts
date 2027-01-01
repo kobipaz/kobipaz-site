@@ -3,6 +3,7 @@
 //
 // הוספת עמוד חדש: מוסיפים אותו ל-routes.ts, והוא נכנס לבד לקבוצה לפי תחילת הכתובת (prefix).
 // כדי לקבוע מקום או שם קצר – מוסיפים אותו כאן ל-pages.
+// כל עמוד מופיע פעם אחת. יוצא מן הכלל: behindTheScenes, בשלוש קטגוריות (קובי, 2.1.2027).
 // עמוד 'soon' לא מופיע בתפריט עד שהוא 'built'. דף הזמנה (כתובת של עמוד + booking/ או join/) מופיע לבד מתחת לעמוד שלו.
 import { routes, type RouteKey } from './routes';
 
@@ -32,7 +33,7 @@ export const menu: Category[] = [
   {
     id: 'studio', key: 'studio', title: 'הפקות אולפן', sub: 'אלבומים, קליפים ואולפני גיטר',
     groups: [
-      { key: 'studio', title: 'כל הפקות האולפן', prefix: ['/studio/'], pages: [{ key: 'greekAlbum' }, { key: 'oneMoreSoul' }] },
+      { key: 'studio', title: 'כל הפקות האולפן', prefix: ['/studio/'], pages: [{ key: 'greekAlbum' }, { key: 'oneMoreSoul' }, { key: 'behindTheScenes' }] },
       { key: 'guitarStudio', title: 'אולפני גיטר', site: '#474558', prefix: ['/guitar-studio/'], pages: [{ key: 'boutiqueClip', label: 'קליפ בוטיק' }, { key: 'studioGallery', label: 'גלריית האולפן' }] },
     ],
   },
@@ -67,7 +68,7 @@ export const menu: Category[] = [
     id: 'projects', key: 'projects', title: 'פרויקטים מוזיקליים', sub: 'שיר לכל חג, שירים בסלון, שירים במרפסת, דואטים',
     groups: [{
       key: 'projects', title: 'כל הפרויקטים', prefix: ['/projects/'],
-      pages: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs', label: 'שירים בסלון' }, { key: 'balcony' }, { key: 'duets' }, { key: 'rabinovichSisters' }],
+      pages: [{ key: 'shirLeCholChag' }, { key: 'livingRoomSongs', label: 'שירים בסלון' }, { key: 'balcony' }, { key: 'duets' }, { key: 'rabinovichSisters' }, { key: 'behindTheScenes' }],
     }],
   },
   {
@@ -77,7 +78,7 @@ export const menu: Category[] = [
         key: 'lessons', title: 'כל השיעורים והקורסים', prefix: ['/lessons/'],
         pages: [
           { key: 'productionCourse' }, { key: 'dorico', label: 'תיווי בדוריקו' }, { key: 'cubaseNotation', label: 'תיווי בקיובייס' }, { key: 'studioOnePrime', label: 'הפקה ב־Studio One Prime' },
-          { key: 'musicProduction' }, { key: 'musicTheory' }, { key: 'theoryOnTheBar' },
+          { key: 'musicProduction' }, { key: 'musicTheory' }, { key: 'theoryOnTheBar' }, { key: 'behindTheScenes' },
         ],
       },
       { key: 'coaching', title: 'הדרכת הרכבי נוער ומבוגרים', pages: [{ key: 'recitals', label: 'רסיטלים' }, { key: 'graduates' }] },
