@@ -32,14 +32,17 @@ const brand = {
     display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
   }
   .share-btn, .share-menu button { font-weight: 700; cursor: pointer; border: 0; }
+  /* עיגול קטן ושקט; המילה נפתחת רק במעבר עכבר, במקלדת, כשהתפריט פתוח או כשיש הודעה (קובי, 1.1.2027) */
   .share-btn {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 20px; border-radius: 999px;
-    font-size: 16px; color: #fff; background: #111; box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.28);
-    transition: background .2s, transform .2s;
+    display: inline-flex; align-items: center; justify-content: center; height: 44px; min-width: 44px; padding: 0 13px; border-radius: 22px;
+    font-size: 15px; color: #fff; background: #1b1b1b; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 4px 14px rgba(0,0,0,.2);
+    transition: background .2s;
   }
-  .share-btn svg { width: 20px; height: 20px; }
-  .share-btn:hover { background: #b8401f; transform: translateY(-2px); }
-  .share-btn[aria-expanded='true'] { background: #b8401f; }
+  .share-btn svg { width: 18px; height: 18px; flex: none; }
+  .share-btn [data-label] { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .25s ease, margin .25s ease, opacity .2s; }
+  .share-btn:focus-visible [data-label], .share-btn[aria-expanded='true'] [data-label], .share-btn[data-saying] [data-label] { max-width: 130px; margin-inline-start: 9px; opacity: 1; }
+  @media (hover: hover) { .share-btn:hover [data-label] { max-width: 130px; margin-inline-start: 9px; opacity: 1; } .share-btn:hover { background: #000; } }
+  .share-btn[aria-expanded='true'] { background: #111; }
   .share-menu {
     min-width: 224px; padding: 8px; display: flex; flex-direction: column; gap: 2px; border-radius: 20px;
     background: #fff; box-shadow: 0 0 0 1px rgba(17,17,17,.08), 0 16px 48px rgba(0,0,0,.28);
@@ -60,9 +63,9 @@ const brand = {
   .link { background: #111; }
   .more { background: #e6e1d6; color: #111; }
   @keyframes share-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
-  @media (prefers-reduced-motion: reduce) { .share-menu { animation: none; } .share-btn { transition: none; } .share-btn:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .share-menu { animation: none; } .share-btn, .share-btn [data-label] { transition: none; } }
   /* מקום פנוי בתחתית, כדי שהכפתור לא יכסה את הקישורים שבסוף העמוד */
-  :global(body > footer) { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  :global(body > footer) { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
   @media print { .share { display: none; } }
 </style>
 
@@ -80,9 +83,9 @@ const brand = {
 
     let timer = 0;
     const say = (msg: string) => {
-      label.textContent = msg; status.textContent = msg;
+      label.textContent = msg; btn.dataset.saying = ''; status.textContent = msg;
       clearTimeout(timer);
-      timer = window.setTimeout(() => { label.textContent = 'שיתוף'; status.textContent = ''; }, 2500);
+      timer = window.setTimeout(() => { label.textContent = 'שיתוף'; delete btn.dataset.saying; status.textContent = ''; }, 2500);
     };
     async function copy() {
       try { await navigator.clipboard.writeText(url); say('הקישור הועתק'); }

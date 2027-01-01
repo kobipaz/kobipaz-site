@@ -8,7 +8,7 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
 ---
 <div class="pa" data-play-all={JSON.stringify(items)} data-pagefind-ignore>
   <button type="button" class="pa-open" data-open>
-    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 2 14 8 4 14Z" fill="currentColor"></path></svg>
+    <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2.5 13.5 8 5 13.5Z" fill="currentColor"></path></svg></i>
     נגן הכול ברצף
   </button>
 
@@ -40,11 +40,16 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
   .pa { position: fixed; z-index: 39; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
   .pa button { border: 0; font-weight: 700; cursor: pointer; }
   .pa [hidden] { display: none; }
+  /* אותה משפחה של כפתור השיתוף: כהה ודק, והצבע רק בעיגול הניגון */
   .pa-open {
-    display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 20px; border-radius: 999px;
-    font-size: 16px; color: #fff; background: var(--link); box-shadow: 0 0 0 1.5px rgba(255,255,255,.55), 0 8px 24px rgba(0,0,0,.28);
+    display: inline-flex; align-items: center; gap: 10px; height: 44px; padding-inline: 6px 18px; border-radius: 22px;
+    font-size: 15px; color: #fff; background: #1b1b1b; box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 4px 14px rgba(0,0,0,.2); transition: background .2s;
   }
-  .pa-open:hover { background: var(--link-hover); }
+  .pa-open i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); transition: transform .2s; }
+  .pa .pa-open svg { width: 13px; height: 13px; }
+  .pa-open:hover { background: #000; }
+  .pa-open:hover i { transform: scale(1.08); }
+  @media (prefers-reduced-motion: reduce) { .pa-open, .pa-open i { transition: none; } .pa-open:hover i { transform: none; } }
   .pa svg { width: 16px; height: 16px; flex: none; }
 
   .pa-card {
@@ -75,7 +80,7 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
   .pa .pa-open:focus-visible { outline-offset: 2px; outline-color: var(--accent); }
   /* בטלפון החלון עומד מעל כפתור השיתוף ולא נוגע בו */
   @media (max-width: 480px) {
-    .pa-card { margin-bottom: 64px; max-height: calc(100dvh - 96px); }
+    .pa-card { margin-bottom: 56px; max-height: calc(100dvh - 88px); }
   }
   @media print { .pa { display: none; } }
 </style>
