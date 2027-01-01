@@ -2,7 +2,7 @@
 // "נגן הכול ברצף" (קובי, 1.1.2027): כפתור קטן בפינה הימנית התחתונה, שמנגן את כל שירי העמוד בזה אחר זה.
 // השירים נמצאים ביוטיוב, ויוטיוב דורש שהנגן ייראה ושלא יהיה קטן מ-200x200, ולכן יש חלון קטן ולא שמע בלבד.
 // נגן אחד לכל השירים: אחרי הלחיצה הראשונה הדפדפן מרשה לעבור לשיר הבא לבד.
-// בלי חיצי הקודם / הבא (כללי האתר): עוברים שיר דרך הרשימה.
+// דילוג לשיר הקודם והבא: רק בנגן הזה, לבקשת קובי (1.1.2027). בשאר האתר אין חיצי דפדוף.
 interface Props { items: { id: string; title: string; with?: string }[] }
 const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, by }));
 ---
@@ -25,10 +25,14 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
       ))}
     </ol>
     <div class="pa-bar">
-      <button type="button" data-toggle aria-label="השהיה">
-        <svg aria-hidden="true" viewBox="0 0 16 16"><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"></path><path class="i-play" d="M4 2 14 8 4 14Z" fill="currentColor"></path></svg>
-      </button>
-      <button type="button" data-more aria-expanded="false" aria-controls="pa-list">רשימת השירים</button>
+      <div class="pa-play" dir="ltr">
+        <button type="button" data-prev aria-label="השיר הקודם"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 3h2v10h-2zM13.5 3v10L5.5 8z" fill="currentColor"></path></svg></button>
+        <button type="button" data-toggle aria-label="השהיה">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"></path><path class="i-play" d="M4 2 14 8 4 14Z" fill="currentColor"></path></svg>
+        </button>
+        <button type="button" data-next aria-label="השיר הבא"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M11.5 3h2v10h-2zM2.5 3v10l8-5z" fill="currentColor"></path></svg></button>
+      </div>
+      <button type="button" data-more aria-expanded="false" aria-controls="pa-list" aria-label="רשימת השירים">רשימה</button>
       <button type="button" data-close aria-label="סגירת הנגן">
         <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="2"></path></svg>
       </button>
@@ -64,7 +68,9 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
   .pa-title { display: block; font-size: 18px; line-height: 1.25; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pa-bar { display: flex; align-items: center; padding: 2px 6px 6px; }
   .pa-bar button { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 10px; background: transparent; color: #fff; font-size: 15px; }
+  .pa-play { display: flex; }
   .pa-bar [data-more] { flex: 1; }
+  .pa-bar button:disabled { opacity: .35; cursor: default; background: none; }
   .pa-bar button:hover, .pa-bar [aria-expanded='true'] { background: #2b2b2b; }
   .pa .i-play, .pa [data-paused] .i-pause { display: none; }
   .pa [data-paused] .i-play { display: inline; }
@@ -91,7 +97,7 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
     const ORIGIN = 'https://www.youtube-nocookie.com';
     const items: { id: string; title: string }[] = JSON.parse(root.dataset.playAll!);
     const $ = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
-    const open = $<HTMLButtonElement>('open'), card = $('card'), list = $('list'), more = $('more'), toggle = $('toggle'), hint = $('hint');
+    const open = $<HTMLButtonElement>('open'), card = $('card'), list = $('list'), more = $('more'), toggle = $('toggle'), prev = $<HTMLButtonElement>('prev'), skip = $<HTMLButtonElement>('next'), hint = $('hint');
     const rows = [...list.querySelectorAll<HTMLElement>('[data-i]')];
 
     let frame: HTMLIFrameElement | null = null;
@@ -107,6 +113,8 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
     function paint() {
       $('n').textContent = `שיר ${now + 1} מתוך ${items.length}`;
       $('title').textContent = items[now].title;
+      prev.disabled = now === 0;
+      skip.disabled = now === items.length - 1;
       rows.forEach((r, i) => (i === now ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')));
     }
     function setPlaying(on: boolean) {
@@ -177,6 +185,8 @@ const items = Astro.props.items.map(({ id, title, with: by }) => ({ id, title, b
       command(frame?.contentWindow, playing ? 'pauseVideo' : 'playVideo');
       setPlaying(!playing);
     });
+    prev.addEventListener('click', () => { go(now - 1); if (prev.disabled) toggle.focus(); });
+    skip.addEventListener('click', () => { go(now + 1); if (skip.disabled) toggle.focus(); });
     more.addEventListener('click', () => showList(list.hidden));
     $('close').addEventListener('click', close);
     rows.forEach((r, i) => r.addEventListener('click', () => { go(i); showList(false); more.focus(); }));
