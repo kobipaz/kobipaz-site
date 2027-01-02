@@ -1,80 +1,106 @@
 ---
-// הפקות אולפן – העמוד הראשי של הקטגוריה.
+// הפקות אולפן – העמוד הראשי של הקטגוריה. עיצוב חדש (2.1.2027): שיר פתוח באולפן, ערוץ אחרי ערוץ.
 // לפי החלטת קובי, הקליפים של "מיקה, גלעד וקובי" נמצאים רק בדף אולפני גיטר ולא כאן.
 import Layout from '../../layouts/Layout.astro';
 import BehindBand from '../../components/BehindBand.astro';
-import CtaBand from '../../components/projects/CtaBand.astro';
-import ProductionList from '../../components/ProductionList.astro';
+import SessionHero from '../../components/studio/SessionHero.astro';
+import SingleCovers from '../../components/studio/SingleCovers.astro';
 import { studio } from '../../data/productions';
+import { contactUrl } from '../../data/contact';
 import { url } from '../../data/routes';
-
-const albums = [
-  { name: 'האלבום היווני', desc: 'שירים יווניים בגרסאות עבריות של יענק׳לה גלפז · 2023', href: url('greekAlbum') },
-  { name: 'One more soul', lang: 'en', desc: 'אלבום הבכורה של מאיה רוז', href: url('oneMoreSoul') },
-];
 ---
 <Layout title="הפקות אולפן"
   description="הפקות אולפן של קובי פז: עיבוד והפקה מוזיקלית לעוזי פוקס, יוסי לומניצקי, חיים ברליאה, יהודה הוכמן, גדי בן אהרון, האלבום היווני ועוד.">
 
-  <!-- פתיח עם תמונה: הטקסט מימין על רקע בצבע קיר האולפן, והתמונה משמאל נמסה לתוכו, בלי חיתוך. בטלפון: התמונה מתחת לטקסט -->
   <section class="hero">
-    <div class="hero-text">
-      <div class="eyebrow">סינגלים ואלבומים</div>
-      <h1 class="head">הפקות <span class="accent">אולפן</span></h1>
-      <p class="head lead-big">עיבוד והפקה מוזיקלית לזמרים וליוצרים, מההקלטה ועד המיקס</p>
-      <div class="btns">
-        <a href="#songs" class="btn btn-dark">▶︎ להאזנה לשירים</a>
-        <a href="#albums" class="btn btn-outline">לאלבומים</a>
+    <div class="wrap top">
+      <h1 class="head">הפקות <span>אולפן</span></h1>
+      <div class="side">
+        <p class="head">עיבוד והפקה מוזיקלית לזמרים וליוצרים, מההקלטה ועד המיקס</p>
+        <div class="btns">
+          <a href="#songs" class="btn btn-dark">▶︎ להאזנה לשירים</a>
+          <a href="#albums" class="btn btn-outline">לאלבומים</a>
+        </div>
       </div>
     </div>
-    <img src="/images/studio/sax-session-1820.webp" srcset="/images/studio/sax-session-1000.webp 1000w, /images/studio/sax-session-1820.webp 1820w"
-      sizes="(max-width: 900px) 100vw, 60vw" width="1820" height="1365" alt="קובי פז עם גיטרה חשמלית מדבר עם סקסופוניסט באולפן ההקלטות" fetchpriority="high" />
+    <SessionHero />
   </section>
 
-  <ProductionList id="songs" heading="סינגלים" items={studio} />
+  <section id="songs" class="wrap songs" aria-labelledby="songs-h">
+    <h2 id="songs-h" class="head">סינגלים</h2>
+    <SingleCovers items={studio} />
+  </section>
 
-  <section id="albums" class="wrap albums" aria-labelledby="albums-h">
-    <h2 id="albums-h" class="head">אלבומים</h2>
-    <div class="grid">
-      {albums.map((a) => (
-        <a href={a.href}>
-          <span class="head name"><bdi lang={a.lang}>{a.name}</bdi></span>
-          <span class="desc">{a.desc}</span>
+  <section id="albums" class="albums" aria-labelledby="albums-h">
+    <div class="wrap">
+      <h2 id="albums-h" class="head">אלבומים</h2>
+      <div class="pair">
+        <a href={url('greekAlbum')}>
+          <img src="/images/greek-album/collage-2-still.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" />
+          <span class="head name">האלבום היווני</span>
+          <span class="desc">שירים יווניים בגרסאות עבריות של יענק׳לה גלפז · 2023</span>
           <span class="go">להאזנה ←</span>
         </a>
-      ))}
+        <a href={url('oneMoreSoul')}>
+          <img src="/images/works/one-more-soul-1200.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+          <span class="head name"><bdi lang="en">One more soul</bdi></span>
+          <span class="desc">אלבום הבכורה של מאיה רוז</span>
+          <span class="go">להאזנה ←</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <BehindBand />
 
-  <CtaBand topic="production" title="יש לכם שיר שמחכה להפקה?" text="עיבוד, הפקה מוזיקלית, הקלטות, עריכה ומיקס." />
+  <!-- ההזמנה: התמונה בשלמותה, והטקסט על רקע בצבע קיר האולפן -->
+  <section class="invite" aria-labelledby="invite-h">
+    <img src="/images/studio/sax-session-1820.webp" srcset="/images/studio/sax-session-1000.webp 1000w, /images/studio/sax-session-1820.webp 1820w"
+      sizes="(max-width: 860px) 100vw, 56vw" width="1820" height="1365" alt="קובי פז עם גיטרה חשמלית מדבר עם סקסופוניסט באולפן ההקלטות" loading="lazy" decoding="async" />
+    <div>
+      <h2 id="invite-h" class="head">יש לכם שיר שמחכה להפקה?</h2>
+      <p>עיבוד, הפקה מוזיקלית, הקלטות, עריכה ומיקס.</p>
+      <a href={contactUrl('production')} class="btn btn-accent">ליצירת קשר</a>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .hero { --wall: #cac4b6; position: relative; display: flex; align-items: center; min-height: min(43.5vw, 780px); background: linear-gradient(#d3cec2, var(--wall) 60%, #bfb6a4); }
-  .hero-text { position: relative; z-index: 1; width: calc(max(var(--pad), (100vw - 1216px) / 2) + min(480px, 36vw)); padding-block: 24px; padding-inline-start: max(var(--pad), calc((100vw - 1216px) / 2)); }
-  .hero .eyebrow { margin-top: 20px; font-size: 16px; color: var(--ink); }
-  .hero h1 .accent { color: var(--link); }
-  .hero h1 { margin: 6px 0 20px; font-size: clamp(64px, 8.2vw, 136px); line-height: .92; letter-spacing: -1px; }
-  .hero img {
-    position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; display: block;
-    -webkit-mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / .3) 5%, rgb(0 0 0 / .8) 10%, #000 15%); mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / .3) 5%, rgb(0 0 0 / .8) 10%, #000 15%);
+  .hero { padding-top: clamp(28px, 3.4vw, 48px); background: #fff; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding-bottom: clamp(28px, 3.4vw, 44px); }
+  h1 { margin: 0; font-size: clamp(56px, 9.4vw, 132px); line-height: .95; letter-spacing: -1px; white-space: nowrap; }
+  h1 span { color: var(--link); }
+  .side { flex: 0 1 400px; }
+  .side p { margin: 0; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.35; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+  h2 { margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 1; }
+  .songs { padding-block: clamp(64px, 7vw, 104px); }
+  .songs h2 { margin-bottom: clamp(28px, 3vw, 44px); }
+
+  .albums { background: #fff; padding-block: clamp(64px, 7vw, 104px); }
+  /* רוחב העמודות לפי יחסי התמונות (16:9 ו־3:2), כך ששתיהן באותו גובה ובלי חיתוך */
+  .pair { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 27fr); gap: clamp(24px, 3vw, 44px); margin-top: clamp(28px, 3vw, 44px); }
+  .pair a { display: flex; flex-direction: column; align-items: flex-start; color: var(--ink); }
+  .pair img { display: block; width: 100%; height: auto; margin-bottom: 20px; }
+  .name { font-size: clamp(34px, 4vw, 56px); line-height: 1.05; }
+  .desc { margin-top: 8px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .go { margin-top: 10px; font-size: 18px; font-weight: 700; color: var(--link); }
+  .pair a:hover .go { text-decoration: underline; }
+
+  .invite { display: grid; grid-template-columns: minmax(0, 1fr) 56%; align-items: center; background: #cac4b6; }
+  .invite img { display: block; width: 100%; height: auto; order: 2; }
+  .invite > div { padding: 40px max(var(--pad), calc((100vw - 1216px) / 2)) 40px clamp(28px, 4vw, 64px); }
+  .invite h2 { font-size: clamp(40px, 5vw, 76px); text-wrap: balance; }
+  .invite p { margin: 18px 0 26px; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; }
+  .invite .btn { font-size: 18px; padding-inline: 32px; }
+
+  @media (max-width: 860px) {
+    .side { flex-basis: 100%; }
+    .pair, .invite { grid-template-columns: minmax(0, 1fr); }
+    .pair { gap: 48px; }
+    .invite img { order: 0; }
+    .invite > div { padding: 32px var(--pad) 48px; }
   }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  @media (max-width: 900px) {
-    .hero { display: block; min-height: 0; background: linear-gradient(var(--bg), var(--wall) 60%); }
-    .hero-text { width: auto; padding: 24px var(--pad) 8px; }
-    .hero img { position: static; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
-  }
-  .lead-big { margin: 0; border-top: 4px solid var(--ink); padding-top: 14px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.3; }
-  .albums { padding-block: 72px 88px; }
-  .albums h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
-  .grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 32px; }
-  .grid a { display: flex; flex-direction: column; gap: 10px; border: 2px solid var(--ink); background: #fff; padding: 28px; color: var(--ink); }
-  .grid a:hover .go { text-decoration: underline; }
-  .name { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.05; }
-  .desc { font-size: 18px; line-height: 1.5; color: var(--muted); }
-  .go { margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--link); }
+  @media (max-width: 640px) { h1 { font-size: clamp(46px, 15.6vw, 100px); } }
 </style>

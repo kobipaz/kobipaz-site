@@ -1,0 +1,88 @@
+---
+// הסינגלים בעמוד "הפקות אולפן": העטיפות עצמן, ולכל שיר הנגנים שלו כערוצים צבעוניים.
+// כל שיר רביעי גדול, ולצידו כל הנגנים; האחרים קטנים והצוות נפתח בלחיצה. שיר חדש = שורה ב-studio שב-productions.ts.
+import YouTube from '../YouTube.astro';
+import { tracksOf, trackColors } from '../../data/trackColors';
+import type { Production } from '../../data/productions';
+interface Props { items: Production[] }
+const { items } = Astro.props;
+const songs = items.map((p, i) => {
+  const rows = p.credits.map((c) => ({ ...c, t: tracksOf(c.role) }));
+  return { ...p, big: i % 4 === 0, flip: i % 8 === 4, players: rows.filter((r) => r.t.length), rest: rows.filter((r) => !r.t.length) };
+});
+const swatch = (t: (keyof typeof trackColors)[]) =>
+  `background:${t.length > 1 ? `linear-gradient(${t.map((k, i) => `${trackColors[k]} ${(i / t.length) * 100}% ${((i + 1) / t.length) * 100}%`).join(',')})` : trackColors[t[0]]}`;
+---
+<ol class="covers" data-covers>
+  {songs.map((s) => (
+    <li data-song class:list={{ big: s.big, flip: s.flip }}>
+      <div class="cover"><YouTube id={s.id} title={`${s.title} – ${s.by}`} playSize={s.big ? 92 : 64} /></div>
+      <div class="text">
+        <h3 class="head"><bdi lang={s.lang}>{s.title}</bdi></h3>
+        <p class="by">{s.byLabel && `${s.byLabel}: `}<bdi>{s.by}</bdi> <span>{s.year}</span></p>
+        {s.note && <p class="note">{s.note}</p>}
+        {s.big && <ul class="players">{s.players.map((r) => <li><i style={swatch(r.t)}></i><span>{r.role}</span><b>{r.name}</b></li>)}</ul>}
+        <details>
+          <summary>{s.big ? 'קרדיטים מלאים' : s.players.length ? 'מי מנגן, וכל הקרדיטים' : 'קרדיטים'}</summary>
+          {!s.big && s.players.length > 0 && <ul class="players">{s.players.map((r) => <li><i style={swatch(r.t)}></i><span>{r.role}</span><b>{r.name}</b></li>)}</ul>}
+          <ul class="players rest">{s.rest.map((r) => <li><span>{r.role}</span><b>{r.name}</b></li>)}</ul>
+        </details>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .covers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(56px, 6vw, 88px) clamp(24px, 3vw, 44px); }
+  .covers > li { min-width: 0; }
+  .big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 3.6vw, 56px); align-items: center; }
+  .flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+  .flip .cover { order: 2; }
+  /* כפתור הניגון בפינה, כדי שלא יסתיר את הפנים והכותרות שעל העטיפות */
+  .cover :global(.lyt-play) { top: auto; left: auto; bottom: 18px; right: 18px; transform: none; }
+  .cover :global(.lyt-btn:hover .lyt-play) { transform: scale(1.06); }
+  .cover :global(lite-youtube.lyt) { --play: 60px !important; }
+  .text { padding-top: 18px; }
+  .big .text { padding-top: 0; }
+  h3 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; text-wrap: balance; }
+  .big h3 { font-size: clamp(40px, 4.8vw, 68px); line-height: 1; }
+  .by { margin: 6px 0 0; font-size: 18px; font-weight: 700; }
+  .by span { margin-inline-start: 8px; font-weight: 400; color: var(--muted); }
+  .big .by { margin-top: 12px; font-size: 22px; }
+  .note { margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: var(--muted); }
+  .big .note { font-size: 18px; }
+
+  .players { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 5px; }
+  .players li { display: grid; grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; font-size: 16px; line-height: 1.35; }
+  .players i { align-self: stretch; min-height: 30px; }
+  .players b { font-weight: 700; }
+  .rest li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 4px; align-items: start; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; padding-block: 10px; font-size: 16px; font-weight: 700; color: var(--link); }
+  details .players { margin-top: 6px; }
+
+  @media (max-width: 960px) {
+    .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .big, .flip { display: block; }
+    .big .text { padding-top: 20px; }
+    .covers > li:nth-child(4n) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) { .covers { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  // שיר שהתחיל לנגן עוצר את השיר שניגן לפניו
+  const cells = [...document.querySelectorAll<HTMLElement>('[data-covers] [data-song]')];
+  let playing: HTMLElement | null = null;
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.youtube-nocookie.com') return;
+    const cell = cells.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+    if (!cell) return;
+    let m: { event?: string; info?: unknown };
+    try { m = JSON.parse(e.data); } catch { return; }
+    const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+    if (state !== 1 || playing === cell) return;
+    playing?.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), e.origin);
+    playing = cell;
+  });
+</script>
