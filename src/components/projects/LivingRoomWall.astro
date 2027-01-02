@@ -1,0 +1,117 @@
+---
+// "שירים בסלון" (2.1.2027): הסרטונים תלויים על קיר הסלון, בגדלים שונים. כשמנגנים, האור בסלון יורד
+// (data-dim על .room שבעמוד), ומעל הסרטון נדלקת נורת הקלטה עם הזמן האמיתי של השיר.
+// שיר חדש = שורה ב-chapters שבעמוד. השיר הראשון בכל פרק גדול, עם הטקסט לצידו; span = רוחב השאר, מתוך 12.
+import YouTube from '../YouTube.astro';
+export interface RoomSong { id: string; title: string; with: string; year: string; time: string; orig: string; note: string; span?: number }
+export interface Chapter { title: string; years: string; lead?: string; songs: RoomSong[] }
+interface Props { chapters: Chapter[] }
+const { chapters } = Astro.props;
+const ltr = (t: string) => /^[A-Za-z]/.test(t) && !/[א-ת]/.test(t);
+---
+<div data-wall>
+  {chapters.map((c, n) => (
+    <section class="wrap chapter" aria-labelledby={`room-${n}`}>
+      <header>
+        <h2 class="head" id={`room-${n}`}>{c.title}</h2>
+        <p class="head years" dir="ltr">{c.years}</p>
+        {c.lead && <p class="lead">{c.lead}</p>}
+      </header>
+      <ol>
+        {c.songs.map((s, i) => (
+          <li data-song class:list={{ big: i === 0 }} style={i ? `--span:${s.span ?? 4}` : undefined}>
+            <div class="shot">
+              <p class="rec" aria-hidden="true"><i></i>מתנגן עכשיו <b dir="ltr"><span data-now>0:00</span> / {s.time}</b></p>
+              <div class="frame"><YouTube id={s.id} title={`${s.title} – ${s.with}`} playSize={i ? 64 : 88} /></div>
+            </div>
+            <div class="text">
+              <h3 class="head"><span dir={ltr(s.title) ? 'ltr' : undefined}>{s.title}</span></h3>
+              <p class="with">{s.with}</p>
+              {s.note && <p class="note">{s.note}</p>}
+              <p class="orig">{s.orig && <>{s.orig}<br /></>}{s.year}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  .chapter { padding-top: clamp(72px, 9vw, 128px); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+  header h2 { margin: 0; font-size: clamp(42px, 5.6vw, 76px); line-height: 1; }
+  .years { margin: 0; font-size: clamp(22px, 2.4vw, 32px); color: var(--soft); }
+  .lead { flex-basis: 100%; margin: 12px 0 0; max-width: 36em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.55; }
+
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(64px, 6vw, 84px) clamp(28px, 3.4vw, 48px); padding-top: 64px; }
+  li { grid-column: span var(--span, 12); transition: opacity .7s; }
+  .big { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 3.4vw, 48px); align-items: center; }
+
+  /* תמונה ממוסגרת על הקיר: פספרטו לבן ומסגרת עץ דקה, כמו השולחן והמזנון בסלון */
+  .shot { position: relative; }
+  .frame { padding: 9px; background: #fff; border: 5px solid var(--wood); box-shadow: 0 18px 30px -14px rgba(22, 35, 58, .5); transition: box-shadow .7s, background .7s; }
+  .big .frame { padding: 14px; border-width: 7px; }
+
+  .rec { position: absolute; bottom: calc(100% + 10px); right: 0; margin: 0; display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; opacity: 0; transition: opacity .5s; white-space: nowrap; }
+  .rec i { width: 12px; height: 12px; border-radius: 50%; background: #ff4438; }
+  .rec b { font-variant-numeric: tabular-nums; }
+  .on .rec { opacity: 1; }
+  .on .rec i { animation: rec 2s ease-in-out infinite; }
+  @keyframes rec { 50% { opacity: .35; } }
+  .on .frame { box-shadow: 0 0 90px 12px rgba(255, 190, 112, .5); }
+
+  .text { padding-top: 18px; }
+  .big .text { padding-top: 0; }
+  .text p { margin: 0; }
+  h3 { margin: 0; font-size: clamp(25px, 2.2vw, 31px); line-height: 1.12; text-wrap: balance; }
+  h3 span { display: inline-block; text-align: right; }
+  .big h3 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.02; }
+  .with { margin-top: 5px !important; font-size: 18px; font-weight: 700; color: var(--sofa-ink); transition: color .7s; }
+  .big .with { margin-top: 12px !important; font-size: 22px; line-height: 1.35; }
+  .note { margin-top: 10px !important; font-size: 17px; line-height: 1.55; }
+  .big .note { margin-top: 20px !important; font-size: 20px; line-height: 1.6; }
+  .orig { margin-top: 10px !important; font-size: 16px; line-height: 1.5; color: var(--soft); transition: color .7s; }
+
+  [data-wall]:has(.on) li:not(.on) { opacity: .38; }
+  [data-wall]:has(.on) li:not(.on):is(:hover, :focus-within) { opacity: 1; }
+
+  @media (max-width: 960px) {
+    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li { grid-column: span 1; }
+    .big { grid-column: 1 / -1; display: block; }
+    .big .text { padding-top: 22px; }
+  }
+  @media (max-width: 640px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 56px; padding-top: 52px; }
+    .big .frame, .frame { padding: 7px; border-width: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { li, .frame, .rec, .with, .orig { transition: none; } .on .rec i { animation: none; } }
+</style>
+
+<script>
+  // הנגן מדווח על מצבו ועל הזמן (YouTube.astro מבקש זאת): מנגן = האור בסלון יורד, ושיר אחר שהתנגן נעצר
+  const wall = document.querySelector<HTMLElement>('[data-wall]');
+  if (wall) {
+    const room = wall.closest<HTMLElement>('.room');
+    const cells = [...wall.querySelectorAll<HTMLElement>('[data-song]')];
+    const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    window.addEventListener('message', (e) => {
+      if (e.origin !== 'https://www.youtube-nocookie.com') return;
+      const cell = cells.find((c) => c.querySelector('iframe')?.contentWindow === e.source);
+      if (!cell) return;
+      let m: { event?: string; info?: unknown };
+      try { m = JSON.parse(e.data); } catch { return; }
+      const info = m.info as { playerState?: number; currentTime?: number } | null;
+      if (typeof info?.currentTime === 'number') cell.querySelector('[data-now]')!.textContent = clock(info.currentTime);
+      const state = m.event === 'onStateChange' ? m.info : info?.playerState;
+      if (state === 1 && !cell.classList.contains('on')) {
+        cells.forEach((c) => {
+          c.classList.toggle('on', c === cell);
+          if (c !== cell) c.querySelector('iframe')?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), e.origin);
+        });
+      } else if (state === 0 || state === 2) cell.classList.remove('on');
+      room?.toggleAttribute('data-dim', cells.some((c) => c.classList.contains('on')));
+    });
+  }
+</script>
