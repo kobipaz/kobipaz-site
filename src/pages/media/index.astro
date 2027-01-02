@@ -21,8 +21,8 @@ const theatre = [
 
 const lodz = { id: '3vaK0YP9scM', name: 'המדריך ללודג׳', en: 'The Lodz Guide', desc: 'סרט קצר. הוקרן בפסטיבל הקולנוע היהודי ירושלים, 2019' };
 const cartoons = [
-  { id: 'CFwNTXqXQ88', name: 'טום וג׳רי', en: 'Tom and Jerry', desc: 'סרט מצויר, עם פסקול חדש שכתבתי' },
-  { id: '3L1qyjc3e7g', name: 'דואר מחלקה שנייה', en: 'Second Class Mail', desc: 'סרט אנימציה של אליסון סנודן, עם פסקול חדש שכתבתי ב־2019' },
+  { id: 'CFwNTXqXQ88', name: 'טום וג׳רי', en: 'Tom and Jerry', desc: 'סרט מצויר. גם המוזיקה המקורית וגם עיצוב פס הקול הם שלי', slug: 'tom-and-jerry' },
+  { id: '3L1qyjc3e7g', name: 'דואר מחלקה שנייה', en: 'Second Class Mail', desc: 'סרט אנימציה של אליסון סנודן, עם פסקול חדש שכתבתי ב־2019', slug: 'second-class-mail' },
 ];
 
 // הטקסטים מתיאורי הסרטונים ביוטיוב
@@ -76,7 +76,7 @@ const electronic = [
         <h3 class="head name">{lodz.name}</h3>
         <bdi lang="en" class="en">{lodz.en}</bdi>
         <p class="desc">{lodz.desc}</p>
-        <a href={url('filmTv')} class="go">לעמוד הסרט ולמוזיקה ←</a>
+        <a href={url('filmTv', 'lodz')} class="go">לעמוד הסרט ולמוזיקה ←</a>
       </div>
     </div>
   </section>
@@ -90,7 +90,7 @@ const electronic = [
           <h3 class="head name">{f.name}</h3>
           <bdi lang="en" class="en">{f.en}</bdi>
           <p class="desc">{f.desc}</p>
-          <a href={url('filmTv')} class="go">לעמוד הסרט ולמוזיקה ←</a>
+          <a href={url('filmTv', f.slug)} class="go">לעמוד הסרט ולמוזיקה ←</a>
         </div>
       ))}
     </div>

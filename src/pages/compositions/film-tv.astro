@@ -1,20 +1,20 @@
 ---
 // הלחנה לקולנוע וטלוויזיה – לפי design/FilmTV.dc.html
+// עיצוב הוליוודי (קובי, 2.1.2027): שלט קולנוע עם נורות, זרקורים, וכל סרט בבמה ובמסגרת משלו.
 // התיאור של כל סרט קיים בעברית ובאנגלית; כפתורי השפה מחליפים ביניהם.
 import { clef, head } from '../../components/music/notation';
 import Layout from '../../layouts/Layout.astro';
-import MediaList from '../../components/compositions/MediaList.astro';
-import NameBand from '../../components/compositions/NameBand.astro';
-import Facts from '../../components/compositions/Facts.astro';
+import YouTube from '../../components/YouTube.astro';
 import CtaBand from '../../components/compositions/CtaBand.astro';
 import { url } from '../../data/routes';
 
-type Txt = { paras: string[]; score: string; credits: { role: string; name: string }[] };
-const films: { title: string; heb: string; kind: string; year: string; tag: string; id: string; he: Txt; en: Txt }[] = [
+type Txt = { mine: string[]; paras: string[]; score: string; credits: { role: string; name: string }[] };
+const films: { slug: string; title: string; heb: string; kind: string; year: string; tag: string; id: string; he: Txt; en: Txt }[] = [
   // פרטי ההקרנה מהזמנת הפסטיבל (קובי, 31.12.2026)
   {
-    title: 'The Lodz Guide', heb: 'המדריך ללודג׳', kind: 'סרט קצר', year: '2019', tag: 'פסטיבל הקולנוע היהודי ירושלים', id: '3vaK0YP9scM',
+    slug: 'lodz', title: 'The Lodz Guide', heb: 'המדריך ללודג׳', kind: 'סרט קצר', year: '2019', tag: 'פסטיבל הקולנוע היהודי ירושלים', id: '3vaK0YP9scM',
     he: {
+      mine: ['מוזיקה מקורית'],
       paras: ['הסרט הוקרן בפסטיבל הקולנוע היהודי ה־21 בירושלים, בדצמבר 2019, בסינמטק ירושלים, במסגרת ״ירושלים – לודז׳: קצב של שתי ערים״.'],
       score: 'מוזיקה מקורית שכתבתי לסרט.',
       credits: [
@@ -23,6 +23,7 @@ const films: { title: string; heb: string; kind: string; year: string; tag: stri
       ],
     },
     en: {
+      mine: ['Original music'],
       paras: ['The film was screened at the 21st Jerusalem Jewish Film Festival in December 2019, at the Jerusalem Cinematheque, as part of “Jerusalem–Lodz: A Rhythm of Two Cities”.'],
       score: 'Original music I wrote for the film.',
       credits: [
@@ -32,8 +33,9 @@ const films: { title: string; heb: string; kind: string; year: string; tag: stri
     },
   },
   {
-    title: 'Second Class Mail', heb: 'דואר מחלקה שנייה', kind: 'סרט אנימציה קצר', year: '1984 · פסקול 2019', tag: 'אנימציה · פסקול חדש', id: '3L1qyjc3e7g',
+    slug: 'second-class-mail', title: 'Second Class Mail', heb: 'דואר מחלקה שנייה', kind: 'סרט אנימציה קצר', year: '1984 · פסקול 2019', tag: 'אנימציה · פסקול חדש', id: '3L1qyjc3e7g',
     he: {
+      mine: ['מוזיקה מקורית'],
       paras: [
         'סרט של אליסון סנודן על אישה מבוגרת שמחפשת אהבה וחברה – עם סוף בלתי צפוי. אליסון יצרה אותו כסטודנטית בבית הספר הלאומי לקולנוע וטלוויזיה (NFTS) ב־1984. דייוויד כתב איתה את התסריט, עשה את הסאונד וחלק מהאנימציה. הסרט נעשה בשלושה חודשים בלבד, בסוף ארבע שנות לימוד שהוקדשו בעיקר לצילום חי.',
         'בצוות היו שמות גדולים בעולם האנימציה – ניק פארק, מארק בייקר ובארי בייקר. הסרט אורך 4 דקות בלבד, אבל זכה בכמה פרסים, ביניהם סרט הסטודנטים הטוב ביותר באנסי, והיה מועמד לאוסקר. כאן – הגרסה המשוחזרת הדיגיטלית.',
@@ -48,6 +50,7 @@ const films: { title: string; heb: string; kind: string; year: string; tag: stri
       ],
     },
     en: {
+      mine: ['Original music'],
       paras: [
         'Second Class Mail is a film by Alison Snowden and is about an old woman’s quest for love and companionship, with an unexpected ending. Alison made it as a student at the National Film and Television School in 1984. David co-wrote it, did the sound and some of the animation. It was made in just three months at the end of their four year film school course, which otherwise, consisted of live action work.',
         'The crew on the film included such big time animation names as Nick Park, Mark Baker and Barry Baker. Second Class Mail runs only 4 minutes, but it won a number of awards including best student film at Annecy and an Oscar nomination. This is the digitally restored version of the film.',
@@ -63,35 +66,33 @@ const films: { title: string; heb: string; kind: string; year: string; tag: stri
     },
   },
   {
-    title: 'Tom and Jerry', heb: 'טום וג׳רי', kind: 'סדרת סרטים מצוירים', year: 'מאז 1940', tag: 'סרט מצויר · פסקול חדש', id: 'CFwNTXqXQ88',
+    slug: 'tom-and-jerry', title: 'Tom and Jerry', heb: 'טום וג׳רי', kind: 'סדרת סרטים מצוירים', year: 'מאז 1940', tag: 'סרט מצויר · פסקול חדש', id: 'CFwNTXqXQ88',
     he: {
+      // קובי, 2.1.2027: להבהיר שגם המוזיקה וגם עיצוב פס הקול שלו
+      mine: ['מוזיקה מקורית', 'עיצוב פס הקול'],
       paras: ['טום וג׳רי היא סדרת סרטים מצוירים אמריקאית בסגנון קומדיית סלפסטיק, שיצרו ויליאם האנה וג׳וזף ברברה ב־1940. במרכזה היריבות בין טום, החתול, לג׳רי, העכבר. בפרקים רבים מופיעות גם כמה דמויות חוזרות.'],
-      score: 'פסקול חדש שכתבתי לפרק במסגרת לימודי התואר השני בהלחנה לקולנוע ולבמה, באקדמיה למוסיקה ולמחול בירושלים.',
+      score: 'גם המוזיקה המקורית וגם עיצוב פס הקול הם שלי. יצרתי אותם לפרק במסגרת לימודי התואר השני בהלחנה לקולנוע ולבמה, באקדמיה למוסיקה ולמחול בירושלים.',
       credits: [
         { role: 'יוצרים', name: 'ויליאם האנה וג׳וזף ברברה' },
         { role: 'סוגה', name: 'קומדיית סלפסטיק מצוירת' },
-        { role: 'מוזיקה מקורית', name: 'קובי פז – תואר שני, האקדמיה למוסיקה ולמחול בירושלים' },
+        { role: 'מוזיקה מקורית', name: 'קובי פז' },
+        { role: 'עיצוב פס הקול', name: 'קובי פז' },
+        { role: 'במסגרת', name: 'תואר שני, האקדמיה למוסיקה ולמחול בירושלים' },
       ],
     },
     en: {
+      mine: ['Original music', 'Sound design'],
       paras: ['Tom and Jerry is an American comedy slapstick cartoon series created in 1940 by William Hanna and Joseph Barbera. It centers on a rivalry between the title characters Tom, a cat, and Jerry, a mouse. Many episodes also feature several recurring characters.'],
-      score: 'A new score I wrote for the episode as part of my Master’s studies in Composition for Film and Stage at the Jerusalem Academy of Music and Dance.',
+      score: 'Both the original music and the sound design are mine. I created them for the episode as part of my Master’s studies in Composition for Film and Stage at the Jerusalem Academy of Music and Dance.',
       credits: [
         { role: 'Created by', name: 'William Hanna & Joseph Barbera' },
         { role: 'Genre', name: 'Slapstick comedy cartoon' },
-        { role: 'Original music', name: 'Kobi Paz – Master’s studies, Jerusalem Academy of Music and Dance' },
+        { role: 'Original music', name: 'Kobi Paz' },
+        { role: 'Sound design', name: 'Kobi Paz' },
+        { role: 'Made during', name: 'Master’s studies, Jerusalem Academy of Music and Dance' },
       ],
     },
   },
-];
-const count = films.length;
-
-const band = ['The Lodz Guide', 'Second Class Mail', 'Tom and Jerry', 'Jerusalem Jewish Film Festival', 'Annecy'];
-const facts = [
-  { role: 'התפקיד שלי', name: 'פסקול מקורי', me: true },
-  { role: 'סרטים בעמוד', name: `${count} סרטים` },
-  { role: 'סוגה', name: 'סרט קצר, אנימציה וסרטים מצוירים' },
-  { role: 'במסך הגדול', name: 'פסטיבל הקולנוע היהודי ירושלים 2019' },
 ];
 const steps = [
   { n: '01', en: 'Spotting', title: 'איפה נכנסת מוזיקה', text: 'צפייה בסרט וסימון הרגעים שבהם המוזיקה נכנסת, יוצאת או מחליפה כיוון.' },
@@ -104,10 +105,9 @@ const links = [
   { name: 'עיבודים לתזמורת', href: url('arrangements'), desc: 'עיבוד ותזמור לכל סוגי התזמורות וההרכבים' },
 ];
 
-const items = films.map((f) => ({ id: f.id, title: f.title, lang: 'en', sub: `${f.heb} · ${f.kind}`, len: f.year, tag: f.tag }));
 const langs = [
-  { key: 'he', label: 'עברית', about: 'על הסרט', scoreLabel: 'המוזיקה' },
-  { key: 'en', label: 'English', about: 'About the film', scoreLabel: 'The score' },
+  { key: 'he', label: 'עברית', about: 'על הסרט', scoreLabel: 'הפסקול', by: 'קובי פז' },
+  { key: 'en', label: 'English', about: 'About the film', scoreLabel: 'The soundtrack', by: 'Kobi Paz' },
 ] as const;
 
 // התווים מתחת לסרט: 2/4, והתו הראשון של תיבה 2 ושל תיבה 3 נופל בדיוק על החיתוך בין התמונות
@@ -116,32 +116,118 @@ const n = (step: number, x: number, kind: 'black' | 'half', c = '#111111') => {
   const y = Y0 - step * 6, up = step < 4, sx = x + (up ? 6.5 : -6.5);
   return head(step, kind, x, Y0, SP, c) + `<line x1="${sx}" y1="${y}" x2="${sx}" y2="${y + (up ? -42 : 42)}" stroke="${c}" stroke-width="1.7"/>`;
 };
-const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'black') + n(5, 142, 'black', '#d2502d') + n(4, 200, 'black') + n(7, 258, 'half', '#d2502d')
+const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'black') + n(5, 142, 'black', '#a3182b') + n(4, 200, 'black') + n(7, 258, 'half', '#a3182b')
   + [128, 244].map((x) => `<line x1="${x}" y1="268" x2="${x}" y2="316" stroke="#111111" stroke-width="1.5"/>`).join('')
   + ['2', '4'].map((t, k) => `<text x="65" y="${291.3 + k * 24}" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="700" font-size="34" fill="#111111">${t}</text>`).join('')
   + '<line x1="370" y1="268" x2="370" y2="316" stroke="#111111" stroke-width="1.5"/><rect x="374" y="267.3" width="6" height="49.4" fill="#111111"/>';
----
-<Layout title="הלחנה לקולנוע וטלוויזיה"
-  description="פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה. The Lodz Guide, Second Class Mail, Tom and Jerry.">
 
-  <section class="wrap hero">
-    <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('creation')}>יצירה</a><span aria-hidden="true">/</span><a href={url('media')}>יצירות והלחנה למדיה</a><span aria-hidden="true">/</span><span aria-current="page">קולנוע וטלוויזיה</span>
-    </nav>
-    <div class="hero-row">
-      <div class="hero-main">
-        <div class="eyebrow">פסקול · מוזיקה לתמונה · סרטים ואנימציה</div>
-        <h1 class="head">הלחנה<br /><span class="accent">לקולנוע</span><br />ולטלוויזיה</h1>
-        <p lang="en" dir="ltr" class="head en-sub">Film &amp; TV Scoring</p>
-        <div class="lead">
-          <p>פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה.</p>
-          <p lang="en" dir="ltr" class="en-r">New scores for existing films – music written to picture, timed to every cut, glance and movement.</p>
-        </div>
-        <div class="btns">
-          <a href="#screen" class="btn btn-dark">▶︎ לצפייה בסרטים</a>
-          <a href={url('compositions')} class="btn btn-outline">לשירים שהלחנתי</a>
+// צללית של דקל (איור מקורי): גזע מעוקל וכפות שמצוירות לפי זווית
+const palm = (x: number, top: number, lean: number, k: number) => {
+  const leaf = (deg: number, len: number) => {
+    const r = (deg * Math.PI) / 180, ex = x + Math.cos(r) * len * k, ey = top - Math.sin(r) * len * k + len * .42 * k;
+    const mx = x + Math.cos(r) * len * .55 * k, my = top - Math.sin(r) * len * .8 * k - len * .16 * k;
+    return `<path d="M${x} ${top} Q${mx} ${my} ${ex} ${ey} Q${mx} ${my + 15 * k} ${x} ${top + 5 * k} Z"/>`;
+  };
+  return `<path d="M${x - 3 * k} ${top} Q${x + lean * .2} ${(top + 400) / 2} ${x + lean - 6 * k} 400 L${x + lean + 6 * k} 400 Q${x + lean * .2 + 8 * k} ${(top + 400) / 2} ${x + 3 * k} ${top} Z"/>`
+    + [-28, 0, 22, 48, 74, 106, 132, 158, 180, 208].map((d, i) => leaf(d, 62 + (i % 3) * 9)).join('');
+};
+const palmsL = palm(70, 130, -18, 1.15) + palm(165, 215, 14, .85);
+const palmsR = palm(150, 110, 20, 1.2) + palm(58, 225, -12, .8);
+---
+<Layout title="הלחנה לקולנוע וטלוויזיה" keywords="סאונד עיצוב פס קול פסקול סרטים"
+  description="מוזיקה מקורית לקולנוע, לאנימציה ולטלוויזיה – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה. The Lodz Guide, Second Class Mail, Tom and Jerry.">
+<div class="hw" id="films-page" data-lang="he">
+
+  <section class="hero">
+    <div class="sky" aria-hidden="true">
+      <i class="beam b1"></i><i class="beam b2"></i><i class="beam b3"></i><i class="beam b4"></i>
+      <svg class="palms pl" viewBox="0 0 240 400"><Fragment set:html={palmsL} /></svg>
+      <svg class="palms pr" viewBox="0 0 240 400"><Fragment set:html={palmsR} /></svg>
+    </div>
+    <div class="wrap hero-in">
+      <nav aria-label="פירורי לחם" class="crumbs">
+        <a href={url('creation')}>יצירה</a><span aria-hidden="true">/</span><a href={url('media')}>יצירות והלחנה למדיה</a><span aria-hidden="true">/</span><span aria-current="page">קולנוע וטלוויזיה</span>
+      </nav>
+      <div class="marquee">
+        <p lang="en" dir="ltr" class="crown">Film &amp; TV Scoring</p>
+        <div class="bulbs sign">
+          <div class="board">
+            <h1 class="head">הלחנה <span>לקולנוע</span> ולטלוויזיה</h1>
+            <p class="by">מוזיקה מקורית: קובי פז</p>
+          </div>
         </div>
       </div>
+      <div class="lead">
+        <p>פסקול חדש לסרטים קיימים – מוזיקה שנכתבת לתמונה, לפי התזמון של כל חיתוך, מבט ותנועה.</p>
+        <p lang="en" dir="ltr">New scores for existing films – music written to picture, timed to every cut, glance and movement.</p>
+      </div>
+      <ul class="tickets">
+        {films.map((f) => (
+          <li><a href={`#${f.slug}`}><span lang="en" dir="ltr" class="deco">{f.title}</span><span>{f.heb}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="screen" aria-labelledby="screen-h">
+    <div class="wrap bar">
+      <h2 id="screen-h" class="head">על המסך <span lang="en" dir="ltr" class="deco">On Screen</span></h2>
+      <div role="group" aria-label="שפת התיאור" class="langs">
+        {langs.map((g, j) => <button type="button" data-lang={g.key} aria-pressed={j === 0 ? 'true' : 'false'}>{g.label}</button>)}
+      </div>
+    </div>
+
+    {films.map((f, i) => (
+      <article id={f.slug} class:list={['film', `f${i + 1}`]} aria-labelledby={`${f.slug}-h`}>
+        <div class="stage">
+          <div class="valance" aria-hidden="true"></div>
+          <div class="house">
+            <h3 id={`${f.slug}-h`} class="plate">
+              <span lang="en" dir="ltr" class="deco">{f.title}</span>
+              <span class="head heb">{f.heb}</span>
+            </h3>
+            <div class="bulbs frame"><div class="gilt"><YouTube id={f.id} title={f.heb} /></div></div>
+          </div>
+        </div>
+
+        <div class="wrap prog">
+          {langs.map((g) => {
+            const T = f[g.key];
+            return (
+              <div class:list={['about', { poster: i === 0 }]} data-about={g.key} lang={g.key} dir={g.key === 'en' ? 'ltr' : 'rtl'}>
+                <ul class="mine" aria-label={g.key === 'en' ? 'My role' : 'התפקיד שלי'}>
+                  {T.mine.map((m) => <li><strong class="head">{m}</strong><span>{g.by}</span></li>)}
+                </ul>
+                <div class="cols">
+                  <div>
+                    <h4>{g.about}</h4>
+                    {T.paras.map((p) => <p>{p}</p>)}
+                    <h4>{g.scoreLabel}</h4>
+                    <p class="score">{T.score}</p>
+                    <a href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener" class="yt">{g.key === 'en' ? 'Watch on YouTube →' : 'לצפייה ביוטיוב ←'}</a>
+                  </div>
+                  <dl>
+                    {T.credits.map((k) => <div><dt>{k.role}</dt><dd>{k.name}</dd></div>)}
+                  </dl>
+                  {i === 0 && (
+                    <a href="/images/lodz/festival-poster-1000.webp" class="fest" aria-label={g.key === 'en' ? 'Enlarge the festival invitation' : 'הגדלת הזמנת הפסטיבל'}>
+                      <img src="/images/lodz/festival-poster-480.webp" width="480" height="746" loading="lazy" decoding="async"
+                        alt="הזמנת פסטיבל הקולנוע היהודי ירושלים, דצמבר 2019: ירושלים – לודז׳, קצב של שתי ערים" />
+                      <span>{g.key === 'en' ? 'Enlarge' : 'להגדלה'}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section aria-labelledby="how" class="wrap how">
+    <div class="how-top">
+      <h2 id="how" class="head">לכתוב <span class="gold">לתמונה</span> <span lang="en" dir="ltr" class="deco">Writing to Picture</span></h2>
       <figure class="art">
         <svg role="img" aria-label="סרט צילום עם שלוש תמונות, ומתחתיו חמשה עם תווים מסונכרנים לתמונות" viewBox="0 0 400 400">
 <rect x="20" y="70" width="360" height="130" fill="#111111"></rect>
@@ -150,78 +236,24 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
 <rect x="32" y="182" width="14" height="10"></rect><rect x="72" y="182" width="14" height="10"></rect><rect x="112" y="182" width="14" height="10"></rect><rect x="152" y="182" width="14" height="10"></rect><rect x="192" y="182" width="14" height="10"></rect><rect x="232" y="182" width="14" height="10"></rect><rect x="272" y="182" width="14" height="10"></rect><rect x="312" y="182" width="14" height="10"></rect><rect x="352" y="182" width="14" height="10"></rect>
 </g>
 <rect x="32" y="98" width="104" height="74" fill="#3a3a3a"></rect>
-<rect x="148" y="98" width="104" height="74" fill="#d2502d"></rect>
+<rect x="148" y="98" width="104" height="74" fill="#a3182b"></rect>
 <rect x="264" y="98" width="104" height="74" fill="#3a3a3a"></rect>
 <path d="M188 120 L216 135 L188 150 Z" fill="#ffffff"></path>
 <g stroke="#111111" stroke-width="1.5">
 <line x1="20" y1="268" x2="380" y2="268"></line><line x1="20" y1="280" x2="380" y2="280"></line><line x1="20" y1="292" x2="380" y2="292"></line><line x1="20" y1="304" x2="380" y2="304"></line><line x1="20" y1="316" x2="380" y2="316"></line>
 </g>
-<g stroke="#d2502d" stroke-width="2" stroke-dasharray="4 5">
+<g stroke="#a3182b" stroke-width="2" stroke-dasharray="4 5">
 <line x1="142" y1="204" x2="142" y2="340"></line><line x1="258" y1="204" x2="258" y2="340"></line>
 </g>
 <Fragment set:html={filmNotes} />
-<text x="200" y="362" text-anchor="middle" font-family="Heebo, sans-serif" font-size="15" font-weight="700" fill="#b8401f">00:01:12:08</text>
+<text x="200" y="362" text-anchor="middle" font-family="Heebo, sans-serif" font-size="15" font-weight="700" fill="#a3182b">00:01:12:08</text>
 </svg>
-        <figcaption><span>כל חיתוך – נקודת סנכרון</span><span lang="en" dir="ltr" class="cap-b">hit point</span></figcaption>
+        <figcaption><span>כל חיתוך – נקודת סנכרון</span><span lang="en" dir="ltr">hit point</span></figcaption>
       </figure>
     </div>
-  </section>
-
-  <NameBand label="הסרטים והיוצרים" names={band} lang="en" />
-  <Facts facts={facts} size={26} />
-
-  <MediaList id="screen" items={items} listLabel="רשימת הסרטים" rowHeight={84}>
-    <Fragment slot="head">
-      <div class="sec-k">{count} סרטים · פסקול חדש קובי פז</div>
-      <h2 class="head sec-h">על המסך <span lang="en" dir="ltr" class="sec-en">On Screen</span></h2>
-    </Fragment>
-    <div slot="tools" role="group" aria-label="שפת התיאור" class="langs">
-      {langs.map((g, j) => <button type="button" data-lang={g.key} aria-pressed={j === 0 ? 'true' : 'false'}>{g.label}</button>)}
-    </div>
-    {(_: unknown, i: number) => {
-      const f = films[i];
-      return (
-        <>
-          <div>
-            <div class="d-k">סרט {i + 1} מתוך {count} · {f.kind}</div>
-            <div lang="en" class="head d-title">{f.title}</div>
-            <div class="d-heb">{f.heb}</div>
-          </div>
-          <div class:list={['full', 'about-wrap', { 'with-poster': i === 0 }]}>
-            {i === 0 && (
-              <a href="/images/lodz/festival-poster-1000.webp" class="fest" aria-label="הגדלת הזמנת הפסטיבל">
-                <img src="/images/lodz/festival-poster-480.webp" width="480" height="746" loading="lazy" decoding="async"
-                  alt="הזמנת פסטיבל הקולנוע היהודי ירושלים, דצמבר 2019: ירושלים – לודז׳, קצב של שתי ערים" />
-                <span class="fest-cap">להגדלה</span>
-              </a>
-            )}
-            {langs.map((g) => {
-              const T = f[g.key];
-              return (
-                <div class="about" data-about={g.key} lang={g.key} dir={g.key === 'en' ? 'ltr' : 'rtl'}>
-                  <div class="ab-k">{g.about}</div>
-                  {T.paras.map((p) => <p class="ab-p">{p}</p>)}
-                  <div class="score">
-                    <div class="ab-k">{g.scoreLabel}</div>
-                    <p>{T.score}</p>
-                  </div>
-                  <dl class="d-dl ab-dl">
-                    {T.credits.map((k) => <><dt>{k.role}</dt><dd>{k.name}</dd></>)}
-                  </dl>
-                </div>
-              );
-            })}
-          </div>
-        </>
-      );
-    }}
-  </MediaList>
-
-  <section aria-labelledby="how" class="wrap how">
-    <h2 id="how" class="head">לכתוב <span class="accent">לתמונה</span> <span lang="en" dir="ltr" class="h-en">Writing to Picture</span></h2>
     <ol>
       {steps.map((s) => (
-        <li class:list={{ hot: s.hot }}>
+        <li>
           <div class="st-k">{s.n} · <span lang="en">{s.en}</span></div>
           <h3 class="head">{s.title}</h3>
           <p>{s.text}</p>
@@ -231,12 +263,12 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
   </section>
 
   <section aria-labelledby="more" class="wrap more">
-    <h2 id="more" class="head">עוד <span class="accent">יצירה</span></h2>
+    <h2 id="more" class="head">עוד <span class="gold">יצירה</span></h2>
     <ul>
       {links.map((l) => (
         <li>
           <a href={l.href}>
-            <span class="head l-name">{l.name} <span class="accent">←</span></span>
+            <span class="head l-name">{l.name} <span class="gold">←</span></span>
             <span class="l-desc">{l.desc}</span>
           </a>
         </li>
@@ -248,6 +280,7 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
     <p>לסרט קצר, לאנימציה, לסדרה או לפרסומת – פסקול שנכתב לתמונה. כתבו לי ונדבר.</p>
     <p lang="en" dir="ltr" class="en-r">Need a score for your film? Let's talk.</p>
   </CtaBand>
+</div>
   <!-- הזמנת הפסטיבל בגדול (קובי, 31.12.2026). בלי JavaScript הקישור פותח את התמונה עצמה -->
   <dialog id="fest-big" aria-label="הזמנת הפסטיבל בגדול">
     <button type="button" aria-label="סגירה">✕</button>
@@ -256,78 +289,179 @@ const filmNotes = clef('treble', 24, Y0, SP) + n(2, 91, 'black') + n(3, 114, 'bl
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  .en-r { text-align: right; }
-
-  .hero { padding-block: 24px 56px; }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; margin-top: 18px; }
-  .hero-main { flex: 1 1 620px; min-width: 0; }
-  .hero-main .eyebrow { font-size: 16px; }
-  .hero h1 { margin: 6px 0 0; font-size: clamp(50px, 10vw, 132px); line-height: .92; letter-spacing: -1px; }
-  .en-sub { margin: 18px 0 0; font-size: clamp(24px, 2.4vw, 30px); color: var(--muted); text-align: right; }
-  .lead { border-top: 4px solid var(--ink); padding-top: 14px; margin-top: 22px; max-width: 620px; }
-  .lead p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
-  .lead p.en-r { margin-top: 8px; font-size: 17px; }
-  .art { flex: 0 1 400px; margin: 0; }
-  .art svg { width: 100%; height: auto; display: block; background: #e8e3d8; }
-  .art figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
-  .cap-b { font-weight: 700; color: var(--link); }
-
-  .sec-k { font-size: 15px; font-weight: 700; color: var(--accent-dk); }
-  .sec-h { margin: 6px 0 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
-  .sec-en { font-size: clamp(24px, 3vw, 36px); color: var(--on-dark-muted); }
-  .langs { display: flex; gap: 8px; }
-  .langs button {
-    min-height: 44px; padding: 8px 18px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    font-size: 15px; font-weight: 700; cursor: pointer;
+  @font-face { font-family: 'Limelight'; src: url('/fonts/limelight-latin.woff2') format('woff2'); font-display: swap; }
+  /* צבעי הדף: לילה, זהב וקטיפה. המשתנים של האתר מוחלפים רק כאן */
+  .hw {
+    --gold: #f0c75e; --gold-dk: #9a6b1c; --cream: #fff4d6; --night: #0e0a14; --velvet: #8c1226; --velvet-dk: #3d0611;
+    --bg: var(--night); --ink: var(--cream); --muted: #d8cdbb; --muted-2: #c9bda9;
+    --link: var(--gold); --link-hover: #fff; --accent: #a3182b; --accent-dk: var(--gold);
+    background: var(--night); color: var(--cream); overflow-x: clip;
   }
-  .langs button:hover { background: #1f1f1f; }
-  .langs button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
+  .deco { font-family: 'Limelight', var(--font-head); font-weight: 400; }
+  .gold { color: var(--gold); }
+  .en-r { text-align: right; }
+  .hw :global(.cta .btn) { color: #1a0f08; }
+  .hw :global(.cta .btn:hover) { background: #fff; }
+  h2, h3, h4 { margin: 0; font-weight: 400; }
 
-  .about-wrap { margin-top: 6px; border-top: 2px solid #3a3a3a; padding-top: 18px; }
-  .with-poster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 240px); gap: 24px 32px; align-items: start; }
-  .fest { grid-column: 2; grid-row: 1; }
-  .fest { cursor: zoom-in; color: var(--bg); }
-  .fest:hover { color: var(--bg); }
-  .fest-cap { display: block; margin-top: 8px; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  /* נורות סביב מסגרת */
+  .bulbs {
+    --b: 28px; padding: var(--b);
+    --dot: radial-gradient(circle, #fffbe8 0 3px, #ffd76a 4.5px, rgba(255,176,46,.5) 6px, transparent 11px);
+    background:
+      var(--dot) left top / var(--b) var(--b) round no-repeat,
+      var(--dot) left bottom / var(--b) var(--b) round no-repeat,
+      var(--dot) left top / var(--b) var(--b) no-repeat round,
+      var(--dot) right top / var(--b) var(--b) no-repeat round,
+      linear-gradient(#5d0d1b, #2c050d);
+    border: 3px solid var(--gold); border-radius: 10px;
+    box-shadow: 0 0 0 5px #1b0d08, 0 0 0 7px var(--gold-dk), 0 0 70px rgba(255,190,70,.38);
+  }
+
+  /* ראש הדף */
+  .hero { position: relative; background: linear-gradient(#0a0a1e 0%, #2a1038 55%, #7a2433 88%, #c4602f 100%); }
+  .sky { position: absolute; inset: 0; overflow: hidden; }
+  .beam {
+    position: absolute; bottom: -40px; width: 340px; height: 130%; margin-left: -170px;
+    clip-path: polygon(48.5% 100%, 51.5% 100%, 100% 0, 0 0); transform-origin: 50% 100%;
+    background: linear-gradient(to top, rgba(255,240,200,.5), rgba(255,240,200,.05) 80%, transparent);
+    animation: sweep 14s ease-in-out infinite alternate;
+  }
+  .b1 { left: 10%; --from: 8deg; --to: 32deg; }
+  .b2 { left: 30%; --from: -24deg; --to: -4deg; animation-duration: 18s; }
+  .b3 { left: 70%; --from: 24deg; --to: 2deg; animation-duration: 16s; }
+  .b4 { left: 90%; --from: -8deg; --to: -34deg; animation-duration: 20s; }
+  @keyframes sweep { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+  .palms { position: absolute; bottom: 0; height: min(76%, 560px); fill: #0e0710; }
+  .pl { left: 0; } .pr { right: 0; }
+  .hero-in { position: relative; padding-block: 24px 64px; }
+  .marquee { max-width: 980px; margin: 40px auto 0; text-align: center; }
+  .crown {
+    position: relative; z-index: 1; display: inline-block; margin: 0 0 -6px; padding: 12px 34px 14px;
+    font-family: 'Limelight', var(--font-head); font-size: clamp(24px, 4vw, 46px); line-height: 1.1; color: var(--gold);
+    background: linear-gradient(#8c1226, #4d0915); border: 3px solid var(--gold); border-radius: 60px 60px 0 0;
+  }
+  .board {
+    padding: clamp(20px, 4vw, 44px) 16px; color: #15100c; border-radius: 3px;
+    background: repeating-linear-gradient(transparent 0 46px, rgba(90,60,10,.13) 46px 48px), radial-gradient(ellipse at center, #fffdf3, #ffeeb9);
+    box-shadow: inset 0 0 40px rgba(255,180,50,.45);
+  }
+  .board h1 { margin: 0; font-size: clamp(44px, 9vw, 112px); line-height: 1; text-wrap: balance; }
+  .board h1 span { color: #a3182b; }
+  .by { margin: 18px 0 0; font-size: clamp(18px, 2.4vw, 26px); font-weight: 700; }
+  .lead { max-width: 760px; margin: 36px auto 0; padding: 18px 24px; text-align: center; background: rgba(14,10,20,.78); border-radius: 6px; }
+  .lead p { margin: 0; font-size: 19px; line-height: 1.55; }
+  .lead p + p { margin-top: 8px; font-size: 17px; color: var(--muted); }
+  .tickets { list-style: none; margin: 28px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .tickets a {
+    display: flex; flex-direction: column; align-items: center; min-width: 230px; padding: 12px 30px; color: #2a1206; font-weight: 700;
+    background: radial-gradient(circle at 0 50%, transparent 11px, var(--gold) 12px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 11px, var(--gold) 12px) right / 51% 100% no-repeat;
+  }
+  .tickets .deco { font-size: 21px; font-weight: 400; }
+  .tickets a:hover { filter: brightness(1.12); }
+
+  /* הסרטים */
+  .bar { padding-block: 72px 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: end; justify-content: space-between; }
+  .bar h2, .how h2, .more h2 { font-size: clamp(42px, 6vw, 68px); line-height: 1.05; }
+  .bar h2 .deco, .how h2 .deco { font-size: .5em; color: var(--gold); }
+  .langs { display: flex; gap: 8px; }
+  .langs button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--gold); background: transparent; color: var(--gold); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .langs button:hover { background: rgba(240,199,94,.15); }
+  .langs button[aria-pressed='true'] { background: var(--gold); color: #1a0f08; }
+
+  .film { scroll-margin-top: 16px; }
+  .film + .film { margin-top: 96px; }
+  .f2 { --velvet: #143a63; --velvet-dk: #061426; }
+  .f3 { --velvet: #1d5a3a; --velvet-dk: #06200f; }
+  .stage {
+    position: relative; padding: 0 var(--pad) 64px;
+    background:
+      radial-gradient(ellipse 60% 75% at 50% 45%, rgba(255,210,120,.26), transparent 75%),
+      linear-gradient(transparent 70%, rgba(0,0,0,.6)),
+      repeating-linear-gradient(90deg, var(--velvet-dk) 0, var(--velvet) 22px, var(--velvet-dk) 46px, var(--velvet) 60px, var(--velvet-dk) 78px);
+    border-bottom: 10px solid var(--gold-dk);
+  }
+  .valance {
+    height: 74px; margin-inline: calc(var(--pad) * -1);
+    background: radial-gradient(ellipse 50% 100% at 50% 0, var(--velvet) 0 76%, var(--gold) 78% 86%, transparent 88%) top center / 150px 74px round no-repeat;
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.5));
+  }
+  .house { max-width: 1040px; margin: 20px auto 0; }
+  .plate {
+    width: fit-content; max-width: 100%; margin: 0 auto 22px; padding: 12px 34px 14px; text-align: center; display: flex; flex-direction: column;
+    background: #120a08; border: 2px solid var(--gold); outline: 2px solid var(--gold-dk); outline-offset: 4px;
+  }
+  .plate .deco { font-size: clamp(30px, 5.4vw, 60px); line-height: 1.1; color: var(--gold); }
+  .plate .heb { font-size: clamp(20px, 2.6vw, 30px); line-height: 1.2; }
+  .gilt { padding: 8px; background: linear-gradient(135deg, #fbe7a1, #a8751f 30%, #f6d77c 52%, #8a5c14 75%, #f3cf70); }
+
+  .prog { padding-top: 40px; }
+  .about[data-about='en'], [data-lang='en'] .about[data-about='he'] { display: none; }
+  [data-lang='en'] .about[data-about='en'] { display: block; }
+  .mine { list-style: none; margin: 0 0 36px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .mine li {
+    flex: 0 1 360px; padding: 16px 20px; text-align: center; color: #1d1006;
+    background: linear-gradient(135deg, #f9e3a0, #d9a53d 55%, #f4d17a); box-shadow: inset 0 0 0 4px rgba(90,52,6,.45);
+  }
+  .mine strong { display: block; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; }
+  .mine span { font-weight: 700; font-size: 17px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+  .poster .cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 210px; gap: 32px 44px; }
+  .cols h4 { font-size: 17px; font-weight: 700; color: var(--gold); }
+  .cols p { margin: 8px 0 0; font-size: 18px; line-height: 1.65; }
+  .cols p + h4 { margin-top: 24px; }
+  .cols .score { font-size: 20px; }
+  .yt { display: inline-block; margin-top: 18px; padding-block: 8px; font-weight: 700; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; }
+  dl { margin: 0; padding: 22px 16px; text-align: center; border-block: 2px solid var(--gold-dk); display: grid; gap: 16px; }
+  dt { font-size: 15px; color: var(--gold); }
+  dd { margin: 2px 0 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
+  .fest { cursor: zoom-in; text-align: center; font-weight: 700; }
+  .fest img { display: block; width: 100%; height: auto; border: 3px solid var(--gold); }
+  .fest span { display: block; margin-top: 8px; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* לכתוב לתמונה */
+  .how { padding-top: 112px; }
+  .how-top { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; justify-content: space-between; }
+  .how h2 .deco { display: block; margin-top: 10px; }
+  .art { flex: 0 1 400px; margin: 0; }
+  .art svg { width: 100%; height: auto; display: block; background: #f3e7c8; border: 3px solid var(--gold); }
+  .art figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  .how ol { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+  /* כל שלב על לוח קלאפר */
+  .how li { padding: 48px 24px 26px; background: repeating-linear-gradient(115deg, #fff4d6 0 30px, #17101c 30px 60px) top / 100% 24px no-repeat, #1e1626; }
+  .st-k { font-size: 15px; font-weight: 700; color: var(--gold); }
+  .how h3 { margin-top: 6px; font-size: 30px; line-height: 1.15; }
+  .how li p { margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .more { padding-top: 88px; }
+  .more ul { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
+  .more li { border-top: 2px solid var(--gold); padding-top: 14px; }
+  .more a { display: block; color: var(--cream); }
+  .l-name { display: block; font-size: 28px; line-height: 1.15; }
+  .l-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 6px; }
   #fest-big { width: min(1000px, calc(100vw - 24px)); max-width: none; max-height: 96vh; margin: auto; padding: 0; border: 0; background: #0b0205; overflow: auto; }
   #fest-big::backdrop { background: rgba(0,0,0,.85); }
   #fest-big img { display: block; width: 100%; height: auto; }
   #fest-big button { position: sticky; top: 10px; float: left; margin: 10px 0 -54px 10px; z-index: 1; width: 44px; height: 44px; border: 2px solid #fff; background: #111; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
-  .fest img { display: block; width: 100%; height: auto; }
-  .with-poster .about { grid-column: 1; grid-row: 1; }
-  @media (max-width: 640px) { .with-poster { grid-template-columns: minmax(0, 1fr); } .fest { grid-column: 1; grid-row: 2; max-width: 280px; } }
-  .about[data-about='en'] { display: none; }
-  :global(#screen[data-lang='en']) .about[data-about='en'] { display: block; }
-  :global(#screen[data-lang='en']) .about[data-about='he'] { display: none; }
-  .ab-k { font-size: 15px; font-weight: 700; color: var(--accent-dk); }
-  .ab-p { margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #d9d5cc; }
-  .score { margin-top: 20px; background: #1f1f1f; border-top: 3px solid var(--accent); padding: 16px 18px; }
-  .score p { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--bg); }
-  .about .ab-dl { font-size: 16px; }
 
-  .how { padding-top: 88px; }
-  .how h2, .more h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1.05; }
-  .h-en { font-size: clamp(20px, 2.4vw, 28px); color: var(--muted); }
-  .how ol { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 40px; }
-  .how li { border-top: 4px solid var(--ink); padding-top: 18px; }
-  .how li.hot { border-top-color: var(--accent); }
-  .st-k { font-size: 15px; font-weight: 700; color: var(--link); }
-  .how h3 { margin: 6px 0 0; font-size: 32px; }
-  .how p { margin: 10px 0 0; font-size: 18px; line-height: 1.6; color: #333; }
-
-  .more { padding-top: 88px; }
-  .more ul { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
-  .more li { border-top: 2px solid var(--ink); padding-top: 14px; }
-  .more a { display: block; color: var(--ink); }
-  .l-name { display: block; font-size: 28px; line-height: 1.15; }
-  .l-desc { display: block; font-size: 16px; color: var(--muted); margin-top: 6px; }
+  @media (max-width: 1000px) { .poster .cols { grid-template-columns: minmax(0, 1fr) 210px; } .poster .cols > :first-child { grid-column: 1 / -1; } .palms { opacity: .55; } }
+  @media (max-width: 720px) {
+    .cols, .poster .cols { grid-template-columns: minmax(0, 1fr); }
+    .fest { max-width: 260px; margin-inline: auto; }
+    .bulbs { --b: 20px; --dot: radial-gradient(circle, #fffbe8 0 2px, #ffd76a 3.2px, rgba(255,176,46,.5) 4.5px, transparent 8px); }
+    .stage { padding-inline: 10px; }
+    .valance { margin-inline: -10px; height: 54px; background-size: 105px 54px; }
+    .gilt { padding: 5px; }
+    .tickets a { width: 100%; } .tickets li { flex: 1 1 100%; }
+    .palms { height: 300px; }
+    .beam { width: 200px; margin-left: -100px; opacity: .5; }
+  }
+  @media (prefers-reduced-motion: reduce) { .beam { animation: none; transform: rotate(var(--from)); } }
 </style>
 
 <script>
   // החלפת שפת התיאור (עברית / English)
-  const sec = document.getElementById('screen')!;
+  const sec = document.getElementById('films-page')!;
   const btns = [...sec.querySelectorAll<HTMLButtonElement>('[data-lang]')];
   btns.forEach((b) =>
     b.addEventListener('click', () => {
