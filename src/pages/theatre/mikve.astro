@@ -1,19 +1,39 @@
 ---
 // מקווה – מוזיקה לתיאטרון – לפי design/Mikve.dc.html
-// הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי) ונגן השמע התחתון.
+// הושמט: בלוק "על המוזיקה" (בעיצוב יש רק טקסט שמור לקובי).
 import Layout from '../../layouts/Layout.astro';
-import YouTube from '../../components/YouTube.astro';
-import PhotoRibbon from '../../components/theatre/PhotoRibbon.astro';
+import SiddurPlayer from '../../components/theatre/SiddurPlayer.astro';
+import WaterStrip from '../../components/theatre/WaterStrip.astro';
 import { url } from '../../data/routes';
 import { contactUrl } from '../../data/contact';
 
 const music = [
-  { title: 'שיר הנושא', note: 'שיר הנושא של המחזה', id: 'bzCyD0IoMTE' },
-  { title: 'תפילת המקווה', note: 'מתוך ההצגה', id: 'ZOOvRpglBxw' },
-  { title: 'בת יפתח', note: 'מתוך ההצגה', id: 'ZFIVBy2TMnQ' },
-  { title: 'מוזיקה מתוך המחזה', note: 'קטעי מוזיקה מההצגה', id: 'qwcnv1PR0Qg' },
+  { mark: 'א׳', title: 'שיר הנושא', id: 'bzCyD0IoMTE' },
+  { mark: 'ב׳', title: 'תפילת המקווה', id: 'ZOOvRpglBxw' },
+  { mark: 'ג׳', title: 'בת יפתח', id: 'ZFIVBy2TMnQ' },
+  { mark: 'ד׳', title: 'מוזיקה מתוך המחזה', id: 'qwcnv1PR0Qg' },
 ];
-const first = music[0];
+
+const scenes = [
+  { src: '/images/mikve/scene-415.webp', alt: 'שלוש נשים חבוקות על הספסל' },
+  { src: '/images/mikve/scene-042.webp', alt: 'בלנית מקבלת אישה במשקפי שמש ואת בתה' },
+  { src: '/images/mikve/scene-153.webp', alt: 'שתי נשים אוחזות ידיים בשיחה נסערת' },
+  { src: '/images/mikve/scene-062.webp', alt: 'הבלניות ואישה צעירה בחדר ההמתנה, ליד האקווריום' },
+  { src: '/images/mikve/scene-265.webp', alt: 'שתי נשים שרות זו מול זו על הספסל' },
+  { src: '/images/mikve/scene-101.webp', alt: 'בלנית בטלפון, ולצידה חברתה מחבקת נערה' },
+  { src: '/images/mikve/scene-074.webp', alt: 'שתי נשים בכיסוי ראש משוחחות על הספסל' },
+  { src: '/images/mikve/scene-115.webp', alt: 'שלוש נשים מטפלות באישה שהתעלפה' },
+  { src: '/images/mikve/mikve-01-h720.webp', alt: 'שמונה השחקניות על הבמה, בחדר ההמתנה של המקווה' },
+  { src: '/images/mikve/scene-249.webp', alt: 'שתי נשים משוחחות על הספסל הסגול' },
+  { src: '/images/mikve/scene-036.webp', alt: 'ארבע נשים ליד דלת חדר הטבילה' },
+  { src: '/images/mikve/scene-378.webp', alt: 'אישה מתפללת מתוך סידור, וחברתה לצידה' },
+  { src: '/images/mikve/scene-103.webp', alt: 'שתי נשים אוחזות זו בזו ליד הדלת' },
+  { src: '/images/mikve/scene-237.webp', alt: 'ארבע נשים בחדר ההמתנה, נערה יושבת על הרצפה' },
+  { src: '/images/mikve/scene-080.webp', alt: 'בלנית בודקת את ידה של אישה בשמלה כחולה' },
+  { src: '/images/mikve/scene-169.webp', alt: 'בלניות מקבלות אם ובת' },
+  { src: '/images/mikve/scene-303.webp', alt: 'שלוש נשים נפגשות בפתח הדלת' },
+  { src: '/images/mikve/scene-422.webp', alt: 'חמש נשים בחדר ההמתנה, אחת מהן בלי הפאה' },
+];
 
 const credits = [
   { role: 'מאת ובימוי', name: 'הדר גלרון' },
@@ -57,15 +77,16 @@ const cast = [
         <div class="btns">
           <a href="#music" class="btn btn-dark">▶︎ להאזנה למוזיקה מההצגה</a>
           <a href="#about" class="btn btn-outline">על ההצגה</a>
+          <a href="https://www.beit-zvi.com/?CategoryID=10&ArticleID=759" target="_blank" rel="noopener" class="btn btn-outline">ההצגה באתר בית צבי</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- תמונות: סצנות מתוך "מקווה" בבית צבי (12 תמונות, ראו IMAGES-TODO.md) -->
-  <PhotoRibbon count={12} seconds={90} label="תמונות מההצגה" shots={{ 1: { src: '/images/mikve/mikve-01', w: 549, h: 360 } }}>
+  <!-- המילים מתוך הטקסט "על ההצגה" -->
+  <WaterStrip photos={scenes} words={['סודות', 'שקרים', 'מאוויים', 'געגועים']} label="תמונות מההצגה">
     צילום: <span lang="en" dir="ltr">Yossi Zwecker</span> · מתוך ההצגה בבית צבי
-  </PhotoRibbon>
+  </WaterStrip>
 
   <section id="about" class="wrap about">
     <div class="about-text">
@@ -87,37 +108,23 @@ const cast = [
     </div>
   </section>
 
-  <section id="music" class="on-dark program">
-    <div class="wrap program-inner">
-      <div class="program-head">
-        <h2 class="head">המוזיקה של ההצגה</h2>
-        <div class="hint">{music.length} קטעים · בחרו קטע מהרשימה</div>
-      </div>
-
-      <div class="program-row" data-program={JSON.stringify(music)}>
-        <ol aria-label="רשימת הקטעים" class="plist">
-          {music.map((p, i) => (
-            <li>
-              <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-                <span class="head pn">{i + 1}</span>
-                <span class="pt"><span class="ptitle">{p.title}</span><span class="pnote">{p.note}</span></span>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div class="stage-player">
-          <YouTube id={first.id} title={first.title} />
-          <div class="now">
-            <div class="now-text" aria-live="polite">
-              <div class="now-n">קטע <span data-now-n>1</span> מתוך {music.length}</div>
-              <div class="head now-title" data-now-title>{first.title}</div>
-              <div class="now-note" data-now-note>{first.note}</div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <section id="music" class="on-dark music">
+    <div class="wrap music-inner">
+      <h2 class="head">המוזיקה של ההצגה</h2>
+      <div class="hint">ארבעה קטעים מתוך המוזיקה שהלחנתי להצגה</div>
+      <ul>
+        {music.map((m) => (
+          <li><SiddurPlayer id={m.id} title={m.title} mark={m.mark} videoTitle={`מקווה – ${m.title}`} /></li>
+        ))}
+      </ul>
     </div>
+  </section>
+
+  <section class="wrap quote-wrap">
+    <figure class="quote">
+      <blockquote class="head"><span class="accent">״</span>מחזה שאין בו רגע דל, מעניין וקולח<span class="accent">״</span></blockquote>
+      <figcaption>חיים נוי, <a href="http://cafe.themarker.com/review/2939475/" target="_blank" rel="noopener">ביקורת בקפה דה מרקר</a></figcaption>
+    </figure>
   </section>
 
   <section class="wrap cast">
@@ -166,7 +173,7 @@ const cast = [
   .role-name { font-size: 34px; line-height: 1.1; margin-top: 4px; }
   .hero-side .btns { margin-top: 24px; }
 
-  .about { padding-block: 80px 40px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
+  .about { padding-top: 80px; display: flex; flex-wrap: wrap; gap: 48px 72px; }
   .about-text { flex: 1 1 560px; min-width: 0; }
   .about h2 { margin: 0 0 20px; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
   .about-text p { margin: 0 0 18px; font-size: 20px; line-height: 1.7; color: #2b2b2b; }
@@ -180,34 +187,17 @@ const cast = [
   .makers dd { margin: 0; font-size: 22px; text-align: left; }
   .makers dd.me { font-size: 26px; color: var(--link); }
 
-  .program { margin-top: 40px; }
-  .program-inner { padding-block: 80px; }
-  .program-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
-  .program-head h2 { margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1; }
-  .hint { font-size: 16px; color: var(--on-dark-muted); }
-  .program-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
-  .plist { flex: 1 1 360px; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
-  .plist li { border-bottom: 1px solid #3a3a3a; }
-  .plist button {
-    width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0;
-    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 64px;
-  }
-  .plist button:hover { background: #1f1f1f; }
-  .pn { font-size: 20px; width: 32px; flex: none; color: var(--accent-dk); }
-  .pt { flex: 1; min-width: 0; }
-  .ptitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
-  .pnote { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
-  .plist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
-  .plist button[aria-pressed='true'] .pn { color: var(--link); }
-  .plist button[aria-pressed='true'] .pnote { color: var(--muted); }
+  /* אריחי המקווה */
+  .music { margin-top: 80px; background: linear-gradient(rgba(5,30,36,.25), rgba(4,24,30,.82)), #0f4a4e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='288' viewBox='0 0 288 288'%3E%3Cpath fill='%23145a5d' d='M0 0h96v96H0zM192 96h96v96h-96zM96 192h96v96H96z'/%3E%3Cpath fill='%230c4247' d='M96 96h96v96H96zM192 0h96v96h-96z'/%3E%3Cpath stroke='%23082d32' stroke-width='3' d='M0 0h288M0 96h288M0 192h288M0 0v288M96 0v288M192 0v288'/%3E%3Cpath stroke='%2376bdb6' stroke-opacity='.2' stroke-width='1.500' d='M0 3h288M0 99h288M0 195h288'/%3E%3C/svg%3E") 50% 0 / 288px; }
+  .music-inner { padding-block: 72px 88px; }
+  .music h2 { margin: 0; color: #ecd59a; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+  .music .hint { margin-top: 12px; font-size: 18px; color: #e3efec; }
+  .music ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 52px 44px; }
 
-  .stage-player { flex: 2 1 560px; min-width: 0; position: sticky; top: 24px; }
-  @media (max-width: 960px) { .stage-player { position: static; order: -1; flex-basis: 100%; } }
-  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 20px; }
-  .now-text { min-width: 0; }
-  .now-n { font-size: 15px; font-weight: 700; color: var(--accent-dk); }
-  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
-  .now-note { font-size: 17px; line-height: 1.5; color: var(--on-dark-soft); margin-top: 8px; }
+  .quote-wrap { padding-top: 72px; }
+  .quote { margin: 0; border-block: 4px solid var(--ink); padding: 40px 0; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline; }
+  .quote blockquote { flex: 3 1 600px; min-width: 0; margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; }
+  .quote figcaption { flex: 1 1 220px; font-size: 17px; color: var(--muted); }
 
   .cast { padding-block: 80px; }
   .cast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 4px solid var(--ink); padding-bottom: 14px; }
@@ -227,30 +217,3 @@ const cast = [
   .back { padding-block: 40px 56px; }
   .back a { font-weight: 700; font-size: 17px; }
 </style>
-
-<script>
-  type Item = { title: string; note: string; id: string };
-  const row = document.querySelector<HTMLElement>('[data-program]')!;
-  const items: Item[] = JSON.parse(row.dataset.program!);
-  const buttons = [...row.querySelectorAll<HTMLButtonElement>('.plist button')];
-  const player = row.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
-  const nEl = row.querySelector('[data-now-n]')!;
-  const tEl = row.querySelector('[data-now-title]')!;
-  const noteEl = row.querySelector('[data-now-note]')!;
-  let sel = 0;
-
-  function select(i: number, play: boolean) {
-    sel = (i + items.length) % items.length;
-    const it = items[sel];
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
-    nEl.textContent = String(sel + 1);
-    tEl.textContent = it.title;
-    noteEl.textContent = it.note;
-    player.setVideo(it.id, it.title, play);
-    // במסך צר הנגן מעל הרשימה – לגלול אליו
-    if (play && window.matchMedia('(max-width: 960px)').matches) {
-      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-  buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-</script>

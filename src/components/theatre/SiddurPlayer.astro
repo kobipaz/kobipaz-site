@@ -1,0 +1,97 @@
+---
+// סרטון בתוך כריכת סידור ישן: עור, הטבעת זהב, פינות ואבזמי כסף (מקווה; קובי, 2.1.2027).
+// כשהסרטון מתנגן נדלקים שני נרות השבת שליד השם. לקישוט בלבד.
+import YouTube from '../YouTube.astro';
+interface Props { id: string; title: string; videoTitle: string; mark: string }
+const { id, title, videoTitle, mark } = Astro.props;
+---
+<div class="book" data-siddur>
+  <i class="clasp" aria-hidden="true"></i><i class="clasp low" aria-hidden="true"></i>
+  <div class="cover">
+    {[0, 1, 2, 3].map(() => (
+      <svg class="corner" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M0 0H62C60 10 50 9 46 15C42 22 47 29 38 33C31 36 33 41 29 44C23 48 15 44 13 50C10 56 8 60 0 62Z" fill="#c3c8cc" stroke="#6d757b" stroke-width="1.5" />
+        <path d="M8 46V8H46M8 30C18 30 30 20 30 8M15 15C22 14 24 18 22 22C18 24 14 21 15 15Z" fill="none" stroke="#70797f" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="8" cy="8" r="3.2" fill="#eef1f2" stroke="#6d757b" />
+      </svg>
+    ))}
+    <div class="page"><YouTube id={id} title={videoTitle} /></div>
+    <div class="foot">
+      {[0, 1].map(() => (
+        <svg class="candle" viewBox="0 0 44 100" aria-hidden="true">
+          <circle class="glow" cx="22" cy="17" r="21" fill="#ffc65c" />
+          <path class="flame" d="M22 2C27 10 29 14 29 19A7 7 0 0 1 15 19C15 14 18 10 22 2Z" fill="#ffb52e" />
+          <path class="flame" d="M22 11C24 15 25.500 17 25.500 20A3.500 3.500 0 0 1 18.500 20C18.500 17 20 15 22 11Z" fill="#fff3c4" />
+          <path d="M22 24V30" stroke="#2a1a12" stroke-width="2" />
+          <rect x="17" y="29" width="10" height="27" rx="1.500" fill="#f5efdf" />
+          <path d="M11 55H33L30 62H14ZM19 62H25L24 67C29 70 29 76 24 79L25 86C33 87 37 90 38 96H6C7 90 11 87 19 86L20 79C15 76 15 70 20 67Z" fill="#cdd2d5" stroke="#7b8388" stroke-width="1.300" stroke-linejoin="round" />
+        </svg>
+      ))}
+      <h3 class="head"><small aria-hidden="true">{mark}</small>{title}</h3>
+    </div>
+  </div>
+</div>
+
+<style>
+  .book { position: relative; padding-left: 12px; }
+  .cover {
+    position: relative; padding: 38px 50px 20px 36px; border-radius: 8px 5px 5px 8px; border: 1px solid #24070f;
+    background:
+      linear-gradient(270deg, rgba(0,0,0,.5), rgba(255,220,200,.14) 9px, rgba(0,0,0,.1) 19px, rgba(0,0,0,.5) 23px, transparent 28px),
+      radial-gradient(110% 90% at 30% 0, rgba(255,205,180,.17), transparent 60%),
+      linear-gradient(#651a2e, #4a1120 65%, #3a0c18);
+    box-shadow: inset 0 1px 0 rgba(255,220,200,.25), 0 6px 0 -2px #e6dcc2, 0 8px 0 -2px #3a0c18, 0 24px 36px rgba(0,0,0,.5);
+  }
+  /* הטבעת הזהב */
+  .cover::before { content: ''; position: absolute; inset: 15px 38px 13px 14px; border: 5px double #cfa955; border-radius: 3px; pointer-events: none; }
+  .corner { position: absolute; width: 50px; height: 50px; z-index: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .corner:nth-of-type(1) { top: -2px; left: -2px; } .corner:nth-of-type(2) { top: -2px; right: 24px; transform: scaleX(-1); }
+  .corner:nth-of-type(3) { bottom: -2px; left: -2px; transform: scaleY(-1); } .corner:nth-of-type(4) { bottom: -2px; right: 24px; transform: scale(-1); }
+  .clasp { position: absolute; z-index: 1; left: 0; top: 27%; width: 30px; height: 20px; border-radius: 9px 3px 3px 9px; border: 1px solid #6d757b; background: radial-gradient(circle at 22px 50%, #6d757b 0 2px, transparent 2.5px), linear-gradient(#eef1f2, #a4abb0 60%, #868e94); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+  .clasp.low { top: 63%; }
+
+  .page { position: relative; padding: 8px; background: #f0e6cd; box-shadow: inset 0 0 14px rgba(120,80,30,.5), 0 1px 3px rgba(0,0,0,.5); }
+
+  .foot { display: flex; align-items: center; justify-content: center; gap: 22px; min-height: 118px; padding-top: 12px; }
+  .candle { flex: none; width: 46px; height: auto; display: block; overflow: visible; }
+  .candle:first-child { order: 0; } .foot h3 { order: 1; } .candle:nth-child(2) { order: 2; }
+  .foot h3 { margin: 0; min-width: 0; text-align: center; font-size: clamp(23px, 2.2vw, 31px); line-height: 1.1; color: #ecd08a; text-shadow: 0 1px 0 #2a0610; }
+  .foot small { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 400; color: #d9b866; }
+
+  .flame, .glow { opacity: 0; transition: opacity .6s; transform-origin: 22px 24px; }
+  .glow { filter: blur(7px); }
+  .book.on .flame { opacity: 1; animation: flicker 2.3s ease-in-out infinite; }
+  .book.on .glow { opacity: .6; }
+  .book.on .candle:nth-child(2) .flame { animation-duration: 2.9s; animation-delay: -.8s; }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1) rotate(0); } 22% { transform: scale(.96,1.07) rotate(-2deg); }
+    47% { transform: scale(1.04,.95) rotate(1.5deg); } 71% { transform: scale(.97,1.05) rotate(2deg); }
+  }
+
+  @media (max-width: 640px) {
+    .book { padding-left: 7px; }
+    .cover { padding: 28px 36px 14px 24px; }
+    .cover::before { inset: 10px 28px 9px 9px; }
+    .corner { width: 36px; height: 36px; } .corner:nth-of-type(2), .corner:nth-of-type(4) { right: 20px; }
+    .clasp { width: 21px; height: 16px; background-position: -8px 0, 0 0; }
+    .page { padding: 5px; }
+    .foot { gap: 14px; min-height: 92px; }
+    .candle { width: 34px; }
+    .foot small { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .book.on .flame { animation: none !important; } }
+</style>
+
+<script>
+  // הנגן של יוטיוב מדווח על מצבו (YouTube.astro מבקש ממנו): 1 = מתנגן, 3 = טוען
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.youtube-nocookie.com' || typeof e.data !== 'string') return;
+    const book = [...document.querySelectorAll('[data-siddur]')].find((b) => b.querySelector('iframe')?.contentWindow === e.source);
+    if (!book) return;
+    try {
+      const d = JSON.parse(e.data);
+      const state = d.event === 'onStateChange' ? d.info : d.info?.playerState;
+      if (typeof state === 'number' && state !== 3) book.classList.toggle('on', state === 1);
+    } catch { /* הודעה שאינה JSON */ }
+  });
+</script>

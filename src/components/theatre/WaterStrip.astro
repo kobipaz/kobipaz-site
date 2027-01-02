@@ -1,0 +1,95 @@
+---
+// באנר "מקווה" (קובי, 2.1.2027: כמו "אחד משלנו", אבל בסגנון שמתאים למחזה, דת).
+// התמונות חולפות מעל מי המקווה ומשתקפות בהם, ומקבלות צבע מלא רק באור שבאמצע. למעלה ולמטה רקמת רימונים בזהב על קטיפה.
+// התמונות בלי חיתוך.
+interface Props { photos: { src: string; alt: string }[]; words: string[]; label: string; seconds?: number }
+const { photos, words, label, seconds = 120 } = Astro.props;
+---
+<section class="water" aria-label={label}>
+  <div class="trim" aria-hidden="true"></div>
+  <div class="scene">
+    <div class="track" style={`--dur:${seconds}s`}>
+      {[...photos, ...photos].map((p, i) => (
+        <img src={p.src} width="1022" height="679" alt={i < photos.length ? p.alt : ''} decoding="async" />
+      ))}
+    </div>
+    <div class="pool" aria-hidden="true">
+      <div class="track" style={`--dur:${seconds}s`}>
+        {[...photos, ...photos].map((p) => <img src={p.src} width="1022" height="679" alt="" decoding="async" />)}
+      </div>
+      <i class="ripple"></i><i class="ripple two"></i>
+    </div>
+    <div class="dim" aria-hidden="true"></div>
+    <div class="ray" aria-hidden="true"></div>
+  </div>
+  <p class="head words">{words.map((w) => <span>{w}</span>)}</p>
+  <p class="note"><slot /></p>
+  <div class="trim" aria-hidden="true"></div>
+</section>
+
+<style>
+  .water { --h: 420px; --pool: 110px; background: linear-gradient(#071a20, #0a2c33); color: var(--bg); overflow: hidden; }
+
+  /* רקמה: רימון ועלים בחוט זהב */
+  .trim {
+    height: 46px; border-block: 2px solid #c9a552;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='42' viewBox='0 0 96 42'%3E%3Cg fill='none' stroke='%23d9b866' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 24c12-14 22-14 33-3M96 24c-12-14-22-14-33-3M14 15c-1-6 3-9 8-9 0 6-3 9-8 9zM82 15c1-6-3-9-8-9 0 6 3 9 8 9zM15 19c2 6 7 8 12 6-2-5-7-7-12-6zM81 19c-2 6-7 8-12 6 2-5 7-7 12-6z'/%3E%3Cpath fill='%238d2338' d='M48 12c8 0 13 5 13 12s-5 12-13 12-13-5-13-12 5-12 13-12z'/%3E%3Cpath fill='%23d9b866' d='M43 12l-2-7 4 3 3-4 3 4 4-3-2 7c-3-1.500-7-1.500-10 0z'/%3E%3Cpath d='M44 20v.1M52 20v.1M48 24v.1M43 28v.1M53 28v.1' stroke-width='2.800'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / 96px 42px repeat-x,
+      linear-gradient(#3f0f1d, #571628 50%, #3f0f1d);
+  }
+
+  .scene { position: relative; padding-top: 48px; overflow: hidden; }
+  .track { display: flex; width: max-content; animation: water-run var(--dur) linear infinite; }
+  @keyframes water-run { to { transform: translateX(50%); } }
+  .track img { display: block; flex: none; height: var(--h); width: auto; max-width: none; margin-inline-start: 20px; }
+
+  .pool { position: relative; height: var(--pool); margin-top: 3px; overflow: hidden; border-top: 1px solid rgba(190,240,236,.55); }
+  .pool .track img { transform: scaleY(-1); opacity: .5; }
+  .pool::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(20,110,116,.35), #0a2931 92%); }
+  .ripple {
+    position: absolute; z-index: 1; inset: 0 -240px; opacity: .34;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cg fill='none' stroke='%23bdf0ea' stroke-width='1.500' stroke-linecap='round'%3E%3Cpath opacity='.7' d='M10 10q18-7 36 0t36 0M130 16q14-6 28 0t28 0'/%3E%3Cpath opacity='.4' d='M70 32q22-8 44 0t44 0M188 44q12-5 24 0t24 0M4 46q12-5 24 0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 56px;
+    animation: drift 9s ease-in-out infinite alternate;
+  }
+  .ripple.two { background-position: 110px 24px; opacity: .2; animation-duration: 13s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+
+  /* מחוץ לאור: כמעט בלי צבע, בגוון המים */
+  .dim {
+    position: absolute; inset: 0; pointer-events: none; background: rgba(6,38,46,.5);
+    -webkit-backdrop-filter: grayscale(.8) brightness(.7); backdrop-filter: grayscale(.8) brightness(.7);
+    -webkit-mask-image: radial-gradient(ellipse calc(var(--h) * 1.12) calc(var(--h) * .95) at 50% 50%, transparent 62%, #000 100%);
+    mask-image: radial-gradient(ellipse calc(var(--h) * 1.12) calc(var(--h) * .95) at 50% 50%, transparent 62%, #000 100%);
+  }
+  .ray { position: absolute; inset: 0 auto 0 50%; width: calc(var(--h) * 2.2); transform: translateX(-50%); pointer-events: none; filter: blur(18px); mix-blend-mode: screen; }
+  .ray::before {
+    content: ''; position: absolute; inset: -20px 0 0; clip-path: polygon(40% 0, 60% 0, 88% 100%, 12% 100%);
+    background: linear-gradient(rgba(214,250,244,.1), rgba(214,250,244,.24) 18%, rgba(214,250,244,.07) 55%, transparent 92%);
+  }
+
+  .words {
+    margin: 0; padding: 14px var(--pad) 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    font-size: clamp(30px, 4.6vw, 60px); line-height: 1.15; color: #e6cd8c;
+  }
+  .words span { display: flex; align-items: center; }
+  /* טיפת מים בין המילים */
+  .words span + span::before { content: ''; width: .3em; height: .3em; margin-inline: .62em; background: #6fc7c2; border-radius: 0 50% 50% 50%; transform: rotate(45deg); }
+  .note { margin: 14px 0 30px; text-align: center; font-size: 14px; color: var(--on-dark-soft); }
+
+  @media (hover: hover) and (pointer: fine) { .scene:hover .track { animation-play-state: paused; } }
+  @media (max-width: 640px) {
+    .water { --h: 218px; --pool: 64px; }
+    .trim { height: 34px; background-size: 69px 30px, auto; }
+    .scene { padding-top: 30px; }
+    .track img { margin-inline-start: 12px; }
+    .words { font-size: min(5.4vw, 27px); flex-wrap: nowrap; white-space: nowrap; }
+    .words span + span::before { margin-inline: .45em; }
+    .note { margin-bottom: 22px; }
+  }
+  /* בלי תנועה: גוללים ביד, וכל התמונות מוארות */
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; width: auto; overflow-x: auto; }
+    .ripple { animation: none; }
+    .dim, .pool .track { display: none; }
+  }
+</style>
