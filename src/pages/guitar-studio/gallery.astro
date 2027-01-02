@@ -11,7 +11,7 @@ const thumb = (p: Photo) => `${IMG_BASE}/${p[0]}-t.webp`;
 
 const GENERAL_NAME = 'באולפן';
 const FIRST = 12; // כמה תמונות כלליות מוצגות לפני "להצגת כל התמונות"
-const total = general.length + albums.reduce((n, a) => n + a.photos.length, 0);
+const total = new Set([...general, ...albums.flatMap((a) => a.photos)].map((p) => p[0])).size; // תמונה שמופיעה בשני אלבומים נספרת פעם אחת
 
 // משבצת בשורה "מוצדקת": גדלה לפי היחס של התמונה, כמו בעיצוב
 const tileStyle = ([, w, h]: Photo) =>
