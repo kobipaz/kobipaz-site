@@ -1,168 +1,132 @@
 ---
-// הלחנה – שירים שהלחנתי לאמנים שונים – לפי design/Compositions.dc.html
-// נגן התחתון (פלייליסט) הושמט; הנגן ברשימה הוא נגן יוטיוב "קל".
+// שירים שהלחנתי לאחרים. עיצוב חדש (קובי בחר בכיוון "ארבעה פרקים", 2.1.2027): העטיפות עצמן, מחולקות לפרקים.
+// שיר חדש = שורה ב-s, עטיפה ב-public/images/compositions, והשם שלו באחת השורות של chapters.
 import Layout from '../../layouts/Layout.astro';
-import MediaList from '../../components/compositions/MediaList.astro';
-import NameBand from '../../components/compositions/NameBand.astro';
-import Facts from '../../components/compositions/Facts.astro';
+import SongRow, { type Song } from '../../components/compositions/SongRow.astro';
 import CtaBand from '../../components/compositions/CtaBand.astro';
-import Ribbon from '../../components/stage/Ribbon.astro';
-import ribbonShots from '../../data/compositionsRibbon.json';
 import { url } from '../../data/routes';
 
-const FULL = 'לחן, עיבוד והפקה מוזיקלית';
-const songs = [
-  { title: 'פרידה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'a2P_5DvV4q8' },
-  { title: 'אש באשה', singer: 'אלונה אלכסנדר', lyrics: 'עלוה פרחי', role: FULL, id: 'BXUJBbRfSPs' },
-  { title: 'מה שהייתי רוצה', singer: 'מאור משי גרינר', lyrics: 'אוסנת פז', role: FULL, id: 'MPHA8duPkTs' },
-  { title: 'פגישה עיוורת', singer: 'מאור משי גרינר', lyrics: 'אוסנת פז', role: FULL, id: 'tJYfQ_8l2DI' },
-  { title: 'קפה ומאפה', singer: 'יואב יפת ועינת בירון', lyrics: 'צפריר פלמן', role: FULL, id: 'jk1G2UjLidw' },
-  { title: 'מה עושים כשכועסים', singer: 'קובי פז', lyrics: 'חגית בנזימן', role: 'לחן ועיבוד', id: 'dggy45xAhX4' },
-  { title: 'שריטה', singer: 'מור בוני וקובי פז', lyrics: 'דודו ברק', role: FULL, id: 'jy6b6KGdzz8' },
-  { title: 'פינג הפינגווין', singer: 'קובי פז', lyrics: 'סיגל בר-און', role: 'לחן ועיבוד', id: 'iz9BvVVdb1o' },
-  { title: 'מה עושים כשכועסים', singer: 'יהורם גאון', lyrics: 'חגית בנזימן', role: 'לחן', arr: 'אריאל קשת', id: 'aDZ3MS4kzFI' },
-  { title: 'פינה יש לה', singer: 'חני דינור', lyrics: 'נתן יונתן', role: FULL, id: 'X9d92wi39ak' },
-  { title: 'שיר לאביגיל', singer: 'מור בוני', lyrics: 'שירי בין', role: FULL, id: 'Pf8jRrrfsNA' },
-  { title: 'אנה טיכו מציירת', singer: 'עינת בירון', lyrics: 'פרופ׳ משה יצחקי', role: 'לחן, עיבוד ותזמור', cond: 'הילל בלוך', ens: 'תזמורת קון מוטו, האקדמיה למוסיקה ולמחול, ירושלים 2018', id: 'I8yU_S8WyJI' },
-  { title: 'זיכרון אחד של אהבה', singer: 'מאיה רוז', lyrics: 'קובי פז', role: FULL, id: '_M4G9VsPHk0' },
-  { title: 'לובן הכותנה', singer: 'מאי כהן', lyrics: 'ברכה גולדשמיט', role: FULL, id: '4Sj7EMfogGI' },
-  { title: 'השיר של פנינה', singer: 'קובי פז', lyrics: 'עמוס אטינגר', role: FULL, id: 'd7_-I2GtEGI' },
-  { title: 'שיר על הדרך', singer: 'מקהלת לי-רון', lyrics: 'קובי פז', role: 'לחן ועיבוד', cond: 'רונית שפירא', prem: 'הקונצרט ״קולות שבלב״, ימק״א ירושלים, מאי 2018', id: 'UsT6-ADON74' },
-] as { title: string; singer: string; lyrics: string; role: string; arr?: string; cond?: string; ens?: string; prem?: string; id: string }[];
-const count = songs.length;
+const s = {
+  prida: { id: 'a2P_5DvV4q8', img: 'prida', ratio: 1.499, title: 'פרידה', singer: 'אלונה אלכסנדר', credits: ['מילים: עלוה פרחי', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  esh: { id: 'BXUJBbRfSPs', img: 'esh', ratio: 1.499, title: 'אש באשה', singer: 'אלונה אלכסנדר', credits: ['מילים: עלוה פרחי', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  haiti: { id: 'MPHA8duPkTs', img: 'haiti', ratio: 1.784, title: 'מה שהייתי רוצה', singer: 'מאור משי גרינר', credits: ['מילים: אוסנת פז', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  pgisha: { id: 'tJYfQ_8l2DI', img: 'pgisha', ratio: 1.784, title: 'פגישה עיוורת', singer: 'מאור משי גרינר', credits: ['מילים: אוסנת פז', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  cafe: { id: 'jk1G2UjLidw', img: 'cafe', ratio: 1.784, title: 'קפה ומאפה', singer: 'יואב יפת ועינת בירון', credits: ['מילים: צפריר פלמן', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  koasim: { id: 'dggy45xAhX4', img: 'koasim', ratio: 1.784, title: 'מה עושים כשכועסים', singer: 'קובי פז', credits: ['מילים: חגית בנזימן', 'לחן ועיבוד: קובי פז'] },
+  srita: { id: 'jy6b6KGdzz8', img: 'srita', ratio: 1.784, title: 'שריטה', singer: 'מור בוני וקובי פז', credits: ['מילים: דודו ברק', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  ping: { id: 'iz9BvVVdb1o', img: 'ping', ratio: 1.122, title: 'פינג הפינגווין', singer: 'קובי פז', credits: ['מילים: סיגל בר-און', 'לחן ועיבוד: קובי פז'] },
+  gaon: { id: 'aDZ3MS4kzFI', img: 'gaon', ratio: 1.435, title: 'מה עושים כשכועסים', singer: 'יהורם גאון', credits: ['מילים: חגית בנזימן', 'לחן: קובי פז', 'עיבוד: אריאל קשת'] },
+  pina: { id: 'X9d92wi39ak', img: 'pina', ratio: 1.335, title: 'פינה יש לה', singer: 'חני דינור', credits: ['מילים: נתן יונתן', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  avigail: { id: 'Pf8jRrrfsNA', img: 'avigail', ratio: 1.784, title: 'שיר לאביגיל', singer: 'מור בוני', credits: ['מילים: שירי בין', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  ticho: { id: 'I8yU_S8WyJI', img: 'ticho', ratio: 1.812, title: 'אנה טיכו מציירת', singer: 'עינת בירון', credits: ['מילים: פרופ׳ משה יצחקי', 'לחן, עיבוד ותזמור: קובי פז', 'ניצוח: הילל בלוך'], note: 'תזמורת קון מוטו, האקדמיה למוסיקה ולמחול, ירושלים 2018' },
+  zikaron: { id: '_M4G9VsPHk0', img: 'zikaron', ratio: 1.784, title: 'זיכרון אחד של אהבה', singer: 'מאיה רוז', credits: ['מילים, לחן, עיבוד והפקה מוזיקלית: קובי פז'] },
+  loven: { id: '4Sj7EMfogGI', img: 'loven', ratio: 1.825, title: 'לובן הכותנה', singer: 'מאי כהן', credits: ['מילים: ברכה גולדשמיט', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'], note: 'נכתב לזכר רס״ן אבנר גולדשמיט, שנפל במלחמת יום הכיפורים. המילים של אלמנתו.' },
+  pnina: { id: 'd7_-I2GtEGI', img: 'pnina', ratio: 1.784, title: 'השיר של פנינה', singer: 'קובי פז', credits: ['מילים: עמוס אטינגר', 'לחן, עיבוד והפקה מוזיקלית: קובי פז'], note: 'סיפורה של פנינה, ילדה ששרדה את השואה.' },
+  derech: { id: 'UsT6-ADON74', img: 'derech', ratio: 1.784, title: 'שיר על הדרך', singer: 'מקהלת לי-רון', credits: ['מילים, לחן ועיבוד קולי: קובי פז', 'ניצוח: רונית שפירא'], note: 'ביצוע בכורה: הקונצרט ״קולות שבלב״, ימק״א ירושלים, מאי 2018' },
+} satisfies Record<string, Song>;
 
-const singers = ['אלונה אלכסנדר', 'מאור משי גרינר', 'יהורם גאון', 'חני דינור', 'יואב יפת', 'עינת בירון', 'מור בוני', 'מאיה רוז', 'מאי כהן', 'מקהלת לי-רון'];
-
-// כותבי המילים – לפי סדר ההופעה ברשימה
-const writers: { name: string; list: string[] }[] = [];
-for (const s of songs) {
-  let w = writers.find((x) => x.name === s.lyrics);
-  if (!w) writers.push((w = { name: s.lyrics, list: [] }));
-  if (!w.list.includes(s.title)) w.list.push(s.title);
-}
-
-const facts = [
-  { role: 'לחן', name: 'קובי פז', me: true },
-  { role: 'שירים בעמוד', name: `${count} שירים` },
-  { role: 'כותבי מילים', name: `${writers.length} כותבות וכותבים` },
-  { role: 'ברוב השירים גם', name: 'עיבוד והפקה מוזיקלית' },
+const chapters: { key: string; nav: string; title: string; lead: string; rows: { songs: Song[]; big?: boolean }[] }[] = [
+  { key: 'singers', nav: 'זמרות וזמרים', title: 'זמרות וזמרים', lead: 'שמונה שירים, לקול אחד או לשניים', rows: [
+    { songs: [s.haiti, s.pgisha], big: true }, { songs: [s.prida, s.zikaron, s.esh] }, { songs: [s.srita, s.cafe, s.pina] },
+  ] },
+  { key: 'kids', nav: 'לילדים', title: 'שירים לילדים', lead: 'שני שירים, ואחד מהם בשני ביצועים', rows: [{ songs: [s.koasim, s.gaon, s.ping] }] },
+  { key: 'stories', nav: 'סיפור אמיתי', title: 'שירים מסיפור אמיתי', lead: 'מילים שנכתבו על אנשים', rows: [{ songs: [s.loven, s.pnina, s.avigail] }] },
+  { key: 'stage', nav: 'מקהלה ותזמורת', title: 'מקהלה ותזמורת', lead: 'ביצועים על הבמה, ירושלים 2018', rows: [{ songs: [s.ticho, s.derech], big: true }] },
 ];
 
-const items = songs.map((s) => ({ id: s.id, title: s.title, sub: `ביצוע: ${s.singer}` }));
+const studio = [
+  { n: '01', r: 1.778, alt: 'עמדת העבודה באולפן, עם מסכים, רמקולים וקלידים' },
+  { n: '03', r: 1.5, alt: 'מיקרופון הקלטה וגיטרה בס על הקיר' },
+  { n: '06', r: 1.778, alt: 'עבודה באולפן, תמונה בשחור־לבן' },
+  { n: '07', r: 1.5, alt: 'חדר האולפן עם גיטרות, פסנתר ועמדת העבודה' },
+];
 ---
-<Layout title="הלחנה – שירים שהלחנתי לאמנים שונים"
+<Layout title="שירים שהלחנתי לאחרים"
   description="שירים שהלחין קובי פז לאמנים שונים – לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלו.">
 
-  <section class="wrap hero">
-    <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('creation')}>יצירה</a><span aria-hidden="true">/</span><span aria-current="page">שירים שהלחנתי לאחרים</span>
-    </nav>
-    <div class="hero-row">
-      <div class="hero-main">
-        <div class="eyebrow">לחנים מקוריים · {count} שירים</div>
-        <h1 class="head">ה<span class="accent">לחנ</span>ה</h1>
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-text">
+        <nav aria-label="פירורי לחם" class="crumbs">
+          <a href={url('creation')}>יצירה</a><span aria-hidden="true">/</span><span aria-current="page">שירים שהלחנתי לאחרים</span>
+        </nav>
+        <h1 class="head">שירים שהלחנתי לאחרים</h1>
+        <p>לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלי.</p>
+        <nav aria-label="פרקי העמוד" class="jump">{chapters.map((c) => <a href={`#${c.key}`}>{c.nav}</a>)}</nav>
       </div>
-      <div class="hero-side">
-        <div class="lead">
-          <p class="head lead-big">שירים שהלחנתי לאמנים שונים</p>
-          <p class="lead-small">לחנים למילים של כותבות וכותבים שונים, ברוב השירים גם בעיבוד ובהפקה מוזיקלית שלי.</p>
-        </div>
-        <div class="btns">
-          <a href="#songs" class="btn btn-dark">▶︎ להאזנה לשירים</a>
-          <a href="https://www.youtube.com/playlist?list=PLfwcUB3zQE47RFxxX-atf0JxTjiJJoDy1" target="_blank" rel="noopener" class="btn btn-outline">הפלייליסט ביוטיוב</a>
-        </div>
-      </div>
+      <img src="/images/works/compositions-1200.webp" srcset="/images/works/compositions-600.webp 600w, /images/works/compositions-1200.webp 1200w"
+        sizes="(max-width: 860px) 100vw, 60vw" width="1200" height="800" alt="קובי פז מנגן בפסנתר כנף על הבמה, ולפניו דפי תווים" fetchpriority="high" />
     </div>
   </section>
 
-  <!-- באנר רץ: 12 תמונות מהאולפן (scripts/make-compositions-ribbon.py) -->
-  <Ribbon shots={ribbonShots} h={400} gap={12} duration={105} label="תמונות מהאולפן" />
+  {chapters.map((c) => (
+    <section id={c.key} class:list={['chapter', c.key]} aria-labelledby={`${c.key}-h`}>
+      <div class="wrap">
+        <div class="ch-head"><h2 id={`${c.key}-h`} class="head">{c.title}</h2><p>{c.lead}</p></div>
+        {c.rows.map((r) => <SongRow songs={r.songs} big={r.big} />)}
+      </div>
+    </section>
+  ))}
 
-  <NameBand label="המבצעים" names={singers} size={40} />
-  <Facts facts={facts} />
-
-  <section aria-labelledby="story" class="wrap story">
-    <div class="story-side">
-      <div class="story-k">איך הכול התחיל</div>
-      <h2 id="story" class="head">״לבלות כל היום באולפן עם <span class="accent">השירים שלי</span>״</h2>
-    </div>
-    <div class="story-body">
+  <section aria-labelledby="story" class="story">
+    <div class="wrap">
+      <div class="story-row">
+        <h2 id="story" class="head">״לבלות כל היום באולפן עם השירים שלי״</h2>
+        <div class="story-body">
       <p>הייתי בן 10 כשכתבתי את השיר הראשון שלי. אני זוכר את ההתרגשות שאחזה בי אז, מבריאתה של יצירה מקורית, והיא מלווה אותי עד היום עם כל כתיבה או הלחנה של שיר חדש.</p>
       <p>בגיל 11 אמרתי לאבא שלי שאני רוצה להקליט את השירים שלי, אז הוא קנה לי טייפ דאבל קאסט של <span lang="en">Kenwood</span>, ובגיל 13 כבר היו לי מספר שירים שכתבתי והלחנתי.</p>
       <p>כיתה ז׳, שיעור ספרות בבית הספר ״תיכון חדש״ בתל אביב. למדנו את הבלדה ״אדוארד אדוארד״, והמורה ביקשה מכל התלמידים להכין עבודה יצירתית בנושא אותה בלדה. אני זוכר שחלק עשו תיאטרון בובות וחלק ציירו. אני הלחנתי את השיר.</p>
       <p>כשביצעתי אותו בכיתה, אני זוכר את המורה (דליה) דומעת ויוצאת מהכיתה באומרה ״אני כבר חוזרת״. כעבור מספר דקות היא שבה לכיתה עם מנהלת בית הספר וביקשה שאבצע את השיר שוב. וזו הייתה החוויה הראשונה שלי בביצוע שיר מקורי שלי מול קהל.</p>
       <p>כאן נולדה האהבה שלי להלחנת שירי משוררים (חלפי, יונתן, אלתרמן ורבים אחרים).</p>
     </div>
+      </div>
+      <div class="studio">
+        {studio.map((p) => <img src={`/images/compositions-ribbon/comp-${p.n}-h400.webp`} srcset={`/images/compositions-ribbon/comp-${p.n}-h400.webp 1x, /images/compositions-ribbon/comp-${p.n}-h800.webp 2x`} style={`--r:${p.r}`} alt={p.alt} loading="lazy" />)}
+      </div>
+    </div>
   </section>
 
-  <MediaList id="songs" items={items} listLabel="רשימת השירים" sticky>
-    <h2 slot="head" class="head sec-h">השירים</h2>
-    <div slot="tools" class="hint">{count} שירים · בחרו שיר מהרשימה</div>
-    {(_: unknown, i: number) => {
-      const s = songs[i];
-      return (
-        <div>
-          <div class="d-k">שיר {i + 1} מתוך {count}</div>
-          <div class="head d-title">{s.title}</div>
-          <dl class="d-dl">
-            <dt>ביצוע</dt><dd class="b">{s.singer}</dd>
-            <dt>מילים</dt><dd>{s.lyrics}</dd>
-            <dt>{s.role}</dt><dd>קובי פז</dd>
-            {s.arr && <><dt>עיבוד</dt><dd>{s.arr}</dd></>}
-            {s.cond && <><dt>ניצוח</dt><dd>{s.cond}</dd></>}
-            {s.ens && <><dt>תזמורת</dt><dd>{s.ens}</dd></>}
-            {s.prem && <><dt>ביצוע בכורה</dt><dd>{s.prem}</dd></>}
-          </dl>
-        </div>
-      );
-    }}
-  </MediaList>
-
-  <section class="wrap writers">
-    <h2 class="head">כותבי המילים</h2>
-    <ul>
-      {writers.map((w) => (
-        <li>
-          <div class="head w-name">{w.name}</div>
-          <div class="w-songs">{w.list.join(' · ')}</div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <CtaBand topic="song" title="יש לכם מילים שמחכות ללחן?">
-    <p>כותבים, זמרות וזמרים שרוצים לעבוד יחד על שיר חדש מוזמנים לכתוב לי.</p>
-  </CtaBand>
+  <div class="end">
+    <CtaBand topic="song" title="יש לכם מילים שמחכות ללחן?">
+      <p>כותבים, זמרות וזמרים שרוצים לעבוד יחד על שיר חדש מוזמנים לכתוב לי.</p>
+    </CtaBand>
+  </div>
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .hero { background: #06061a; color: #fff; }
+  .hero-in { max-width: 1600px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  .hero-text { padding: 40px var(--pad); padding-inline-start: max(var(--pad), calc((min(100vw, 1600px) - 1280px) / 2 + var(--pad))); display: flex; flex-direction: column; gap: 20px; }
+  .hero img { width: 100%; height: auto; display: block; }
+  .hero h1 { margin: 0; font-size: clamp(44px, 5.2vw, 76px); line-height: 1.02; text-wrap: balance; }
+  .hero p { margin: 0; font-size: clamp(18px, 1.6vw, 21px); }
+  .hero .crumbs, .hero .crumbs :is(a, [aria-current]) { color: #fff; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 26px; }
+  .jump a { color: #fff; padding-block: 10px; font-size: 18px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .jump a:hover { text-decoration-color: var(--accent-dk); }
 
-  .hero { padding-block: 24px 48px; }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
-  .hero-main { flex: 1 1 640px; min-width: 0; }
-  .hero-main .eyebrow { font-size: 16px; }
-  .hero h1 { margin: 6px 0 0; font-size: clamp(84px, 11vw, 150px); line-height: .9; letter-spacing: -1px; }
-  .hero-side { flex: 1 1 340px; padding-bottom: 8px; }
-  .lead { border-top: 4px solid var(--ink); padding-top: 14px; }
-  .lead-big { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.3; }
-  .lead-small { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .chapter { padding-block: clamp(56px, 7vw, 88px); }
+  .chapter > .wrap { display: flex; flex-direction: column; gap: 48px; }
+  .ch-head { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; }
+  .ch-head h2 { margin: 0; font-size: clamp(38px, 4.6vw, 56px); line-height: 1.05; }
+  .ch-head p { margin: 0; font-size: 20px; }
+  .kids { background: #f4c63d; color: #1b1605; --sub: #3d3309; --play-bg: #1b1605; --play-ink: #f4c63d; }
+  .stories { background: #26364a; color: #fff; --sub: #d5dce6; --play-bg: #fff; --play-ink: #26364a; }
+  .stage { background: #fff; }
 
-  .story { padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
-  .story-side { flex: 1 1 320px; border-top: 4px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
-  .story-k { font-size: 14px; font-weight: 700; color: var(--link); }
-  .story h2 { margin: 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.1; }
-  .story-body { flex: 2 1 560px; display: flex; flex-direction: column; gap: 18px; font-size: 19px; line-height: 1.7; }
+  .story { background: #e4dfd3; padding-block: clamp(56px, 7vw, 80px); }
+  .story-row { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+  .story h2 { flex: 1 1 320px; margin: 0; font-size: clamp(34px, 3.8vw, 46px); line-height: 1.1; text-wrap: balance; }
+  .story-body { flex: 1.8 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.7; }
   .story-body p { margin: 0; }
+  .studio { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+  .studio img { flex: var(--r) 1 calc(var(--r) * 95px); min-width: 0; width: 0; aspect-ratio: var(--r); display: block; }
+  .end :global(.cta) { margin-top: 0; }
 
-  .sec-h { margin: 0; font-size: clamp(52px, 6vw, 72px); line-height: 1; }
-  .hint { font-size: 16px; color: var(--on-dark-muted); }
-
-  .writers { padding-top: 80px; }
-  .writers h2 { margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
-  .writers ul { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 32px; }
-  .writers li { border-top: 2px solid var(--ink); padding-top: 12px; }
-  .w-name { font-size: 28px; line-height: 1.15; }
-  .w-songs { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); }
+    .hero img { order: -1; }
+    .hero-text { padding-block: 28px 40px; }
+    .story-body { flex-basis: 100%; }
+  }
 </style>
