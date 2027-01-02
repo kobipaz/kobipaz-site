@@ -37,13 +37,14 @@ const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 const subjects = ['מרווחים', 'סולמות', 'קצב', 'הרמוניה', 'מלודיה'];
 // הפלייר של קובי, שלם
-const flyer = { src: '/images/lessons/theory-course-flyer.webp', w: 1080, h: 1350, big: '/images/lessons/theory-course-flyer-2362.webp', file: '/images/lessons/theory-course-flyer.jpg', alt: 'פלייר: תאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז. מרווחים, סולמות, קצב, הרמוניה ומלודיה. קורס אונליין אישי דרך זום. טלפון 054-9765098' };
+const flyer = { src: '/images/lessons/theory-course-flyer.webp', w: 1080, h: 1350, big: '/images/lessons/theory-course-flyer-2362.webp', alt: 'פלייר: תאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז. מרווחים, סולמות, קצב, הרמוניה ומלודיה. קורס אונליין אישי דרך זום. טלפון 054-9765098' };
 // אזורים לחיצים על הפלייר, באחוזים ממנו (קובי, 2.1.2027). קיובייס: הערוץ של Cubase בקורס ההפקה האישי
 const spots = [
   { href: url('dorico'), label: 'לקורס התיווי בדוריקו', at: 'left:74%;width:23%;top:80.4%;height:8.6%' },
   { href: url('productionCourse') + '#cubase', label: 'ללימוד קיובייס', at: 'left:39%;width:23%;top:80.4%;height:8.6%' },
 ];
-// ספרו לחבר: בטלפון נשלח הפלייר עצמו דרך חלון השיתוף; במחשב נפתח וואטסאפ עם הקישור, והפלייר מופיע בתצוגה שלו (og)
+// ספרו לחבר: תמיד הודעת וואטסאפ עם הקישורים, והפלייר מופיע בתצוגת הקישור (og).
+// לא שולחים את הפלייר כקובץ: וואטסאפ באייפון משמיט אז את הטקסט והקישורים (קובי, 2.1.2027)
 const tellText = `קורס אישי בתאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז, אונליין בזום:\n${new URL(url('musicTheory'), Astro.site ?? 'https://kobipaz.co.il').href}\n\nלתיאום שיעור עם קובי בוואטסאפ:\n${waLink(contact.whatsapp)}`; // קישור העמוד ראשון, כדי שהתצוגה בוואטסאפ תהיה של הפלייר
 const waIcon = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
 const tell = `https://wa.me/?text=${encodeURIComponent(tellText)}`;
@@ -120,7 +121,7 @@ const more = [
         {spots.map((x) => <a href={x.href} class="spot" style={x.at} aria-label={x.label} title={x.label}></a>)}
       </div>
       <p>לחצו על Cubase או על Dorico בפלייר כדי להגיע לקורס.</p>
-      <a href={tell} target="_blank" rel="noopener" class="btn tell" data-tell data-file={flyer.file} data-text={tellText}>
+      <a href={tell} target="_blank" rel="noopener" class="btn tell" data-tell>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={waIcon}></path></svg>ספרו לחבר בוואטסאפ
       </a>
     </div>
@@ -390,27 +391,7 @@ const more = [
     dialog.addEventListener('click', (e) => { if (e.target === dialog || (e.target as Element).closest('[data-close]')) dialog.close(); });
   }
 
-  // ספרו לחבר: במסך מגע, אם אפשר לשתף קובץ, הפלייר עצמו נשלח. הקובץ נטען מראש, כי השיתוף חייב לקרות מיד בלחיצה
-  const tell = $<HTMLAnchorElement>('[data-tell]');
-  let file: File | undefined;
-  if (matchMedia('(pointer: coarse)').matches && 'canShare' in navigator) {
-    const io = new IntersectionObserver(async ([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      try {
-        const res = await fetch(tell.dataset.file!);
-        const f = new File([await res.blob()], 'kobi-paz-music-theory.jpg', { type: 'image/jpeg' });
-        if (res.ok && navigator.canShare({ files: [f] })) file = f;
-      } catch { /* נשאר הקישור לוואטסאפ */ }
-    }, { rootMargin: '600px' });
-    io.observe(tell);
-  }
-  tell.addEventListener('click', (e) => {
-    ev('שיתוף עמוד', { דרך: 'ספרו לחבר: הפלייר' });
-    if (!file) return;
-    e.preventDefault();
-    navigator.share({ files: [file], text: tell.dataset.text }).catch((err) => { if (err.name !== 'AbortError') location.href = tell.href; });
-  });
+  $('[data-tell]').addEventListener('click', () => ev('שיתוף עמוד', { דרך: 'ספרו לחבר: הפלייר' }));
 
 
   // שיעורי הווידאו: בחירה מחליפה את הסרטון ואת מסלול השיעור
