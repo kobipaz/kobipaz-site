@@ -1,19 +1,22 @@
 ---
-// שישה סרטונים לאורך מהאולפן, שניים בשורה, בסדר של קובי (2.1.2027). כל סרטון שלם, בלי חיתוך, ולידו משטח צבע עם השם.
+// סרטונים לאורך מהאולפן, שניים בשורה, בסדר של קובי (2.1.2027): שישה בקורס ההפקה, ובדף הנפרד עוד שניים (pageOnly). כל סרטון שלם, בלי חיתוך, ולידו משטח צבע עם השם.
 // התמונה היפה מונחת מעל הנגן של יוטיוב ולא תופסת לחיצות, כך שלחיצה אחת מגיעה ישר לנגן (גם בספארי). כשהסרטון מתחיל היא נעלמת.
 import YouTube from '../YouTube.astro';
 // page = הדף הנפרד "הצצה אל מאחורי הקלעים": הכותרת היא כותרת העמוד
 interface Props { title?: string; page?: boolean }
 const { title = 'רגע, מקליטים', page = false } = Astro.props;
 const H = page ? 'h1' : 'h2';
-const clips = [
+const all = [
   { id: 'vw6eliBlJog', img: 'hammond', name: 'המונד', text: 'אורגן המונד לסינגל של עוזי פוקס', time: '0:47', color: '#b8401f', ink: '#fff' },
   { id: '4536bRPuWmU', img: 'congas', name: 'קונגס', text: 'איך מקליטים קונגס בשני מיקרופונים', time: '0:22', color: '#f2b90c', ink: '#111' },
   { id: 'yF3MTqTNywc', img: 'vocals', name: 'שירה', text: 'בר דמתי מקליטה שלושה קולות: אמצעי, גבוה ונמוך', time: '0:24', color: '#e889ad', ink: '#111' },
   { id: 'givCGVcLkuA', img: 'bass', name: 'בס', text: 'הקלטת בס, מהכלי ועד הפלאגינים', time: '0:55', color: '#2f6fd0', ink: '#fff' },
   { id: 'M1hKZxiKjB4', img: 'choir', name: 'חבורת זמר', text: 'קולות לזמרים של בארות יצחק, לקראת 80 שנה לקיבוץ', time: '0:46', color: '#157a63', ink: '#fff' },
   { id: '7KBg9oRJjn0', img: 'guitars', name: 'מיקס גיטרות', text: 'הפלאגינים על הגיטרות האקוסטיות', time: '0:35', color: '#49b8d8', ink: '#111' },
+  { id: 'kaIsPMT18Po', img: 'electric', name: 'גיטרה חשמלית', text: 'חיים רומנו מנגן לסינגל של עוזי פוקס, וקובי מסביר איך מקליטים', time: '0:59', color: '#e8702a', ink: '#111', pageOnly: true },
+  { id: 'L_nAw_KW9Ig', img: 'piano', name: 'זמר נוגה', text: 'השיר של רחל בלחן של יוסף מוסטקי, בפסנתר ועם התווים', time: '0:18', color: '#f2efe8', ink: '#111', pageOnly: true },
 ];
+const clips = all.filter((c) => page || !c.pageOnly);
 // גל קול לקישוט, שונה בכל משטח וקבוע בין בנייה לבנייה
 const wave = (n: number) => Array.from({ length: 30 }, (_, i) => {
   const a = 8 + 40 * Math.abs(Math.sin(i * .37 + n * 1.7) * Math.sin(i * .91 + n));
@@ -23,7 +26,7 @@ const wave = (n: number) => Array.from({ length: 30 }, (_, i) => {
 <section class:list={['ss', { page }]} aria-labelledby="ss-title">
   <div class="ss-top">
     <H id="ss-title" class="head">{title}</H>
-    <p>שישה רגעים קצרים מהאולפן, כלי אחרי כלי.</p>
+    <p>{page ? 'שמונה' : 'שישה'} רגעים קצרים מהאולפן, כלי אחרי כלי.</p>
   </div>
   <div class="ss-grid" data-shorts>
     {clips.map((c, i) => (
