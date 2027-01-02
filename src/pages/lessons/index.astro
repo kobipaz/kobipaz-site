@@ -23,7 +23,7 @@ const chords = ['C', 'G', 'Am', 'F'];
 
 const people = [
   { who: 'צעירים', line: 'סרטונים של דקה: חידות בתאוריה, ואיך בונים פלייבק לשיר שאתם אוהבים.', links: [['theoryOnTheBar', 'תאוריה על הבר'], ['musicProduction', 'סדרת הפקה מוזיקלית']] },
-  { who: 'מבוגרים', line: 'תמיד רציתם ללמוד? מתחילים מהסולם הראשון, ומתקדמים בקצב שלכם.', links: [['musicTheory', 'תאוריה מוזיקלית'], ['studioOnePrime', 'הפקה בתוכנה חינמית']] },
+  { who: 'מבוגרים', line: 'תמיד רציתם ללמוד? מתחילים מהסולם הראשון, ומתקדמים בקצב שלכם.', links: [['musicTheory', 'תאוריה מוזיקלית ושיעורי קומפוזיציה'], ['studioOnePrime', 'הפקה בתוכנה חינמית']] },
   { who: 'מוזיקאים', line: 'לכתוב את מה שאתם שומעים, כך שכל נגן יוכל לשים את זה על הכן ולנגן.', links: [['dorico', 'תיווי בדוריקו'], ['cubaseNotation', 'תיווי בקיובייס']] },
   { who: 'חולי אולפן', line: 'הקלטה, עריכה, מיקס וציוד. מהמיקרופון הראשון ועד קובץ מוגמר.', links: [['studioOnePrime', 'מהקלטה ועד מיקס'], ['private', 'שיעור פרטי באולפן']] },
 ] as const;
@@ -41,7 +41,7 @@ const topics = ['הפקה מוזיקלית', 'Cubase', 'תיווי', 'עריכה
 const img = '/images/guitar-studio/';
 
 // הקורסים ברצף אחד: כל קורס מקבל אזור מלא, ומשם נכנסים לעמוד שלו. העוגן = החלק האחרון בכתובת
-const courses: { key: RouteKey; look: string; title: string; en?: string; line: string; meta: string; items: string[]; cta: string }[] = [
+const courses: { key: RouteKey; look: string; title: string; en?: string; sub?: string; line: string; meta: string; items: string[]; cta: string }[] = [
   { key: 'cubaseNotation', look: 'photo', title: 'תיווי בקיובייס', line: 'מהתו הראשון ועד דף מודפס שכל נגן יכול לשים על הכן.', meta: '6 שיעורי וידאו, צפייה חופשית',
     items: ['הכנסת תווים', 'צ׳ארט לשיר', 'פסנתר', 'תופים', 'גיטרה בס', 'קול ומקהלה'], cta: 'לקורס' },
   { key: 'studioOnePrime', look: 'green', title: 'הפקה ב־Studio One Prime', en: '(Fender Studio)', line: 'מפרויקט ריק ועד שיר מוקלט, ממוקסס ומוכן, בגרסה החינמית של התוכנה.', meta: '4 שיעורי וידאו, צפייה חופשית',
@@ -50,8 +50,8 @@ const courses: { key: RouteKey; look: string; title: string; en?: string; line: 
     items: ['טמפו', 'מידי', 'תופים', 'אקורדים', 'בס', 'שירה ומיקס'], cta: 'לסדרה' },
   { key: 'dorico', look: 'paper', title: 'תיווי ממוחשב בדוריקו', line: 'קורס אישי עם קובי, אחד על אחד בזום. לכתוב לכל הרכב, ולשמוע את זה מתנגן.', meta: '6 שיעורים פרטיים',
     items: ['צ׳ארט מוזיקלי', 'מקהלה', 'רביעיית מיתרים', 'תזמורת', 'כלי קצב', 'פלייבק'], cta: 'לפרטים על הקורס' },
-  { key: 'musicTheory', look: 'blue', title: 'תאוריה מוזיקלית', line: 'שרים, מקשיבים, ומבינים מה קורה בתוך השירים שאתם אוהבים.', meta: '3 שיעורי וידאו, צפייה חופשית',
-    items: ['סולם דו מז׳ור', 'סולם לה מינור', 'הסולם המז׳ורי והדרגות ההרמוניות'], cta: 'לשיעורים' },
+  { key: 'musicTheory', look: 'blue', title: 'תאוריה מוזיקלית', sub: 'ושיעורי קומפוזיציה', line: 'קורס אישי אונליין, בקצב שלכם.', meta: 'וגם 5 סרטונים לצפייה חופשית',
+    items: ['מרווחים', 'סולמות', 'קצב', 'הרמוניה', 'מלודיה', 'קומפוזיציה'], cta: 'לקורס ולשיעורים' },
   { key: 'theoryOnTheBar', look: 'yellow', title: 'תאוריה על הבר', line: 'חידה מוזיקלית בכל סרטון. עוצרים, עונים, ורק אז בודקים.', meta: '9 סרטונים של פחות מדקה, צפייה חופשית',
     items: ['מודוסים', 'מז׳ור ומינור', 'מהלכים הרמוניים', 'מרווחים', 'אקורדים של גיטריסטים'], cta: 'לחידות' },
 ];
@@ -149,7 +149,7 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
         {c.look === 'photo' && <img class="bg" src={`${img}album2-12-l.webp`} width="1600" height="900" alt="" loading="lazy" />}
         <div class="wrap c-in">
           <div class="c-txt">
-            <h2 class="head">{c.title}{c.en && <span lang="en" dir="ltr">{c.en}</span>}</h2>
+            <h2 class="head">{c.title}{c.sub && <small>{c.sub}</small>}{c.en && <span lang="en" dir="ltr">{c.en}</span>}</h2>
             <p class="lead">{c.line}</p>
             <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
             <div class="go"><a href={url(c.key)} class="btn" aria-label={`${c.cta}: ${c.title}`}>{c.cta} ←</a><span>{c.meta}</span></div>
@@ -280,6 +280,7 @@ const anchor = (k: RouteKey) => routes[k].path.split('/')[2];
   .lx .go .btn:hover { background: #33353a; }
   .lx .photo .btn, .lx .project .btn { background: var(--link); }
   .lx .photo .btn:hover, .lx .project .btn:hover { background: var(--accent); }
+  .blue h2 small { display: block; margin-top: .22em; font-size: .56em; line-height: 1.1; }
   .lx .blue .btn { background: #fff; color: #111; }
   .lx .blue .btn:hover { background: #ffd75e; }
   .c-art > svg { direction: ltr; display: block; width: 100%; height: auto; }

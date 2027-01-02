@@ -1,0 +1,15 @@
+---
+// הזמנת הקורס האישי בתאוריה ושיעורי קומפוזיציה (קובי, 2.1.2027). המבנה והשליחה: src/components/lessons/CourseBooking.astro
+// טלפון ווואטסאפ: 054-9765098 בלבד.
+import Layout from '../../../layouts/Layout.astro';
+import CourseBooking from '../../../components/lessons/CourseBooking.astro';
+
+const topics = ['מרווחים וסולמות', 'קצב', 'הרמוניה', 'מלודיה', 'קומפוזיציה', 'תיווי ממוחשב'].map((name) => ({ name }));
+---
+<Layout title="הזמנת קורס אישי בתאוריה מוזיקלית וקומפוזיציה"
+  description="הזמנת קורס אונליין אישי בתאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז, דרך זום ובקצב שלכם. בוחרים נושאים וממלאים פרטים.">
+  <CourseBooking course="קורס אישי בתאוריה מוזיקלית וקומפוזיציה" page="musicTheory" crumb="תאוריה מוזיקלית ושיעורי קומפוזיציה" topics={topics} phone
+    intro="קורס אונליין אישי עם קובי פז, דרך זום ובקצב שלכם. סמנו במה תרצו להתמקד, מלאו פרטים ושלחו.">
+    <Fragment slot="title">מזמינים קורס אישי <span class="accent">בתאוריה וקומפוזיציה</span></Fragment>
+  </CourseBooking>
+</Layout>

@@ -1,0 +1,220 @@
+---
+// הזמנת קורס אישי: דוריקו, ותאוריה וקומפוזיציה. אותו מבנה, עם בחירת נושאים.
+// הטופס נשלח לבד למייל של קובי דרך Web3Forms (חינם עד 250 פניות בחודש).
+// אם השליחה נכשלת, הפונה מקבל הודעה מוכנה לוואטסאפ או למייל, כדי שהפנייה לא תלך לאיבוד.
+import { url, type RouteKey } from '../../data/routes';
+import { waLink } from '../../data/site';
+
+interface Props {
+  course: string;                            // השם בהודעות ובנושא המייל
+  page: RouteKey; crumb: string;             // עמוד הקורס
+  intro: string;
+  topics: { name: string; more?: string }[]; // "אחר" מתווסף לבד
+  phone?: boolean;                           // גם כפתור חיוג
+}
+const { course, page, crumb, intro, topics, phone = false } = Astro.props;
+const booking = { whatsapp: '972549765098', whatsappLabel: '054-9765098', email: 'guitarstudios.music@gmail.com' };
+// מפתח ציבורי של Web3Forms: מיועד להופיע בקוד העמוד, אינו סוד
+const accessKey = '34116b44-32b4-4268-aed6-0f4d9c380bdf';
+const wa = `${waLink(booking.whatsapp)}?text=${encodeURIComponent(`שלום קובי, הגעתי מהאתר ואשמח לשמוע על ${course}.`)}`;
+---
+  <section class="wrap hero">
+    <nav aria-label="פירורי לחם" class="crumbs">
+      <a href={url('lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><a href={url(page)}>{crumb}</a><span aria-hidden="true">/</span><span aria-current="page">הזמנת הקורס</span>
+    </nav>
+    <h1 class="head"><slot name="title" /></h1>
+    <p>{intro}</p>
+  </section>
+
+  <section id="form" class="wrap contact">
+    <div class="form-col">
+      <form id="course-form" action="https://api.web3forms.com/submit" method="POST" data-wa={waLink(booking.whatsapp)} data-mail={booking.email} data-course={course}>
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value={`הזמנת ${course}`} />
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <fieldset class="topics">
+          <legend class="head">במה תרצו להתמקד בקורס?</legend>
+          <p id="topics-hint">אפשר לסמן כמה נושאים</p>
+          <div class="list">
+            {topics.map((t) => (
+              <label>
+                <input type="checkbox" name="נושאים" value={t.more ? `${t.name} (${t.more})` : t.name} aria-describedby="topics-hint" />
+                <span>{t.name}{t.more && <small> ({t.more})</small>}</span>
+              </label>
+            ))}
+            <label><input id="other" type="checkbox" name="נושאים" value="אחר" aria-describedby="topics-hint" /><span>אחר</span></label>
+          </div>
+          <label id="other-field" class="field" hidden>מה עוד מעניין אתכם?<input id="other-text" type="text" name="אחר" disabled /></label>
+        </fieldset>
+
+        <fieldset class="details">
+          <legend class="head">הפרטים שלכם</legend>
+          <label class="field full">שם מלא (חובה)<input type="text" name="שם" required autocomplete="name" /></label>
+          <label class="field">טלפון (חובה)<input type="tel" name="טלפון" required autocomplete="tel" dir="ltr" /></label>
+          <label class="field">אימייל<input type="email" name="email" autocomplete="email" dir="ltr" /></label>
+          <label class="field full">רוצים להוסיף משהו?<textarea name="הודעה" rows="4"></textarea></label>
+        </fieldset>
+
+        <div class="send">
+          <button type="submit" class="btn">שליחת ההזמנה</button>
+          <span class="fine">הפרטים יישלחו למייל של קובי. <a href={url('privacy')}>מדיניות הפרטיות</a></span>
+        </div>
+      </form>
+
+      <div id="course-done" class="done" role="status" tabindex="-1" hidden>
+        <h2 class="head"></h2>
+        <p></p>
+        <div class="send">
+          <a id="to-wa" class="btn" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+          <a id="to-mail" class="btn alt">שליחה במייל</a>
+          <button type="button" class="back">חזרה לטופס</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="talk">
+      <h2 class="head">יש שאלה לפני שמזמינים?</h2>
+      <p>כתבו ישירות לקובי.</p>
+      {phone && <a href="tel:+972549765098" class="talk-btn"><span class="visually-hidden">טלפון: </span>טלפון <span dir="ltr">{booking.whatsappLabel}</span></a>}
+      <a href={wa} target="_blank" rel="noopener" class="talk-btn solid">וואטסאפ <span dir="ltr">{booking.whatsappLabel}</span><span class="visually-hidden"> – נפתח בלשונית חדשה</span></a>
+      <a href={`mailto:${booking.email}`} class="talk-btn"><span class="visually-hidden">מייל: </span><span dir="ltr">{booking.email}</span></a>
+      <a href={url(page)} class="more">לכל הפרטים על הקורס ←</a>
+    </aside>
+  </section>
+
+<style>
+  .hero :global(.accent) { color: var(--accent); }
+  .hero { padding-top: 24px; }
+  .hero h1 { margin: 24px 0 0; max-width: 1000px; font-size: clamp(42px, 7vw, 92px); line-height: 1; text-wrap: balance; }
+  .hero p { margin: 22px 0 0; max-width: 620px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; }
+
+  .contact { padding-block: clamp(36px, 4vw, 56px) clamp(56px, 7vw, 96px); display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+  .form-col { flex: 999 1 560px; min-width: 0; }
+  .talk { flex: 1 1 320px; min-width: 0; }
+  @media (max-width: 640px) { .form-col, .talk { flex-basis: 100%; } }
+  [hidden] { display: none !important; }
+
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; }
+  .topics p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+  .list { margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 32px; border-top: 2px solid var(--ink); }
+  .list label { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 4px; border-bottom: 1px solid #a8a296; font-size: 19px; font-weight: 700; cursor: pointer; }
+  .list label:hover { color: var(--link); }
+  .list small { font-size: 17px; font-weight: 400; }
+  .list input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--link); cursor: pointer; }
+  .topics .field { margin-top: 20px; }
+
+  .details { margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .details legend { margin-bottom: 20px; }
+  .full { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 16px; font-weight: 700; }
+  .field input, .field textarea {
+    font: 400 17px var(--font-body); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 0;
+    padding: 12px 14px; min-height: 50px; width: 100%; text-align: right;
+  }
+  .field textarea { resize: vertical; }
+
+  .send { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .send .btn { background: var(--link); color: #fff; min-height: 56px; padding-inline: 32px; font-size: 19px; }
+  .send .btn:hover { background: var(--link-hover); }
+  .send .alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .send .alt:hover { background: var(--ink); color: var(--bg); }
+  .send .btn:disabled { opacity: .6; cursor: wait; }
+  .trap { display: none; }
+  .fine { flex-basis: 100%; font-size: 15px; color: var(--muted); }
+  .fine a { text-decoration: underline; }
+  .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 700 17px var(--font-body); text-decoration: underline; cursor: pointer; }
+
+  .done { border: 2px solid var(--ink); background: #fff; padding: clamp(28px, 4vw, 56px); }
+  .done h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); line-height: 1.05; }
+  .done p { margin: 16px 0 0; font-size: 20px; line-height: 1.55; }
+
+  .talk { background: var(--link); color: #fff; padding: 36px 32px; }
+  .talk h2 { margin: 0; font-size: 32px; line-height: 1.15; }
+  .talk p { margin: 12px 0 24px; font-size: 18px; }
+  .talk-btn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; min-height: 54px; margin-top: 12px; border: 2px solid #fff; color: #fff; font-size: 17px; font-weight: 700; }
+  .talk-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .talk-btn.solid { background: #fff; color: var(--ink); font-size: 19px; }
+  .talk-btn.solid:hover { background: var(--bg); color: var(--ink); }
+  .talk .more { display: inline-block; margin-top: 24px; padding-block: 8px; color: #fff; font-size: 17px; font-weight: 700; text-decoration: underline; }
+  .talk :focus-visible { outline-color: #fff; }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('#course-form');
+  const done = $<HTMLElement>('#course-done');
+  const other = $<HTMLInputElement>('#other');
+  const otherText = $<HTMLInputElement>('#other-text');
+  const course = form.dataset.course!;
+
+  function showOther() { otherText.disabled = $<HTMLElement>('#other-field').hidden = !other.checked; }
+  other.addEventListener('change', () => { showOther(); if (other.checked) otherText.focus(); });
+  showOther(); // הדפדפן זוכר סימון אחרי רענון
+
+  const track = (by: string) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name: 'שליחת טופס', data: { טופס: `${course}: הזמנה`, דרך: by } } }));
+  const button = $<HTMLButtonElement>('#course-form button[type=submit]');
+  const toWa = $<HTMLAnchorElement>('#to-wa');
+  const toMail = $<HTMLAnchorElement>('#to-mail');
+  toWa.addEventListener('click', () => track('וואטסאפ'));
+  toMail.addEventListener('click', () => track('מייל'));
+
+  async function send(fields: Record<string, string>) {
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(fields),
+        signal: AbortSignal.timeout(15000),
+      });
+      return res.ok && (await res.json()).success === true;
+    } catch { return false; }
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const free = get('אחר');
+    const topics = data.getAll('נושאים').map((t) => (t === 'אחר' && free ? `אחר: ${free}` : String(t)));
+    const email = get('email');
+
+    const lines = [`שם: ${get('שם')}`, `טלפון: ${get('טלפון')}`];
+    if (email) lines.push(`אימייל: ${email}`);
+    if (topics.length) lines.push('', 'במה להתמקד בקורס:', ...topics.map((t) => `- ${t}`));
+    if (get('הודעה')) lines.push('', `הודעה: ${get('הודעה').replace(/\r\n/g, '\n')}`);
+    const body = lines.join('\n');
+    const text = `פנייה מהאתר – הזמנת ${course}\n\n${body}`;
+    const subject = `הזמנת ${course} – ${get('שם')}`;
+
+    button.disabled = true;
+    button.textContent = 'שולח…';
+    const sent = await send({
+      access_key: get('access_key'), subject, from_name: 'האתר של קובי פז',
+      // שדה נפרד לכל פרט: במייל כל אחד מופיע תחת כותרת משלו, והעברית נקראת נכון
+      'שם': get('שם'), 'טלפון': get('טלפון'),
+      ...(topics.length && { 'במה להתמקד בקורס': topics.join('\n') }),
+      ...(get('הודעה') && { 'הודעה': get('הודעה') }),
+      ...(email && { email }), // מאפשר לקובי ללחוץ "השב" ולענות לפונה
+      ...(data.has('botcheck') && { botcheck: 'on' }),
+    });
+    button.disabled = false;
+    button.textContent = 'שליחת ההזמנה';
+
+    toWa.href = `${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+    toMail.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+    // הכפתורים רק כשהשליחה נכשלה. אחרי שליחה מוצלחת לא מציעים וואטסאפ (קובי, 31.12.2026)
+    done.querySelector<HTMLElement>('.send')!.hidden = sent;
+    done.querySelector('h2')!.textContent = sent ? 'תודה, ההזמנה נשלחה' : 'השליחה לא הושלמה';
+    done.querySelector('p')!.textContent = sent
+      ? 'הפרטים נשלחו למייל של קובי, והוא יחזור אליכם.'
+      : 'הפרטים שלכם לא אבדו. שלחו אותם בוואטסאפ או במייל, ההודעה כבר מוכנה.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'center' });
+    if (sent) { track('טופס'); form.reset(); showOther(); }
+  });
+  $('.back').addEventListener('click', () => { done.hidden = true; form.hidden = false; });
+</script>

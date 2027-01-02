@@ -1,33 +1,18 @@
 ---
-// תאוריה מוזיקלית – לפי design/MusicTheory.dc.html
-// רשימת השיעורים + סינון לפי נושא + נגן יוטיוב "קל" (JS פשוט בתחתית).
-// אין בעיצוב פרטי קשר, לכן "ליצירת קשר" מוביל לעמוד "צור קשר".
+// תאוריה מוזיקלית (עיצוב חדש, קובי 2.1.2027). מטרת העמוד: לקבוע שיעור.
+// הקורס האישי (הפלייר והטקסט של קובי) נפרד משיעורי הווידאו החינמיים. הטופס: /lessons/music-theory/booking/. הצהוב־שחור רק בפלייר.
+// שני הסרטונים לאורך תמיד זה לצד זה, גם בטלפון (קובי).
 import Layout from '../../layouts/Layout.astro';
 import YouTube from '../../components/YouTube.astro';
 import { url } from '../../data/routes';
-import { contactUrl } from '../../data/contact';
+import { waLink } from '../../data/site';
+import { contact } from '../../data/contact';
 import { clef, head, staffLines } from '../../components/music/notation';
 
-// סולם דו מז׳ור על החמשה: משמאל לימין, מפתח סול, דו אמצעי (קו עזר) עד דו שמעליו
-const names = ['דו', 'רה', 'מי', 'פה', 'סול', 'לה', 'סי', 'דו'];
-function scaleSvg(W: number, sp: number, first: number, nameSize: number, numSize: number) {
-  const y = sp * 5.5; // הקו התחתון
-  const step = (W - first - sp * 3.4) / 7;
-  let s = staffLines(0, W, y, sp, '#111111', Math.max(1, sp * 0.075)) + clef('treble', sp * 0.5, y, sp);
-  names.forEach((name, i) => {
-    const x = first + i * step;
-    const tonic = i === 0 || i === 7;
-    s += head(i - 2, 'whole', x, y, sp, tonic ? '#d2502d' : '#111111');
-    s += `<text x="${x}" y="${y + sp * 2 + nameSize}" text-anchor="middle" font-family="Secular One, sans-serif" font-size="${nameSize}" fill="${tonic ? '#b8401f' : '#111111'}">${name}</text>`;
-    s += `<text x="${x}" y="${y + sp * 2 + nameSize + numSize * 1.5}" text-anchor="middle" font-family="Heebo, sans-serif" font-weight="700" font-size="${numSize}" fill="#4a4a4a">${i + 1}</text>`;
-  });
-  s += `<line x1="${W - sp * 0.95}" y1="${y - 4 * sp}" x2="${W - sp * 0.95}" y2="${y}" stroke="#111111" stroke-width="${sp * 0.1}"/><line x1="${W - sp * 0.25}" y1="${y - 4 * sp}" x2="${W - sp * 0.25}" y2="${y}" stroke="#111111" stroke-width="${sp * 0.5}"/>`;
-  return { s, box: `0 0 ${W} ${y + sp * 2 + nameSize + numSize * 1.5 + 6}` };
-}
-const scaleWide = scaleSvg(1216, 20, 150, 30, 17);
-const scaleNarrow = scaleSvg(360, 11, 58, 17, 12);
-const scaleLabel = 'סולם דו מז׳ור עולה על החמשה, במפתח סול: דו, רה, מי, פה, סול, לה, סי, דו';
-
+const shorts = [
+  { id: 'rukTrkw3ZbY', img: 'diatonic', title: 'צליל דיאטוני VS צליל כרומטי', time: '0:26' },
+  { id: 'QUYnX2t88TM', img: 'scales', title: 'סולמות במוזיקה המערבית', time: '1:00' },
+];
 const EAR = 'פיתוח שמיעה';
 const HAR = 'הרמוניה';
 const lessons = [
@@ -50,381 +35,395 @@ const lessons = [
 const first = lessons[0];
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-const filters = [
-  { k: 'all', label: 'הכל' },
-  { k: 'ear', label: EAR },
-  { k: 'har', label: HAR },
+const subjects = ['מרווחים', 'סולמות', 'קצב', 'הרמוניה', 'מלודיה'];
+// הפלייר של קובי, שלם
+const flyer = { src: '/images/lessons/theory-course-flyer.webp', w: 1080, h: 1350, big: '/images/lessons/theory-course-flyer-2362.webp', file: '/images/lessons/theory-course-flyer.jpg', alt: 'פלייר: תאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז. מרווחים, סולמות, קצב, הרמוניה ומלודיה. קורס אונליין אישי דרך זום. טלפון 054-9765098' };
+// אזורים לחיצים על הפלייר, באחוזים ממנו (קובי, 2.1.2027). קיובייס: הערוץ של Cubase בקורס ההפקה האישי
+const spots = [
+  { href: url('dorico'), label: 'לקורס התיווי בדוריקו', at: 'left:74%;width:23%;top:80.4%;height:8.6%' },
+  { href: url('productionCourse') + '#cubase', label: 'ללימוד קיובייס', at: 'left:39%;width:23%;top:80.4%;height:8.6%' },
 ];
+// ספרו לחבר: בטלפון נשלח הפלייר עצמו דרך חלון השיתוף; במחשב נפתח וואטסאפ עם הקישור, והפלייר מופיע בתצוגה שלו (og)
+const tellText = `קורס אישי בתאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז, אונליין בזום:\n${new URL(url('musicTheory'), Astro.site ?? 'https://kobipaz.co.il').href}`;
+const waIcon = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+const tell = `https://wa.me/?text=${encodeURIComponent(tellText)}`;
 
-const facts = [
-  { role: 'מרצה', name: 'קובי פז', me: true },
-  { role: 'היקף', name: '3 שיעורי וידאו' },
-  { role: 'נושאים', name: 'פיתוח שמיעה · הרמוניה' },
-  { role: 'צפייה', name: 'חופשית ביוטיוב' },
-];
-
-const steps = [
-  { num: '01', title: 'שירת הסולם', sub: 'עולים ויורדים בסולם בשירה, צליל אחר צליל.' },
-  { num: '02', title: 'פרגמנטים מוזיקליים', sub: 'שרים קטעים קצרים שבנויים מצלילי הסולם.' },
-  { num: '03', title: 'מנגינה מוכרת', sub: 'שרים מנגינה מוכרת בסולם ושומעים אותו בתוך שיר.' },
-  { num: '04', title: 'הכתבה בעל פה', sub: 'מקשיבים, מזהים ועונים – בלי דף ועיפרון.' },
-];
-
+// הסולם: משמאל לימין, מפתח סול, דו אמצעי (קו עזר) עד דו שמעליו. רווח = 10, הקו התחתון ב-70
+const names = ['דו', 'רה', 'מי', 'פה', 'סול', 'לה', 'סי', 'דו'];
+const note = (step: number) => head(step, 'whole', 0, 70, 10, 'currentColor');
 const degrees = [
-  ['I', 'דרגה 1', 'דו מז׳ור', 'דו · מי · סול', 'מז׳ורי', 'M'],
-  ['ii', 'דרגה 2', 'רה מינור', 'רה · פה · לה', 'מינורי', 'm'],
-  ['iii', 'דרגה 3', 'מי מינור', 'מי · סול · סי', 'מינורי', 'm'],
-  ['IV', 'דרגה 4', 'פה מז׳ור', 'פה · לה · דו', 'מז׳ורי', 'M'],
-  ['V', 'דרגה 5', 'סול מז׳ור', 'סול · סי · רה', 'מז׳ורי', 'M'],
-  ['vi', 'דרגה 6', 'לה מינור', 'לה · דו · מי', 'מינורי', 'm'],
-  ['vii°', 'דרגה 7', 'סי מוקטן', 'סי · רה · פה', 'מוקטן', 'd'],
-].map(([roman, deg, chord, notes, kind, t]) => ({ roman, deg, chord, notes, kind, t }));
+  ['I', 'דו מז׳ור', 'M'], ['ii', 'רה מינור', 'm'], ['iii', 'מי מינור', 'm'], ['IV', 'פה מז׳ור', 'M'],
+  ['V', 'סול מז׳ור', 'M'], ['vi', 'לה מינור', 'm'], ['vii°', 'סי מוקטן', 'd'],
+].map(([roman, chord, kind], i) => ({ roman, chord, kind, tones: [0, 2, 4].map((k) => names[(i + k) % 7]).join(', ') }));
 
+// מה שמנגנים בכל שיעור, על החמשה: דו מז׳ור, לה מינור טבעי, והאקורדים על שבע הדרגות. הטוניקה בכתום
+const TONIC = '#b8401f';
+const strip = (columns: number[][], tonics: number[]) => staffLines(0, 400, 50, 10, '#111111', 1) + clef('treble', 4, 50, 10)
+  + columns.map((c, k) => c.map((st) => head(st, 'whole', 66 + k * (310 / (columns.length - 1)), 50, 10, tonics.includes(k) ? TONIC : '#111111')).join('')).join('')
+  + '<path d="M393 10V50" stroke="#111" stroke-width="1.2"/><path d="M398 10V50" stroke="#111" stroke-width="4"/>';
+const run = (from: number, n: number) => Array.from({ length: n }, (_, k) => from + k);
+const strips = [
+  strip(run(-2, 8).map((x) => [x]), [0, 7]),
+  strip(run(-4, 8).map((x) => [x]), [0, 7]),
+  strip(run(-2, 7).map((x) => [x, x + 2, x + 4]), [0]),
+];
+const wa = `${waLink(contact.whatsapp)}?text=${encodeURIComponent('היי קובי, הגעתי מהאתר ואשמח לשמוע על הקורס האישי בתאוריה מוזיקלית וקומפוזיציה')}`;
 const more = [
-  { key: 'cubaseNotation', title: 'קורס תיווי בקיובייס', sub: '6 שיעורים' },
-  { key: 'dorico', title: 'תיווי ממוחשב בדוריקו', sub: 'קורס' },
-  { key: 'studioOnePrime', title: 'הפקה ב־Studio One Prime (Fender Studio)', sub: '4 שיעורים' },
-  { key: 'musicProduction', title: 'סדרת הפקה מוזיקלית', sub: '8 שיעורים' },
+  { key: 'theoryOnTheBar', title: 'תאוריה על הבר' },
+  { key: 'cubaseNotation', title: 'תיווי בקיובייס' },
+  { key: 'dorico', title: 'תיווי ממוחשב בדוריקו' },
+  { key: 'productionCourse', title: 'קורס הפקה מוזיקלית אישי' },
 ] as const;
 ---
-<Layout title="תאוריה מוזיקלית"
-  description="שיעורי וידאו של קובי פז בתאוריה מוזיקלית: פיתוח שמיעה בסולמות דו מז׳ור ולה מינור, ודרגות הרמוניות על צלילי הסולם המז׳ורי. צפייה חופשית ביוטיוב.">
+<Layout title="תאוריה מוזיקלית ושיעורי קומפוזיציה" image="/og/music-theory-course.jpg" keywords="קומפוזיציה הלחנה זום שיעור פרטי תאוריה תיאוריה של המוזיקה מרווחים סולמות מודוסים קצב הרמוניה מלודיה פיתוח שמיעה סולפג׳ בגרות במוזיקה בחינת קבלה דיאטוני כרומטי"
+  description="קורס אונליין אישי בתאוריה מוזיקלית ושיעורי קומפוזיציה עם קובי פז: מרווחים, סולמות, קצב, הרמוניה ומלודיה. וגם שיעורי וידאו לצפייה חופשית.">
+<div class="mt">
 
-  <section class="wrap hero">
-    <nav aria-label="פירורי לחם" class="crumbs">
-      <a href={url('lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><span aria-current="page">תאוריה מוזיקלית</span>
-    </nav>
-    <div class="hero-row">
-      <div class="hero-main">
-        <div class="tags">
-          <span class="tag">שיעורי וידאו</span>
-          <span class="tag-text">פיתוח שמיעה · הרמוניה · צפייה חופשית ביוטיוב</span>
-        </div>
-        <h1 class="head">תאוריה <span class="accent">מוזיקלית</span></h1>
-        <div lang="en" dir="ltr" class="hero-en">Music Theory – Ear Training &amp; Harmony</div>
-      </div>
-      <div class="hero-side">
-        <div class="side-box">
-          <p class="head side-lead">לשמוע את הסולם, לשיר אותו, ולבנות עליו אקורדים</p>
-          <p class="side-text">שיעורים של קובי פז בפיתוח שמיעה ובהרמוניה: שירת סולמות, הכתבה בעל פה, ודרגות הרמוניות על צלילי הסולם המז׳ורי.</p>
-        </div>
-        <div class="btns">
-          <a href="#lessons" class="btn btn-dark">▶︎ לשיעורים</a>
-          <a href="#degrees" class="btn btn-outline">דרגות הסולם</a>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-t">
+        <nav aria-label="פירורי לחם" class="crumbs">
+          <a href={url('lessons')}>שיעורים וקורסים</a><span aria-hidden="true">/</span><span aria-current="page">תאוריה מוזיקלית ושיעורי קומפוזיציה</span>
+        </nav>
+        <h1 class="head">תאוריה מוזיקלית <small>ושיעורי קומפוזיציה</small></h1>
+        <p class="lead">בואו להבין את המוזיקה שאתם שומעים, מנגנים וכותבים. שיעורים אישיים איתי, בקצב שלכם.</p>
+        <div class="acts">
+          <a href={url('musicTheoryBooking')} class="btn light" data-hero-cta>לקביעת שיעור</a>
+          <a href={wa} target="_blank" rel="noopener" class="btn line">וואטסאפ <span dir="ltr">{contact.whatsappLabel}</span></a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap scale-wrap">
-    <svg role="img" aria-label={scaleLabel} dir="ltr" viewBox={scaleWide.box} class="scale scale-w"><Fragment set:html={scaleWide.s} /></svg>
-    <svg role="img" aria-label={scaleLabel} dir="ltr" viewBox={scaleNarrow.box} class="scale scale-n"><Fragment set:html={scaleNarrow.s} /></svg>
-  </section>
-
-  <section class="wrap facts-wrap">
-    <dl class="facts">
-      {facts.map((f) => (
-        <div>
-          <dt>{f.role}</dt>
-          <dd class:list={['head', { me: f.me }]}>{f.name}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section id="lessons" class="on-dark">
-    <div class="wrap lessons" data-lessons={JSON.stringify(lessons)}>
-      <div class="lessons-head">
-        <h2 class="head">השיעורים</h2>
-        <div role="group" aria-label="סינון לפי נושא" class="filters">
-          {filters.map((f, i) => (
-            <button type="button" data-filter={f.k} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
-          ))}
-        </div>
-      </div>
-
-      <div class="lessons-row">
-        <ol aria-label="רשימת השיעורים" class="llist">
-          {lessons.map((l, i) => (
-            <li data-key={l.key}>
-              <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
-                <span class="head ln">0{i + 1}</span>
-                <span class="lt"><span class="ltitle">{l.title}</span><span class="ltrack">{l.track}</span></span>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div class="player">
-          <YouTube id={first.id} title={first.title} />
-          <div class="now">
-            <div class="now-text" aria-live="polite">
-              <div class="now-n">שיעור <span data-now-n>1</span> מתוך {lessons.length} · <span data-now-track>{first.track}</span></div>
-              <div class="head now-title" data-now-title>{first.title}</div>
-              <p class="now-desc" data-now-desc>{first.desc}</p>
-              <div class="now-label">בשיעור הזה</div>
-              <ul class="now-tags" data-now-tags>
-                {first.tags.map((t) => <li>{t}</li>)}
-              </ul>
+      <div class="shorts">
+        {shorts.map((s) => (
+          <figure>
+            <div class="sh" data-video>
+              <YouTube id={s.id} title={s.title} class="tall" playSize={72} />
+              <div class="poster" aria-hidden="true">
+                <img src={`/images/lessons/theory-short-${s.img}.webp`} srcset={`/images/lessons/theory-short-${s.img}-360.webp 360w, /images/lessons/theory-short-${s.img}.webp 720w`} sizes="(max-width: 1000px) 46vw, 320px" width="720" height="1280" alt="" />
+                <i></i>
+              </div>
             </div>
-          </div>
-          <a href={yt(first.id)} target="_blank" rel="noopener" class="btn btn-accent yt-out" data-now-link>▶︎ לצפייה ביוטיוב</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap steps">
-    <div class="sec-head">
-      <div class="sec-title">
-        <div class="eyebrow">פיתוח שמיעה · דו מז׳ור ולה מינור</div>
-        <h2 class="head">ארבעה שלבים בכל שיעור</h2>
-      </div>
-      <p>שני שיעורי פיתוח השמיעה בנויים באותה דרך – פעם בסולם מז׳ורי ופעם בסולם מינורי. שרים יחד עם הסרטון, עוצרים, ושרים שוב.</p>
-    </div>
-    <ol class="step-list">
-      {steps.map((s) => (
-        <li>
-          <span class="head step-num">{s.num}</span>
-          <span class="head step-title">{s.title}</span>
-          <span class="step-sub">{s.sub}</span>
-        </li>
-      ))}
-    </ol>
-    <div class="relative">
-      <div class="head relative-t">דו מז׳ור ולה מינור – אותם צלילים, בית אחר</div>
-      <p>לה מינור הוא הסולם המקביל של דו מז׳ור: שניהם בלי סימני היתק, אבל הסולם המינורי מתחיל ונח על לה – ולכן הוא נשמע אחרת לגמרי.</p>
-    </div>
-  </section>
-
-  <section id="degrees" class="degrees">
-    <div class="wrap degrees-inner">
-      <div class="deg-head">
-        <div>
-          <div class="eyebrow">הרמוניה · שיעור 03</div>
-          <h2 class="head">שבע דרגות, שבעה אקורדים</h2>
-        </div>
-        <div class="deg-intro">על כל צליל בסולם בונים אקורד משלושה צלילים, בדילוג של צליל אחד. כך נראות הדרגות ההרמוניות בדו מז׳ור:</div>
-      </div>
-      <ol class="deg-list" dir="ltr">
-        {degrees.map((d) => (
-          <li dir="rtl" class={`deg deg-${d.t}`}>
-            <span lang="en" dir="ltr" class="head deg-roman">{d.roman}</span>
-            <span class="deg-n">{d.deg}</span>
-            <span class="head deg-chord">{d.chord}</span>
-            <span class="deg-notes">{d.notes}</span>
-            <span class="deg-kind">{d.kind}</span>
-          </li>
+            <figcaption><b>{s.title}</b> <span dir="ltr">{s.time}</span></figcaption>
+          </figure>
         ))}
-      </ol>
-      <div class="legend">
-        <span><span aria-hidden="true" class="sw sw-M"></span>מז׳ורי – I, IV, V</span>
-        <span><span aria-hidden="true" class="sw sw-m"></span>מינורי – ii, iii, vi</span>
-        <span><span aria-hidden="true" class="sw sw-d"></span>מוקטן – vii°</span>
       </div>
-      <a href="#lessons" class="line-link">לשיעור על הדרגות והמהלכים ההרמוניים ←</a>
     </div>
   </section>
 
-  <section class="wrap teacher">
-    <h2 class="head">על המרצה</h2>
-    <div class="teacher-text">
-      <p>קובי פז – מעבד, מנהל מוזיקלי ומפיק, ורכז מגמת המוזיקה בתיכון טומשין בראשון לציון. בעבר עמד בראש המחלקה לתאוריה, סאונד והפקה מוזיקלית בקונסרבטוריון צהלה, תל אביב, ושנים שהוא מלמד תלמידי מגמה לשמוע, לשיר ולהבין את מה שהם מנגנים.</p>
-      <a href={url('about')} class="line-link">עוד על קובי ←</a>
-    </div>
-  </section>
-
-  <section class="wrap more">
-    <h2 class="head">עוד שיעורים וקורסים</h2>
-    <ul class="more-list">
-      {more.map((m) => (
-        <li><a href={url(m.key)}><span class="head more-t">{m.title}</span><span class="more-s">{m.sub}</span></a></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="cta">
-    <div class="wrap cta-inner">
-      <div class="cta-text">
-        <h2 class="head">מתכוננים לבגרות או לבחינת קבלה?</h2>
-        <p>שיעורים פרטיים בתאוריה, בפיתוח שמיעה ובהרמוניה – באולפן או אונליין, לפי הקצב שלכם.</p>
+  {/* הקורס האישי: הטקסט של קובי (2.1.2027) */}
+  <section id="course" class="wrap course" aria-labelledby="course-title">
+    <div class="fly">
+      <div class="sheet">
+        <button type="button" class="flyer" data-zoom aria-label="הגדלת הפלייר">
+          <img src={flyer.src} width={flyer.w} height={flyer.h} alt={flyer.alt} loading="lazy" />
+        </button>
+        {spots.map((x) => <a href={x.href} class="spot" style={x.at} aria-label={x.label} title={x.label}></a>)}
       </div>
-      <a href={contactUrl('lessons')} class="btn btn-dark cta-btn">ליצירת קשר</a>
+      <p>לחצו על Cubase או על Dorico בפלייר כדי להגיע לקורס.</p>
+      <a href={tell} target="_blank" rel="noopener" class="btn tell" data-tell data-file={flyer.file} data-text={tellText}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={waIcon}></path></svg>ספרו לחבר בוואטסאפ
+      </a>
+    </div>
+    <div class="c-t">
+      <h2 id="course-title" class="head">תאוריה מוזיקלית ושיעורי קומפוזיציה</h2>
+      <ul class="subj head">{subjects.map((x) => <li>{x}</li>)}</ul>
+      <p class="lead">קורס אונליין אישי, בקצב שלכם, במיוחד עבור מלחינים, זמרים, יוצרים ומפיקים מוזיקליים.</p>
+      <p>כולל לימוד תיווי ממוחשב ויצירה בתוכנות תיווי והקלטה: <span lang="en" dir="ltr">Cubase, Pro Tools, Fender Studio, Dorico, DaVinci Resolve</span>.</p>
+      <p>השיעורים מתקיימים אונליין דרך זום.</p>
+      <div class="acts">
+        <a href={url('musicTheoryBooking')} class="btn hot">להזמנת הקורס</a>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-outline">וואטסאפ</a>
+        <a href="tel:+972549765098" class="btn btn-outline">טלפון <span dir="ltr">{contact.whatsappLabel}</span></a>
+      </div>
+      <div class="me">
+        <h3 class="head">עליי</h3>
+        <p>קובי פז – מלחין, מעבד ומנצח, מפיק מוזיקלי, איש סאונד ואיש חינוך. בוגר בית הספר "רימון", האקדמיה למוסיקה בירושלים ואוניברסיטת בר אילן. מלמד תאוריה ומוזיקה וטכנולוגיה לבגרות מטעם משרד החינוך.</p>
+      </div>
     </div>
   </section>
+  <dialog class="zoom" data-dialog aria-label="הפלייר בגדול"><button type="button" class="x" data-close>סגירה</button><div class="sheet"><img src={flyer.big} width="2362" height="2953" alt={flyer.alt} loading="lazy" />{spots.map((x) => <a href={x.href} class="spot" style={x.at} aria-label={x.label} title={x.label}></a>)}</div></dialog>
+
+  {/* שיעורי הווידאו החינמיים: נגן גדול, מסלול השיעור לידו, וכל שיעור נבחר לפי מה שמנגנים בו (קובי: "שדרג", 2.1.2027) */}
+  <section id="lessons" class="vid" data-lessons>
+    <div class="wrap">
+      <div class="vid-top"><h2 class="head">שיעורי וידאו</h2><p>לצפייה חופשית. בחרו שיעור, שירו יחד איתי, ועצרו מתי שצריך.</p></div>
+      <div class="stage">
+        <div class="player" data-video><YouTube id={first.id} title={first.title} /></div>
+        {lessons.map((l, i) => (
+          <div class="now" data-panel hidden={i > 0}>
+            <h3 class="head">{l.title}</h3>
+            <p>{l.desc}</p>
+            <ol>{l.tags.map((t) => <li>{t}</li>)}</ol>
+            <a href={yt(l.id)} target="_blank" rel="noopener">לצפייה ביוטיוב ←</a>
+          </div>
+        ))}
+      </div>
+      <div class="picks" role="group" aria-label="בחירת שיעור">
+        {lessons.map((l, i) => (
+          <button type="button" data-id={l.id} data-title={l.title} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <svg dir="ltr" viewBox="0 -12 400 100" aria-hidden="true" set:html={strips[i]} />
+            <b class="head">{l.title}</b><span>{l.track}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="play" aria-labelledby="play-title">
+    <div class="wrap">
+      <div class="play-top">
+        <h2 id="play-title" class="head">נגנו את הסולם</h2>
+        <p>לחצו על תו כדי לשמוע אותו, או על המספר שמתחתיו כדי לשמוע את האקורד שנבנה עליו.</p>
+      </div>
+      <div class="staff" dir="ltr" data-scale>
+        <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><u></u></div>
+        <svg class="clef" viewBox="0 0 34 95" aria-hidden="true" set:html={clef('treble', 4, 70, 10, 'currentColor')} />
+        {names.map((n, i) => (
+          <div class="col">
+            <button type="button" class="nt" data-note={i} aria-label={`צליל ${n}${i === 7 ? ' גבוה' : ''}`}>
+              <svg viewBox="-20 0 40 95" aria-hidden="true"><g set:html={note(i - 2)} />{i < 7 && <g class="up" set:html={note(i) + note(i + 2)} />}</svg>
+              <span class="head" aria-hidden="true">{n}</span>
+            </button>
+            {i < 7 && (
+              <button type="button" class={`dg k-${degrees[i].kind}`} data-chord={i} data-say={`${degrees[i].chord}: ${degrees[i].tones}`} aria-label={`אקורד דרגה ${i + 1}, ${degrees[i].chord}`}>
+                <b class="head" lang="en">{degrees[i].roman}</b><small dir="rtl">{degrees[i].chord}</small>
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="play-end">
+        <button type="button" class="btn ink" data-run>נגינת כל הסולם</button>
+        <output class="head" data-say-out>סולם דו מז׳ור</output>
+      </div>
+    </div>
+  </section>
+
+  <nav class="wrap more" aria-labelledby="more-title">
+    <h2 id="more-title" class="head">עוד שיעורים וקורסים</h2>
+    <ul>{more.map((m) => <li><a href={url(m.key)} class="lnk">{m.title} ←</a></li>)}</ul>
+  </nav>
+
+  <a href={url('musicTheoryBooking')} class="cta" data-cta data-away>לקביעת שיעור</a>
+</div>
 </Layout>
 
 <style>
-  .accent { color: var(--accent); }
-  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mt { --blue: #2f5f9e; --deep: #1d3f6e; }
+  h1, h2, h3, p, dl, dd, ul, figure { margin: 0; font-weight: 400; } ul { list-style: none; padding: 0; }
+  [hidden] { display: none !important; }
+  h2 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1; text-wrap: balance; }
+  .lead { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.5; }
+  .mt .btn { min-height: 60px; padding-inline: 32px; font-size: 20px; }
+  .mt .light { background: var(--bg); color: #111; } .mt .light:hover { background: #fff; color: #111; }
+  .mt .hot { background: var(--link); color: #fff; } .mt .hot:hover { background: var(--link-hover); color: #fff; }
+  .mt .line { border-color: #fff; color: #fff; } .mt .line:hover { background: #fff; color: #111; }
+  .mt .ink { background: #111; color: #fff; } .mt .ink:hover { background: var(--deep); color: #fff; }
+  .lnk { display: inline-block; padding-block: 8px; font-size: 19px; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .lnk:hover { color: var(--blue); }
 
-  .hero { padding-top: 24px; }
-  .hero-row { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; margin-top: 18px; }
-  .hero-main { flex: 1 1 660px; min-width: 0; }
-  .tags { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .tag { background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; padding: 5px 12px; }
-  .tag-text { font-size: 16px; font-weight: 700; color: var(--link); }
-  .hero h1 { margin: 12px 0 0; font-size: clamp(60px, 10vw, 136px); line-height: .92; letter-spacing: -1px; }
-  .hero-en { margin-top: 14px; font-size: clamp(18px, 2vw, 22px); font-weight: 500; color: var(--muted); text-align: right; }
-  .hero-side { flex: 1 1 340px; min-width: 0; padding-bottom: 8px; }
-  .side-box { border-top: 4px solid var(--ink); padding-top: 14px; }
-  .side-lead { margin: 0; font-size: clamp(23px, 2.4vw, 28px); line-height: 1.3; }
-  .side-text { margin: 12px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
-  .hero-side .btns { margin-top: 24px; }
+  /* פתיחה: ההזמנה, ולידה שני הסרטונים לאורך */
+  .hero { background: var(--blue); color: #fff; }
+  .hero :focus-visible { outline-color: #fff; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; padding-block: 28px clamp(40px, 5vw, 72px); }
+  .hero .crumbs, .hero .crumbs a, .hero .crumbs span { color: #fff; }
+  .hero h1 { margin-top: clamp(20px, 4vw, 56px); font-size: clamp(60px, 8.6vw, 126px); line-height: .92; }
+  .hero h1 small { display: block; margin-top: .32em; font-size: .46em; line-height: 1.05; }
+  .hero .lead { margin-top: 24px; max-width: 24em; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .shorts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); }
+  .shorts figure:nth-child(2) { margin-top: clamp(0px, 4vw, 56px); }
+  .sh { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: clamp(14px, 1.8vw, 26px); background: #000; }
+  .sh :global(.lyt.tall) { width: 100%; height: 100%; aspect-ratio: auto; }
+  .poster { position: absolute; inset: 0; z-index: 2; pointer-events: none; transition: opacity .25s; }
+  .poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .poster i { position: absolute; left: 50%; bottom: 18.5%; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; transition: transform .2s;
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.6 3.6 12.4 8l-6.8 4.4Z' fill='%23fff'/%3E%3C/svg%3E") center / 46px no-repeat; }
+  .sh:hover .poster i { transform: scale(1.1); }
+  .sh.live .poster { opacity: 0; visibility: hidden; }
+  .sh:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+  figcaption { margin-top: 12px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.35; } figcaption span { white-space: nowrap; }
 
-  .scale-wrap { padding-top: 36px; }
-  .scale { display: block; width: 100%; height: auto; direction: ltr; }
-  .scale-n { display: none; }
-  @media (max-width: 700px) { .scale-w { display: none; } .scale-n { display: block; } }
+  .course { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(56px, 7vw, 104px); }
+  .sheet { position: relative; } .zoom .sheet { width: fit-content; }
+  .spot { position: absolute; border-radius: 10px; transition: background .2s, box-shadow .2s; }
+  .spot:hover, .spot:focus-visible { background: rgba(255,255,255,.16); box-shadow: 0 0 0 2px #fff; outline: 0; }
+  .fly > p { margin-top: 14px; font-size: 17px; line-height: 1.45; }
+  .mt .tell { width: 100%; margin-top: 14px; gap: 12px; background: #0b6b3a; color: #fff; } .mt .tell:hover { background: #075029; color: #fff; } .tell svg { width: 26px; height: 26px; }
+  .flyer { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .flyer img, .zoom img { display: block; width: 100%; height: auto; }
+  .course h2 { font-size: clamp(42px, 5vw, 70px); }
+  .subj { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 22px; font-size: clamp(23px, 2.2vw, 31px); color: var(--blue); }
+  .c-t > p { margin-top: 16px; font-size: 19px; line-height: 1.6; } .c-t > .lead { margin-top: 20px; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.5; }
+  .course .acts { margin-top: 28px; }
+  .me { margin-top: 40px; padding-top: 22px; border-top: 2px solid var(--ink); } .me h3 { font-size: 30px; line-height: 1.1; } .me p { margin-top: 10px; font-size: 19px; line-height: 1.6; }
+  .zoom { width: min(96vw, 1080px); max-width: none; max-height: 94dvh; padding: 0; border: 0; background: #111; overflow: auto; } .zoom::backdrop { background: rgba(0,0,0,.85); }
+  .x { position: sticky; z-index: 1; top: 0; display: block; width: 100%; min-height: 52px; border: 0; background: #111; color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
 
-  .facts-wrap { padding-block: 8px 72px; }
-  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 32px; padding-top: 28px; }
-  .facts > div { border-top: 2px solid var(--ink); padding-top: 12px; }
-  .facts dt { font-size: 15px; color: var(--muted); }
-  .facts dd { margin: 4px 0 0; font-size: 28px; line-height: 1.15; }
-  .facts dd.me { color: var(--link); }
+  /* הסולם: --sp הוא רווח אחד בחמשה. ציור התו הוא 9.5 רווחים, והקו התחתון ברווח השביעי */
+  .play { background: #fff; color: #111; border-bottom: 2px solid var(--ink); }
+  .play .wrap { padding-block: clamp(48px, 6vw, 88px); }
+  .play-top { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 48px; } .play-top p { flex: 1 1 320px; max-width: 30em; font-size: 19px; line-height: 1.5; }
+  .staff { --sp: clamp(9px, 1.75vw, 21px); position: relative; display: flex; margin-top: clamp(16px, 2vw, 28px); padding-right: calc(var(--sp) * 1.2); }
+  .lines i { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: #111; }
+  .lines i:nth-child(1) { top: calc(var(--sp) * 3); } .lines i:nth-child(2) { top: calc(var(--sp) * 4); } .lines i:nth-child(3) { top: calc(var(--sp) * 5); } .lines i:nth-child(4) { top: calc(var(--sp) * 6); } .lines i:nth-child(5) { top: calc(var(--sp) * 7); }
+  .lines u { position: absolute; right: 0; top: calc(var(--sp) * 3); width: calc(var(--sp) * .95); height: calc(var(--sp) * 4); border-left: 2px solid #111; border-right: calc(var(--sp) * .5) solid #111; }
+  .staff svg { display: block; height: calc(var(--sp) * 9.5); position: relative; overflow: visible; }
+  .clef { flex: none; width: calc(var(--sp) * 3.4); }
+  .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; position: relative; }
+  .nt { display: block; width: 100%; padding: 0 0 12px; border: 0; background: none; color: #111; cursor: pointer; }
+  .nt svg { width: 100%; }
+  .nt span { display: block; font-size: clamp(17px, 2.2vw, 30px); line-height: 1.1; }
+  .nt:hover, .nt.on, .col.chord .nt { color: #1d3f6e; } .nt:hover { background: var(--bg); }
+  .nt.on svg > g:first-child { animation: hit .35s ease-out; } @keyframes hit { 30% { transform: translateY(-5px); } }
+  .up { opacity: 0; transition: opacity .15s; } .col.chord .up { opacity: 1; }
+  .dg { margin: 0 clamp(1px, .35vw, 5px); min-height: clamp(54px, 8vw, 96px); padding: 4px 0; border: 0; cursor: pointer; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .dg b { font-weight: 400; font-size: clamp(17px, 2.6vw, 34px); line-height: 1; } .dg small { font-size: 16px; font-weight: 700; }
+  .k-M { background: #111; } .k-m { background: #ddd8cc; color: #111; } .k-d { background: #b8401f; }
+  .dg:hover, .col.chord .dg { background: var(--deep); color: #fff; }
+  .play-end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 28px; } .play-end output { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; }
 
-  /* השיעורים */
-  .lessons { padding-block: 80px; }
-  .lessons-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
-  .lessons-head h2 { margin: 0; font-size: clamp(48px, 6vw, 72px); line-height: 1; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-  .filters button {
-    min-height: 44px; padding: 8px 18px; border: 2px solid var(--bg); background: transparent; color: var(--bg);
-    font-size: 16px; font-weight: 700; cursor: pointer;
+  /* שיעורי הווידאו */
+  .vid { background: #14161b; color: #f2efe8; }
+  .vid .wrap { padding-block: clamp(56px, 7vw, 104px); }
+  .vid :focus-visible { outline-color: #fff; }
+  .vid-top { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 48px; } .vid-top p { flex: 1 1 300px; font-size: 20px; line-height: 1.5; padding-bottom: 6px; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 28px clamp(28px, 3.6vw, 56px); align-items: center; margin-top: clamp(28px, 3.4vw, 48px); }
+  .player { grid-column: 2; grid-row: 1; scroll-margin-top: 12px; } .player :global(.lyt) { border-radius: clamp(12px, 1.4vw, 20px); }
+  .now { grid-column: 1; grid-row: 1; }
+  .now h3 { font-size: clamp(32px, 3.3vw, 46px); line-height: 1.06; text-wrap: balance; } .now p { margin-top: 14px; font-size: 18px; line-height: 1.55; }
+  .now ol { list-style: none; margin: 22px 0 0; padding: 0; }
+  .now ol li { position: relative; padding: 0 30px 16px 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .now ol li::before { content: ''; position: absolute; right: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+  .now ol li:not(:last-child)::after { content: ''; position: absolute; right: 6px; top: 19px; bottom: -5px; width: 2px; background: #5b5e68; }
+  .now a { display: inline-block; padding-block: 10px; color: #f2efe8; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); margin-top: clamp(28px, 3.4vw, 48px); }
+  .picks button { display: flex; flex-direction: column; align-items: stretch; padding: 14px 18px 18px; border: 0; border-radius: clamp(12px, 1.4vw, 20px); background: #cfcbc2; color: #111; text-align: right; cursor: pointer; transition: background .2s, translate .2s; }
+  .picks svg { display: block; width: 100%; height: auto; }
+  .picks b { margin-top: 8px; font-weight: 400; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.15; } .picks span { margin-top: auto; padding-top: 4px; font-size: 16px; }
+  .picks button:hover { background: #fff; translate: 0 -4px; }
+  .picks button[aria-pressed='true'] { background: #fff; box-shadow: 0 0 0 5px var(--accent); }
+
+  .more { padding-block: clamp(40px, 5vw, 72px); } .more h2 { font-size: clamp(30px, 3vw, 40px); } .more ul { display: flex; flex-wrap: wrap; gap: 4px 36px; margin-top: 14px; }
+
+  .cta { position: fixed; z-index: 20; bottom: 16px; left: 76px; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; background: var(--link); color: #fff; font-size: 20px; font-weight: 700; box-shadow: 0 6px 26px rgba(0,0,0,.35); transition: translate .25s; }
+  .cta:hover { background: var(--link-hover); color: #fff; }
+  .cta[data-away] { translate: 0 120px; visibility: hidden; }
+
+  @media (max-width: 900px) {
+    .hero-in, .course, .stage, .picks { grid-template-columns: minmax(0, 1fr); }
+    .hero h1 { margin-top: 20px; font-size: clamp(58px, 17vw, 120px); }
+    .hero .lead { margin-top: 18px; } .acts { margin-top: 22px; }
+    .shorts { max-width: 620px; } .shorts figure:nth-child(2) { margin-top: 0; }
+    .poster i { width: 48px; height: 48px; margin-left: -24px; background-size: 31px; }
+    .dg small { display: none; }
+    .player, .now { grid-column: 1; grid-row: auto; }
+    .picks button { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 14px; } .picks svg { grid-row: 1 / 3; } .picks b { margin: 0; align-self: end; font-size: 20px; } .picks span { margin: 0; align-self: start; }
   }
-  .filters button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
-  .lessons-row { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; align-items: flex-start; }
-  .llist { flex: 1 1 360px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--bg); }
-  .llist li { border-bottom: 1px solid #3a3a3a; }
-  .llist li[hidden] { display: none; }
-  .llist button {
-    width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 12px; border: 0;
-    background: transparent; color: var(--bg); text-align: right; cursor: pointer; min-height: 80px;
+  @media (max-width: 640px) {
+    .zoom { width: 100vw; max-height: 100dvh; } .zoom img { width: 170vw; max-width: none; } .x { right: 0; width: 100vw; }
+    .play .wrap { padding-inline: 12px; } .play-top, .play-end { padding-inline: 8px; }
+    .acts .btn { flex: 1 1 100%; }
+    .cta { left: 72px; right: 12px; bottom: 12px; }
   }
-  .llist button:hover { background: #1f1f1f; }
-  .llist button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
-  .ln { font-size: 26px; width: 44px; flex: none; color: var(--accent-dk); }
-  .llist button[aria-pressed='true'] .ln { color: var(--link); }
-  .lt { flex: 1; min-width: 0; }
-  .ltitle { display: block; font-size: 19px; font-weight: 700; line-height: 1.3; }
-  .ltrack { display: block; font-size: 14px; color: var(--on-dark-muted); margin-top: 2px; }
-  .llist button[aria-pressed='true'] .ltrack { color: var(--muted); }
-
-  .player { flex: 2 1 560px; min-width: 0; }
-  .now { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 22px; }
-  .now-text { min-width: 0; flex: 1 1 360px; }
-  .now-n { font-size: 15px; font-weight: 700; color: var(--accent-dk); }
-  .now-title { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; margin-top: 4px; }
-  .now-desc { font-size: 18px; line-height: 1.6; color: var(--on-dark-soft); margin: 12px 0 0; max-width: 620px; }
-  .now-label { margin-top: 18px; font-size: 14px; font-weight: 700; color: var(--on-dark-muted); }
-  .now-tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .now-tags li { border: 1px solid #5a5a5a; padding: 6px 12px; font-size: 15px; }
-  .on-dark .yt-out { margin-top: 28px; color: #fff; }
-
-  /* ארבעה שלבים */
-  .sec-head { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; }
-  .sec-title { flex: 1 1 420px; min-width: 0; }
-  .sec-head h2 { margin: 6px 0 0; font-size: clamp(42px, 5.5vw, 64px); line-height: 1; }
-  .sec-head p { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.6; color: var(--muted); }
-  .steps { padding-block: 88px 24px; }
-  .step-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); border-top: 2px solid var(--ink); }
-  .step-list li { padding: 24px 22px 28px; border-left: 1px solid #cfcbc2; border-bottom: 1px solid #cfcbc2; display: flex; flex-direction: column; gap: 10px; }
-  .step-num { font-size: 56px; line-height: 1; color: var(--accent); }
-  .step-title { font-size: 28px; line-height: 1.15; }
-  .step-sub { font-size: 16px; line-height: 1.55; color: var(--muted); }
-  .relative { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; background: #fff; border: 2px solid var(--ink); padding: 22px 26px; }
-  .relative-t { font-size: 26px; line-height: 1.2; flex: 1 1 320px; }
-  .relative p { margin: 0; flex: 2 1 480px; font-size: 17px; line-height: 1.6; color: var(--muted); }
-
-  /* דרגות */
-  .degrees { background: #fff; border-block: 2px solid var(--ink); margin-top: 64px; }
-  .degrees-inner { padding-block: 72px; }
-  .deg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
-  .deg-head h2 { margin: 6px 0 0; font-size: clamp(42px, 6vw, 72px); line-height: 1; }
-  .deg-intro { font-size: 17px; color: var(--muted); max-width: 460px; line-height: 1.55; }
-  .deg-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .deg { border: 2px solid var(--ink); padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 6px; min-height: 190px; }
-  .deg-M { background: var(--ink); color: #fff; }
-  .deg-m { background: var(--bg); color: var(--ink); }
-  .deg-d { background: var(--link); color: #fff; }
-  .deg-roman { font-size: 44px; line-height: 1; text-align: right; }
-  .deg-n { font-size: 15px; font-weight: 700; }
-  .deg-chord { font-size: 24px; line-height: 1.15; margin-top: auto; }
-  .deg-notes { font-size: 14px; }
-  .deg-kind { font-size: 14px; font-weight: 700; }
-  .legend { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; color: var(--muted); }
-  .sw { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-left: 6px; }
-  .sw-M { background: var(--ink); }
-  .sw-m { background: var(--bg); border: 1px solid var(--ink); }
-  .sw-d { background: var(--link); }
-  .line-link { display: inline-block; margin-top: 28px; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; color: var(--ink); }
-  .line-link:hover { color: var(--link); }
-
-  /* על המרצה */
-  .teacher { padding-block: 88px; display: flex; flex-wrap: wrap; gap: 32px 64px; }
-  .teacher h2 { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 56px); line-height: 1; }
-  .teacher-text { flex: 2 1 560px; min-width: 0; }
-  .teacher-text p { margin: 0; font-size: 20px; line-height: 1.7; color: var(--muted); }
-  .teacher .line-link { margin-top: 18px; }
-
-  /* עוד */
-  .more { padding-bottom: 88px; }
-  .more h2 { margin: 0; font-size: 40px; line-height: 1.1; }
-  .more-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
-  .more-list a { display: block; border-top: 4px solid var(--ink); padding: 16px 0; color: var(--ink); }
-  .more-list a:hover .more-t { color: var(--link); }
-  .more-t { display: block; font-size: 24px; }
-  .more-s { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
-
-  .cta { background: var(--accent); color: #fff; }
-  .cta-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
-  .cta-text { flex: 1 1 520px; min-width: 0; }
-  .cta h2 { margin: 0; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.05; }
-  .cta p { margin: 10px 0 0; font-size: 18px; line-height: 1.5; }
-  .cta-btn { padding: 16px 30px; font-size: 17px; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .poster, .poster i, .up, .cta, .picks button { transition: none; } .nt.on svg > g:first-child { animation: none; } }
 </style>
 
 <script>
-  type Lesson = { title: string; track: string; key: string; id: string; desc: string; tags: string[] };
-  const root = document.querySelector<HTMLElement>('[data-lessons]')!;
-  const lessons: Lesson[] = JSON.parse(root.dataset.lessons!);
-  const items = [...root.querySelectorAll<HTMLLIElement>('.llist li')];
-  const buttons = items.map((li) => li.querySelector('button')!);
-  const filterBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const player = root.querySelector('lite-youtube') as HTMLElement & { setVideo(id: string, t: string, play?: boolean): void };
-  const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
-  const link = root.querySelector<HTMLAnchorElement>('[data-now-link]')!;
-  let sel = 0;
-  let filter = 'all';
+  const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
+  const $$ = <T extends Element>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+  const ev = (name: string, data: Record<string, string>) => document.dispatchEvent(new CustomEvent('kp:track', { detail: { name, data } }));
 
-  const visible = () => lessons.map((_, i) => i).filter((i) => filter === 'all' || lessons[i].key === filter);
+  // סרטונים: התמונה יורדת כשמתחילים, וסרטון אחד מתנגן בכל פעם
+  const ORIGIN = 'https://www.youtube-nocookie.com';
+  const boxes = $$<HTMLElement>('[data-video]');
+  const frame = (b: HTMLElement) => b.querySelector('iframe')?.contentWindow;
+  const hush = (but?: HTMLElement) => boxes.forEach((b) => b !== but && frame(b)?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), ORIGIN));
+  boxes.forEach((b) => b.querySelector('.lyt-btn')!.addEventListener('click', () => b.classList.add('live')));
+  addEventListener('message', (e) => {
+    if (e.origin !== ORIGIN) return;
+    const box = boxes.find((b) => e.source && frame(b) === e.source);
+    if (!box) return;
+    let m: { event?: string; info?: unknown };
+    try { m = JSON.parse(e.data); } catch { return; }
+    const state = m.event === 'onStateChange' ? m.info : (m.info as { playerState?: number } | null)?.playerState;
+    if (state === 0) box.classList.remove('live');
+    // onStateChange בלבד: infoDelivery מגיע ברצף, ואסור שסרטון שרק מסיים לעצור ישתיק את החדש
+    if (state === 1 && (m.event === 'onStateChange' || !box.classList.contains('live'))) { box.classList.add('live'); hush(box); }
+  });
 
-  function select(i: number, play: boolean) {
-    sel = i;
-    const l = lessons[i];
-    buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === sel)));
-    $('[data-now-n]').textContent = String(i + 1);
-    $('[data-now-track]').textContent = l.track;
-    $('[data-now-title]').textContent = l.title;
-    $('[data-now-desc]').textContent = l.desc;
-    const tags = $('[data-now-tags]');
-    tags.replaceChildren(...l.tags.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
-    link.href = `https://www.youtube.com/watch?v=${l.id}`;
-    player.setVideo(l.id, l.title, play);
-    if (play && window.matchMedia('(max-width: 960px)').matches) {
-      player.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  // הסולם: צלילים נקיים ב-Web Audio, בלי קבצים
+  const MIDI = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77];
+  const cols = $$<HTMLElement>('[data-scale] .col'), out = $<HTMLOutputElement>('[data-say-out]');
+  const names = ['דו', 'רה', 'מי', 'פה', 'סול', 'לה', 'סי', 'דו'];
+  let ctx: AudioContext | undefined, timers: number[] = [], sounded = false;
+  function tone(i: number, at = 0, vol = .26) {
+    ctx ??= new AudioContext();
+    if (ctx.state !== 'running') ctx.resume();
+    const t = ctx.currentTime + .02 + at, f = 440 * 2 ** ((MIDI[i] - 69) / 12);
+    [[1, 1], [2, .35], [3, .12], [4, .06]].forEach(([k, a]) => {
+      const o = ctx!.createOscillator(), g = ctx!.createGain();
+      o.frequency.value = f * k;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.7 / Math.sqrt(k));
+      o.connect(g).connect(ctx!.destination); o.start(t); o.stop(t + 1.8);
+    });
+  }
+  function clear() { timers.forEach(clearTimeout); timers = []; cols.forEach((c) => { c.classList.remove('chord'); c.querySelector('.nt')!.classList.remove('on'); }); }
+  const light = (i: number) => { const n = cols[i].querySelector('.nt')!; n.classList.add('on'); timers.push(window.setTimeout(() => n.classList.remove('on'), 450)); };
+  const begin = () => { clear(); hush(); if (!sounded) { sounded = true; ev('נגינת הסולם', { עמוד: 'תאוריה מוזיקלית' }); } };
+  cols.forEach((c, i) => {
+    c.querySelector('.nt')!.addEventListener('click', () => { begin(); tone(i); light(i); out.textContent = names[i]; });
+    c.querySelector<HTMLElement>('.dg')?.addEventListener('click', (e) => {
+      begin(); c.classList.add('chord');
+      [0, 2, 4].forEach((k, n) => tone(i + k, n * .07, .17));
+      out.textContent = (e.currentTarget as HTMLElement).dataset.say!;
+    });
+  });
+  $('[data-run]').addEventListener('click', () => { begin(); out.textContent = 'סולם דו מז׳ור'; names.forEach((_, i) => { tone(i, i * .36); timers.push(window.setTimeout(() => light(i), i * 360)); }); });
+
+  // הפלייר בגדול
+  const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]');
+  if (dialog) {
+    $('[data-zoom]').addEventListener('click', () => { dialog.showModal(); dialog.scrollLeft = -.35 * dialog.querySelector('img')!.clientWidth; }); // בטלפון: נפתח על הטקסט
+    dialog.addEventListener('click', (e) => { if (e.target === dialog || (e.target as Element).closest('[data-close]')) dialog.close(); });
   }
 
-  buttons.forEach((b, i) => b.addEventListener('click', () => select(i, true)));
-  filterBtns.forEach((fb) =>
-    fb.addEventListener('click', () => {
-      filter = fb.dataset.filter!;
-      filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === fb)));
-      items.forEach((li) => (li.hidden = filter !== 'all' && li.dataset.key !== filter));
-      const vis = visible();
-      if (!vis.includes(sel)) select(vis[0], false);
-    }),
-  );
+  // ספרו לחבר: במסך מגע, אם אפשר לשתף קובץ, הפלייר עצמו נשלח. הקובץ נטען מראש, כי השיתוף חייב לקרות מיד בלחיצה
+  const tell = $<HTMLAnchorElement>('[data-tell]');
+  let file: File | undefined;
+  if (matchMedia('(pointer: coarse)').matches && 'canShare' in navigator) {
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      try {
+        const res = await fetch(tell.dataset.file!);
+        const f = new File([await res.blob()], 'kobi-paz-music-theory.jpg', { type: 'image/jpeg' });
+        if (res.ok && navigator.canShare({ files: [f] })) file = f;
+      } catch { /* נשאר הקישור לוואטסאפ */ }
+    }, { rootMargin: '600px' });
+    io.observe(tell);
+  }
+  tell.addEventListener('click', (e) => {
+    ev('שיתוף עמוד', { דרך: 'ספרו לחבר: הפלייר' });
+    if (!file) return;
+    e.preventDefault();
+    navigator.share({ files: [file], text: tell.dataset.text }).catch((err) => { if (err.name !== 'AbortError') location.href = tell.href; });
+  });
+
+  // כפתור קבוע: נכנס כשכפתור הפתיחה יוצא מהמסך
+  const cta = $<HTMLElement>('[data-cta]');
+  new IntersectionObserver(([e]) => cta.toggleAttribute('data-away', e.boundingClientRect.bottom >= 0)).observe($('[data-hero-cta]'));
+
+  // שיעורי הווידאו: בחירה מחליפה את הסרטון ואת מסלול השיעור
+  const vid = $<HTMLElement>('[data-lessons]'), stage = $<HTMLElement>('.player', vid);
+  const player = $<HTMLElement & { setVideo(id: string, t: string, play?: boolean): void }>('lite-youtube', vid);
+  const picks = $$<HTMLButtonElement>('.picks button', vid), panels = $$<HTMLElement>('[data-panel]', vid);
+  picks.forEach((b, i) => b.addEventListener('click', () => {
+    picks.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    panels.forEach((x, k) => { x.hidden = k !== i; });
+    stage.classList.remove('live');
+    hush(stage);
+    player.setVideo(b.dataset.id!, b.dataset.title!, true);
+    const top = stage.getBoundingClientRect().top;
+    if (top < 0 || matchMedia('(max-width: 900px)').matches) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  }));
 </script>
