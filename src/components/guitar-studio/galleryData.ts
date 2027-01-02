@@ -15,13 +15,12 @@ const GENERAL_ORDER = [23, 17, 22, 38, 12, 1, 21, 4, 19, 25, 26, 9, 24, 30, 7, 3
 const byName = new Map((data.general as Photo[]).map((p) => [p[0], p]));
 const ordered = GENERAL_ORDER.map((n) => byName.get(`general-${String(n).padStart(2, '0')}`)).filter((p): p is Photo => !!p);
 const base: Photo[] = [...ordered, ...(data.general as Photo[]).filter((p) => !ordered.includes(p))];
-// תמונות שקובי שלח ב-2.1.2027 בשתי קבוצות (scripts/make-studio-extra.py), ועוד אחת שכבר יש באלבום "קליפ לפסח" (אותו קובץ).
+// תמונות שקובי שלח ב-2.1.2027 בשתי קבוצות (scripts/make-studio-extra.py). בלי כפולים: תמונה שכבר נמצאת באלבום אחר לא נכנסת לכאן (קובי).
 // כל קבוצה מתפזרת באופן שווה לאורך האלבום, כדי שחלק מהחדשות ייראו מיד ותמונות מאותו סשן לא יהיו צמודות.
 const more = extra as Photo[];
-const fromPesach = data.albums.flatMap((a) => a.photos as Photo[]).filter((p) => p[0] === 'album1-05');
 const spread = (...lists: Photo[][]): Photo[] =>
   lists.flatMap((l) => l.map((p, i) => ({ p, at: (i + 0.5) / l.length }))).sort((a, b) => a.at - b.at).map(({ p }) => p);
-export const general: Photo[] = spread(base, [...more.slice(0, 17), ...fromPesach], more.slice(17));
+export const general: Photo[] = spread(base, more.slice(0, 17), more.slice(17));
 export const albums: Album[] = data.albums.map((a) => ({
   name: a.name,
   photos: a.photos as Photo[],
