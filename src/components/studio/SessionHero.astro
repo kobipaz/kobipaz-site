@@ -1,6 +1,6 @@
 ---
 // ראש עמוד "הפקות אולפן" (2.1.2027): שיר פתוח בתוכנת הקלטה. כל ערוץ הוא כלי, והתמונות מהאולפן יושבות עליו בשלמותן, בלי חיתוך.
-// הזמן רץ משמאל לימין, כמו בתוכנה. הערוצים נכנסים מלמטה למעלה, והסמן עובר פעם אחת ונעצר.
+// הזמן רץ משמאל לימין, כמו בתוכנה. הערוצים נכנסים מלמעלה למטה (כדי שראש המסך לא יישאר ריק), והסמן עובר פעם אחת ונעצר.
 // להחלפת תמונה: img ב-rows (נתיב תחת public/images, בלי .webp). before = רווח לפני הקטע, wave = אורך הגל שאחרי התמונה.
 import { trackColors, type Track } from '../../data/trackColors';
 interface Region { img: string; w: number; h: number; before: number; wave: number; phone?: boolean }
@@ -39,7 +39,7 @@ const wave = (seed: number) => {
 ---
 <div class="session" aria-hidden="true">
   {rows.map((r, n) => (
-    <div class:list={['row', r.t]} style={`--c:${colors[r.t]};--n:${rows.length - 1 - n}`}>
+    <div class:list={['row', r.t]} style={`--c:${colors[r.t]};--n:${n}`}>
       <span class="name">{r.name}</span>
       <div class="lane" dir="ltr">
         {r.regions.map((g, i) => (
@@ -59,7 +59,7 @@ const wave = (seed: number) => {
 
 <style>
   .session { --label: clamp(104px, 11vw, 168px); --row: clamp(100px, 9vw, 138px); position: relative; display: grid; gap: 6px; overflow: hidden; direction: ltr; }
-  .row { display: grid; grid-template: var(--row) / var(--label) minmax(0, 1fr); gap: 6px; animation: in .6s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--n) * .16s + .1s); }
+  .row { display: grid; grid-template: var(--row) / var(--label) minmax(0, 1fr); gap: 6px; animation: in .6s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--n) * .07s); }
   .name { display: flex; align-items: center; justify-content: center; padding: 10px; background: var(--c); color: #111; font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; line-height: 1.2; text-align: center; direction: rtl; }
   .lane { display: flex; height: var(--row); min-width: 0; background: rgb(17 17 17 / .05); }
   .lane > i { flex: 0 1 0; }
