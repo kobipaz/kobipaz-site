@@ -1,14 +1,16 @@
 // צבע לכל משפחת כלים, כמו ערוצים בתוכנת הקלטה. משמש בראש עמוד "הפקות אולפן" וברשימות הנגנים שבו (2.1.2027)
-export const trackColors = { voice: '#ff9478', drums: '#7dbdf5', bass: '#b3a5f5', guitar: '#62cbab', keys: '#f7c948', wind: '#f4a0c4' } as const;
+export const trackColors = { voice: '#ff9478', drums: '#7dbdf5', bass: '#b3a5f5', guitar: '#62cbab', bouzouki: '#bcd96a', keys: '#f7c948', wind: '#f4a0c4', strings: '#d8b48c' } as const;
 export type Track = keyof typeof trackColors;
 
 const words: [Track, RegExp][] = [
   ['voice', /קולות|שירה/],
   ['drums', /תופים|הקשה/],
   ['bass', /(?:גיטרה |ו)בס|[ ,]בס(?![א-ת])/],
-  ['guitar', /גיטר(?:ה|ות)(?! בס)|בוזוקי/],
-  ['keys', /פסנתר|קלידים|המונד|רודס|מקלדות/],
-  ['wind', /אקורדיון|נשיפה|סקסופון|כינור/],
+  ['guitar', /גיטר(?:ה|ות)(?! בס)/],
+  ['bouzouki', /בוזוקי/],
+  ['keys', /פסנתר|קלידים|המונד|רודס|מקלדות|אקורדיון/],
+  ['wind', /נשיפה|סקסופון|חליל/],
+  ['strings', /כינור/],
 ];
 /** הכלים שבשורת קרדיט, לפי הסדר שבו הם כתובים. ריק = לא תפקיד של נגינה או שירה (מיקס, צילום וכו׳) */
 export const tracksOf = (role: string): Track[] =>
